@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 290" width="880" height="290" role="img" aria-label="Stabilization Ladder for Smooth Complex Cubic Threefolds">
+  <title>Stabilization Ladder for Smooth Complex Cubic Threefolds</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#8c959f"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2b5b9e"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1d6f63"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#a66314"/>
+    </marker>
+    <marker id="arrow-plum" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6b3fa0"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="879" height="289" rx="12" fill="#fafbfc" stroke="#d0d7de" stroke-width="1"/>
+  <text x="28" y="34" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" font-style="normal" fill="#1f2328" text-anchor="start">Stabilization Ladder for Smooth Cubic Threefolds</text>
+  <text x="28" y="54" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#57606a" text-anchor="start">One-stabilization irrationality vs. sharp two-variable rationalization</text>
+  <rect x="28" y="82" width="235" height="142" rx="9" fill="#f3f4f6" stroke="#6e7781" stroke-width="1.5"/>
+  <rect x="44" y="96" width="118" height="22" rx="11" fill="#e5e7eb" stroke="#6e7781" stroke-width="1"/>
+  <text x="103.0" y="111.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" font-style="normal" fill="#32383f" text-anchor="middle">LEVEL 0 · 3-FOLD</text>
+  <text x="44" y="144" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" fill="#1f2328" text-anchor="start">X  (smooth cubic 3-fold)</text>
+  <text x="44" y="168" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#57606a" text-anchor="start">Irrational (Clemens–Griffiths)</text>
+  <text x="44" y="190" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#57606a" text-anchor="start">A₅ cubic pencil: universally</text>
+  <text x="44" y="207" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#57606a" text-anchor="start">CH₀-trivial (integral divisors)</text>
+  <line x1="263" y1="153" x2="312" y2="153" stroke="#2b5b9e" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="288" y="143" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" fill="#1d3f72" text-anchor="middle">× P¹</text>
+  <rect x="316" y="82" width="255" height="142" rx="9" fill="#eef4fc" stroke="#2b5b9e" stroke-width="2"/>
+  <rect x="332" y="96" width="162" height="22" rx="11" fill="#d8e6fa" stroke="#2b5b9e" stroke-width="1"/>
+  <text x="413.0" y="111.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" font-style="normal" fill="#1d3f72" text-anchor="middle">LEVEL 1 · STILL IRRATIONAL</text>
+  <text x="332" y="144" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" fill="#1d3f72" text-anchor="start">X × P¹  (all smooth cubics)</text>
+  <text x="332" y="168" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#1f2328" text-anchor="start">• Irrational ∀ smooth cubic X</text>
+  <text x="332" y="188" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#1f2328" text-anchor="start">• All 17 rank-1 Fano families settled</text>
+  <text x="332" y="208" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" font-style="normal" fill="#1f2328" text-anchor="start">• Birational X×P¹ ≃ Y×P¹ ⇒ H³(X,Q)≅H³(Y,Q)</text>
+  <line x1="571" y1="153" x2="620" y2="153" stroke="#1d6f63" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <text x="596" y="143" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" fill="#144d45" text-anchor="middle">× P¹</text>
+  <rect x="624" y="82" width="228" height="142" rx="9" fill="#eaf6f3" stroke="#1d6f63" stroke-width="2"/>
+  <rect x="640" y="96" width="152" height="22" rx="11" fill="#d0ece6" stroke="#1d6f63" stroke-width="1"/>
+  <text x="716.0" y="111.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" font-style="normal" fill="#144d45" text-anchor="middle">LEVEL 2 · SHARP RATIONAL</text>
+  <text x="640" y="144" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" fill="#144d45" text-anchor="start">X × P²  (3-param family)</text>
+  <text x="640" y="168" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#1f2328" text-anchor="start">• Exact stabilization level 2</text>
+  <text x="640" y="188" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" fill="#1f2328" text-anchor="start">• Stably rational dP₄: S × A² rational</text>
+  <text x="640" y="208" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" font-style="normal" fill="#1f2328" text-anchor="start">• ∞ nonbirational Xₜ×P¹ → rational Xₜ×P²</text>
+  <rect x="28" y="240" width="824" height="34" rx="7" fill="#f3f4f6" stroke="#d0d7de" stroke-width="1"/>
+  <text x="440" y="261" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#57606a" text-anchor="middle">Companions:  Hodge-Atom Ledger  ·  Discrepancy-One Flips (ν = 1)  ·  Theta Lattice (rank 130, mod-3 RHL failure)  ·  Framed Monodromy (cond.)</text>
+</svg>
