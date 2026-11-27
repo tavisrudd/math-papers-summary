@@ -2,7 +2,7 @@
 
 *22 manuscripts · 4 areas · 1 exact Rust solver · claim-level verification*
 
-[Constellation Map](#portfolio-map) ·
+[Portfolio Map](#portfolio-map) ·
 [Algebraic Geometry](#algebraic-geometry-and-rationality) ·
 [Clebsch & Conference Series](#the-clebsch-and-conference-matrix-series) ·
 [Finite Geometry & Coding](#finite-geometry-arcs-and-reedsolomon-codes) ·
@@ -11,7 +11,7 @@
 [Abstracts](ABSTRACTS.md) ·
 [Verification](VERIFICATION.md)
 
-This collection studies inverse and rigidity problems across **birational algebraic geometry** (cubic threefolds, Fano threefolds, theta divisors, standard flips), **finite geometry and coding theory** (generalized Reed–Solomon deep holes, projective arcs and caps, continuation graphs), and **quantum information** (stabilizer AME states, MDS–CSS transversal gates, cubic-phase magic codes, compositional linear recovery). A recurring question runs through all four areas: when an object is compressed to a sparse shadow—a quantum-cohomology eigenspace, a deep-hole syndrome locus, a strength-two trade, a local recovery cost—does that shadow still determine its source, or force any exception onto a rigid carrier?
+This collection studies inverse and rigidity problems across **birational algebraic geometry** (cubic threefolds, Fano threefolds, theta divisors, standard flips), **icosahedral and conference-matrix rigidity** (Clebsch hexagon, Hitchin's cover, quadratic trades, conference cut spectra), **finite geometry and coding theory** (generalized Reed–Solomon deep holes, projective arcs and caps, continuation graphs), and **quantum information** (stabilizer AME states, MDS–CSS transversal gates, cubic-phase magic codes, compositional linear recovery). A recurring question runs through all four areas: when an object is compressed to a sparse shadow—a quantum-cohomology eigenspace, a deep-hole syndrome locus, a strength-two trade, a local recovery cost—does that shadow still determine its source, or force any exception onto a rigid carrier?
 
 > [!NOTE]
 > **Status.** These manuscripts have not been externally refereed; each is written to stand on its own. Verification is claim-specific rather than end-to-end, separating prose proofs, cited inputs, Lean kernel checks, certificate-checked computations, and trusted executions. See [VERIFICATION.md](VERIFICATION.md) for the portfolio verification guide and [ABSTRACTS.md](ABSTRACTS.md) for all verbatim abstracts and claim-level attribution boundaries.
@@ -60,19 +60,20 @@ flowchart LR
     IS["Integral Secant (k,n)-Arcs<br/>(q = 3ʰ three-line bound)"]
     CG["Continuation-Graph Rigidity<br/>(q ≥ 13 · poly-time cert)"]
     FE["Frobenius-Equivariant 8-Arcs<br/>(s ≥ 5 · F₂₅ min 32)"]
-    SD -. generalizes .-> CR
     SD -. integer refinement .-> IS
   end
 
   subgraph QI["Quantum Codes & Linear Recovery"]
     direction TB
     AME["Stabilizer AME LU Rigidity<br/>(exact + robust · O(m³+log q))"]
-    MDS["MDS–CSS Transversal Groups<br/>(GL_d / Sp_{2d} / GU_{2d})"]
+    MDS["MDS–CSS Transversal Groups<br/>(GL_d / Sp_2d / GU_2d)"]
     REC["Compositional Linear Recovery<br/>(labelled costs · confinement)"]
     ERG["ergodis (Rust exact solver)"]
     AME --> MDS
     REC --> ERG
   end
+
+  SD -. generalizes .-> CR
 ```
 
 ---
@@ -83,7 +84,7 @@ flowchart LR
 
 ### Highlights
 
-- **`X × P¹` is rational iff `X` is rational across all 17 Picard-rank-one Fano threefold families.** Selected generalized eigenspaces of quantum multiplication receive zero contribution from points, curves, and surfaces in the quantum blow-up formula, making them birational invariants of fourfolds by weak factorization. Every smooth complex cubic threefold stays irrational after `× P¹`, and birational first stabilizations among the nine irrational families force `H³(X,Q) ≅ H³(Y,Q)` as rational Hodge structures. ([PDF](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/irrationality_after_one_stabilization.pdf) · [repo](https://github.com/tavisrudd/cubic-stabilization-m1))
+- **`X × P¹` is rational iff `X` is rational across all 17 smooth complex Picard-rank-one Fano threefold families.** Selected generalized eigenspaces of quantum multiplication receive zero contribution from points, curves, and surfaces in the quantum blow-up formula, making them birational invariants of fourfolds by weak factorization. Every smooth complex cubic threefold stays irrational after `× P¹`, and birational first stabilizations among the nine irrational families force `H³(X,Q) ≅ H³(Y,Q)` as rational Hodge structures. ([PDF](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/irrationality_after_one_stabilization.pdf) · [repo](https://github.com/tavisrudd/cubic-stabilization-m1))
 - **Exact stabilization level two is attained and sharp.** Every stably rational smooth quartic del Pezzo surface satisfies `S × A²` rational; this produces a three-parameter family of smooth cubic threefolds with exact stabilization level two over every extension of a characteristic-zero field. In an explicit rational pencil, potential toric ranks separate a positive-density integer family into pairwise nonbirational irrational fourfolds `X_t × P¹` whose products `X_t × P²` are all rational. ([PDF](https://github.com/tavisrudd/cubic-stabilization-irrationality/blob/main/cubic_stabilization_irrationality.pdf) · [repo](https://github.com/tavisrudd/cubic-stabilization-irrationality))
 - **Universal `CH₀`-triviality coexists with first-stabilization irrationality.** An all-degree integral graph-saturation theorem makes the primitive minimal class of the intermediate Jacobian an integral divisor product for every smooth member of the nonstandard `A₅`-invariant cubic pencil—giving a non-isotrivial family whose products with `P¹` are both universally `CH₀`-trivial and irrational. ([PDF](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/six-axis-cubic-pencil/six_axis_cubic_pencil.pdf) · [repo](https://github.com/tavisrudd/cubic-stabilization-m1))
 
@@ -118,7 +119,7 @@ flowchart LR
 | **Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus** | Uncovered conic recognizes `[6,3,4]₁₁` Clebsch code and recovers polarity, `A₅`, and `B² = 5I`; conic-filling `k`-arcs satisfy `2k−3 ≤ q ≤ (k(k−1)+3)/3`. | Every `k`-arc (`k ≥ 4`), every finite field; companion proves `q = 11` unique for `k = 6`. | [PDF](https://github.com/tavisrudd/clebsch-rigidity/blob/main/clebsch_rigidity.pdf) · [companion](https://github.com/tavisrudd/clebsch-rigidity/blob/main/clebsch_rigidity_computational_companion.pdf) · [repo](https://github.com/tavisrudd/clebsch-rigidity) · [abstract](ABSTRACTS.md#reconstructing-the-clebsch-code-from-its-deep-hole-syndrome-locus) |
 | **Quadratic Trade Rigidity and Cubic Orientation in Conic Matching Quotients** | Two-valued strength-two trade classifies `B₃/F₇` and `H₃/F₁₁` on the matching carrier; signed cubic orients sheets; `q − 2` off-carrier orbits share the trade. | Full `PGL₂(q)`-orbits of perfect matchings, every odd prime power `q`. | [PDF](https://github.com/tavisrudd/clebsch-factorization/blob/main/clebsch_factorization.pdf) · [repo](https://github.com/tavisrudd/clebsch-factorization) · [abstract](ABSTRACTS.md#quadratic-trade-rigidity-and-cubic-orientation-in-conic-matching-quotients) |
 | **The Clebsch Cubic: Hitchin's Icosahedral Double Cover and Conference-Matrix Rigidity** | Function field `Q(P(H))(√(5J₀))` and Stein eq. `z² = 5J₀`; 4 operator cubics; aligned 4-sets reconstruct every two-graph on `n ≥ 7` vertices. | Characteristic-zero incidence cover; all two-graphs on `n ≥ 7` vertices (sharp). | [PDF](https://github.com/tavisrudd/clebsch-passages/blob/main/clebsch_passages.pdf) · [repo](https://github.com/tavisrudd/clebsch-passages) · [abstract](ABSTRACTS.md#the-clebsch-cubic-hitchins-icosahedral-double-cover-and-conference-matrix-rigidity) |
-| **Chordal and Conference Cubics: Reconstruction and a Residual C₂-Torsor** | Non-isomorphic chordal and conference cubics recover one six-axis carrier (with retained `A₅`-action); `16|A(Δ)| = ∑ m(xy)²`; binary heart `F₄` at `n ≡ 6 (mod 8)`. | Neutral extensions of `F₁₁`; six-point two-graphs; conference orders `n ≡ 2 (mod 4)`. | [PDF](https://github.com/tavisrudd/chordal-conference-reconstruction/blob/main/chordal_conference_reconstruction.pdf) · [repo](https://github.com/tavisrudd/chordal-conference-reconstruction) · [abstract](ABSTRACTS.md#chordal-and-conference-cubics-reconstruction-and-a-residual-c₂-torsor) |
+| **Chordal and Conference Cubics: Reconstruction and a Residual C₂-Torsor** | Non-isomorphic chordal and conference cubics recover one six-axis carrier (with retained `A₅`-action); `16|A(Δ)| = ∑ m(xy)²`; induced algebra `F₄` at `n ≡ 6 (mod 8)` (binary heart `H` at `n = 6`). | Neutral extensions of `F₁₁`; six-point two-graphs; conference orders `n ≡ 2 (mod 4)`. | [PDF](https://github.com/tavisrudd/chordal-conference-reconstruction/blob/main/chordal_conference_reconstruction.pdf) · [repo](https://github.com/tavisrudd/chordal-conference-reconstruction) · [abstract](ABSTRACTS.md#chordal-and-conference-cubics-reconstruction-and-a-residual-c₂-torsor) |
 | **Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy** | Order 6 is the unique nontrivial cut-constant symmetric conference order (`{1/5, 4/5, 4/5}`); Hermitian triangle holonomy gives exact Pareto frontier and Frobenius stability. | Every symmetric conference matrix and balanced half; Hermitian order 6. | [PDF](https://github.com/tavisrudd/conference-cut-spectra/blob/main/conference_cut_spectra.pdf) · [repo](https://github.com/tavisrudd/conference-cut-spectra) · [abstract](ABSTRACTS.md#balanced-cuts-of-conference-matrices-squared-spectrum-rigidity-and-hermitian-holonomy) |
 | **Strength-Two Trades and Transversal Cubic Gates: The Clebsch Cubic-Phase Codes and Their Magic** | Strength-two trades yield `[[2p,p−1,2]]_p` cubic-phase codes; `[[22,10,2]]₁₁` is non-product across every bipartition; `[[14,6,2]]₇` beats independent distillation menu. | Translation family for all primes `p ≥ 5`; conic examples at `p = 7, 11` under stated noise model. | [PDF](https://github.com/tavisrudd/clebsch-cubic-phase/blob/main/clebsch-cubic-phase.pdf) · [repo](https://github.com/tavisrudd/clebsch-cubic-phase) · [abstract](ABSTRACTS.md#strength-two-trades-and-transversal-cubic-gates-the-clebsch-cubic-phase-codes-and-their-magic) |
 | **Reconstructing PG(2,13), Its Conic, and Polarity from the Minimum Words of a Binary Conic Code** | Weighted pair concurrences of the 364 minimum words of the `[78,36,12]₂` passant-line code recover the code, `PG(2,13)`, its conic, and polarity. | Binary passant-line conic code over `F₁₃`. | [PDF](https://github.com/tavisrudd/q13-passant-code/blob/main/passant_code_q13.pdf) · [repo](https://github.com/tavisrudd/q13-passant-code) · [abstract](ABSTRACTS.md#reconstructing-pg213-its-conic-and-polarity-from-the-minimum-words-of-a-binary-conic-code) |
@@ -149,12 +150,12 @@ flowchart LR
 
 ## Quantum Information and Linear Recovery
 
-![Exact transversal logical groups of quantum MDS-CSS codes](figures/mds-css-trichotomy.svg)
+![Exact transversal logical groups of quantum MDS–CSS codes](figures/mds-css-trichotomy.svg)
 
 ### Highlights
 
 - **Exact and noise-tolerant local-unitary rigidity for additive stabilizer AME states.** Every product-unitary intertwiner between arbitrary additive stabilizer `AME(2m,q)` states (`q = pᵉ, m ≥ 2`) is Clifford on each party. Robust rigidity holds within defect radius `min{1/(4√(2q)), 1/(8π√(2m))}`, and prime-field recognition runs deterministically in `O(m³ + log q)` field operations. ([PDF](https://github.com/tavisrudd/ame-lu/blob/main/ame-lu.pdf) · [repo](https://github.com/tavisrudd/ame-lu))
-- **Exact transversal logical groups of quantum MDS–CSS codes.** Over odd prime fields, the zero-or-one-dimensional Schur-square conductor `Cond(C,C⊥) = (C⋆²)⊥` selects between `F_q² ⋊ T` and `F_q² ⋊ SL₂(q)`. Over prime-power fields `F_{p^e}`, additive conductors split into Galois sectors and classify the fixed-coordinate label group as `GL_d`, `Sp_{2d}`, or `GU_{2d}` over the code's cross-ratio subfield, with AME rigidity ruling out non-Clifford implementations. ([PDF](https://github.com/tavisrudd/mds-css-transversal-groups/blob/main/mds-css-transversal-groups.pdf) · [repo](https://github.com/tavisrudd/mds-css-transversal-groups))
+- **Exact transversal logical groups of quantum MDS–CSS codes.** Over odd prime fields, the zero-or-one-dimensional Schur-square conductor `Cond(C,C⊥) = (C⋆²)⊥` selects between `F_q² ⋊ T` and `F_q² ⋊ SL₂(q)`. Over prime-power fields `F_{p^e}`, additive conductors split into Galois sectors and classify the fixed-coordinate label group as `GL_d(K_C)`, `Sp_{2d}(K_C)`, or `GU_{2d}(K₀)` (for the code's cross-ratio subfield `K_C` and its index-2 involution fixed subfield `K₀`), with AME rigidity ruling out non-Clifford implementations. ([PDF](https://github.com/tavisrudd/mds-css-transversal-groups/blob/main/mds-css-transversal-groups.pdf) · [repo](https://github.com/tavisrudd/mds-css-transversal-groups))
 - **Equation escape and minimal-repair confinement have different thresholds.** Labelled recovery costs compose associatively through concatenated codes and reconstruct coefficient witnesses. Whenever every outer dual word touching the target block has weight `> r + 1`, every inclusion-minimal recovery support of size `≤ r` stays local—requiring no inner-dual-distance condition and transferring reliability under arbitrary availability laws with the same local marginal. ([PDF](https://github.com/tavisrudd/compositional-recovery/blob/main/compositional_recovery.pdf) · [repo](https://github.com/tavisrudd/compositional-recovery))
 
 ### Catalogue
@@ -162,7 +163,7 @@ flowchart LR
 | Paper | Main Result | Scope / Quantifier | Links |
 |---|---|---|---|
 | **Robust Local-Unitary Rigidity of Stabilizer AME States** | Every product-unitary intertwiner is factorwise Clifford; robust rounding within `min{O(q⁻¹ᐟ²), O(m⁻¹ᐟ²)}`; `O(m³ + log q)` prime-field recognition & marginal tests. | Arbitrary additive stabilizer `AME(2m,q)` states, every prime power `q = pᵉ`, `m ≥ 2`. | [PDF](https://github.com/tavisrudd/ame-lu/blob/main/ame-lu.pdf) · [repo](https://github.com/tavisrudd/ame-lu) · [abstract](ABSTRACTS.md#robust-local-unitary-rigidity-of-stabilizer-ame-states) |
-| **Exact Transversal Logical Groups of Quantum MDS–CSS Codes** | Conductor dimension fixes `F_q² ⋊ T` vs. `F_q² ⋊ SL₂(q)` over odd primes; over `F_{p^e}`, additive conductors give `GL_d`, `Sp_{2d}`, or `GU_{2d}` over `K_C` and full Clifford preimage. | Linear `[2m,m,m+1]_q` MDS codes over odd primes and all prime powers `q = pᵉ` (`m ≥ 2`). | [PDF](https://github.com/tavisrudd/mds-css-transversal-groups/blob/main/mds-css-transversal-groups.pdf) · [repo](https://github.com/tavisrudd/mds-css-transversal-groups) · [abstract](ABSTRACTS.md#exact-transversal-logical-groups-of-quantum-mdscss-codes) |
+| **Exact Transversal Logical Groups of Quantum MDS–CSS Codes** | Conductor dimension fixes `F_q² ⋊ T` vs. `F_q² ⋊ SL₂(q)` over odd primes; over `F_{p^e}`, additive conductors give `GL_d(K_C)`, `Sp_{2d}(K_C)`, or `GU_{2d}(K₀)` (with `[K_C:K₀] = 2`) and full Clifford preimage. | Linear `[2m,m,m+1]_q` MDS codes (`m ≥ 2`): odd primes (`F_q`-linear case) and all prime powers `q = pᵉ` (additive-label trichotomy). | [PDF](https://github.com/tavisrudd/mds-css-transversal-groups/blob/main/mds-css-transversal-groups.pdf) · [repo](https://github.com/tavisrudd/mds-css-transversal-groups) · [abstract](ABSTRACTS.md#exact-transversal-logical-groups-of-quantum-mdscss-codes) |
 | **Exact Compositional Transfer of Bounded Linear Recovery** | Associative labelled-cost composition with witnesses; outer target-touching dual weight `> r+1` confines all minimal repair supports of size `≤ r` without inner-dual-distance hypotheses. | Represented inner encoders, compatible outer codes, and any fixed nonzero helper-recoverable target space. | [PDF](https://github.com/tavisrudd/compositional-recovery/blob/main/compositional_recovery.pdf) · [repo](https://github.com/tavisrudd/compositional-recovery) · [ergodis](https://github.com/tavisrudd/ergodis) · [abstract](ABSTRACTS.md#exact-compositional-transfer-of-bounded-linear-recovery) |
 
 ---

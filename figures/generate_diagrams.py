@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the four portfolio summary SVG diagrams under papers/summary/figures/."""
+"""Generate the four portfolio summary SVG diagrams under figures/."""
 
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -79,7 +79,7 @@ def pill(x: float, y: float, w: float, h: float, label: str, fill: str,
 def build_cubic_ladder() -> str:
     w, h = 880, 290
     s = svg_header(w, h, "Stabilization Ladder for Smooth Complex Cubic Threefolds")
-    s += text(28, 34, "Stabilization Ladder for Smooth Cubic Threefolds", size=16, weight="700")
+    s += text(28, 34, "Stabilization Ladder for Smooth Complex Cubic Threefolds", size=16, weight="700")
     s += text(28, 54, "One-stabilization irrationality vs. sharp two-variable rationalization", size=12, fill=MUTED)
 
     # Three stages
@@ -113,7 +113,7 @@ def build_cubic_ladder() -> str:
     s += text(640, 144, "X × P²  (3-param family)", size=14, weight="700", fill=TEAL_TXT)
     s += text(640, 168, "• Exact stabilization level 2", size=12, fill=INK)
     s += text(640, 188, "• Stably rational dP₄: S × A² rational", size=11.5, fill=INK)
-    s += text(640, 208, "• ∞ nonbirational Xₜ×P¹ → rational Xₜ×P²", size=11, fill=INK)
+    s += text(640, 208, "• ∞ nonbirational Xₜ×P¹ → rational Xₜ×P²", size=10.5, fill=INK)
 
     # Footer note bar
     s += box(28, 240, 824, 34, "#f3f4f6", BORDER, rx=7, sw=1)
@@ -146,7 +146,7 @@ def build_clebsch_hub() -> str:
     # Bottom-left: Quadratic trades
     s += box(28, 174, 248, 72, BLUE_BG, BLUE_STROKE)
     s += text(42, 196, "2. Strength-2 Quadratic Trade", size=12, weight="700", fill=BLUE_TXT)
-    s += text(42, 215, "2-valued trade ⇒ only B₃/F₇ & H₃/F₁₁", size=11.5, fill=INK)
+    s += text(42, 215, "On conic matchings: only B₃/F₇ & H₃/F₁₁", size=11.2, fill=INK)
     s += text(42, 232, "Signed chordal cubic orients sheets", size=11, fill=MUTED)
 
     # Bottom-center: Hitchin double cover
@@ -197,8 +197,8 @@ def build_grs_shells() -> str:
     # Middle shell
     s += box(44, 130, 328, 116, AMBER_BG, AMBER_STROKE, rx=11, sw=1.8)
     s += text(60, 152, "WEIGHT r − 1 SHELL  (NMDS extensions)", size=11.5, weight="700", fill=AMBER_TXT)
-    s += text(60, 170, "Tangents · conjugate secants · A-secants", size=11.5, fill=INK)
-    s += text(60, 186, "+ binary Lucas carrier (r ∈ {6,7}, q = 2^(2k+1))", size=11, fill=AMBER_TXT)
+    s += text(60, 170, "Tangents · conjugate secants · interior A-secants", size=11, fill=INK)
+    s += text(60, 186, "+ binary Lucas carrier (r ∈ {6,7}, q = 2ᵉ, e odd)", size=11, fill=AMBER_TXT)
 
     # Inner bulk
     s += box(60, 198, 296, 38, TEAL_BG, TEAL_STROKE, rx=8, sw=1.5)
@@ -208,7 +208,7 @@ def build_grs_shells() -> str:
     s += text(420, 96, "Proof Mechanism (Arbitrary Redundancy r ≥ 6)", size=13, weight="700", fill=INK)
 
     steps = [
-        ("1. Hankel Kernel", "Weight-(r−2) witness ⇔ split squarefree form in 2-row Hankel kernel", BLUE_BG, BLUE_STROKE, BLUE_TXT),
+        ("1. Hankel Kernel", "Weight ≤ r−2 witness (roots in S) ⇔ split form in 2-row Hankel kernel", BLUE_BG, BLUE_STROKE, BLUE_TXT),
         ("2. Simultaneous Contraction", "Polar contraction collapses r − 5 markers to a terminal cubic pencil", PLUM_BG, PLUM_STROKE, PLUM_TXT),
         ("3. Exact Genus-1 Count", "#Y = 6N + 3d₂ + d₃ constructs split witnesses off catalecticant rank-2", TEAL_BG, TEAL_STROKE, TEAL_TXT),
     ]
@@ -229,32 +229,32 @@ def build_grs_shells() -> str:
 
 def build_mds_css_trichotomy() -> str:
     w, h = 880, 290
-    s = svg_header(w, h, "Exact Transversal Logical Groups of Quantum MDS-CSS Codes")
+    s = svg_header(w, h, "Exact Transversal Logical Groups of Quantum MDS–CSS Codes")
     s += text(28, 34, "Exact Transversal Logical Groups of Quantum MDS–CSS Codes", size=16, weight="700")
-    s += text(28, 54, "Linear [2m, m, m+1]q MDS code (q = pᵉ, m ≥ 2) → cross-ratio field K_C, d = [Fq : K_C]", size=12, fill=MUTED)
+    s += text(28, 54, "Linear [2m, m, m+1]_q MDS code (q = pᵉ, m ≥ 2) → cross-ratio field K_C, d = [F_q : K_C]", size=12, fill=MUTED)
 
     # Left input node
     s += box(28, 108, 206, 108, SLATE_BG, SLATE_STROKE, rx=10, sw=1.6)
     s += text(131, 134, "MDS–CSS Code C", size=13.5, weight="700", anchor="middle")
     s += text(131, 156, "Additive conductor", size=11.5, fill=MUTED, anchor="middle")
     s += text(131, 174, "Galois-sector split over K_C", size=11.5, fill=INK, anchor="middle")
-    s += text(131, 198, "Prime q: Cond(C,C⊥) = (C⋆²)⊥", size=10, fill=BLUE_TXT, anchor="middle", family=FONT_MONO)
+    s += text(131, 198, "Odd prime q: Cond(C,C⊥)=(C⋆²)⊥", size=9.6, fill=BLUE_TXT, anchor="middle", family=FONT_MONO)
 
     # Three branch cards
     branches = [
-        (78, "Zero Type", "C⊥ not diag.-equiv. to any C^σ", "GL_d(K_C)   [prime q: split torus T]", BLUE_BG, BLUE_STROKE, BLUE_TXT, "arrow-blue"),
-        (146, "Euclidean Type", "C⊥ diagonally equivalent to C", "Sp_{2d}(K_C)   [prime q: SL₂(q)]", TEAL_BG, TEAL_STROKE, TEAL_TXT, "arrow-teal"),
-        (214, "Hermitian Type", "C⊥ diag.-equiv. to involution C^τ", "GU_{2d}(K₀)   [min: hexacode / F₄]", PLUM_BG, PLUM_STROKE, PLUM_TXT, "arrow-plum"),
+        (78, "Zero Type", "C⊥ not diag.-equiv. to any C^σ", "GL_d(K_C)   [odd prime q: split torus T]", BLUE_BG, BLUE_STROKE, BLUE_TXT, "arrow-blue"),
+        (146, "Euclidean Type", "C⊥ diagonally equivalent to C", "Sp_2d(K_C)  [odd prime q: SL₂(q)]", TEAL_BG, TEAL_STROKE, TEAL_TXT, "arrow-teal"),
+        (214, "Hermitian Type", "C⊥ diag.-equiv. to C^τ (fixed K₀ ⊂ K_C)", "GU_2d(K₀)   [min: hexacode / F₄]", PLUM_BG, PLUM_STROKE, PLUM_TXT, "arrow-plum"),
     ]
     for by, btitle, bcond, bgrp, bg, st, tc, arr in branches:
-        s += box(284, by, 320, 56, bg, st, rx=9, sw=1.6)
-        s += text(298, by + 20, btitle, size=12.5, weight="700", fill=tc)
-        s += text(414, by + 20, bcond, size=11, fill=MUTED)
-        s += text(298, by + 42, bgrp, size=12, weight="600", fill=INK, family=FONT_MONO)
+        s += box(284, by, 326, 56, bg, st, rx=9, sw=1.6)
+        s += text(296, by + 20, btitle, size=12, weight="700", fill=tc)
+        s += text(396, by + 20, bcond, size=10.5, fill=MUTED)
+        s += text(296, by + 42, bgrp, size=11.5, weight="600", fill=INK, family=FONT_MONO)
         # Left -> branch
         s += f'  <path d="M 234 162 C 258 162, 260 {by + 28}, 282 {by + 28}" fill="none" stroke="{st}" stroke-width="1.6" marker-end="url(#{arr})"/>\n'
         # Branch -> right
-        s += f'  <path d="M 604 {by + 28} C 626 {by + 28}, 628 162, 650 162" fill="none" stroke="{st}" stroke-width="1.6" marker-end="url(#{arr})"/>\n'
+        s += f'  <path d="M 610 {by + 28} C 630 {by + 28}, 632 162, 650 162" fill="none" stroke="{st}" stroke-width="1.6" marker-end="url(#{arr})"/>\n'
 
     # Right output node
     s += box(652, 104, 200, 116, AMBER_BG, AMBER_STROKE, rx=10, sw=2)
