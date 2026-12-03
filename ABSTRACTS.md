@@ -47,6 +47,18 @@ Universal `CH₀`-triviality is necessary for stable rationality, yet here it co
 
 ---
 
+### Ramification and Integral Products of Divisors on Abelian Varieties
+
+[PDF](https://github.com/tavisrudd/cm-divisor-threshold/blob/main/cm_divisor_threshold.pdf) · [Repository](https://github.com/tavisrudd/cm-divisor-threshold)
+
+The gcd of all mixed top divisor intersections detects the local ramification of the real multiplication field.
+
+> **Abstract.** Which multiples of the point class are integral combinations of divisor products on a complex abelian variety with real or complex multiplication? Under the full Hodge-group and maximal-order hypotheses, the index is the content of the polarized norm of the totally real field. A prime p divides this index exactly when some ramification index above p is at least p. We give local valuation bounds that agree when every ramification index above p is less than 2p. On a simple sextic CM threefold the codimension-two divisor index is two precisely when two ramifies in the real cubic field, and is one otherwise. Exact lattice computations show that divisor products generate in codimensions two and three on every power of the Jacobian of y²=x⁷−1. Integral Fourier duality then gives the integral Hodge conjecture in every degree on its square.
+
+**Priority boundary.** The claim ledger records: “The divisor intersection form for real multiplication on principally polarized abelian surfaces and the norm formula for divisor self-intersections are classical. This note computes the content of the polarized norm and the resulting ramification threshold. No claim of priority is made for that computation.”
+
+---
+
 ### The Integral Hodge Conjecture in Codimensions Two and Three for Products of Elliptic Curves
 
 [PDF](https://github.com/tavisrudd/elliptic-integral-hodge/blob/main/elliptic_integral_hodge.pdf) · [Repository](https://github.com/tavisrudd/elliptic-integral-hodge) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24770027-blue.svg)](https://doi.org/10.5281/zenodo.24770027)
