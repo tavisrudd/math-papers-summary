@@ -49,7 +49,7 @@ Universal `CH₀`-triviality is necessary for stable rationality, yet here it co
 
 ### Ramification and Integral Products of Divisors on Abelian Varieties
 
-[PDF](https://github.com/tavisrudd/cm-divisor-threshold/blob/main/cm_divisor_threshold.pdf) · [Repository](https://github.com/tavisrudd/cm-divisor-threshold)
+[PDF](https://github.com/tavisrudd/cm-divisor-threshold/blob/main/cm_divisor_threshold.pdf) · [Repository](https://github.com/tavisrudd/cm-divisor-threshold) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24785809-blue.svg)](https://doi.org/10.5281/zenodo.24785809)
 
 The gcd of all mixed top divisor intersections detects the local ramification of the real multiplication field.
 
