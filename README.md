@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Rationality in Geometry, Coding, and Quantum Information
 
-*22 manuscripts · 4 areas · 1 exact Rust solver · claim-level verification*
+*23 manuscripts · 4 areas · 1 exact Rust solver · claim-level verification*
 
 [Portfolio Map](#portfolio-map) ·
 [Algebraic Geometry](#algebraic-geometry-and-rationality) ·
@@ -31,10 +31,12 @@ flowchart LR
     DF["Discrepancy-One Flips (ν = 1)"]
     TH["Blown-Up Theta Lattice<br/>(rank 130 · mod-3 RHL failure)"]
     FM["Framed Formal Monodromy<br/>(conditional)"]
+    IH["Integral Hodge on Elliptic Products<br/>(codim 2 & 3 · powers of four curves)"]
     M1 --> M2
     M1 --> A5
     HA -. formal spine .-> M1
     DF -. blow-up input .-> M1
+    IH -. powers of J(X) .-> A5
   end
 
   subgraph CL["Clebsch & Conference Series"]
@@ -87,6 +89,7 @@ flowchart LR
 - **`X × P¹` is rational iff `X` is rational across all 17 smooth complex Picard-rank-one Fano threefold families.** Selected generalized eigenspaces of quantum multiplication receive zero contribution from points, curves, and surfaces in the quantum blow-up formula, making them birational invariants of fourfolds by weak factorization. Every smooth complex cubic threefold stays irrational after `× P¹`, and birational first stabilizations among the nine irrational families force `H³(X,Q) ≅ H³(Y,Q)` as rational Hodge structures. ([PDF](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/irrationality_after_one_stabilization.pdf) · [repo](https://github.com/tavisrudd/cubic-stabilization-m1))
 - **Exact stabilization level two is attained and sharp.** Every stably rational smooth quartic del Pezzo surface satisfies `S × A²` rational; this produces a three-parameter family of smooth cubic threefolds with exact stabilization level two over every extension of a characteristic-zero field. In an explicit rational pencil, potential toric ranks separate a positive-density integer family into pairwise nonbirational irrational fourfolds `X_t × P¹` whose products `X_t × P²` are all rational. ([PDF](https://github.com/tavisrudd/cubic-stabilization-irrationality/blob/main/cubic_stabilization_irrationality.pdf) · [repo](https://github.com/tavisrudd/cubic-stabilization-irrationality))
 - **Universal `CH₀`-triviality coexists with first-stabilization irrationality.** An all-degree integral graph-saturation theorem makes the primitive minimal class of the intermediate Jacobian an integral divisor product for every smooth member of the nonstandard `A₅`-invariant cubic pencil—giving a non-isotrivial family whose products with `P¹` are both universally `CH₀`-trivial and irrational. ([PDF](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/six-axis-cubic-pencil/six_axis_cubic_pencil.pdf) · [repo](https://github.com/tavisrudd/cubic-stabilization-m1))
+- **Integral Hodge classes of codimension two and three on products of elliptic curves are algebraic.** On every product of complex elliptic curves, integral Hodge classes of codimension or dimension two or three are algebraic; the integral Hodge conjecture holds in every degree when each non-CM isogeny class occurs at most seven times, and on every power of a product of four elliptic curves. Products of divisors do not suffice: a balancing lemma makes the primitive generator of each missing rational line the class of an abelian subvariety of the same product. ([PDF](https://github.com/tavisrudd/elliptic-integral-hodge/blob/main/elliptic_integral_hodge.pdf) · [repo](https://github.com/tavisrudd/elliptic-integral-hodge))
 
 ### Catalogue
 
@@ -95,6 +98,7 @@ flowchart LR
 | **One-Stabilization Irrationality and Hodge Conservation for Fano Threefolds** | `X × P¹` rational ⇔ `X` rational; birational `X × P¹ ≃ Y × P¹` implies `H³(X,Q) ≅ H³(Y,Q)` (and `X ≅ Y` for very general cubics/quartics). | All 17 smooth complex Picard-rank-one Fano threefold families. | [PDF](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/irrationality_after_one_stabilization.pdf) · [repo](https://github.com/tavisrudd/cubic-stabilization-m1) · [abstract](ABSTRACTS.md#one-stabilization-irrationality-and-hodge-conservation-for-fano-threefolds) |
 | **Two-Variable Rationalization and Sharp Stabilization of Cubic Threefolds** | `S × A²` rational for stably rational dP₄; 3-param smooth cubics have exact level 2; `∞` nonbirational `X_t × P¹` with rational `X_t × P²`. | Characteristic-zero fields; smooth cubics and Tschinkel–Zhang series `X_{j,r}`. | [PDF](https://github.com/tavisrudd/cubic-stabilization-irrationality/blob/main/cubic_stabilization_irrationality.pdf) · [repo](https://github.com/tavisrudd/cubic-stabilization-irrationality) · [abstract](ABSTRACTS.md#two-variable-rationalization-and-sharp-stabilization-of-cubic-threefolds) |
 | **Integral Divisor Products on the Nonstandard A₅-Invariant Cubic Pencil** | Every smooth member is universally `CH₀`-trivial via all-degree graph saturation; `X × P¹` stays irrational. | Every smooth member of the nonstandard `A₅`-invariant cubic pencil. | [PDF](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/six-axis-cubic-pencil/six_axis_cubic_pencil.pdf) · [repo](https://github.com/tavisrudd/cubic-stabilization-m1) · [abstract](ABSTRACTS.md#integral-divisor-products-on-the-nonstandard-a₅-invariant-cubic-pencil) |
+| **The Integral Hodge Conjecture in Codimensions Two and Three for Products of Elliptic Curves** | Integral Hodge classes of codimension or dimension 2 and 3 are algebraic; all degrees with each non-CM isogeny class at most 7 times; all powers of a product of four curves, with exact divisor-quotient exponent `D^m`. | Every product of complex elliptic curves; eight or more factors in one non-CM isogeny class open. | [PDF](https://github.com/tavisrudd/elliptic-integral-hodge/blob/main/elliptic_integral_hodge.pdf) · [repo](https://github.com/tavisrudd/elliptic-integral-hodge) · [abstract](ABSTRACTS.md#the-integral-hodge-conjecture-in-codimensions-two-and-three-for-products-of-elliptic-curves) |
 | **Integral Cohomology and Modular Decomposition for the Theta Divisor of a Cubic Threefold** | `IH³(Θ,Z)` is free of rank 130 with `(Z/2)¹⁰` saturation quotient; `Rσ_*Z_M[4]` has central map `×(−3)` and mod-3 RHL failure. | Theta divisor `Θ` of every smooth complex cubic threefold. | [PDF](https://github.com/tavisrudd/blown-up-theta-lattice/blob/main/blown_up_theta_lattice.pdf) · [repo](https://github.com/tavisrudd/blown-up-theta-lattice) · [abstract](ABSTRACTS.md#integral-cohomology-and-modular-decomposition-for-the-theta-divisor-of-a-cubic-threefold) |
 | **Standard Flips of Discrepancy One: Extremal J-Normalization and the Meijer Aperture at ν = 1** | Proves Givental-cone membership and supplies the `ε = 1/2` Barnes sector, extending Shen–Shoemaker through discrepancy one. | Every standard flip with `r = s + 1`, `s ≥ 1` (all codim-2 blow-ups). | [PDF](https://github.com/tavisrudd/discrepancy-one-flips/blob/main/discrepancy_one_flips.pdf) · [repo](https://github.com/tavisrudd/discrepancy-one-flips) · [abstract](ABSTRACTS.md#standard-flips-of-discrepancy-one-extremal-j-normalization-and-the-meijer-aperture-at-ν--1) |
 | **Hodge Atoms as Occurrence-Indexed Marker Ledgers** | Recovers the Hodge-atom chemical formula as the universal fold of an occurrence groupoid; effective quotient gives one-step rank-2 bundle obstruction. | Smooth projective `d`-folds with explicit quantum-cohomological provider records. | [PDF](https://github.com/tavisrudd/hodge-atom-marker-ledger/blob/main/hodge_atom_marker_ledger.pdf) · [repo](https://github.com/tavisrudd/hodge-atom-marker-ledger) · [abstract](ABSTRACTS.md#hodge-atoms-as-occurrence-indexed-marker-ledgers) |
@@ -181,7 +185,7 @@ Bundled workloads cover recursive XOR repair, LRC batching, repair DAGs, QC-LDPC
 
 ## Abstracts and Verification
 
-- **[ABSTRACTS.md](ABSTRACTS.md)** — Verbatim abstracts, short orientations, DOI badges, and claim-level attribution/priority boundaries for all 22 papers and the Clebsch computational companion.
+- **[ABSTRACTS.md](ABSTRACTS.md)** — Verbatim abstracts, short orientations, DOI badges, and claim-level attribution/priority boundaries for all 23 papers and the Clebsch computational companion.
 - **[VERIFICATION.md](VERIFICATION.md)** — Portfolio verification guide explaining the five evidence modes (prose proof, cited input, Lean kernel check, certificate-checked computation, trusted execution) and where to find each repository's claim-to-evidence map.
 
 ---
