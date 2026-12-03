@@ -71,6 +71,18 @@ Rational Hodge classes on products of elliptic curves are known to be algebraic;
 
 ---
 
+### Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve
+
+[PDF](https://github.com/tavisrudd/sym5-fano-selmer/blob/main/sym5_fano_selmer.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-selmer) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24802771-blue.svg)](https://doi.org/10.5281/zenodo.24802771)
+
+Algebraic cycles from the Fano surfaces of two icosahedral cubic threefolds span the whole Bloch–Kato Selmer group of the symmetric fifth power of one elliptic curve, a group of rank two, with a proved upper bound.
+
+> **Abstract.** Let E be the elliptic curve y² = x³ − x² − 77x + 289 over Q, of conductor 176. The Fano surfaces of lines on two cubic threefolds with icosahedral symmetry, whose intermediate Jacobians are isogenous to E⁵, give two homologically trivial cycles of codimension three on E⁵ over Q. We prove that their classes form a basis over Z₇ of the integral Bloch–Kato Selmer lattice of Sym⁵T₇(E)(−2). Independence is measured by intersecting the reductions of the cycles at three primes with graphs of Frobenius, and the intersection is computed from the lines fixed by twisted Frobenius maps. The upper bound is a seven-descent in a field of degree 48 that ends in a certified value of the L-function of a Hecke character of an octic field. The proof is computer-assisted and assumes no Riemann hypothesis. We also show that the order of vanishing of L(Sym⁵E, s) at the central point is zero or two.
+
+**Priority boundary.** The paper's claim ledger records: “Within a literature search recorded on 3 December 2026 that did not cover MathSciNet, we did not find an earlier basis of a Bloch–Kato Selmer group of rank greater than one of a symmetric power of an elliptic curve given by algebraic cycles [...].” and “Within a literature search recorded on 3 December 2026 that did not cover MathSciNet, we did not find [...] an earlier use of Fano surfaces of cubic threefolds to produce cycles on powers of an elliptic curve.” It also records: “The lower-bound half is partially anticipated in method and in rank (two) for Sym^3 by Buhler–Schoen–Top.”
+
+---
+
 ### Integral Cohomology and Modular Decomposition for the Theta Divisor of a Cubic Threefold
 
 [PDF](https://github.com/tavisrudd/blown-up-theta-lattice/blob/main/blown_up_theta_lattice.pdf) · [Repository](https://github.com/tavisrudd/blown-up-theta-lattice) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22036585-blue.svg)](https://doi.org/10.5281/zenodo.22036585)
