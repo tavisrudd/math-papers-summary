@@ -46,3 +46,9 @@ exhausted domain; it is not an unrestricted nonexistence claim. The shared
 formal libraries support several projects, but their size does not measure the
 formal coverage of any particular theorem. Consult the relevant paper's own
 verification record for that coverage.
+
+## The symmetric fifth power of 176c2
+
+The Selmer basis and the exact order of vanishing at `s = 3` have computer-assisted proofs. Exact fixed-line sums test independence, and a seven-descent uses a rigorous enclosure of an octic Hecke value for the upper bound. The analytic proof uses integral reciprocity to deduce central vanishing, then certified bounds on three quadratic-twist values and the second derivative to determine the order. Section 7 identifies the exact computations, rigorous enclosures and independent controls. The paper has no proof-assistant formalization. [Manuscript](https://github.com/tavisrudd/sym5-fano-selmer/blob/main/sym5_fano_selmer.pdf)
+
+The supplement records byte-for-byte replays of the fixed-line sums, descent and analytic computations. Its manifest covers 112 files. A separate exact check of the native moment collector compares all 42 integers in each of 51 rows with direct sums on test inputs. [Replay instructions](https://github.com/tavisrudd/sym5-fano-selmer/blob/main/verification/README.md) · [Moment check and its scope](https://github.com/tavisrudd/sym5-fano-selmer/blob/main/verification/producer-audit.md)
