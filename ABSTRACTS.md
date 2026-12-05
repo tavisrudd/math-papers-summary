@@ -85,6 +85,16 @@ For 176c2 the symmetric fifth power has a Selmer basis of two algebraic cycles a
 
 ---
 
+### Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve
+
+[PDF](https://github.com/tavisrudd/sym5-fano-heights/blob/main/sym5_fano_heights.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-heights) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24852205-blue.svg)](https://doi.org/10.5281/zenodo.24852205)
+
+Draft. The heights of the two Fano cycles on `E⁵` for 176c2: an exact finite part and a conditional regulator that matches the second central derivative numerically.
+
+> **Abstract.** Two cycles obtained from Fano surfaces of cubic threefolds give an integral seven-adic Selmer basis for the symmetric fifth power of the elliptic curve 176c2. We express their real Beilinson–Bloch height matrix as three archimedean logarithmic means and an explicit finite correction. In the specified rational normalization, the entire finite contribution is (496/45) log 11 in the second diagonal entry. The computation uses Gu's height formula, cancellation on a good dyadic model and intersection multiplicities on the Tate skeleton at eleven. On the source intermediate Jacobians the two diagonal entries also admit formulas in terms of level-three theta sections and elliptic point heights. Transport of the two normal functions in one complex variable gives a conditional value 128422088.586074980635… for the absolute height determinant R. The computation assumes an integral identification of the projected source and comparisons of the mixed and diagonal frames at bad reduction. For q₀ = 1/(2¹³·11³), R·q₀ agrees with the previously computed L″(3)/(2Ω) to relative 4.4·10⁻³² at the recorded precision. Rationality of L″(3)/(2ΩR) is open.
+
+---
+
 ### Integral Cohomology and Modular Decomposition for the Theta Divisor of a Cubic Threefold
 
 [PDF](https://github.com/tavisrudd/blown-up-theta-lattice/blob/main/blown_up_theta_lattice.pdf) · [Repository](https://github.com/tavisrudd/blown-up-theta-lattice) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22036585-blue.svg)](https://doi.org/10.5281/zenodo.22036585)
