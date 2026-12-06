@@ -117,6 +117,16 @@ Draft. For the non-CM curve 176c2, the conjugates of Fano cycles carried along a
 
 ---
 
+### Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over Q
+
+[PDF](https://github.com/tavisrudd/sym5-griffiths-density/blob/main/sym5_griffiths_density.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-density)
+
+Draft. For a density-one set of elliptic curves E over Q, and for every curve whose j-invariant reduces to 12, 15 or 21 modulo 23 (about 12.5% by naive height, 1/8 by j-height), the symmetric-fifth summand of the rational Griffiths group of E⁵ is infinite-dimensional; local certificates, 3-isogeny towers of Fano-surface cycles, Chebotarev density and a sieve; the certificate at 23 is proved in the paper with computer assistance.
+
+> **Abstract.** For an elliptic curve E over Q, let ΠGriff³(E⁵_Q̄)_Q be the summand of the rational Griffiths group of codimension-three cycles on E⁵ cut out by the symmetric fifth power of H¹(E). We prove that this summand is infinite-dimensional, over Q̄ and over C, for a set of elliptic curves over Q of natural density one, ordered by naive height, and for a set of j-invariants of density one in Q. It is infinite-dimensional for every curve over Q whose j-invariant is 23-integral and reduces to 12, 15 or 21 modulo 23, whatever its reduction at 23; among curves with good reduction at 23 these are the curves with a₂₃ = ±3, a set of density 66·23⁸/(23¹⁰ − 1) ≈ 0.1248, and the j-invariants form a set of density 1/8. The mechanism is a local certificate at a prime p: a residue w̄ at which a specialized Fano-surface cycle has a nonzero local class, a periodic path of rational 3-isogenies over F_p through w̄, and a sign condition on point counts at the sibling branches, which we evaluate as a Legendre symbol. A certificate produces, for every non-CM curve whose j-invariant reduces to that of the root curve at w̄, cycles carried along a 3-isogeny tower whose conjugates span absolutely irreducible induced Galois representations of unbounded dimension. A uniform bound on the torsion of global cohomology replaces every control of the mod-7 image. We prove a certificate at 23 for a cycle on the fifth power of the curve 176c2 constructed in earlier work from Fano surfaces of cubic threefolds; the proof is computer-assisted, through an enumeration of lines on two cubic threefolds over F₂₃. Chebotarev density carries the certificate to a set of primes of positive density, and a sieve over these primes gives density one. This step is not effective: no certificate at a second prime is exhibited, and neither the excluded set of primes nor the Chebotarev density is computed.
+
+---
+
 ### A Second Leading-Term Comparison for a Symmetric Fifth Power
 
 [PDF](https://github.com/tavisrudd/sym5-fano-second-fibre/blob/main/sym5_fano_second_fibre.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-second-fibre) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886283-blue.svg)](https://doi.org/10.5281/zenodo.24886283)
