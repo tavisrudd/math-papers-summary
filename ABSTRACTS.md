@@ -97,6 +97,16 @@ Draft. The heights of the two Fano cycles on `E⁵` for 176c2: an exact finite p
 
 ---
 
+### Selmer Rank in a Symmetric Fifth-Power Family
+
+[PDF](https://github.com/tavisrudd/sym5-fano-family/blob/main/sym5_fano_family.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-family) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24882643-blue.svg)](https://doi.org/10.5281/zenodo.24882643)
+
+Draft. The two Fano cycles across a one-parameter family of elliptic curves: Selmer rank and Griffiths-group rank at least two for the symmetric fifth power at density one.
+
+> **Abstract.** Two surfaces of lines on cubic threefolds give independent classes in the seven-adic Bloch–Kato Selmer group of the symmetric fifth power of an elliptic curve on a density-one set of rational parameters. Among parameters of height at most H, the exceptional set has size O(H^{3/2} log H). Independence also holds on the smooth locus of the progression 7 + 11155ℤ. Two reductions of a single fibre detect the classes. A finite cover of the parameter line records both residual classes, and a uniform model at seven puts their lifts in the Selmer group. On the same parameters, apart from finitely many curves with complex multiplication, none of which lies in the progression, no nontrivial rational combination of the two cycles is algebraically equivalent to zero. The Griffiths group of codimension-three cycles on the complex fifth power therefore has rank at least two on these fibres.
+
+---
+
 ### Integral Cohomology and Modular Decomposition for the Theta Divisor of a Cubic Threefold
 
 [PDF](https://github.com/tavisrudd/blown-up-theta-lattice/blob/main/blown_up_theta_lattice.pdf) · [Repository](https://github.com/tavisrudd/blown-up-theta-lattice) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22036585-blue.svg)](https://doi.org/10.5281/zenodo.22036585)
