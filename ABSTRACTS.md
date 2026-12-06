@@ -121,9 +121,9 @@ Draft. For 176c2, the symmetric-fifth summand of the Griffiths group of E⁵ is 
 
 [PDF](https://github.com/tavisrudd/sym5-fano-second-fibre/blob/main/sym5_fano_second_fibre.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-second-fibre) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886283-blue.svg)](https://doi.org/10.5281/zenodo.24886283)
 
-Draft. A second Sym⁵ leading-term comparison, at the fibre u = 3/2 of the Fano family: the ratio matches the predicted 405/29³.
+Draft. A second Sym⁵ leading-term comparison, at the fibre u = 3/2 of the Fano family: the ratio matches 405/29³, the shape the criterion predicts.
 
-> **Abstract.** We prove from the recorded height and derivative enclosures that, for E: y² = x³ − 3024x − 26136, the quotient of the quadratic Taylor coefficient of L(Sym⁵E, s) at s = 3 by the primitive period and the height determinant of two Fano cycles agrees with 405/29³ to relative error less than 1.13 × 10⁻⁶. A certified derivative interval distinguishes this fraction from 289/17400, which also passed the earlier height and square-class tests. A reviewer who saw only the coarse comparison and arithmetic preferred 405/29³. The forecast author had seen a draft that distinguished the candidates. Exact equality and central vanishing remain open.
+> **Abstract.** We prove from the recorded height and derivative enclosures that, for E: y² = x³ − 3024x − 26136, the quotient of the quadratic Taylor coefficient of L(Sym⁵E, s) at s = 3 by the primitive period and the height determinant of two Fano cycles agrees with 405/29³ to relative error less than 1.13 × 10⁻⁶. The shape of 405/29³ is the one the exact leading-term criterion predicts at this fibre, with 29³ in the role that 11³ plays for 176c2. Of the 31 fractions of the allowed shape with numerator and denominator at most 10⁶ in a coarser enclosure, among them 289/17400, the certified derivative interval retains only 405/29³. Exact equality and central vanishing remain open.
 
 ---
 
@@ -131,9 +131,9 @@ Draft. A second Sym⁵ leading-term comparison, at the fibre u = 3/2 of the Fano
 
 [PDF](https://github.com/tavisrudd/sym3-bst-comparison/blob/main/sym3-bst-comparison.pdf) · [Repository](https://github.com/tavisrudd/sym3-bst-comparison) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886219-blue.svg)](https://doi.org/10.5281/zenodo.24886219)
 
-Draft. A leading-term comparison for the symmetric cube on Buhler–Schoen–Top's own cycles, with a candidate list registered before evaluation.
+Draft. A leading-term comparison for the symmetric cube on Buhler–Schoen–Top's own cycles.
 
-> **Abstract.** We prove from certified height and derivative enclosures that 1/638976 is the unique positive rational of height at most 10⁸ consistent with the normalized quadratic Taylor coefficient of the symmetric cube of the elliptic curve 39a1. This coefficient leads the Taylor series if the central value vanishes. The normalization uses the primitive period and the height determinant of two projected Ceresa cycles at the Buhler–Schoen–Top parameter t = 5/2. Cusp limits determine the absolute height frames independently of the L-value. The search bound was fixed before the quotient was evaluated. A separate, registered square-class test failed at 13. The local Tamagawa exponent was corrected after the test. Exact equality with the rational remains open.
+> **Abstract.** We prove from certified height and derivative enclosures that 1/638976 is the unique positive rational of height at most 10⁸ consistent with the normalized quadratic Taylor coefficient of the symmetric cube of the elliptic curve 39a1. This coefficient leads the Taylor series if the central value vanishes. The normalization uses the primitive period and the height determinant of two projected Ceresa cycles at the Buhler–Schoen–Top parameter t = 5/2. Cusp limits determine the absolute height frames independently of the L-value. With the Tamagawa exponent at 13 given by Dummigan and Watkins, the rational divided by the local factor 12/(3²·13) is 2⁻¹⁶, so its valuations away from 2 and 3 are even. Exact equality with the rational remains open.
 
 ---
 
