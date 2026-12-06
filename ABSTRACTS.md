@@ -119,7 +119,7 @@ Draft. For the non-CM curve 176c2, the conjugates of Fano cycles carried along a
 
 ### Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over Q
 
-[PDF](https://github.com/tavisrudd/sym5-griffiths-density/blob/main/sym5_griffiths_density.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-density)
+[PDF](https://github.com/tavisrudd/sym5-griffiths-density/blob/main/sym5_griffiths_density.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-density) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24909205-blue.svg)](https://doi.org/10.5281/zenodo.24909205)
 
 Draft. For a density-one set of elliptic curves E over Q, and for every curve whose j-invariant reduces to 12, 15 or 21 modulo 23 (about 12.5% by naive height, 1/8 by j-height), the symmetric-fifth summand of the rational Griffiths group of E⁵ is infinite-dimensional; local certificates, 3-isogeny towers of Fano-surface cycles, Chebotarev density and a sieve; the certificate at 23 is proved in the paper with computer assistance.
 
