@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Rationality in Geometry, Coding, and Quantum Information
 
-*27 manuscripts including companions · 4 areas · 1 exact Rust solver · claim-level verification*
+*28 manuscripts including companions · 4 areas · 1 exact Rust solver · claim-level verification*
 
 [Portfolio Map](#portfolio-map) ·
 [Algebraic Geometry](#algebraic-geometry-and-rationality) ·
@@ -203,7 +203,7 @@ Instead of flattening a model into generic clauses or inequalities, `ergodis` co
 
 ## Abstracts and Verification
 
-- **[ABSTRACTS.md](ABSTRACTS.md)** — Verbatim abstracts, short orientations, DOI badges, and claim-level attribution/priority boundaries for all 27 manuscripts, companions included.
+- **[ABSTRACTS.md](ABSTRACTS.md)** — Verbatim abstracts, short orientations, DOI badges, and claim-level attribution/priority boundaries for all 28 manuscripts, companions included.
 - **[VERIFICATION.md](VERIFICATION.md)** — Portfolio verification guide explaining the five evidence modes (prose proof, cited input, Lean kernel check, certificate-checked computation, trusted execution) and where to find each repository's claim-to-evidence map.
 
 ---
