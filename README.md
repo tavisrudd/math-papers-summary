@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Rationality in Geometry, Coding, and Quantum Information
 
-*28 manuscripts including companions · 4 areas · 1 exact Rust solver · claim-level verification*
+*29 manuscripts including companions · 4 areas · 1 exact Rust solver · claim-level verification*
 
 [Portfolio Map](#portfolio-map) ·
 [Algebraic Geometry](#algebraic-geometry-and-rationality) ·
@@ -36,8 +36,10 @@ flowchart LR
     SB["Sym⁵ of 176c2<br/>(Selmer rank 2 · analytic order 2)"]
     HT["Heights of the two Fano cycles<br/>(draft · 44-digit leading-term match)"]
     FA["Sym⁵ Selmer rank in the Fano family<br/>(density one · Griffiths rank 2)"]
+    GT["Infinite-dimensional Sym⁵ Griffiths group<br/>(3-isogeny tower on 176c2)"]
     SB -. same cycles .-> HT
     SB -. same cycles .-> FA
+    SB -. same cycles .-> GT
     IH -. integral divisor lattices .-> RT
     IH -. related icosahedral pencil .-> SB
     M1 --> M2
@@ -115,6 +117,7 @@ flowchart LR
 | **Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve** | Two Fano cycles span the integral Selmer lattice of `Sym⁵T_7(E)(−2)` over `Z_7`. Its rank and the central order of `L(Sym⁵E, s)` are both two. | 176c2 over Q. The discrete seven-primary Bloch–Kato quotient vanishes and the real factor equals one. The normalized leading coefficient is conjecturally a 7-unit. | [PDF](https://github.com/tavisrudd/sym5-fano-selmer/blob/main/sym5_fano_selmer.pdf) · [repo](https://github.com/tavisrudd/sym5-fano-selmer) · [abstract](ABSTRACTS.md#fano-surfaces-of-cubic-threefolds-and-a-rank-two-selmer-group-for-the-symmetric-fifth-power-of-an-elliptic-curve) |
 | **Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve** | Draft. Finite height part `(496/45) log 11`; regulator `R` with every geometric input proved, `L''(Sym⁵E,3)/(2ΩR)` matching `1/(2¹³·11³)` to relative `5·10⁻⁴⁵`; `180 | I`, `j₅ = 1`. | The two Fano cycles of 176c2 on `E⁵`. | [PDF](https://github.com/tavisrudd/sym5-fano-heights/blob/main/sym5_fano_heights.pdf) · [DOI](https://doi.org/10.5281/zenodo.24852205) |
 | **Selmer Rank in a Symmetric Fifth-Power Family** | Draft. Selmer rank and Griffiths-group rank at least two for `Sym⁵` of density one of the curves `E_u`, exceptions `O(H^{3/2} log H)`; independence on the progression `7 + 11155ℤ`. | The same two Fano cycles across a one-parameter family. | [PDF](https://github.com/tavisrudd/sym5-fano-family/blob/main/sym5_fano_family.pdf) · [DOI](https://doi.org/10.5281/zenodo.24882643) |
+| **An Infinite-Dimensional Griffiths Group on the Fifth Power of an Elliptic Curve** | Draft. The `Sym⁵` summand of the rational Griffiths group of `E⁵`, `E` = 176c2, is infinite-dimensional over `ℚ̄` and `ℂ`; independent cycles at depths 3, 6, 9, … of a 3-isogeny tower. | Fano cycles along a 3-isogeny tower on `X₀(3)`. | [PDF](https://github.com/tavisrudd/sym5-griffiths-tower/blob/main/sym5_griffiths_tower.pdf) · [DOI](https://doi.org/10.5281/zenodo.24886193) |
 | **Integral Cohomology and Modular Decomposition for the Theta Divisor of a Cubic Threefold** | `IH³(Θ,Z)` is free of rank 130 with `(Z/2)¹⁰` saturation quotient; `Rσ_*Z_M[4]` has central map `×(−3)` and mod-3 RHL failure. | Theta divisor `Θ` of every smooth complex cubic threefold. | [PDF](https://github.com/tavisrudd/blown-up-theta-lattice/blob/main/blown_up_theta_lattice.pdf) · [repo](https://github.com/tavisrudd/blown-up-theta-lattice) · [abstract](ABSTRACTS.md#integral-cohomology-and-modular-decomposition-for-the-theta-divisor-of-a-cubic-threefold) |
 | **Standard Flips of Discrepancy One: Extremal J-Normalization and the Meijer Aperture at ν = 1** | Proves Givental-cone membership and supplies the `ε = 1/2` Barnes sector, extending Shen–Shoemaker through discrepancy one. | Every standard flip with `r = s + 1`, `s ≥ 1` (all codim-2 blow-ups). | [PDF](https://github.com/tavisrudd/discrepancy-one-flips/blob/main/discrepancy_one_flips.pdf) · [repo](https://github.com/tavisrudd/discrepancy-one-flips) · [abstract](ABSTRACTS.md#standard-flips-of-discrepancy-one-extremal-j-normalization-and-the-meijer-aperture-at-ν--1) |
 | **Hodge Atoms as Occurrence-Indexed Marker Ledgers** | Recovers the Hodge-atom chemical formula as the universal fold of an occurrence groupoid; effective quotient gives one-step rank-2 bundle obstruction. | Smooth projective `d`-folds with explicit quantum-cohomological provider records. | [PDF](https://github.com/tavisrudd/hodge-atom-marker-ledger/blob/main/hodge_atom_marker_ledger.pdf) · [repo](https://github.com/tavisrudd/hodge-atom-marker-ledger) · [abstract](ABSTRACTS.md#hodge-atoms-as-occurrence-indexed-marker-ledgers) |
@@ -203,7 +206,7 @@ Instead of flattening a model into generic clauses or inequalities, `ergodis` co
 
 ## Abstracts and Verification
 
-- **[ABSTRACTS.md](ABSTRACTS.md)** — Verbatim abstracts, short orientations, DOI badges, and claim-level attribution/priority boundaries for all 28 manuscripts, companions included.
+- **[ABSTRACTS.md](ABSTRACTS.md)** — Verbatim abstracts, short orientations, DOI badges, and claim-level attribution/priority boundaries for all 29 manuscripts, companions included.
 - **[VERIFICATION.md](VERIFICATION.md)** — Portfolio verification guide explaining the five evidence modes (prose proof, cited input, Lean kernel check, certificate-checked computation, trusted execution) and where to find each repository's claim-to-evidence map.
 
 ---

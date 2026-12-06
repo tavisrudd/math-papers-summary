@@ -107,6 +107,16 @@ Draft. The two Fano cycles across a one-parameter family of elliptic curves: Sel
 
 ---
 
+### An Infinite-Dimensional Griffiths Group on the Fifth Power of an Elliptic Curve
+
+[PDF](https://github.com/tavisrudd/sym5-griffiths-tower/blob/main/sym5_griffiths_tower.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-tower) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886193-blue.svg)](https://doi.org/10.5281/zenodo.24886193)
+
+Draft. For 176c2, the symmetric-fifth summand of the Griffiths group of E⁵ is infinite-dimensional, via Fano cycles along a 3-isogeny tower.
+
+> **Abstract.** We prove that the symmetric-fifth summand of the rational Griffiths group of the fifth power of the elliptic curve 176c2 is infinite-dimensional over each of the base fields ℚ̄ and ℂ. We construct independent codimension-three cycles at depths 3, 6, 9, … in a tower of 3-isogenies. The depth-N cycle is defined over a field of degree at most 2·3^N with solvable Galois closure. At two primes over 23, the same cycle has respectively nonzero and zero integral Abel–Jacobi localization. A Galois element fixing all earlier cycles exchanges the primes and moves the new class.
+
+---
+
 ### Integral Cohomology and Modular Decomposition for the Theta Divisor of a Cubic Threefold
 
 [PDF](https://github.com/tavisrudd/blown-up-theta-lattice/blob/main/blown_up_theta_lattice.pdf) · [Repository](https://github.com/tavisrudd/blown-up-theta-lattice) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22036585-blue.svg)](https://doi.org/10.5281/zenodo.22036585)
