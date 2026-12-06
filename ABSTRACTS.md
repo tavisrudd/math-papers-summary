@@ -117,6 +117,16 @@ Draft. For 176c2, the symmetric-fifth summand of the Griffiths group of E⁵ is 
 
 ---
 
+### A Second Leading-Term Comparison for a Symmetric Fifth Power
+
+[PDF](https://github.com/tavisrudd/sym5-fano-second-fibre/blob/main/sym5_fano_second_fibre.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-second-fibre) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886283-blue.svg)](https://doi.org/10.5281/zenodo.24886283)
+
+Draft. A second Sym⁵ leading-term comparison, at the fibre u = 3/2 of the Fano family: the ratio matches the predicted 405/29³.
+
+> **Abstract.** We prove from the recorded height and derivative enclosures that, for E: y² = x³ − 3024x − 26136, the quotient of the quadratic Taylor coefficient of L(Sym⁵E, s) at s = 3 by the primitive period and the height determinant of two Fano cycles agrees with 405/29³ to relative error less than 1.13 × 10⁻⁶. A certified derivative interval distinguishes this fraction from 289/17400, which also passed the earlier height and square-class tests. A reviewer who saw only the coarse comparison and arithmetic preferred 405/29³. The forecast author had seen a draft that distinguished the candidates. Exact equality and central vanishing remain open.
+
+---
+
 ### A Symmetric Cube Leading-Term Comparison for the Buhler–Schoen–Top Cycles
 
 [PDF](https://github.com/tavisrudd/sym3-bst-comparison/blob/main/sym3-bst-comparison.pdf) · [Repository](https://github.com/tavisrudd/sym3-bst-comparison) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886219-blue.svg)](https://doi.org/10.5281/zenodo.24886219)
