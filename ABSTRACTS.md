@@ -139,7 +139,7 @@ Draft. For all but finitely many rational j (not effective) and every elliptic c
 
 ### Three-Adic Images and the Level-Three Exceptional Curves of the Symmetric-Fifth Griffiths Problem
 
-[PDF](https://github.com/tavisrudd/sym5-griffiths-level3/blob/main/sym5_griffiths_level3.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-level3)
+[PDF](https://github.com/tavisrudd/sym5-griffiths-level3/blob/main/sym5_griffiths_level3.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-level3) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24955034-blue.svg)](https://doi.org/10.5281/zenodo.24955034)
 
 Reduces the level-three exceptional locus of the symmetric-fifth Griffiths problem for elliptic curves over Q from eight modular-sheet curves to three by comparing their projective mod-nine images with the 3-adic Galois image classification of Rouse, Sutherland and Zureick-Brown and a curve of Elkies; two of the remaining three curves map to explicit curves of genus three.
 
