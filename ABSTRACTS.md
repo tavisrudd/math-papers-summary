@@ -117,6 +117,16 @@ Keeps the refined framed-monodromy count `ν₆` and its two unresolved comparis
 
 ## Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions
 
+### Infinite-Dimensional Griffiths Groups of E³ for Cofinitely Many Bounded-Degree j-Invariants
+
+[PDF](https://github.com/tavisrudd/sym3-griffiths-cofinite/blob/main/sym3_griffiths_cofinite.pdf) · [Repository](https://github.com/tavisrudd/sym3-griffiths-cofinite)
+
+For each degree bound, only finitely many j-invariants of that degree or lower are excluded from the infinite-dimensionality theorem for one-cycles on E³ over ℚ̄. A separate argument proves infinite-dimensionality for j = 13027640977/21609 without Cadoret’s specialisation theorem or Serre’s open image theorem.
+
+> **Abstract.** We prove that for every integer $d\ge 1$, there exists a finite set $\Phi_d\subset\overline{\mathbf Q}$ such that the rational Griffiths group of one-cycles $\mathrm{Griff}^1(E^3_{\overline{\mathbf Q}})\otimes\mathbf Q$ is infinite-dimensional for every elliptic curve $E$ over $\overline{\mathbf Q}$ with $[\mathbf Q(j(E)):\mathbf Q]\le d$ and $j(E)\notin\Phi_d$; in particular, $\dim_{\mathbf Q}\mathrm{Griff}^1(E^3_{\overline{\mathbf Q}})\otimes\mathbf Q=\infty$ for all but finitely many rational $j$-invariants, without local valuation, sign, or Galois-image hypotheses. We also prove unconditionally that $\dim_{\mathbf Q}\mathrm{Griff}^1(E^3_{\overline{\mathbf Q}})\otimes\mathbf Q=\infty$ for the explicit rational $j$-invariant $j=13027640977/21609=2353^3/(3^2\cdot 7^4)$, using neither Cadoret's specialisation theorem nor Serre's open image theorem. The general theorem compares the two sibling branches of a Landen $2$-isogeny step on a finite cover, specialises the resulting generic independence via Cadoret's theorem, and separates arbitrarily many classes along a periodic $2$-isogeny tower using independent $17$-adic and $2$-adic Frobenius conditions, while the explicit example aligns periodicity and norm separation at a single Chebotarev prime.
+
+---
+
 ### Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve
 
 [PDF](https://github.com/tavisrudd/sym5-fano-selmer/blob/main/sym5_fano_selmer.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-selmer) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24802771-blue.svg)](https://doi.org/10.5281/zenodo.24802771)
