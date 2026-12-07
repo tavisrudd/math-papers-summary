@@ -119,7 +119,7 @@ Keeps the refined framed-monodromy count `ν₆` and its two unresolved comparis
 
 ### Infinite-Dimensional Griffiths Groups of E³ for Cofinitely Many Bounded-Degree j-Invariants
 
-[PDF](https://github.com/tavisrudd/sym3-griffiths-cofinite/blob/main/sym3_griffiths_cofinite.pdf) · [Repository](https://github.com/tavisrudd/sym3-griffiths-cofinite)
+[PDF](https://github.com/tavisrudd/sym3-griffiths-cofinite/blob/main/sym3_griffiths_cofinite.pdf) · [Repository](https://github.com/tavisrudd/sym3-griffiths-cofinite) · [DOI](https://doi.org/10.5281/zenodo.24956772)
 
 For each degree bound, only finitely many j-invariants of that degree or lower are excluded from the infinite-dimensionality theorem for one-cycles on E³ over ℚ̄. A separate argument proves infinite-dimensionality for j = 13027640977/21609 without Cadoret’s specialisation theorem or Serre’s open image theorem.
 
