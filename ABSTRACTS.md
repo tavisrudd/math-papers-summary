@@ -137,6 +137,16 @@ Draft. For all but finitely many rational j (not effective) and every elliptic c
 
 ---
 
+### Three-Adic Images and the Level-Three Exceptional Curves of the Symmetric-Fifth Griffiths Problem
+
+[PDF](https://github.com/tavisrudd/sym5-griffiths-level3/blob/main/sym5_griffiths_level3.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-level3)
+
+Reduces the level-three exceptional locus of the symmetric-fifth Griffiths problem for elliptic curves over Q from eight modular-sheet curves to three by comparing their projective mod-nine images with the 3-adic Galois image classification of Rouse, Sutherland and Zureick-Brown and a curve of Elkies; two of the remaining three curves map to explicit curves of genus three.
+
+> **Abstract.** We reduce the level-three exceptional locus of the symmetric-fifth Griffiths problem for elliptic curves over Q from eight modular-sheet curves to three, of which two map to explicit curves of genus three. In *Infinite-Dimensional Symmetric-Fifth Griffiths Groups for All but Finitely Many Rational j-Invariants*, the level-three exceptional set is controlled by the rational points of eight curves X_H, where each H is a subgroup of Γ = M_sib ⋊ PGL₂(Z/9) maximal among those that avoid a certificate set, do not lie in the geometric monodromy group, and contain an element in the conjugacy class of complex conjugation. We prove that five of these eight curves have no rational point over a non-CM j-invariant by comparing the image of each H in PGL₂(Z/9) with the classification of 3-adic Galois images of Rouse, Sutherland and Zureick-Brown and with a curve of Elkies. Of the remaining three curves, one imposes no constraint on the projective mod-nine Galois image, and the other two map to curves of genus three with explicit models.
+
+---
+
 ### A Second Leading-Term Comparison for a Symmetric Fifth Power
 
 [PDF](https://github.com/tavisrudd/sym5-fano-second-fibre/blob/main/sym5_fano_second_fibre.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-second-fibre) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886283-blue.svg)](https://doi.org/10.5281/zenodo.24886283)
