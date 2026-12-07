@@ -129,7 +129,7 @@ Draft. For almost all elliptic curves E over Q (density one by naive height and 
 
 ### Infinite-Dimensional Symmetric-Fifth Griffiths Groups for All but Finitely Many Rational j-Invariants
 
-[PDF](https://github.com/tavisrudd/sym5-griffiths-exceptional/blob/main/sym5_griffiths_exceptional.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-exceptional)
+[PDF](https://github.com/tavisrudd/sym5-griffiths-exceptional/blob/main/sym5_griffiths_exceptional.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-exceptional) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24942644-blue.svg)](https://doi.org/10.5281/zenodo.24942644)
 
 Draft. For all but finitely many rational j (not effective) and every elliptic curve with that j-invariant, the symmetric-fifth summand of the rational Griffiths group of E⁵ is infinite-dimensional; a mod-ℓ Abel–Jacobi torsor over X₀(3) with full affine monodromy, a Galois-image criterion, an affine monodromy gonality bound and a change of coefficient prime turn the certificate of the density paper into a cofinite statement.
 
