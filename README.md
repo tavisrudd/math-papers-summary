@@ -1,9 +1,10 @@
 # Reconstruction, Rigidity, and Rationality in Geometry, Coding, and Quantum Information
 
-*32 manuscripts including companions · 4 areas · 1 exact Rust solver · claim-level verification*
+*33 manuscripts including companions · 5 areas · 1 exact Rust solver · claim-level verification*
 
 [Portfolio Map](#portfolio-map) ·
-[Algebraic Geometry](#algebraic-geometry-and-rationality) ·
+[Algebraic Geometry](#algebraic-geometry-and-hodge-theory) ·
+[Arithmetic Geometry](#arithmetic-geometry-cycles-selmer-groups-and-l-functions) ·
 [Clebsch & Conference Series](#the-clebsch-and-conference-matrix-series) ·
 [Finite Geometry & Coding](#finite-geometry-arcs-and-reedsolomon-codes) ·
 [Quantum & Recovery](#quantum-information-and-linear-recovery) ·
@@ -11,7 +12,7 @@
 [Abstracts](ABSTRACTS.md) ·
 [Verification](VERIFICATION.md)
 
-This collection studies inverse and rigidity problems across **birational algebraic geometry** (cubic threefolds, Fano threefolds, theta divisors, standard flips), **icosahedral and conference-matrix rigidity** (Clebsch hexagon, Hitchin's cover, quadratic trades, conference cut spectra), **finite geometry and coding theory** (generalized Reed–Solomon deep holes, projective arcs and caps, continuation graphs), and **quantum information** (stabilizer AME states, MDS–CSS transversal gates, cubic-phase magic codes, compositional linear recovery). A recurring question runs through all four areas: when an object is compressed to a sparse shadow—a quantum-cohomology eigenspace, a deep-hole syndrome locus, a strength-two trade, a local recovery cost—does that shadow still determine its source, or force any exception onto a rigid carrier?
+This collection studies inverse, rigidity, and cycle problems across **birational algebraic geometry and Hodge theory** (cubic threefolds, Fano threefolds, theta divisors, standard flips, integral Hodge classes), **arithmetic geometry** (Griffiths groups, Bloch–Kato Selmer groups, Beilinson–Bloch heights, L-functions, and 3-adic Galois images), **icosahedral and conference-matrix rigidity** (Clebsch hexagon, Hitchin's cover, quadratic trades, conference cut spectra), **finite geometry and coding theory** (generalized Reed–Solomon deep holes, projective arcs and caps, continuation graphs), and **quantum information** (stabilizer AME states, MDS–CSS transversal gates, cubic-phase magic codes, compositional linear recovery). A recurring question runs through all five areas: when an object is compressed to a sparse shadow—a quantum-cohomology eigenspace, a deep-hole syndrome locus, a strength-two trade, a local recovery cost—does that shadow still determine its source, or force any exception onto a rigid carrier?
 
 > [!NOTE]
 > **Status.** These manuscripts have not been externally refereed; each is written to stand on its own. Verification is claim-specific rather than end-to-end, separating prose proofs, cited inputs, Lean kernel checks, certificate-checked computations, and trusted executions. See [VERIFICATION.md](VERIFICATION.md) for the portfolio verification guide and [ABSTRACTS.md](ABSTRACTS.md) for all verbatim abstracts and claim-level attribution boundaries.
@@ -22,7 +23,7 @@ This collection studies inverse and rigidity problems across **birational algebr
 
 ```mermaid
 flowchart LR
-  subgraph AG["Algebraic Geometry & Rationality"]
+  subgraph AG["Algebraic Geometry & Hodge Theory"]
     direction TB
     M1["One-Stabilization Irrationality<br/>(all 17 rank-1 Fano families)"]
     M2["Sharp Level-2 Stabilization<br/>(3-param cubics · dP₄ × A²)"]
@@ -33,26 +34,33 @@ flowchart LR
     FM["Framed Formal Monodromy<br/>(conditional)"]
     IH["Integral Hodge on Elliptic Products<br/>(codim ≤ 4 · powers of four curves)"]
     RT["Divisor products on RM and CM varieties<br/>(ramification threshold in every degree)"]
-    SB["Sym⁵ of 176c2<br/>(Selmer rank 2 · analytic order 2)"]
-    HT["Heights of the two Fano cycles<br/>(draft · 44-digit leading-term match)"]
-    FA["Sym⁵ Selmer rank in the Fano family<br/>(density one · Griffiths rank 2)"]
-    GT["Infinite-dimensional Sym⁵ Griffiths group<br/>(3-isogeny tower on 176c2)"]
-    L3["Level-3 Sym⁵ exceptional curves<br/>(8 → 3 curves · two genus-3 models)"]
-    SF["Second Sym⁵ comparison at u = 3/2<br/>(405/29³ matched)"]
-    S3["Sym³ leading-term comparison<br/>(Buhler–Schoen–Top cycles · 1/638976)"]
-    SB -. same cycles .-> HT
-    SB -. same cycles .-> FA
-    SB -. same cycles .-> GT
-    GT -. level-3 locus .-> L3
-    HT -. same pipeline .-> SF
     IH -. integral divisor lattices .-> RT
-    IH -. related icosahedral pencil .-> SB
     M1 --> M2
     M1 --> A5
     HA -. formal spine .-> M1
     DF -. blow-up input .-> M1
     IH -. powers of J(X) .-> A5
   end
+
+  subgraph AR["Arithmetic Geometry: Cycles, Selmer Groups & L-Functions"]
+    direction TB
+    SB["Sym⁵ of 176c2<br/>(Selmer rank 2 · analytic order 2)"]
+    HT["Heights of the two Fano cycles<br/>(draft · 44-digit leading-term match)"]
+    FA["Sym⁵ Selmer rank in the Fano family<br/>(density one · Griffiths rank 2)"]
+    GT["Infinite-dimensional Sym⁵ Griffiths group<br/>(3-isogeny tower on 176c2)"]
+    GD["Sym⁵ Griffiths density one<br/>(local certificates at 23 and 47)"]
+    GE["Sym⁵ Griffiths cofinite in rational j<br/>(affine torsor + gonality bound)"]
+    L3["Level-3 Sym⁵ exceptional curves<br/>(8 → 3 curves · two genus-3 models)"]
+    SF["Second Sym⁵ comparison at u = 3/2<br/>(405/29³ matched)"]
+    S3["Sym³ leading-term comparison<br/>(Buhler–Schoen–Top cycles · 1/638976)"]
+    SB -. same cycles .-> HT
+    SB -. same cycles .-> FA
+    SB -. same cycles .-> GT
+    GT --> GD --> GE --> L3
+    HT -. same pipeline .-> SF
+  end
+
+  IH -. related icosahedral pencil .-> SB
 
   subgraph CL["Clebsch & Conference Series"]
     direction TB
@@ -95,7 +103,7 @@ flowchart LR
 
 ---
 
-## Algebraic Geometry and Rationality
+## Algebraic Geometry and Hodge Theory
 
 ![Stabilization ladder for smooth complex cubic threefolds](figures/cubic-stabilization-ladder.svg)
 
@@ -107,8 +115,6 @@ flowchart LR
 - **Universal `CH₀`-triviality coexists with first-stabilization irrationality.** An all-degree integral graph-saturation theorem makes the primitive minimal class of the intermediate Jacobian an integral divisor product for every smooth member of the nonstandard `A₅`-invariant cubic pencil—giving a non-isotrivial family whose products with `P¹` are both universally `CH₀`-trivial and irrational. ([PDF](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/six-axis-cubic-pencil/six_axis_cubic_pencil.pdf) · [repo](https://github.com/tavisrudd/cubic-stabilization-m1))
 - **Ramification determines which primes divide divisor-product indices, in every degree.** On a maximal-order abelian variety with full real or complex multiplication Hodge group, divided powers of divisors generate the integral Hodge classes, and a prime p divides the ordinary divisor-product index in codimension k exactly when k ≥ p and a ramification index of the real field above p reaches p. The integral Hodge conjecture holds in every degree on the cube of the Jacobian of y² = x⁷ − 1.
 - **Integral Hodge classes of codimension at most four on products of elliptic curves are algebraic.** On every product of complex elliptic curves, integral Hodge classes of codimension or dimension at most four are algebraic; the integral Hodge conjecture holds in every degree when each non-CM isogeny class occurs at most nine times, and on every power of a product of four elliptic curves. Products of divisors do not suffice: a balancing lemma makes the primitive generator of each missing rational line the class of an abelian subvariety of the same product. ([PDF](https://github.com/tavisrudd/elliptic-integral-hodge/blob/main/elliptic_integral_hodge.pdf) · [repo](https://github.com/tavisrudd/elliptic-integral-hodge))
-- **For 176c2, the symmetric fifth power has Selmer rank two and analytic order two.** The Fano surfaces of two icosahedral cubic threefolds give cycles on `E⁵` whose Abel–Jacobi classes form a `Z_7`-basis of the integral Bloch–Kato Selmer lattice. One cycle also gives a nonzero 29-adic class. Integral reciprocity and three nonzero quadratic-twist values force central vanishing over the rationals, and a certified nonzero second derivative gives the exact order at `s = 3`. ([PDF](https://github.com/tavisrudd/sym5-fano-selmer/blob/main/sym5_fano_selmer.pdf) · [repo](https://github.com/tavisrudd/sym5-fano-selmer))
-- **Draft: the heights of the two Fano cycles.** For 176c2, the Beilinson–Bloch heights of the two Fano cycles on `E⁵` are computed independently of the L-value, and a computer-assisted interval calculation gives `|q/q₀ − 1| < 5.08·10⁻⁴⁵` for `q = L''(Sym⁵E,3)/(2ΩR)` and `q₀ = 1/(2¹³·11³)`, the only rational with denominator at most `10⁴⁴` in the enclosure. The Tamagawa factor `c₁₁ = 1620/1331` accounts for the `11³`; the `2¹³` is unexplained, and the agreement does not test rational rescalings of the cycles or the pairing. If `H¹_f(Q,V₅)` has dimension two, the dual Selmer lattice at five has index five in the primal lattice. Rationality of `q` and equality with `q₀` are open. ([PDF](https://github.com/tavisrudd/sym5-fano-heights/blob/main/sym5_fano_heights.pdf) · [DOI](https://doi.org/10.5281/zenodo.24852205))
 
 ### Catalogue
 
@@ -119,6 +125,24 @@ flowchart LR
 | **Integral Divisor Products on the Nonstandard A₅-Invariant Cubic Pencil** | Every smooth member is universally `CH₀`-trivial via all-degree graph saturation; `X × P¹` stays irrational. | Every smooth member of the nonstandard `A₅`-invariant cubic pencil. | [PDF](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/six-axis-cubic-pencil/six_axis_cubic_pencil.pdf) · [repo](https://github.com/tavisrudd/cubic-stabilization-m1) · [abstract](ABSTRACTS.md#integral-divisor-products-on-the-nonstandard-a₅-invariant-cubic-pencil) |
 | **Ramification and Integral Products of Divisors on Abelian Varieties** | Ramification criterion for the divisor-product index in every codimension; divided powers of divisors generate. Integral Hodge in every degree on the cube of the Jacobian of y² = x⁷ − 1. | Maximal-order full RM or CM for the threshold. Finite computations for the Jacobian application. | [PDF](https://github.com/tavisrudd/cm-divisor-threshold/blob/main/cm_divisor_threshold.pdf) · [repo](https://github.com/tavisrudd/cm-divisor-threshold) · [abstract](ABSTRACTS.md#ramification-and-integral-products-of-divisors-on-abelian-varieties) |
 | **The Integral Hodge Conjecture in Codimension at Most Four for Products of Elliptic Curves** | Integral Hodge classes of codimension or dimension at most 4 are algebraic; all degrees with each non-CM isogeny class at most 9 times; all powers of a product of four curves, with exact divisor-quotient exponent `D^m`. | Every product of complex elliptic curves; ten or more factors in one non-CM isogeny class open in codimension five. | [PDF](https://github.com/tavisrudd/elliptic-integral-hodge/blob/main/elliptic_integral_hodge.pdf) · [repo](https://github.com/tavisrudd/elliptic-integral-hodge) · [abstract](ABSTRACTS.md#the-integral-hodge-conjecture-in-codimension-at-most-four-for-products-of-elliptic-curves) |
+| **Integral Cohomology and Modular Decomposition for the Theta Divisor of a Cubic Threefold** | `IH³(Θ,Z)` is free of rank 130 with `(Z/2)¹⁰` saturation quotient; `Rσ_*Z_M[4]` has central map `×(−3)` and mod-3 RHL failure. | Theta divisor `Θ` of every smooth complex cubic threefold. | [PDF](https://github.com/tavisrudd/blown-up-theta-lattice/blob/main/blown_up_theta_lattice.pdf) · [repo](https://github.com/tavisrudd/blown-up-theta-lattice) · [abstract](ABSTRACTS.md#integral-cohomology-and-modular-decomposition-for-the-theta-divisor-of-a-cubic-threefold) |
+| **Standard Flips of Discrepancy One: Extremal J-Normalization and the Meijer Aperture at ν = 1** | Proves Givental-cone membership and supplies the `ε = 1/2` Barnes sector, extending Shen–Shoemaker through discrepancy one. | Every standard flip with `r = s + 1`, `s ≥ 1` (all codim-2 blow-ups). | [PDF](https://github.com/tavisrudd/discrepancy-one-flips/blob/main/discrepancy_one_flips.pdf) · [repo](https://github.com/tavisrudd/discrepancy-one-flips) · [abstract](ABSTRACTS.md#standard-flips-of-discrepancy-one-extremal-j-normalization-and-the-meijer-aperture-at-ν--1) |
+| **Hodge Atoms as Occurrence-Indexed Marker Ledgers** | Recovers the Hodge-atom chemical formula as the universal fold of an occurrence groupoid; effective quotient gives one-step rank-2 bundle obstruction. | Smooth projective `d`-folds with explicit quantum-cohomological provider records. | [PDF](https://github.com/tavisrudd/hodge-atom-marker-ledger/blob/main/hodge_atom_marker_ledger.pdf) · [repo](https://github.com/tavisrudd/hodge-atom-marker-ledger) · [abstract](ABSTRACTS.md#hodge-atoms-as-occurrence-indexed-marker-ledgers) |
+| **Framed Formal Monodromy of Cubic Threefolds** *(conditional)* | Unconditional counts `ν₆(X) = 2`, `ν₆(X × P¹) = 4`; blow-up and birational invariance conditional on two explicit comparison hypotheses. | Smooth projective varieties of dimension `≤ 4` (conditional invariance). | [PDF](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/cubic-framed-monodromy/cubic_framed_monodromy.pdf) · [repo](https://github.com/tavisrudd/cubic-stabilization-m1) · [abstract](ABSTRACTS.md#framed-formal-monodromy-of-cubic-threefolds-conditional) |
+
+---
+
+## Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions
+
+### Highlights
+
+- **For 176c2, the symmetric fifth power has Selmer rank two and analytic order two.** The Fano surfaces of two icosahedral cubic threefolds give cycles on `E⁵` whose Abel–Jacobi classes form a `Z_7`-basis of the integral Bloch–Kato Selmer lattice. One cycle also gives a nonzero 29-adic class. Integral reciprocity and three nonzero quadratic-twist values force central vanishing over the rationals, and a certified nonzero second derivative gives the exact order at `s = 3`. ([PDF](https://github.com/tavisrudd/sym5-fano-selmer/blob/main/sym5_fano_selmer.pdf) · [repo](https://github.com/tavisrudd/sym5-fano-selmer))
+- **Draft: the heights of the two Fano cycles.** For 176c2, the Beilinson–Bloch heights of the two Fano cycles on `E⁵` are computed independently of the L-value, and a computer-assisted interval calculation gives `|q/q₀ − 1| < 5.08·10⁻⁴⁵` for `q = L''(Sym⁵E,3)/(2ΩR)` and `q₀ = 1/(2¹³·11³)`, the only rational with denominator at most `10⁴⁴` in the enclosure. The Tamagawa factor `c₁₁ = 1620/1331` accounts for the `11³`; the `2¹³` is unexplained, and the agreement does not test rational rescalings of the cycles or the pairing. If `H¹_f(Q,V₅)` has dimension two, the dual Selmer lattice at five has index five in the primal lattice. Rationality of `q` and equality with `q₀` are open. ([PDF](https://github.com/tavisrudd/sym5-fano-heights/blob/main/sym5_fano_heights.pdf) · [DOI](https://doi.org/10.5281/zenodo.24852205))
+
+### Catalogue
+
+| Paper | Main Result | Scope / Quantifier | Links |
+|---|---|---|---|
 | **Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve** | Two Fano cycles span the integral Selmer lattice of `Sym⁵T_7(E)(−2)` over `Z_7`. Its rank and the central order of `L(Sym⁵E, s)` are both two. | 176c2 over Q. The discrete seven-primary Bloch–Kato quotient vanishes and the real factor equals one. The normalized leading coefficient is conjecturally a 7-unit. | [PDF](https://github.com/tavisrudd/sym5-fano-selmer/blob/main/sym5_fano_selmer.pdf) · [repo](https://github.com/tavisrudd/sym5-fano-selmer) · [abstract](ABSTRACTS.md#fano-surfaces-of-cubic-threefolds-and-a-rank-two-selmer-group-for-the-symmetric-fifth-power-of-an-elliptic-curve) |
 | **Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve** | Draft. Computer-assisted: `L''(Sym⁵E,3)/(2ΩR)` matches `1/(2¹³·11³)` to relative `5·10⁻⁴⁵`, with the heights computed independently of the L-value; dual Selmer index five at five if the Selmer rank is two. | The two Fano cycles of 176c2 on `E⁵`. | [PDF](https://github.com/tavisrudd/sym5-fano-heights/blob/main/sym5_fano_heights.pdf) · [DOI](https://doi.org/10.5281/zenodo.24852205) |
 | **Selmer Rank in a Symmetric Fifth-Power Family** | Draft. Selmer rank and Griffiths-group rank at least two for `Sym⁵` of density one of the curves `E_u`, exceptions `O(H^{3/2} log H)`; rests on a companion paper for the seed fibre. | The same two Fano cycles across a one-parameter family. | [PDF](https://github.com/tavisrudd/sym5-fano-family/blob/main/sym5_fano_family.pdf) · [DOI](https://doi.org/10.5281/zenodo.24882643) |
@@ -128,10 +152,6 @@ flowchart LR
 | **Three-Adic Images and the Level-Three Exceptional Curves of the Symmetric-Fifth Griffiths Problem** | Reduces the level-three exceptional locus over `ℚ` from eight modular-sheet curves to three via 3-adic Galois images (RSZB) and a curve of Elkies; two of the remaining three curves map to explicit genus-three curves (`X_{S_3}` and `Y`). | Level-nine modular images of the eight avoiding subgroups; exact GAP and PARI/GP computations. | [PDF](https://github.com/tavisrudd/sym5-griffiths-level3/blob/main/sym5_griffiths_level3.pdf) · [DOI](https://doi.org/10.5281/zenodo.24955034) |
 | **A Second Leading-Term Comparison for a Symmetric Fifth Power** | Draft. At the fibre `u = 3/2`, under stated inputs (finite height coefficients, local factors at 2 and 3), the normalized ratio is within relative `1.13·10⁻⁶` of `405/29³`; under the leading-term hypotheses it lies in one of eight square classes. | The same two Fano cycles at a second fibre. | [PDF](https://github.com/tavisrudd/sym5-fano-second-fibre/blob/main/sym5_fano_second_fibre.pdf) · [DOI](https://doi.org/10.5281/zenodo.24886283) |
 | **A Symmetric Cube Leading-Term Comparison for the Buhler–Schoen–Top Cycles** | Draft. For `Sym³` of 39a4 at `t = 5/2`, under stated hypotheses on the heights and the `L`-value evaluation, `L″(2)/(2ΩR)` agrees with `1/638976` to about thirteen digits, and every other rational in the certified interval has denominator above `1.5×10¹³`. | Buhler–Schoen–Top's projected Ceresa cycles. | [PDF](https://github.com/tavisrudd/sym3-bst-comparison/blob/main/sym3-bst-comparison.pdf) · [DOI](https://doi.org/10.5281/zenodo.24886219) |
-| **Integral Cohomology and Modular Decomposition for the Theta Divisor of a Cubic Threefold** | `IH³(Θ,Z)` is free of rank 130 with `(Z/2)¹⁰` saturation quotient; `Rσ_*Z_M[4]` has central map `×(−3)` and mod-3 RHL failure. | Theta divisor `Θ` of every smooth complex cubic threefold. | [PDF](https://github.com/tavisrudd/blown-up-theta-lattice/blob/main/blown_up_theta_lattice.pdf) · [repo](https://github.com/tavisrudd/blown-up-theta-lattice) · [abstract](ABSTRACTS.md#integral-cohomology-and-modular-decomposition-for-the-theta-divisor-of-a-cubic-threefold) |
-| **Standard Flips of Discrepancy One: Extremal J-Normalization and the Meijer Aperture at ν = 1** | Proves Givental-cone membership and supplies the `ε = 1/2` Barnes sector, extending Shen–Shoemaker through discrepancy one. | Every standard flip with `r = s + 1`, `s ≥ 1` (all codim-2 blow-ups). | [PDF](https://github.com/tavisrudd/discrepancy-one-flips/blob/main/discrepancy_one_flips.pdf) · [repo](https://github.com/tavisrudd/discrepancy-one-flips) · [abstract](ABSTRACTS.md#standard-flips-of-discrepancy-one-extremal-j-normalization-and-the-meijer-aperture-at-ν--1) |
-| **Hodge Atoms as Occurrence-Indexed Marker Ledgers** | Recovers the Hodge-atom chemical formula as the universal fold of an occurrence groupoid; effective quotient gives one-step rank-2 bundle obstruction. | Smooth projective `d`-folds with explicit quantum-cohomological provider records. | [PDF](https://github.com/tavisrudd/hodge-atom-marker-ledger/blob/main/hodge_atom_marker_ledger.pdf) · [repo](https://github.com/tavisrudd/hodge-atom-marker-ledger) · [abstract](ABSTRACTS.md#hodge-atoms-as-occurrence-indexed-marker-ledgers) |
-| **Framed Formal Monodromy of Cubic Threefolds** *(conditional)* | Unconditional counts `ν₆(X) = 2`, `ν₆(X × P¹) = 4`; blow-up and birational invariance conditional on two explicit comparison hypotheses. | Smooth projective varieties of dimension `≤ 4` (conditional invariance). | [PDF](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/cubic-framed-monodromy/cubic_framed_monodromy.pdf) · [repo](https://github.com/tavisrudd/cubic-stabilization-m1) · [abstract](ABSTRACTS.md#framed-formal-monodromy-of-cubic-threefolds-conditional) |
 
 ---
 

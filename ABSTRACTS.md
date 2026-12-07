@@ -13,7 +13,7 @@ quoted from the owning paper's ledger.
 
 ---
 
-## Algebraic Geometry and Rationality
+## Algebraic Geometry and Hodge Theory
 
 ### One-Stabilization Irrationality and Hodge Conservation for Fano Threefolds
 
@@ -70,6 +70,52 @@ Rational Hodge classes on products of elliptic curves are known to be algebraic;
 **Priority boundary.** The paper's claim ledger records: “To our knowledge, and within literature searches recorded on 2 and 3 December 2026 that did not cover MathSciNet, the integral Hodge conjecture in codimension at most four was previously known on products of elliptic curves only for at most three factors [Grabowski; Beckmann–de Gaay Fortman] and, in the unrefereed preprints [Liu] and [rStation 136], for self-powers and for products whose isogenous factors share an endomorphism ring (CM) or are isomorphic (non-CM). The general question is posed as Question 5.3 of [rStation 136].”
 
 ---
+
+### Integral Cohomology and Modular Decomposition for the Theta Divisor of a Cubic Threefold
+
+[PDF](https://github.com/tavisrudd/blown-up-theta-lattice/blob/main/blown_up_theta_lattice.pdf) · [Repository](https://github.com/tavisrudd/blown-up-theta-lattice) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22036585-blue.svg)](https://doi.org/10.5281/zenodo.22036585)
+
+The blow-up resolution of the theta divisor of a smooth complex cubic threefold carries two distinct integral defects: a canonical `(Z/2)¹⁰` Lefschetz saturation quotient in the rank-130 middle lattice, and a central `Z → Z` map of multiplication by `−3` that breaks relative hard Lefschetz modulo three.
+
+> **Abstract.** Let Θ be the theta divisor of the intermediate Jacobian of a smooth complex cubic threefold, and let σ: M = Bl₀Θ → Θ be its resolution. We compute the integral middle lattice IH³(Θ,Z): it is free of rank 130, and its Lefschetz saturation quotient is (Z/2)¹⁰. The Fano difference map identifies the glue and its dual escape lattice. We determine Rσ_*Z_M[4], split off two point objects over Z and prove that the residual perverse factor has central map Z → Z given by multiplication by −3. It acquires a third point summand after inverting three, but none integrally; modulo three it becomes length-three uniserial. Finally, we lift the local order-three link class to an infinite-order Fano class and prove that ordinary and intersection cohomology agree in degrees at least four. The factor three also forces relative hard Lefschetz to fail modulo three.
+
+**Priority boundary.** The paper's claim ledger records “cubic-theta integral object and central Smith factor retained,” “canonical `δ₀`–`IC`–`δ₀` filtration and both nonsplit extensions retained,” and “explicit multiplier three and failure over `F₃` retained.” The manuscript separately credits the general rational intersection-form, modular rank, and small-extension frameworks on which the example-specific calculation sits.
+
+---
+
+### Standard Flips of Discrepancy One: Extremal J-Normalization and the Meijer Aperture at ν = 1
+
+[PDF](https://github.com/tavisrudd/discrepancy-one-flips/blob/main/discrepancy_one_flips.pdf) · [Repository](https://github.com/tavisrudd/discrepancy-one-flips) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21924798-blue.svg)](https://doi.org/10.5281/zenodo.21924798)
+
+A source-local repair extending Shen and Shoemaker's extremal quantum-spectrum and Gamma-class theorem to the omitted discrepancy-one range `r = s + 1`, `s ≥ 1` (which includes every codimension-two blow-up), by proving Givental-cone membership and supplying the valid `ε = 1/2` Barnes sector at `ν = 1`.
+
+> **Abstract.** Shen and Shoemaker compute the extremal quantum spectrum of a standard flip X ⇢ X' with exceptional locus P(V) ⊂ X, rank V = r, rank V' = s, and show that the Gamma-class decomposition of H*(X) attached to the Belmans–Fu–Raedschelders semiorthogonal decomposition is a decomposition into asymptotic classes. Their Theorem 4.4, which identifies an explicit hypergeometric series with the extremal J-function of the local model, assumes r−s > 1; their Remark 4.5(3) asserts that for r−s ≤ 1 the series is not J-normalized; and the Barnes asymptotic expansion of their Section 7 is applied under the same inequality. Their Theorem 1.2 is printed only for r−s > 1, while their Theorems 1.4, 9.9 and 9.14 and their Corollary 1.5 are stated in a range that includes blow-ups. The printed proof chain for these later statements does not reach the discrepancy-one case r = s + 1, s ≥ 1, which contains every codimension-two blow-up.
+>
+> We supply the two missing steps. First, the degree-d summand of their formula (35) has z-order at most 1−s−(r−s)d; for r = s + 1 and s ≥ 1 this is at most −1 for every d ≥ 1, so the series is z1 + t̄ + O(z⁻¹), with 1 the unit class and t̄ = t + ln(q)c₁(T) the extremal parameter; no mirror-map correction arises, and uniqueness of the J-slice of Givental's cone identifies the series with the extremal J-function. We prove the cone membership that this uses instead of quoting Remark 4.5(3) for it, whose printed attribution passes through a lemma of their Section 9 that presupposes Theorem 4.4: for split bundles it follows from Brown's toric-fibration theorem together with the twisted theory of Coates and Givental, in the form proved by Coates, Corti, Iritani and Tseng, and the general case follows by a flag-bundle pullback and a deformation to the associated graded. None of these inputs restricts r−s. The only remaining formal failure of the normalization is the degenerate endpoint (r,s) = (1,0), whose point fibres contain no extremal line. Second, at ν := r−s = 1 the sector printed after their Lemma 7.4 is unavailable: their own Theorem A.1 is valid on |arg t| < (ν+ε)π with ε = 1 only for ν > 1 and ε = 1/2 at ν = 1. The correct ε = 1/2 sector is still an open sector about the nonzero-eigenvalue ray, and the later argument uses the expansion only along that ray. Once these repaired inputs are supplied, their Sections 9.1–9.4 impose no further restriction on the discrepancy, and Theorems 1.2, 1.4, 9.9 and 9.14 and Corollary 1.5 extend to every standard flip with r = s + 1 and s ≥ 1. No other part of the standard-flip argument is altered: the correction is confined to the J-normalization of the extremal hypergeometric series and to the Barnes aperture at ν = 1.
+
+---
+
+### Hodge Atoms as Occurrence-Indexed Marker Ledgers
+
+[PDF](https://github.com/tavisrudd/hodge-atom-marker-ledger/blob/main/hodge_atom_marker_ledger.pdf) · [Repository](https://github.com/tavisrudd/hodge-atom-marker-ledger) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22036390-blue.svg)](https://doi.org/10.5281/zenodo.22036390)
+
+Isolates the formal categorical mechanism behind abstract Hodge atoms—making occurrence multiplicity, effectivity, and the exact boundary between quantum-cohomological providers and the one-step rank-two bundle obstruction explicit.
+
+> **Abstract.** Hodge atoms are defined from connected components of the reduced unramified Euler spectral cover of a maximal non-archimedean A-model F-bundle, followed by elementary identifications supplied by disjoint unions, blowups, and projective bundles. We isolate the categorical mechanism behind this construction. Expanding the degree of each spectral component into labelled occurrences, we form the thin groupoid generated by the elementary correspondences and the free commutative monoid on its connected components. Its universal fold recovers the Hodge-atom chemical formula, makes the three operation laws formal, and separates the abstract atom quotient from the generally coarser quotient by isomorphism of geometric atomic F-bundles. Killing the generators carried in dimension at most d − 2 gives an effective quotient in which weak factorization makes the ledger birationally invariant for smooth projective d-folds. As a one-step consequence, if an atom of a smooth n-fold cannot be carried in dimension at most n − 1, then every rank-two projective bundle carrying that occurrence is irrational. All quantum-cohomological comparison results enter only through an explicit provider record.
+
+---
+
+### Framed Formal Monodromy of Cubic Threefolds *(conditional)*
+
+[PDF](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/cubic-framed-monodromy/cubic_framed_monodromy.pdf) · [Repository](https://github.com/tavisrudd/cubic-stabilization-m1) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21909943-blue.svg)](https://doi.org/10.5281/zenodo.21909943)
+
+Keeps the refined framed-monodromy count `ν₆` and its two unresolved comparison hypotheses cleanly separated from the unconditional one-stabilization proof.
+
+> **Abstract.** We define a framed formal-monodromy count ν₆ for the numerical small even quantum connection and compute ν₆(X) = 2 and ν₆(X × P¹) = 4 for every smooth cubic threefold. The calculation and product formula are unconditional. Under an explicit reconstruction-tail hypothesis, the count satisfies blowup and projective-bundle formulas; under a separate residual divisor-tagging hypothesis for the remaining surface centers, it is birationally invariant through dimension four. These hypotheses give a conditional second proof of one-step irrationality and the conditional identity ν₆(V) = 2 for prime Fano threefolds of genus eight. We isolate the exact comparison statements still needed to make the refinement unconditional.
+
+---
+
+## Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions
 
 ### Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve
 
@@ -164,50 +210,6 @@ Draft. A second Sym⁵ leading-term comparison, at the fibre u = 3/2 of the Fano
 Draft. A leading-term comparison for the symmetric cube on Buhler–Schoen–Top's own cycles.
 
 > **Abstract.** We prove that, under stated hypotheses on the height computation and on a computer-assisted evaluation of the L-function, the following holds for the elliptic curve E: y² + xy = x³ + x² + x (Cremona 39a4) and the two cycles on E³ that Buhler, Schoen and Top construct at the parameter t = 5/2: the ratio L″(2)/(2ΩR) agrees with 1/638976 = 1/(2¹⁴·3·13) to about thirteen significant digits, and every other rational in the certified interval has denominator greater than 1.5×10¹³. Here L″(2) is the central second derivative of the symmetric-cube L-function, Ω the primitive period and R the height determinant of the cycles; central vanishing L(2) = 0 is not proved. The hypotheses concern the frames, local orders and transported potentials of the height computation and the correctness of the L-value evaluation; the reduction of the heights to adelic means of rational functions, the local data of the L-function and the comparison itself are proved. Limits at degenerating fibres fix the finite-place height corrections independently of the L-value. An uncertified numerical value of L″(2) agrees to thirty-eight digits. Exact equality remains open.
-
----
-
-### Integral Cohomology and Modular Decomposition for the Theta Divisor of a Cubic Threefold
-
-[PDF](https://github.com/tavisrudd/blown-up-theta-lattice/blob/main/blown_up_theta_lattice.pdf) · [Repository](https://github.com/tavisrudd/blown-up-theta-lattice) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22036585-blue.svg)](https://doi.org/10.5281/zenodo.22036585)
-
-The blow-up resolution of the theta divisor of a smooth complex cubic threefold carries two distinct integral defects: a canonical `(Z/2)¹⁰` Lefschetz saturation quotient in the rank-130 middle lattice, and a central `Z → Z` map of multiplication by `−3` that breaks relative hard Lefschetz modulo three.
-
-> **Abstract.** Let Θ be the theta divisor of the intermediate Jacobian of a smooth complex cubic threefold, and let σ: M = Bl₀Θ → Θ be its resolution. We compute the integral middle lattice IH³(Θ,Z): it is free of rank 130, and its Lefschetz saturation quotient is (Z/2)¹⁰. The Fano difference map identifies the glue and its dual escape lattice. We determine Rσ_*Z_M[4], split off two point objects over Z and prove that the residual perverse factor has central map Z → Z given by multiplication by −3. It acquires a third point summand after inverting three, but none integrally; modulo three it becomes length-three uniserial. Finally, we lift the local order-three link class to an infinite-order Fano class and prove that ordinary and intersection cohomology agree in degrees at least four. The factor three also forces relative hard Lefschetz to fail modulo three.
-
-**Priority boundary.** The paper's claim ledger records “cubic-theta integral object and central Smith factor retained,” “canonical `δ₀`–`IC`–`δ₀` filtration and both nonsplit extensions retained,” and “explicit multiplier three and failure over `F₃` retained.” The manuscript separately credits the general rational intersection-form, modular rank, and small-extension frameworks on which the example-specific calculation sits.
-
----
-
-### Standard Flips of Discrepancy One: Extremal J-Normalization and the Meijer Aperture at ν = 1
-
-[PDF](https://github.com/tavisrudd/discrepancy-one-flips/blob/main/discrepancy_one_flips.pdf) · [Repository](https://github.com/tavisrudd/discrepancy-one-flips) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21924798-blue.svg)](https://doi.org/10.5281/zenodo.21924798)
-
-A source-local repair extending Shen and Shoemaker's extremal quantum-spectrum and Gamma-class theorem to the omitted discrepancy-one range `r = s + 1`, `s ≥ 1` (which includes every codimension-two blow-up), by proving Givental-cone membership and supplying the valid `ε = 1/2` Barnes sector at `ν = 1`.
-
-> **Abstract.** Shen and Shoemaker compute the extremal quantum spectrum of a standard flip X ⇢ X' with exceptional locus P(V) ⊂ X, rank V = r, rank V' = s, and show that the Gamma-class decomposition of H*(X) attached to the Belmans–Fu–Raedschelders semiorthogonal decomposition is a decomposition into asymptotic classes. Their Theorem 4.4, which identifies an explicit hypergeometric series with the extremal J-function of the local model, assumes r−s > 1; their Remark 4.5(3) asserts that for r−s ≤ 1 the series is not J-normalized; and the Barnes asymptotic expansion of their Section 7 is applied under the same inequality. Their Theorem 1.2 is printed only for r−s > 1, while their Theorems 1.4, 9.9 and 9.14 and their Corollary 1.5 are stated in a range that includes blow-ups. The printed proof chain for these later statements does not reach the discrepancy-one case r = s + 1, s ≥ 1, which contains every codimension-two blow-up.
->
-> We supply the two missing steps. First, the degree-d summand of their formula (35) has z-order at most 1−s−(r−s)d; for r = s + 1 and s ≥ 1 this is at most −1 for every d ≥ 1, so the series is z1 + t̄ + O(z⁻¹), with 1 the unit class and t̄ = t + ln(q)c₁(T) the extremal parameter; no mirror-map correction arises, and uniqueness of the J-slice of Givental's cone identifies the series with the extremal J-function. We prove the cone membership that this uses instead of quoting Remark 4.5(3) for it, whose printed attribution passes through a lemma of their Section 9 that presupposes Theorem 4.4: for split bundles it follows from Brown's toric-fibration theorem together with the twisted theory of Coates and Givental, in the form proved by Coates, Corti, Iritani and Tseng, and the general case follows by a flag-bundle pullback and a deformation to the associated graded. None of these inputs restricts r−s. The only remaining formal failure of the normalization is the degenerate endpoint (r,s) = (1,0), whose point fibres contain no extremal line. Second, at ν := r−s = 1 the sector printed after their Lemma 7.4 is unavailable: their own Theorem A.1 is valid on |arg t| < (ν+ε)π with ε = 1 only for ν > 1 and ε = 1/2 at ν = 1. The correct ε = 1/2 sector is still an open sector about the nonzero-eigenvalue ray, and the later argument uses the expansion only along that ray. Once these repaired inputs are supplied, their Sections 9.1–9.4 impose no further restriction on the discrepancy, and Theorems 1.2, 1.4, 9.9 and 9.14 and Corollary 1.5 extend to every standard flip with r = s + 1 and s ≥ 1. No other part of the standard-flip argument is altered: the correction is confined to the J-normalization of the extremal hypergeometric series and to the Barnes aperture at ν = 1.
-
----
-
-### Hodge Atoms as Occurrence-Indexed Marker Ledgers
-
-[PDF](https://github.com/tavisrudd/hodge-atom-marker-ledger/blob/main/hodge_atom_marker_ledger.pdf) · [Repository](https://github.com/tavisrudd/hodge-atom-marker-ledger) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22036390-blue.svg)](https://doi.org/10.5281/zenodo.22036390)
-
-Isolates the formal categorical mechanism behind abstract Hodge atoms—making occurrence multiplicity, effectivity, and the exact boundary between quantum-cohomological providers and the one-step rank-two bundle obstruction explicit.
-
-> **Abstract.** Hodge atoms are defined from connected components of the reduced unramified Euler spectral cover of a maximal non-archimedean A-model F-bundle, followed by elementary identifications supplied by disjoint unions, blowups, and projective bundles. We isolate the categorical mechanism behind this construction. Expanding the degree of each spectral component into labelled occurrences, we form the thin groupoid generated by the elementary correspondences and the free commutative monoid on its connected components. Its universal fold recovers the Hodge-atom chemical formula, makes the three operation laws formal, and separates the abstract atom quotient from the generally coarser quotient by isomorphism of geometric atomic F-bundles. Killing the generators carried in dimension at most d − 2 gives an effective quotient in which weak factorization makes the ledger birationally invariant for smooth projective d-folds. As a one-step consequence, if an atom of a smooth n-fold cannot be carried in dimension at most n − 1, then every rank-two projective bundle carrying that occurrence is irrational. All quantum-cohomological comparison results enter only through an explicit provider record.
-
----
-
-### Framed Formal Monodromy of Cubic Threefolds *(conditional)*
-
-[PDF](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/cubic-framed-monodromy/cubic_framed_monodromy.pdf) · [Repository](https://github.com/tavisrudd/cubic-stabilization-m1) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21909943-blue.svg)](https://doi.org/10.5281/zenodo.21909943)
-
-Keeps the refined framed-monodromy count `ν₆` and its two unresolved comparison hypotheses cleanly separated from the unconditional one-stabilization proof.
-
-> **Abstract.** We define a framed formal-monodromy count ν₆ for the numerical small even quantum connection and compute ν₆(X) = 2 and ν₆(X × P¹) = 4 for every smooth cubic threefold. The calculation and product formula are unconditional. Under an explicit reconstruction-tail hypothesis, the count satisfies blowup and projective-bundle formulas; under a separate residual divisor-tagging hypothesis for the remaining surface centers, it is birationally invariant through dimension four. These hypotheses give a conditional second proof of one-step irrationality and the conditional identity ν₆(V) = 2 for prime Fano threefolds of genus eight. We isolate the exact comparison statements still needed to make the refinement unconditional.
 
 ---
 
