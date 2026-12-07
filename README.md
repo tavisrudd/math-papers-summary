@@ -21,6 +21,8 @@ This collection studies inverse, rigidity, and cycle problems across **birationa
 
 ## Portfolio Map
 
+*This diagram is a thematic map of shared objects and methods, not a logical dependency DAG; most manuscripts stand on their own, and any explicit cross-paper imports are documented inside each paper.*
+
 ```mermaid
 flowchart LR
   subgraph AG["Algebraic Geometry & Hodge Theory"]
