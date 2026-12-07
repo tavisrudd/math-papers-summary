@@ -127,6 +127,16 @@ Draft. For almost all elliptic curves E over Q (density one by naive height and 
 
 ---
 
+### Infinite-Dimensional Symmetric-Fifth Griffiths Groups for All but Finitely Many Rational j-Invariants
+
+[PDF](https://github.com/tavisrudd/sym5-griffiths-exceptional/blob/main/sym5_griffiths_exceptional.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-exceptional)
+
+Draft. For all but finitely many rational j (not effective) and every elliptic curve with that j-invariant, the symmetric-fifth summand of the rational Griffiths group of E⁵ is infinite-dimensional; a mod-ℓ Abel–Jacobi torsor over X₀(3) with full affine monodromy, a Galois-image criterion, an affine monodromy gonality bound and a change of coefficient prime turn the certificate of the density paper into a cofinite statement.
+
+> **Abstract.** We prove that for all but finitely many rational numbers j, and for every elliptic curve E over a number field with j-invariant j, the symmetric-fifth summand of the rational Griffiths group of codimension-three cycles on E⁵ is infinite-dimensional, both over Q̄ and over C. The finite exceptional set is not effective. The mechanism is a family of Abel–Jacobi classes: over the modular curve X₀(3), the classes of Fano-surface cycles reduced modulo a prime ℓ form a torsor under the symmetric fifth power of the ℓ-torsion, with the full affine group as monodromy, and a Galois-image criterion converts a nonzero fibre of this torsor into local certificates for every curve whose mod-ℓ image is surjective. A gonality bound for curves with affine monodromy shows that only finitely many fibres of degree at most four vanish, and a large prime ℓ leaves only finitely many non-surjective images. At the prime 7 the same method reaches every rational j outside a finite set and three modular curves of level 7. The proof rests on a computer-assisted local certificate from earlier work, on exact finite group computations, and on Faltings' theorem.
+
+---
+
 ### A Second Leading-Term Comparison for a Symmetric Fifth Power
 
 [PDF](https://github.com/tavisrudd/sym5-fano-second-fibre/blob/main/sym5_fano_second_fibre.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-second-fibre) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886283-blue.svg)](https://doi.org/10.5281/zenodo.24886283)
