@@ -29,7 +29,7 @@ Multiplying a threefold by `P¹` admits surface blow-up centers in weak factoriz
 
 ### Two-Variable Rationalization and Sharp Stabilization of Cubic Threefolds
 
-[PDF](https://github.com/tavisrudd/cubic-stabilization-irrationality/blob/main/cubic_stabilization_irrationality.pdf) · [Repository](https://github.com/tavisrudd/cubic-stabilization-irrationality) · [Literature ledger (N1–N4)](https://github.com/tavisrudd/cubic-stabilization-irrationality/blob/main/LITERATURE.md)
+[PDF](https://github.com/tavisrudd/cubic-stabilization-irrationality/blob/main/cubic_stabilization_irrationality.pdf) · [Repository](https://github.com/tavisrudd/cubic-stabilization-irrationality) · [Literature ledger (N1–N4)](https://github.com/tavisrudd/cubic-stabilization-irrationality/blob/main/LITERATURE.md) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21937490-blue.svg)](https://doi.org/10.5281/zenodo.21937490) · Originally published 2026-08-14 ([10.5281/zenodo.21937491](https://doi.org/10.5281/zenodo.21937491))
 
 Combined with the one-stabilization lower bound above, this paper shows that stabilization level two is sharp: an explicit three-parameter family of smooth cubic threefolds becomes rational after `× P²`, and a rational pencil yields infinitely many pairwise nonbirational irrational fourfolds `X_t × P¹` whose second stabilizations `X_t × P²` are all rational.
 
