@@ -17,7 +17,7 @@ quoted from the owning paper's ledger.
 
 ### One-Stabilization Irrationality and Hodge Conservation for Fano Threefolds
 
-[PDF](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/irrationality_after_one_stabilization.pdf) · Originally published 2026-08-12 ([10.5281/zenodo.21909944](https://doi.org/10.5281/zenodo.21909944)) · [Repository](https://github.com/tavisrudd/cubic-stabilization-m1) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21909943-blue.svg)](https://doi.org/10.5281/zenodo.21909943)
+[PDF](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/irrationality_after_one_stabilization.pdf) · [Repository](https://github.com/tavisrudd/cubic-stabilization-m1) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21909943-blue.svg)](https://doi.org/10.5281/zenodo.21909943) · Originally published 2026-08-12 ([10.5281/zenodo.21909944](https://doi.org/10.5281/zenodo.21909944))
 
 Multiplying a threefold by `P¹` admits surface blow-up centers in weak factorization, bypassing classical threefold obstructions. Selected generalized eigenspaces of quantum multiplication isolate contributions that points, curves, and surfaces all miss, settling first-stabilization rationality for all seventeen smooth complex Picard-rank-one Fano families and conserving rational `H³` across birational first stabilizations in the nine irrational families.
 
@@ -39,7 +39,7 @@ Combined with the one-stabilization lower bound above, this paper shows that sta
 
 ### Integral Divisor Products on the Nonstandard A₅-Invariant Cubic Pencil
 
-[PDF](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/six-axis-cubic-pencil/six_axis_cubic_pencil.pdf) · Originally published 2026-08-12 ([10.5281/zenodo.21909944](https://doi.org/10.5281/zenodo.21909944)) · [Repository](https://github.com/tavisrudd/cubic-stabilization-m1) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21909943-blue.svg)](https://doi.org/10.5281/zenodo.21909943)
+[PDF](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/six-axis-cubic-pencil/six_axis_cubic_pencil.pdf) · [Repository](https://github.com/tavisrudd/cubic-stabilization-m1) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21909943-blue.svg)](https://doi.org/10.5281/zenodo.21909943) · Originally published 2026-08-12 ([10.5281/zenodo.21909944](https://doi.org/10.5281/zenodo.21909944))
 
 Universal `CH₀`-triviality is necessary for stable rationality, yet here it coexists with first-stabilization irrationality: every smooth member of this non-isotrivial `A₅`-invariant cubic pencil is universally `CH₀`-trivial while its product with `P¹` remains irrational.
 
@@ -49,7 +49,7 @@ Universal `CH₀`-triviality is necessary for stable rationality, yet here it co
 
 ### Ramification and Integral Products of Divisors on Abelian Varieties
 
-[PDF](https://github.com/tavisrudd/cm-divisor-threshold/blob/main/cm_divisor_threshold.pdf) · Originally published 2026-12-03 ([10.5281/zenodo.24785810](https://doi.org/10.5281/zenodo.24785810)) · [Repository](https://github.com/tavisrudd/cm-divisor-threshold) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24785809-blue.svg)](https://doi.org/10.5281/zenodo.24785809)
+[PDF](https://github.com/tavisrudd/cm-divisor-threshold/blob/main/cm_divisor_threshold.pdf) · [Repository](https://github.com/tavisrudd/cm-divisor-threshold) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24785809-blue.svg)](https://doi.org/10.5281/zenodo.24785809) · Originally published 2026-12-03 ([10.5281/zenodo.24785810](https://doi.org/10.5281/zenodo.24785810))
 
 Which divisor products are integral Hodge generators is decided, in every degree, by how primes ramify in the real multiplication field.
 
@@ -61,7 +61,7 @@ Which divisor products are integral Hodge generators is decided, in every degree
 
 ### The Integral Hodge Conjecture in Codimension at Most Four for Products of Elliptic Curves
 
-[PDF](https://github.com/tavisrudd/elliptic-integral-hodge/blob/main/elliptic_integral_hodge.pdf) · Originally published 2026-12-03 ([10.5281/zenodo.24770028](https://doi.org/10.5281/zenodo.24770028)) · [Repository](https://github.com/tavisrudd/elliptic-integral-hodge) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24770027-blue.svg)](https://doi.org/10.5281/zenodo.24770027)
+[PDF](https://github.com/tavisrudd/elliptic-integral-hodge/blob/main/elliptic_integral_hodge.pdf) · [Repository](https://github.com/tavisrudd/elliptic-integral-hodge) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24770027-blue.svg)](https://doi.org/10.5281/zenodo.24770027) · Originally published 2026-12-03 ([10.5281/zenodo.24770028](https://doi.org/10.5281/zenodo.24770028))
 
 Rational Hodge classes on products of elliptic curves are known to be algebraic; this paper treats integral classes, where products of divisors already fall short on four factors, and supplies the missing classes from balanced abelian subvarieties.
 
@@ -73,7 +73,7 @@ Rational Hodge classes on products of elliptic curves are known to be algebraic;
 
 ### Integral Cohomology and Modular Decomposition for the Theta Divisor of a Cubic Threefold
 
-[PDF](https://github.com/tavisrudd/blown-up-theta-lattice/blob/main/blown_up_theta_lattice.pdf) · Originally published 2026-08-21 ([10.5281/zenodo.22036586](https://doi.org/10.5281/zenodo.22036586)) · [Repository](https://github.com/tavisrudd/blown-up-theta-lattice) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22036585-blue.svg)](https://doi.org/10.5281/zenodo.22036585)
+[PDF](https://github.com/tavisrudd/blown-up-theta-lattice/blob/main/blown_up_theta_lattice.pdf) · [Repository](https://github.com/tavisrudd/blown-up-theta-lattice) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22036585-blue.svg)](https://doi.org/10.5281/zenodo.22036585) · Originally published 2026-08-21 ([10.5281/zenodo.22036586](https://doi.org/10.5281/zenodo.22036586))
 
 The blow-up resolution of the theta divisor of a smooth complex cubic threefold carries two distinct integral defects: a canonical `(Z/2)¹⁰` Lefschetz saturation quotient in the rank-130 middle lattice, and a central `Z → Z` map of multiplication by `−3` that breaks relative hard Lefschetz modulo three.
 
@@ -85,7 +85,7 @@ The blow-up resolution of the theta divisor of a smooth complex cubic threefold 
 
 ### Standard Flips of Discrepancy One: Extremal J-Normalization and the Meijer Aperture at ν = 1
 
-[PDF](https://github.com/tavisrudd/discrepancy-one-flips/blob/main/discrepancy_one_flips.pdf) · Originally published 2026-08-13 ([10.5281/zenodo.21924799](https://doi.org/10.5281/zenodo.21924799)) · [Repository](https://github.com/tavisrudd/discrepancy-one-flips) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21924798-blue.svg)](https://doi.org/10.5281/zenodo.21924798)
+[PDF](https://github.com/tavisrudd/discrepancy-one-flips/blob/main/discrepancy_one_flips.pdf) · [Repository](https://github.com/tavisrudd/discrepancy-one-flips) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21924798-blue.svg)](https://doi.org/10.5281/zenodo.21924798) · Originally published 2026-08-13 ([10.5281/zenodo.21924799](https://doi.org/10.5281/zenodo.21924799))
 
 A source-local repair extending Shen and Shoemaker's extremal quantum-spectrum and Gamma-class theorem to the omitted discrepancy-one range `r = s + 1`, `s ≥ 1` (which includes every codimension-two blow-up), by proving Givental-cone membership and supplying the valid `ε = 1/2` Barnes sector at `ν = 1`.
 
@@ -97,7 +97,7 @@ A source-local repair extending Shen and Shoemaker's extremal quantum-spectrum a
 
 ### Hodge Atoms as Occurrence-Indexed Marker Ledgers
 
-[PDF](https://github.com/tavisrudd/hodge-atom-marker-ledger/blob/main/hodge_atom_marker_ledger.pdf) · Originally published 2026-08-21 ([10.5281/zenodo.22036391](https://doi.org/10.5281/zenodo.22036391)) · [Repository](https://github.com/tavisrudd/hodge-atom-marker-ledger) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22036390-blue.svg)](https://doi.org/10.5281/zenodo.22036390)
+[PDF](https://github.com/tavisrudd/hodge-atom-marker-ledger/blob/main/hodge_atom_marker_ledger.pdf) · [Repository](https://github.com/tavisrudd/hodge-atom-marker-ledger) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22036390-blue.svg)](https://doi.org/10.5281/zenodo.22036390) · Originally published 2026-08-21 ([10.5281/zenodo.22036391](https://doi.org/10.5281/zenodo.22036391))
 
 Isolates the formal categorical mechanism behind abstract Hodge atoms—making occurrence multiplicity, effectivity, and the exact boundary between quantum-cohomological providers and the one-step rank-two bundle obstruction explicit.
 
@@ -107,7 +107,7 @@ Isolates the formal categorical mechanism behind abstract Hodge atoms—making o
 
 ### Framed Formal Monodromy of Cubic Threefolds *(conditional)*
 
-[PDF](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/cubic-framed-monodromy/cubic_framed_monodromy.pdf) · Originally published 2026-08-12 ([10.5281/zenodo.21909944](https://doi.org/10.5281/zenodo.21909944)) · [Repository](https://github.com/tavisrudd/cubic-stabilization-m1) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21909943-blue.svg)](https://doi.org/10.5281/zenodo.21909943)
+[PDF](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/cubic-framed-monodromy/cubic_framed_monodromy.pdf) · [Repository](https://github.com/tavisrudd/cubic-stabilization-m1) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21909943-blue.svg)](https://doi.org/10.5281/zenodo.21909943) · Originally published 2026-08-12 ([10.5281/zenodo.21909944](https://doi.org/10.5281/zenodo.21909944))
 
 Keeps the refined framed-monodromy count `ν₆` and its two unresolved comparison hypotheses cleanly separated from the unconditional one-stabilization proof.
 
@@ -119,7 +119,7 @@ Keeps the refined framed-monodromy count `ν₆` and its two unresolved comparis
 
 ### Infinite-Dimensional Griffiths Groups of E³ for Cofinitely Many Bounded-Degree j-Invariants
 
-[PDF](https://github.com/tavisrudd/sym3-griffiths-cofinite/blob/main/sym3_griffiths_cofinite.pdf) · Originally published 2026-12-07 ([10.5281/zenodo.24956773](https://doi.org/10.5281/zenodo.24956773)) · [Repository](https://github.com/tavisrudd/sym3-griffiths-cofinite) · [DOI](https://doi.org/10.5281/zenodo.24956772)
+[PDF](https://github.com/tavisrudd/sym3-griffiths-cofinite/blob/main/sym3_griffiths_cofinite.pdf) · [Repository](https://github.com/tavisrudd/sym3-griffiths-cofinite) · [DOI](https://doi.org/10.5281/zenodo.24956772) · Originally published 2026-12-07 ([10.5281/zenodo.24956773](https://doi.org/10.5281/zenodo.24956773))
 
 For each degree bound, only finitely many j-invariants of that degree or lower are excluded from the infinite-dimensionality theorem for one-cycles on E³ over ℚ̄. A separate argument proves infinite-dimensionality for j = 13027640977/21609 without Cadoret’s specialisation theorem or Serre’s open image theorem.
 
@@ -129,7 +129,7 @@ For each degree bound, only finitely many j-invariants of that degree or lower a
 
 ### Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve
 
-[PDF](https://github.com/tavisrudd/sym5-fano-selmer/blob/main/sym5_fano_selmer.pdf) · Originally published 2026-12-04 ([10.5281/zenodo.24802772](https://doi.org/10.5281/zenodo.24802772)) · [Repository](https://github.com/tavisrudd/sym5-fano-selmer) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24802771-blue.svg)](https://doi.org/10.5281/zenodo.24802771)
+[PDF](https://github.com/tavisrudd/sym5-fano-selmer/blob/main/sym5_fano_selmer.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-selmer) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24802771-blue.svg)](https://doi.org/10.5281/zenodo.24802771) · Originally published 2026-12-04 ([10.5281/zenodo.24802772](https://doi.org/10.5281/zenodo.24802772))
 
 For 176c2 the symmetric fifth power has a Selmer basis of two algebraic cycles and a double zero at its central point.
 
@@ -143,7 +143,7 @@ For 176c2 the symmetric fifth power has a Selmer basis of two algebraic cycles a
 
 ### Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve
 
-[PDF](https://github.com/tavisrudd/sym5-fano-heights/blob/main/sym5_fano_heights.pdf) · Originally published 2026-12-05 ([10.5281/zenodo.24852206](https://doi.org/10.5281/zenodo.24852206)) · [Repository](https://github.com/tavisrudd/sym5-fano-heights) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24852205-blue.svg)](https://doi.org/10.5281/zenodo.24852205)
+[PDF](https://github.com/tavisrudd/sym5-fano-heights/blob/main/sym5_fano_heights.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-heights) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24852205-blue.svg)](https://doi.org/10.5281/zenodo.24852205) · Originally published 2026-12-05 ([10.5281/zenodo.24852206](https://doi.org/10.5281/zenodo.24852206))
 
 Draft. The heights of the two Fano cycles on `E⁵` for 176c2, computed independently of the L-value, and a computer-assisted comparison with the second central derivative that agrees with `1/(2¹³·11³)` to 44 digits.
 
@@ -155,7 +155,7 @@ Draft. The heights of the two Fano cycles on `E⁵` for 176c2, computed independ
 
 ### Selmer Rank in a Symmetric Fifth-Power Family
 
-[PDF](https://github.com/tavisrudd/sym5-fano-family/blob/main/sym5_fano_family.pdf) · Originally published 2026-12-06 ([10.5281/zenodo.24882644](https://doi.org/10.5281/zenodo.24882644)) · [Repository](https://github.com/tavisrudd/sym5-fano-family) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24882643-blue.svg)](https://doi.org/10.5281/zenodo.24882643)
+[PDF](https://github.com/tavisrudd/sym5-fano-family/blob/main/sym5_fano_family.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-family) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24882643-blue.svg)](https://doi.org/10.5281/zenodo.24882643) · Originally published 2026-12-06 ([10.5281/zenodo.24882644](https://doi.org/10.5281/zenodo.24882644))
 
 Draft. The two Fano cycles across a one-parameter family of elliptic curves: Selmer rank and Griffiths-group rank at least two for the symmetric fifth power at density one, resting on a companion paper for the seed fibre.
 
@@ -165,7 +165,7 @@ Draft. The two Fano cycles across a one-parameter family of elliptic curves: Sel
 
 ### Induced Galois Representations in the Symmetric-Fifth Griffiths Group of an Elliptic Curve
 
-[PDF](https://github.com/tavisrudd/sym5-griffiths-tower/blob/main/sym5_griffiths_tower.pdf) · Originally published 2026-12-06 ([10.5281/zenodo.24886194](https://doi.org/10.5281/zenodo.24886194)) · [Repository](https://github.com/tavisrudd/sym5-griffiths-tower) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886193-blue.svg)](https://doi.org/10.5281/zenodo.24886193)
+[PDF](https://github.com/tavisrudd/sym5-griffiths-tower/blob/main/sym5_griffiths_tower.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-tower) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886193-blue.svg)](https://doi.org/10.5281/zenodo.24886193) · Originally published 2026-12-06 ([10.5281/zenodo.24886194](https://doi.org/10.5281/zenodo.24886194))
 
 Draft. For the non-CM curve 176c2, the conjugates of Fano cycles carried along a 3-isogeny tower span absolutely irreducible induced Galois representations of dimension 3ⁿ in the symmetric-fifth Griffiths group, with exact fields of definition; one nonvanishing at 23 is a displayed hypothesis, proved with computer assistance in a companion paper and recomputed independently here.
 
@@ -175,7 +175,7 @@ Draft. For the non-CM curve 176c2, the conjugates of Fano cycles carried along a
 
 ### Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over Q
 
-[PDF](https://github.com/tavisrudd/sym5-griffiths-density/blob/main/sym5_griffiths_density.pdf) · Originally published 2026-12-07 ([10.5281/zenodo.24909206](https://doi.org/10.5281/zenodo.24909206)) · [Repository](https://github.com/tavisrudd/sym5-griffiths-density) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24909205-blue.svg)](https://doi.org/10.5281/zenodo.24909205)
+[PDF](https://github.com/tavisrudd/sym5-griffiths-density/blob/main/sym5_griffiths_density.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-density) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24909205-blue.svg)](https://doi.org/10.5281/zenodo.24909205) · Originally published 2026-12-07 ([10.5281/zenodo.24909206](https://doi.org/10.5281/zenodo.24909206))
 
 Draft. For almost all elliptic curves E over Q (density one by naive height and by j-height), explicitly for every curve with good reduction at 23 and a₂₃ = ±3, and for density-one parameters in thin families j = f(v) (including j = 1728 − dv² when −d is a square in Q₂₃ or d is a square in Q₄₇), the symmetric-fifth summand of the rational Griffiths group of E⁵ is infinite-dimensional; computer-assisted local nonvanishings at 23 and 47 are amplified along 3-isogeny towers and spread by Chebotarev.
 
@@ -185,7 +185,7 @@ Draft. For almost all elliptic curves E over Q (density one by naive height and 
 
 ### Infinite-Dimensional Symmetric-Fifth Griffiths Groups for All but Finitely Many Rational j-Invariants
 
-[PDF](https://github.com/tavisrudd/sym5-griffiths-exceptional/blob/main/sym5_griffiths_exceptional.pdf) · Originally published 2026-12-07 ([10.5281/zenodo.24942645](https://doi.org/10.5281/zenodo.24942645)) · [Repository](https://github.com/tavisrudd/sym5-griffiths-exceptional) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24942644-blue.svg)](https://doi.org/10.5281/zenodo.24942644)
+[PDF](https://github.com/tavisrudd/sym5-griffiths-exceptional/blob/main/sym5_griffiths_exceptional.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-exceptional) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24942644-blue.svg)](https://doi.org/10.5281/zenodo.24942644) · Originally published 2026-12-07 ([10.5281/zenodo.24942645](https://doi.org/10.5281/zenodo.24942645))
 
 Draft. For all but finitely many rational j (not effective) and every elliptic curve with that j-invariant, the symmetric-fifth summand of the rational Griffiths group of E⁵ is infinite-dimensional; a mod-ℓ Abel–Jacobi torsor over X₀(3) with full affine monodromy, a Galois-image criterion, an affine monodromy gonality bound and a change of coefficient prime turn the certificate of the density paper into a cofinite statement.
 
@@ -195,7 +195,7 @@ Draft. For all but finitely many rational j (not effective) and every elliptic c
 
 ### Three-Adic Images and the Level-Three Exceptional Curves of the Symmetric-Fifth Griffiths Problem
 
-[PDF](https://github.com/tavisrudd/sym5-griffiths-level3/blob/main/sym5_griffiths_level3.pdf) · Originally published 2026-12-07 ([10.5281/zenodo.24955035](https://doi.org/10.5281/zenodo.24955035)) · [Repository](https://github.com/tavisrudd/sym5-griffiths-level3) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24955034-blue.svg)](https://doi.org/10.5281/zenodo.24955034)
+[PDF](https://github.com/tavisrudd/sym5-griffiths-level3/blob/main/sym5_griffiths_level3.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-level3) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24955034-blue.svg)](https://doi.org/10.5281/zenodo.24955034) · Originally published 2026-12-07 ([10.5281/zenodo.24955035](https://doi.org/10.5281/zenodo.24955035))
 
 Reduces the level-three exceptional locus of the symmetric-fifth Griffiths problem for elliptic curves over Q from eight modular-sheet curves to three by comparing their projective mod-nine images with the 3-adic Galois image classification of Rouse, Sutherland and Zureick-Brown and a curve of Elkies; two of the remaining three curves map to explicit curves of genus three.
 
@@ -205,7 +205,7 @@ Reduces the level-three exceptional locus of the symmetric-fifth Griffiths probl
 
 ### A Second Leading-Term Comparison for a Symmetric Fifth Power
 
-[PDF](https://github.com/tavisrudd/sym5-fano-second-fibre/blob/main/sym5_fano_second_fibre.pdf) · Originally published 2026-12-06 ([10.5281/zenodo.24886284](https://doi.org/10.5281/zenodo.24886284)) · [Repository](https://github.com/tavisrudd/sym5-fano-second-fibre) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886283-blue.svg)](https://doi.org/10.5281/zenodo.24886283)
+[PDF](https://github.com/tavisrudd/sym5-fano-second-fibre/blob/main/sym5_fano_second_fibre.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-second-fibre) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886283-blue.svg)](https://doi.org/10.5281/zenodo.24886283) · Originally published 2026-12-06 ([10.5281/zenodo.24886284](https://doi.org/10.5281/zenodo.24886284))
 
 Draft. A second Sym⁵ leading-term comparison, at the fibre u = 3/2 of the Fano family: under stated inputs the ratio agrees with 405/29³ to relative error below 1.13·10⁻⁶ and lies in one of eight square classes.
 
@@ -215,7 +215,7 @@ Draft. A second Sym⁵ leading-term comparison, at the fibre u = 3/2 of the Fano
 
 ### A Symmetric Cube Leading-Term Comparison for the Buhler–Schoen–Top Cycles
 
-[PDF](https://github.com/tavisrudd/sym3-bst-comparison/blob/main/sym3-bst-comparison.pdf) · Originally published 2026-12-06 ([10.5281/zenodo.24886220](https://doi.org/10.5281/zenodo.24886220)) · [Repository](https://github.com/tavisrudd/sym3-bst-comparison) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886219-blue.svg)](https://doi.org/10.5281/zenodo.24886219)
+[PDF](https://github.com/tavisrudd/sym3-bst-comparison/blob/main/sym3-bst-comparison.pdf) · [Repository](https://github.com/tavisrudd/sym3-bst-comparison) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886219-blue.svg)](https://doi.org/10.5281/zenodo.24886219) · Originally published 2026-12-06 ([10.5281/zenodo.24886220](https://doi.org/10.5281/zenodo.24886220))
 
 Draft. A leading-term comparison for the symmetric cube on Buhler–Schoen–Top's own cycles.
 
@@ -227,7 +227,7 @@ Draft. A leading-term comparison for the symmetric cube on Buhler–Schoen–Top
 
 ### Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus
 
-[PDF](https://github.com/tavisrudd/clebsch-rigidity/blob/main/clebsch_rigidity.pdf) · Originally published 2026-07-28 ([10.5281/zenodo.21652793](https://doi.org/10.5281/zenodo.21652793)) · [Repository](https://github.com/tavisrudd/clebsch-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21652792-blue.svg)](https://doi.org/10.5281/zenodo.21652792)
+[PDF](https://github.com/tavisrudd/clebsch-rigidity/blob/main/clebsch_rigidity.pdf) · [Repository](https://github.com/tavisrudd/clebsch-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21652792-blue.svg)](https://doi.org/10.5281/zenodo.21652792) · Originally published 2026-07-28 ([10.5281/zenodo.21652793](https://doi.org/10.5281/zenodo.21652793))
 
 Shows that the pattern of errors farthest from every codeword recognizes the non-GRS `[6,3,4]₁₁` Clebsch code and reconstructs its conic, polarity, `A₅` stabilizer, and order-six conference matrix `B` (`B² = 5I`). The chord-defect identity used here is the single-arc specialization of the all-planes secant-moment identity in *Secant Defects with Prescribed Holes*.
 
@@ -239,7 +239,7 @@ Shows that the pattern of errors farthest from every codeword recognizes the non
 
 #### Computational Strengthenings of Clebsch Syndrome Rigidity *(companion)*
 
-[PDF](https://github.com/tavisrudd/clebsch-rigidity/blob/main/clebsch_rigidity_computational_companion.pdf) · Originally published 2026-07-28 ([10.5281/zenodo.21652793](https://doi.org/10.5281/zenodo.21652793)) · [Repository](https://github.com/tavisrudd/clebsch-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21652792-blue.svg)](https://doi.org/10.5281/zenodo.21652792)
+[PDF](https://github.com/tavisrudd/clebsch-rigidity/blob/main/clebsch_rigidity_computational_companion.pdf) · [Repository](https://github.com/tavisrudd/clebsch-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21652792-blue.svg)](https://doi.org/10.5281/zenodo.21652792) · Originally published 2026-07-28 ([10.5281/zenodo.21652793](https://doi.org/10.5281/zenodo.21652793))
 
 Housed in `clebsch-rigidity`, this computational companion separates exhaustive finite checks from the conceptual proof and shows that `q = 11` is the unique field order admitting a conic-filling six-arc.
 
@@ -249,7 +249,7 @@ Housed in `clebsch-rigidity`, this computational companion separates exhaustive 
 
 ### Quadratic Trade Rigidity and Cubic Orientation in Conic Matching Quotients
 
-[PDF](https://github.com/tavisrudd/clebsch-factorization/blob/main/clebsch_factorization.pdf) · Originally published 2026-07-29 ([10.5281/zenodo.21682218](https://doi.org/10.5281/zenodo.21682218)) · [Repository](https://github.com/tavisrudd/clebsch-factorization) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682217-blue.svg)](https://doi.org/10.5281/zenodo.21682217)
+[PDF](https://github.com/tavisrudd/clebsch-factorization/blob/main/clebsch_factorization.pdf) · [Repository](https://github.com/tavisrudd/clebsch-factorization) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682217-blue.svg)](https://doi.org/10.5281/zenodo.21682217) · Originally published 2026-07-29 ([10.5281/zenodo.21682218](https://doi.org/10.5281/zenodo.21682218))
 
 Among all `PGL₂(q)`-orbits of perfect matchings on a conic over odd finite fields, a two-valued strength-two trade singles out only `B₃/F₇` and `H₃/F₁₁`, recovering their unordered sheets while a signed chordal cubic orients them; off the matching carrier, `q − 2` nonmatching orbits satisfy the same trade.
 
@@ -263,7 +263,7 @@ Among all `PGL₂(q)`-orbits of perfect matchings on a conic over odd finite fie
 
 ### The Clebsch Cubic: Hitchin's Icosahedral Double Cover and Conference-Matrix Rigidity
 
-[PDF](https://github.com/tavisrudd/clebsch-passages/blob/main/clebsch_passages.pdf) · Originally published 2026-07-29 ([10.5281/zenodo.21682516](https://doi.org/10.5281/zenodo.21682516)) · [Repository](https://github.com/tavisrudd/clebsch-passages) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682515-blue.svg)](https://doi.org/10.5281/zenodo.21682515)
+[PDF](https://github.com/tavisrudd/clebsch-passages/blob/main/clebsch_passages.pdf) · [Repository](https://github.com/tavisrudd/clebsch-passages) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682515-blue.svg)](https://doi.org/10.5281/zenodo.21682515) · Originally published 2026-07-29 ([10.5281/zenodo.21682516](https://doi.org/10.5281/zenodo.21682516))
 
 Determines the exact arithmetic equation `z² = 5J₀` of Hitchin's icosahedral incidence cover, tracks the resulting conference cubic through four equivalent operator descriptions and degree-six harmonics, and independently proves exchange-spectrum rigidity and sharp two-graph reconstruction from aligned four-sets.
 
@@ -277,7 +277,7 @@ Determines the exact arithmetic equation `z² = 5J₀` of Hitchin's icosahedral 
 
 ### Chordal and Conference Cubics: Reconstruction and a Residual C₂-Torsor
 
-[PDF](https://github.com/tavisrudd/chordal-conference-reconstruction/blob/main/chordal_conference_reconstruction.pdf) · Originally published 2026-08-12 ([10.5281/zenodo.21895531](https://doi.org/10.5281/zenodo.21895531)) · [Repository](https://github.com/tavisrudd/chordal-conference-reconstruction) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21895530-blue.svg)](https://doi.org/10.5281/zenodo.21895530)
+[PDF](https://github.com/tavisrudd/chordal-conference-reconstruction/blob/main/chordal_conference_reconstruction.pdf) · [Repository](https://github.com/tavisrudd/chordal-conference-reconstruction) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21895530-blue.svg)](https://doi.org/10.5281/zenodo.21895530) · Originally published 2026-08-12 ([10.5281/zenodo.21895531](https://doi.org/10.5281/zenodo.21895531))
 
 Reconciles the two cubics appearing in the Clebsch series: the chordal Hankel cubic of *Quadratic Trade Rigidity* and the conference cubic of *Clebsch Syndrome Rigidity* and *The Clebsch Cubic* are non-isomorphic over the algebraic closure of `F₁₁`, yet both recover the same marked six-axis carrier up to an explicit residual `C₂`-torsor distinct from global negation.
 
@@ -291,7 +291,7 @@ Reconciles the two cubics appearing in the Clebsch series: the chordal Hankel cu
 
 ### Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy
 
-[PDF](https://github.com/tavisrudd/conference-cut-spectra/blob/main/conference_cut_spectra.pdf) · Originally published 2026-08-03 ([10.5281/zenodo.21766748](https://doi.org/10.5281/zenodo.21766748)) · [Repository](https://github.com/tavisrudd/conference-cut-spectra) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21766747-blue.svg)](https://doi.org/10.5281/zenodo.21766747)
+[PDF](https://github.com/tavisrudd/conference-cut-spectra/blob/main/conference_cut_spectra.pdf) · [Repository](https://github.com/tavisrudd/conference-cut-spectra) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21766747-blue.svg)](https://doi.org/10.5281/zenodo.21766747) · Originally published 2026-08-03 ([10.5281/zenodo.21766748](https://doi.org/10.5281/zenodo.21766748))
 
 Proves that order six is the unique nontrivial symmetric conference order whose balanced cross-block Gram spectrum is cut-independent, and uses triangle holonomy to parametrize the full degree-three Pareto frontier and quantitative stability in the Hermitian order-six setting.
 
@@ -303,7 +303,7 @@ Proves that order six is the unique nontrivial symmetric conference order whose 
 
 ### Strength-Two Trades and Transversal Cubic Gates: The Clebsch Cubic-Phase Codes and Their Magic
 
-[PDF](https://github.com/tavisrudd/clebsch-cubic-phase/blob/main/clebsch-cubic-phase.pdf) · Originally published 2026-09-08 ([10.5281/zenodo.22666173](https://doi.org/10.5281/zenodo.22666173)) · [Repository](https://github.com/tavisrudd/clebsch-cubic-phase) · [![Concept DOI](https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.22666172-blue.svg)](https://doi.org/10.5281/zenodo.22666172)
+[PDF](https://github.com/tavisrudd/clebsch-cubic-phase/blob/main/clebsch-cubic-phase.pdf) · [Repository](https://github.com/tavisrudd/clebsch-cubic-phase) · [![Concept DOI](https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.22666172-blue.svg)](https://doi.org/10.5281/zenodo.22666172) · Originally published 2026-09-08 ([10.5281/zenodo.22666173](https://doi.org/10.5281/zenodo.22666173))
 
 Turns strength-two signed trades into high-rate error-detecting qudit codes whose surviving third moment is a transversal logical cubic phase, certifying genuine multipartite non-product magic for `[[22,10,2]]₁₁` and a direct-preparation advantage for `[[14,6,2]]₇` under a declared noise and distillation menu.
 
@@ -313,7 +313,7 @@ Turns strength-two signed trades into high-rate error-detecting qudit codes whos
 
 ### Reconstructing PG(2,13), Its Conic, and Polarity from the Minimum Words of a Binary Conic Code
 
-[PDF](https://github.com/tavisrudd/q13-passant-code/blob/main/passant_code_q13.pdf) · Originally published 2026-08-04 ([10.5281/zenodo.21783971](https://doi.org/10.5281/zenodo.21783971)) · [Repository](https://github.com/tavisrudd/q13-passant-code) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21783970-blue.svg)](https://doi.org/10.5281/zenodo.21783970)
+[PDF](https://github.com/tavisrudd/q13-passant-code/blob/main/passant_code_q13.pdf) · [Repository](https://github.com/tavisrudd/q13-passant-code) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21783970-blue.svg)](https://doi.org/10.5281/zenodo.21783970) · Originally published 2026-08-04 ([10.5281/zenodo.21783971](https://doi.org/10.5281/zenodo.21783971))
 
 A `q = 13` counterpart to Clebsch syndrome rigidity: weighted pair concurrences of the 364 minimum words of the `[78,36,12]₂` passant-line code suffice to reconstruct the code, `PG(2,13)`, its conic, and its polarity with no coordinates or triple concurrences.
 
@@ -325,7 +325,7 @@ A `q = 13` counterpart to Clebsch syndrome rigidity: weighted pair concurrences 
 
 ### High-Weight Cosets of Generalized and Extended Reed–Solomon Codes
 
-[PDF](https://github.com/tavisrudd/high-weight-grs-cosets/blob/main/high-weight-grs-cosets.pdf) · Originally published 2026-07-29 ([10.5281/zenodo.21682070](https://doi.org/10.5281/zenodo.21682070)) · [Repository](https://github.com/tavisrudd/high-weight-grs-cosets) · [![Version 1 concept DOI](https://img.shields.io/badge/Version_1_concept_DOI-10.5281%2Fzenodo.21682069-blue.svg)](https://doi.org/10.5281/zenodo.21682069)
+[PDF](https://github.com/tavisrudd/high-weight-grs-cosets/blob/main/high-weight-grs-cosets.pdf) · [Repository](https://github.com/tavisrudd/high-weight-grs-cosets) · [![Version 1 concept DOI](https://img.shields.io/badge/Version_1_concept_DOI-10.5281%2Fzenodo.21682069-blue.svg)](https://doi.org/10.5281/zenodo.21682069) · Originally published 2026-07-29 ([10.5281/zenodo.21682070](https://doi.org/10.5281/zenodo.21682070))
 
 Classifies every coset of weight at least `r − 1` for arbitrary-redundancy (`r ≥ 6`) point-deleted GRS/EGRS codes in every characteristic above one explicit field bound, turning the top two syndrome shells directly into MDS/NMDS one-column extensions and aggregate weight enumerators.
 
@@ -339,7 +339,7 @@ Classifies every coset of weight at least `r − 1` for arbitrary-redundancy (`r
 
 ### Secant Defects with Prescribed Holes: Arcs, Caps, and Matching Designs
 
-[PDF](https://github.com/tavisrudd/arcs-complete-outside-conic/blob/main/arcs_complete_outside_conic.pdf) · Originally published 2026-07-29 ([10.5281/zenodo.21682568](https://doi.org/10.5281/zenodo.21682568)) · [Repository](https://github.com/tavisrudd/arcs-complete-outside-conic) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682567-blue.svg)](https://doi.org/10.5281/zenodo.21682567)
+[PDF](https://github.com/tavisrudd/arcs-complete-outside-conic/blob/main/arcs_complete_outside_conic.pdf) · [Repository](https://github.com/tavisrudd/arcs-complete-outside-conic) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682567-blue.svg)](https://doi.org/10.5281/zenodo.21682567) · Originally published 2026-07-29 ([10.5281/zenodo.21682568](https://doi.org/10.5281/zenodo.21682568))
 
 Proves a universal pointwise-nonnegative secant-moment defect identity valid in every finite projective plane and for any prescribed hole set, yielding maximum-matching-design rigidity at zero defect, deletion stability, a `√(2q) + 3/2 − 8/√(2q)` lower bound outside `q + 1` holes, and a `√2·q + 1/2 + 3/√2 − o(1)` complete-cap bound in `PG(3,q)`.
 
@@ -351,7 +351,7 @@ Proves a universal pointwise-nonnegative secant-moment defect identity valid in 
 
 ### Integral Secant Distributions and Line-Code Obstructions for Complete (k,n)-Arcs
 
-[PDF](https://github.com/tavisrudd/integral-secant-arcs/blob/main/integral_secant_arcs.pdf) · Originally published 2026-08-25 ([10.5281/zenodo.22087680](https://doi.org/10.5281/zenodo.22087680)) · [Repository](https://github.com/tavisrudd/integral-secant-arcs) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22087679-blue.svg)](https://doi.org/10.5281/zenodo.22087679)
+[PDF](https://github.com/tavisrudd/integral-secant-arcs/blob/main/integral_secant_arcs.pdf) · [Repository](https://github.com/tavisrudd/integral-secant-arcs) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22087679-blue.svg)](https://doi.org/10.5281/zenodo.22087679) · Originally published 2026-08-25 ([10.5281/zenodo.22087680](https://doi.org/10.5281/zenodo.22087680))
 
 Replaces the real quadratic incidence relaxation for complete `(k,n)`-arcs with exact integer degree envelopes, exposing arithmetic penalties that combine with ternary line-code rigidity to prove `t_{2q/3+1}(2,q) ≥ q²/3 + 5q/3 − o(q)` over `q = 3^h`.
 
@@ -361,7 +361,7 @@ Replaces the real quadratic incidence relaxation for complete `(k,n)`-arcs with 
 
 ### Reconstructing Projective Frames from Their Continuation Graphs
 
-[PDF](https://github.com/tavisrudd/continuation-graph-rigidity/blob/main/continuation_graph_rigidity.pdf) · Originally published 2026-09-08 ([10.5281/zenodo.22651106](https://doi.org/10.5281/zenodo.22651106)) · [Repository](https://github.com/tavisrudd/continuation-graph-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22651105-blue.svg)](https://doi.org/10.5281/zenodo.22651105)
+[PDF](https://github.com/tavisrudd/continuation-graph-rigidity/blob/main/continuation_graph_rigidity.pdf) · [Repository](https://github.com/tavisrudd/continuation-graph-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22651105-blue.svg)](https://doi.org/10.5281/zenodo.22651105) · Originally published 2026-09-08 ([10.5281/zenodo.22651106](https://doi.org/10.5281/zenodo.22651106))
 
 Shows that the uncoloured pairwise-incompatibility graph of a four-point frame in `PG(2,F)` determines the field and reconstructs the plane and frame up to unique semilinear equivalence for every field with at least nine elements, finite or infinite, with optimal `O(n²)` recognition over a supplied finite field, checkable coordinate certificates, and exact small-field exceptions at `q = 5, 8`.
 
@@ -371,7 +371,7 @@ Shows that the uncoloured pairwise-incompatibility graph of a four-point frame i
 
 ### Frobenius-Equivariant Pair Extension and Robust Repair of Eight-Arcs
 
-[PDF](https://github.com/tavisrudd/equivariant-robust-completion/blob/main/equivariant-robust-completion.pdf) · Originally published 2026-08-22 ([10.5281/zenodo.22051736](https://doi.org/10.5281/zenodo.22051736)) · [Repository](https://github.com/tavisrudd/equivariant-robust-completion) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22051735-blue.svg)](https://doi.org/10.5281/zenodo.22051735)
+[PDF](https://github.com/tavisrudd/equivariant-robust-completion/blob/main/equivariant-robust-completion.pdf) · [Repository](https://github.com/tavisrudd/equivariant-robust-completion) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22051735-blue.svg)](https://doi.org/10.5281/zenodo.22051735) · Originally published 2026-08-22 ([10.5281/zenodo.22051736](https://doi.org/10.5281/zenodo.22051736))
 
 Establishes a carrierwise theory of Frobenius-compatible conjugate-pair extensions of arcs in `PG(2,s²)`, proving every invariant eight-arc over `s ≥ 5` extends with explicit multiplicity bounds and exact `F₂₅` minimum `32` for the exceptional two-fixed-point profile.
 
@@ -385,7 +385,7 @@ Establishes a carrierwise theory of Frobenius-compatible conjugate-pair extensio
 
 ### Robust Local-Unitary Rigidity of Stabilizer AME States
 
-[PDF](https://github.com/tavisrudd/ame-lu/blob/main/ame-lu.pdf) · Originally published 2026-07-29 ([10.5281/zenodo.21681857](https://doi.org/10.5281/zenodo.21681857)) · [Repository](https://github.com/tavisrudd/ame-lu) · [Reference implementation](https://github.com/tavisrudd/ame-lu/tree/main/software/prime-recognition) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21681856-blue.svg)](https://doi.org/10.5281/zenodo.21681856)
+[PDF](https://github.com/tavisrudd/ame-lu/blob/main/ame-lu.pdf) · [Repository](https://github.com/tavisrudd/ame-lu) · [Reference implementation](https://github.com/tavisrudd/ame-lu/tree/main/software/prime-recognition) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21681856-blue.svg)](https://doi.org/10.5281/zenodo.21681856) · Originally published 2026-07-29 ([10.5281/zenodo.21681857](https://doi.org/10.5281/zenodo.21681857))
 
 Proves both exact and noise-tolerant local-unitary rigidity for arbitrary additive stabilizer `AME(2m,q)` states (`q = pᵉ`, `m ≥ 2`), together with `O(m³ + log q)` prime-field recognition and marginal fidelity tests.
 
@@ -399,7 +399,7 @@ Proves both exact and noise-tolerant local-unitary rigidity for arbitrary additi
 
 ### Exact Transversal Logical Groups of Quantum MDS–CSS Codes
 
-[PDF](https://github.com/tavisrudd/mds-css-transversal-groups/blob/main/mds-css-transversal-groups.pdf) · Originally published 2026-08-03 ([10.5281/zenodo.21766798](https://doi.org/10.5281/zenodo.21766798)) · [Repository](https://github.com/tavisrudd/mds-css-transversal-groups) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21766797-blue.svg)](https://doi.org/10.5281/zenodo.21766797)
+[PDF](https://github.com/tavisrudd/mds-css-transversal-groups/blob/main/mds-css-transversal-groups.pdf) · [Repository](https://github.com/tavisrudd/mds-css-transversal-groups) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21766797-blue.svg)](https://doi.org/10.5281/zenodo.21766797) · Originally published 2026-08-03 ([10.5281/zenodo.21766798](https://doi.org/10.5281/zenodo.21766798))
 
 Classifies the exact fixed-coordinate, site-dependent projective transversal logical group of `[2m,m,m+1]_q` quantum MDS–CSS codes—by a single Schur-square codimension test over odd prime fields and by a `GL_d / Sp_{2d} / GU_{2d}` Galois-sector trichotomy over prime-power fields `F_{p^e}`, using AME rigidity to rule out non-Clifford implementations.
 
@@ -411,7 +411,7 @@ Classifies the exact fixed-coordinate, site-dependent projective transversal log
 
 ### Exact Compositional Transfer of Bounded Linear Recovery
 
-[PDF](https://github.com/tavisrudd/compositional-recovery/blob/main/compositional_recovery.pdf) · [Repository](https://github.com/tavisrudd/compositional-recovery) · [ergodis](https://github.com/tavisrudd/ergodis) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22051903-blue.svg)](https://doi.org/10.5281/zenodo.22051903)
+[PDF](https://github.com/tavisrudd/compositional-recovery/blob/main/compositional_recovery.pdf) · [Repository](https://github.com/tavisrudd/compositional-recovery) · [ergodis](https://github.com/tavisrudd/ergodis) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22051903-blue.svg)](https://doi.org/10.5281/zenodo.22051903) · Originally published 2026-08-22 ([10.5281/zenodo.22051904](https://doi.org/10.5281/zenodo.22051904))
 
 Separates equation confinement from confinement of inclusion-minimal repair supports in concatenated linear codes, giving an associative labelled-cost composition law with coefficient witnesses and a target-touching outer dual-distance criterion that needs no inner-dual-distance hypothesis.
 
