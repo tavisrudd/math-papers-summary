@@ -50,7 +50,7 @@ Universal `CH₀`-triviality is necessary for stable rationality, yet here it co
 
 ### The Discriminant Resolvent of the A₅-Cubic Pencil
 
-[PDF](https://github.com/tavisrudd/cubic-gluing-resolvent/blob/main/cubic_gluing_resolvent.pdf) · [Repository](https://github.com/tavisrudd/cubic-gluing-resolvent)
+[PDF](https://github.com/tavisrudd/cubic-gluing-resolvent/blob/main/cubic_gluing_resolvent.pdf) · [Repository](https://github.com/tavisrudd/cubic-gluing-resolvent) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22051120-blue.svg)](https://doi.org/10.5281/zenodo.22051120) · Originally published 2026-08-22 ([10.5281/zenodo.22051121](https://doi.org/10.5281/zenodo.22051121))
 
 Identifies the five-sheet packet of stable principal gluing kernels on the nonstandard `A₅`-invariant cubic pencil with the root and discriminant resolvents of the ordered two-torsion torsor on its elliptic norm axis, with the level-six modular diagram, exact monodromy, and chordal boundary geometry.
 
@@ -396,7 +396,7 @@ Proves a universal pointwise-nonnegative secant-moment defect identity valid in 
 
 ### Secant–Hyperplane Defects of Complete Caps
 
-[PDF](https://github.com/tavisrudd/secant-hyperplane-defects/blob/main/secant_hyperplane_defects.pdf) · [Repository](https://github.com/tavisrudd/secant-hyperplane-defects)
+[PDF](https://github.com/tavisrudd/secant-hyperplane-defects/blob/main/secant_hyperplane_defects.pdf) · [Repository](https://github.com/tavisrudd/secant-hyperplane-defects) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22556906-blue.svg)](https://doi.org/10.5281/zenodo.22556906) · Originally published 2026-09-07 ([10.5281/zenodo.22556907](https://doi.org/10.5281/zenodo.22556907))
 
 Distributes the overlap loss of a complete cap in `PG(d,q)` over its hyperplane sections by an exact quadratic identity, and uses the resulting admissible section sizes to exclude five complete caps at the counting bound.
 
