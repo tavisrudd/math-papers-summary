@@ -173,6 +173,16 @@ Draft. For the non-CM curve 176c2, the conjugates of Fano cycles carried along a
 
 ---
 
+### All-Depth Griffiths Classes and Selmer Growth in a Symmetric Fifth Power
+
+[PDF](https://github.com/tavisrudd/sym5-griffiths-all-depth/blob/main/sym5_griffiths_all_depth.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-all-depth) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24990695-blue.svg)](https://doi.org/10.5281/zenodo.24990695) · Originally published 2026-12-08 ([10.5281/zenodo.24990696](https://doi.org/10.5281/zenodo.24990696))
+
+Conditional on the Fano-cycle construction, trace identity, and 3-adic transport model of the companion papers, upgrades 176c2 from depths 3 | n to every depth n ≥ 1 via all-depth Kummer certificates (at 17, 43, 107) and a doubly verified period-one p = 43 (ℓ = 17) Fano fixed-line detector over F_{43²}.
+
+> **Abstract.** We prove, conditional on the Fano-cycle construction, trace identity, and 3-adic transport model of the companion papers, that the symmetric-fifth Griffiths group of E⁵_{Q̄} for E = 176c2 contains Q ⊕ ⊕_{n≥1} Uₙ across every depth n ≥ 1. Each Uₙ is an absolutely irreducible induced representation of dimension 3ⁿ with splitting-field Galois group C₂^{3ⁿ} ⋊ Hₙ (|Hₙ| = 2·3^{3n−2}), and the 17-adic Abel–Jacobi map embeds every layer Uₙ into the direct limit of Bloch–Kato Selmer groups lim_L H¹_f(L, Sym⁵ V₁₇(E)(−2)). Earlier work via the period-three return at p = 23 (ℓ = 7) activated only depths divisible by 3. We remove the divisibility restriction by combining all-depth finite-state Kummer ramification certificates at the ordinary primes 17, 43, and 107 with a period-one Fano fixed-line detector at the unique admissible one-step return prime p = 43 (ℓ = 17) over the nonsplit marking field F_{43²}. Exhaustive C/OpenMP enumeration at both conjugate markings ±s (independently cross-checked in Rust at +s across all 13.68×10⁶ non-identity fixed lines) evaluates the normalized mod-17 graph functional to 4 ≠ 0 (mod 17), and the local transport product satisfies a(8)b(8) ≡ 15 ≡ 12² (mod 43), ensuring that the returning transport quadratic extension splits completely at 43 at every depth n ≥ 1. We also establish opposite-parity joint Kummer independence (3ᵐ + 3ⁿ), joint independence at depths 3, 6, 9, 12 (551,880 classes), and two-sided reverse-orientation squareclass rank 2·3ⁿ at every odd depth.
+
+---
+
 ### Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over Q
 
 [PDF](https://github.com/tavisrudd/sym5-griffiths-density/blob/main/sym5_griffiths_density.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-density) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24909205-blue.svg)](https://doi.org/10.5281/zenodo.24909205) · Originally published 2026-12-07 ([10.5281/zenodo.24909206](https://doi.org/10.5281/zenodo.24909206))
