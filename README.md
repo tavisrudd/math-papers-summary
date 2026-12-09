@@ -1,4 +1,4 @@
-# Reconstruction, Rigidity, and Rationality in Geometry, Coding, and Quantum Information
+# Reconstruction, Rigidity, and Computational Tractability through Mathematical Structure
 
 *40 manuscripts including companions · 5 areas · 1 exact Rust solver · claim-level verification*
 
@@ -12,7 +12,17 @@
 [Abstracts](ABSTRACTS.md) ·
 [Verification](VERIFICATION.md)
 
-A recurring question runs through this collection: when a geometric, arithmetic, or combinatorial object is compressed to a sparse shadow, does that shadow still determine its source, or force any exception onto a rigid carrier? We explore this theme across five areas: **birational algebraic geometry and Hodge theory** (cubic threefolds, Fano threefolds, theta divisors, standard flips, integral Hodge classes), **arithmetic geometry** (Griffiths groups, Bloch–Kato Selmer groups, Beilinson–Bloch heights, L-functions, and 3-adic Galois images), **icosahedral and conference-matrix rigidity** (Clebsch hexagon, Hitchin's cover, quadratic trades, conference cut spectra, cubic-phase magic codes, noise-selected Kuramoto states), **finite geometry and coding theory** (generalized Reed–Solomon deep holes, projective arcs and caps, continuation graphs, forgetful-map graphs on M₀,ₙ), and **quantum information** (stabilizer AME states, MDS–CSS transversal gates, compositional linear recovery).
+This research programme investigates how intrinsic mathematical structure can make difficult problems of reconstruction, classification, decision, optimization, and verification tractable.
+
+We seek small but sufficient invariants, cheap witnesses, exact obstructions, compositional laws, and alternative representations that replace expensive searches with substantially cheaper mathematical arguments or algorithms. Particular attention is given to understanding precisely which information can be discarded without compromising the answer to a given question, and which information must be retained to reconstruct witnesses or support further composition.
+
+The programme explores highly structured objects across algebraic and arithmetic geometry, finite geometry, coding theory, representation theory, quantum information, and mathematical dynamics. These fields provide complementary mathematical languages in which apparently difficult problems can expose hidden symmetries, conserved quantities, low-dimensional carriers, or unexpectedly simple certificates.
+
+New research questions arise from the search for such structure: reversing constructions, interrogating extremal cases, identifying failures of existing invariants, strengthening computational bounds, and transferring discoveries between mathematical domains.
+
+The theoretical research and the development of [`ergodis`](#research-software-ergodis), an exact structure-compiling solver and reasoning engine, form a reciprocal programme. Mathematical discoveries provide new reductions, algorithms, and verification mechanisms; improved computational capabilities expose new phenomena, permit larger exact investigations, and suggest further mathematical questions.
+
+The long-term objective is not only to solve individual problems more efficiently, but to discover reusable mathematical mechanisms that improve our ability to solve entire classes of problems.
 
 > [!NOTE]
 > **Status.** These manuscripts have not been externally refereed; each is written to stand on its own. Verification is claim-specific rather than end-to-end, separating prose proofs, cited inputs, Lean kernel checks, certificate-checked computations, and trusted executions. See [VERIFICATION.md](VERIFICATION.md) for the portfolio verification guide and [ABSTRACTS.md](ABSTRACTS.md) for all verbatim abstracts and claim-level attribution boundaries.
