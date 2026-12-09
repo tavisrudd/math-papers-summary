@@ -203,6 +203,16 @@ Reduces the level-three exceptional locus of the symmetric-fifth Griffiths probl
 
 ---
 
+### Optimal Fields for Signed-Permutation Selmer Representations
+
+[PDF](https://github.com/tavisrudd/optimal-selmer-fields/blob/main/optimal_selmer_fields.pdf) · [Repository](https://github.com/tavisrudd/optimal-selmer-fields) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24989954-blue.svg)](https://doi.org/10.5281/zenodo.24989954) · Originally published 2026-12-08 ([10.5281/zenodo.24989955](https://doi.org/10.5281/zenodo.24989955))
+
+Unconditional exact degree minimization for realizing invariant dimensions in a full signed-permutation Galois representation, closed formula mₙ(r) for the mod-3 Borel preimage Hₙ ≤ PGL₂(Z/3ⁿZ), two-sided block minimum 4N₊N₋, and conditional Sym⁵ Selmer rank ≥ r + 2 in solvable degree ≤ (27/4) 2ʳ r³.
+
+> **Abstract.** We prove that for a full signed-permutation Galois representation with coordinate permutation group H, the minimum extension degree over the base number field realizing at least r invariant dimensions is 2ʳ times the least index of a pointwise stabilizer of r coordinates in H, attained by the compositum of r signed coordinate fields. Neither linear combinations of basis vectors nor extensions outside the splitting field can improve on this minimum, whereas any Galois extension realizing even a single nonzero invariant in a transitive layer must contain the entire splitting field. For the faithful preimage Hₙ ≤ PGL₂(Z/3ⁿZ) of the mod-3 Borel subgroup (of order 2·3^{3n−2}, acting on Z/3ⁿZ), we prove the exact closed formula mₙ(r) = 2^{r+1} 3^{n+s−1+max(0, 2s−n−1−ε)} (2 ≤ r ≤ 3ⁿ), where s = ⌈log₃ r⌉ and ε = 1 if r ≤ 2·3^{s−1} and 0 otherwise, with mₙ(0) = 1 and mₙ(1) = 2·3ⁿ. We also prove an exact minimum 4N₊N₋ for realizing one invariant dimension in each of two invariant subsets of sizes N₊, N₋ under a jointly transitive action (4·3^{2n} when N₊ = N₋ = 3ⁿ). All group-theoretic theorems are unconditional. As a conditional arithmetic application to a 3-isogeny tower of symmetric-fifth Fano cycles (where periodic realization at 3 | n is conditional on a finite-field detector and Galois-image input), these optima yield symmetric-fifth Bloch–Kato Selmer rank lower bounds ≥ r + 2 over explicit extensions L/Q with solvable normal closure and degree [L : Q] ≤ (27/4) 2ʳ r³ for r ≥ 2 (the constant 27/4 is sharp for this construction, attained at r = 2). Minimality holds for realizing invariant dimensions inside the specified signed-permutation representation, not for the least degree achieving a given rank in the entire Selmer group.
+
+---
+
 ### A Second Leading-Term Comparison for a Symmetric Fifth Power
 
 [PDF](https://github.com/tavisrudd/sym5-fano-second-fibre/blob/main/sym5_fano_second_fibre.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-second-fibre) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886283-blue.svg)](https://doi.org/10.5281/zenodo.24886283) · Originally published 2026-12-06 ([10.5281/zenodo.24886284](https://doi.org/10.5281/zenodo.24886284))
