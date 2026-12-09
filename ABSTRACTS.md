@@ -105,7 +105,7 @@ Isolates the formal categorical mechanism behind abstract Hodge atoms—making o
 
 ---
 
-### Framed Formal Monodromy of Cubic Threefolds *(conditional)*
+### Framed Formal Monodromy of Cubic Threefolds
 
 [PDF](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/cubic-framed-monodromy/cubic_framed_monodromy.pdf) · [Repository](https://github.com/tavisrudd/cubic-stabilization-m1) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21909943-blue.svg)](https://doi.org/10.5281/zenodo.21909943) · Originally published 2026-08-12 ([10.5281/zenodo.21909944](https://doi.org/10.5281/zenodo.21909944))
 
