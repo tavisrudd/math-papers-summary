@@ -21,9 +21,18 @@ The programme explores highly structured objects across algebraic and arithmetic
 
 New research questions arise from the search for such structure: reversing constructions, interrogating extremal cases, identifying failures of existing invariants, strengthening computational bounds, and transferring discoveries between mathematical domains.
 
+In selecting research questions, we look for discrepancies between the apparent complexity of a problem and the intrinsic complexity of the structure governing its solution. Particularly promising are problems for which existing methods perform expensive searches despite substantial symmetry, algebraic constraints, local-to-global structure, or connections to another mathematical domain. We seek results with high downstream leverage: a single structural discovery that can eliminate entire classes of search, resolve families of problems uniformly, or provide a reusable algorithmic primitive.
+
 The theoretical research and the development of [`ergodis`](#research-software-ergodis), an exact structure-compiling solver and reasoning engine, form a reciprocal programme. Mathematical discoveries provide new reductions, algorithms, and verification mechanisms; improved computational capabilities expose new phenomena, permit larger exact investigations, and suggest further mathematical questions.
 
 The long-term objective is not only to solve individual problems more efficiently, but to discover reusable mathematical mechanisms that improve our ability to solve entire classes of problems.
+
+**In brief.** A few examples of the structural shortcuts these papers find (more in [Examples of Cheap Witnesses](#examples-of-cheap-witnesses)):
+
+- *Decision invariant.* Over odd prime fields, the codimension of one Schur square decides the exact transversal logical group, in place of a search over products of single-qudit unitaries. ([Transversal groups of MDS–CSS codes](ABSTRACTS.md#exact-transversal-logical-groups-of-quantum-mdscss-codes))
+- *Obstruction certificate.* Targeted modular detectors, made exhaustive by Faber's tame subgroup theorem, exclude every conic-matching orbit except B₃/F₇ and H₃/F₁₁ without a field census. ([Quadratic trades](ABSTRACTS.md#quadratic-trade-rigidity-and-cubic-orientation-in-conic-matching-quotients))
+- *Compositional summary.* Labelled recovery costs compose associatively through concatenated codes and return coefficient witnesses, so a tower's repair costs follow from its blocks. ([Compositional linear recovery](ABSTRACTS.md#exact-compositional-transfer-of-bounded-linear-recovery))
+- *Witness amplification.* One computer-assisted local nonvanishing at 23, amplified along towers of 3-isogenies and spread by Chebotarev's theorem and a sieve, gives infinite-dimensionality for density one of curves. ([Sym⁵ Griffiths density](ABSTRACTS.md#infinite-dimensional-symmetric-fifth-griffiths-groups-for-almost-all-elliptic-curves-over-q))
 
 > [!NOTE]
 > **Status.** These manuscripts have not been externally refereed; each is written to stand on its own. Verification is claim-specific rather than end-to-end, separating prose proofs, cited inputs, Lean kernel checks, certificate-checked computations, and trusted executions. See [VERIFICATION.md](VERIFICATION.md) for the portfolio verification guide and [ABSTRACTS.md](ABSTRACTS.md) for all verbatim abstracts and claim-level attribution boundaries.
@@ -259,29 +268,37 @@ flowchart LR
 
 ## Examples of Cheap Witnesses
 
-Much of this work looks for a mathematical reason why a whole class of answers can be obtained cheaply, rather than for a single answer. The shortcuts take a few recurring forms:
+Much of this work looks for a mathematical reason why a whole class of answers can be obtained cheaply, rather than for a single answer. The leverage comes in mathematically distinct forms:
 
-- a cheap witness of existence, nonexistence, or optimality;
-- an invariant that eliminates large parts of a search space;
-- a compressed representation that keeps exactly the information a decision needs;
-- a compositional law that avoids solving the global problem from scratch;
-- an exact algorithm specialized to the intrinsic structure of a problem class;
-- a cheaply checkable certificate that separates the cost of discovery from the cost of verification.
+| Mechanism                 | What becomes cheaper                                     |
+|---------------------------|----------------------------------------------------------|
+| Decision invariants       | Determining whether a proposition holds.                 |
+| Reconstruction invariants | Recovering an object from partial observations.          |
+| Obstruction certificates  | Proving nonexistence or impossibility.                   |
+| Structural reductions     | Reducing the dimension or complexity of a problem.       |
+| Compositional summaries   | Combining solutions without repeating a global search.   |
+| Witness amplification     | Extending a finite calculation to an infinite family.    |
+| Canonical forms           | Eliminating redundant exploration of equivalent objects. |
+| Verification certificates | Checking a result independently of its discovery.        |
+
+Witness amplification deserves particular mention. It is not an algorithmic speedup in the usual sense: a finite, tractable calculation has consequences far beyond the instance it settles, and much of the arithmetic-geometry work is of this kind. It belongs to the same programme of extracting disproportionately large consequences from limited information and computation.
 
 Examples from the portfolio:
 
-| Paper                                                                                                                                                                                      | Computational leverage                                                                                                                                                                                      |
-|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Transversal groups of MDS–CSS codes](ABSTRACTS.md#exact-transversal-logical-groups-of-quantum-mdscss-codes)                                                                               | Over odd prime fields, the codimension of one Schur square decides the exact transversal logical group, in place of a search over products of single-qudit unitaries.                                       |
-| [Local-unitary rigidity of AME states](ABSTRACTS.md#robust-local-unitary-rigidity-of-stabilizer-ame-states)                                                                                | Product-unitary equivalence collapses to Clifford equivalence, decided in prime dimension by a four-variable quadratic reduction in O(m³ + log q) field operations.                                         |
-| [Compositional linear recovery](ABSTRACTS.md#exact-compositional-transfer-of-bounded-linear-recovery)                                                                                      | Labelled recovery costs compose associatively through concatenated codes and return coefficient witnesses, so a tower's repair costs follow from its blocks.                                                |
-| [Continuation graphs](ABSTRACTS.md#reconstructing-projective-frames-from-their-continuation-graphs)                                                                                        | Uncoloured pairwise conflicts recover the field and its coordinates, with O(n²) recognition, optimal for deterministic adjacency queries, and checkable coordinate certificates.                            |
-| [Reed–Solomon cosets](ABSTRACTS.md#high-weight-cosets-of-generalized-and-extended-reedsolomon-codes)                                                                                       | A simultaneous contraction reduces arbitrary redundancy to a cubic terminal problem.                                                                                                                        |
-| [Secant defects](ABSTRACTS.md#secant-defects-with-prescribed-holes-arcs-caps-and-matching-designs) and [secant–hyperplane defects](ABSTRACTS.md#secanthyperplane-defects-of-complete-caps) | The slack in the counting bound is a sum of nonnegative local terms; its prescribed share on each hyperplane restricts section sizes to a finite set and excludes five complete caps at the counting bound. |
-| [Quadratic trades](ABSTRACTS.md#quadratic-trade-rigidity-and-cubic-orientation-in-conic-matching-quotients)                                                                                | Targeted modular detectors, made exhaustive by Faber's tame subgroup theorem, exclude every other orbit without a field census.                                                                             |
-| [Passant-line code](ABSTRACTS.md#reconstructing-pg213-its-conic-and-polarity-from-the-minimum-words-of-a-binary-conic-code)                                                                | Pair data in the minimum supports reconstruct the whole plane, its conic and polarity; unary statistics are constant, so reconstruction has exact arity two.                                                |
-| [Divisor products on abelian varieties](ABSTRACTS.md#ramification-and-integral-products-of-divisors-on-abelian-varieties)                                                                  | Whether a prime p divides the divisor-product index in codimension k is read off from k and the ramification indices of the real field above p.                                                             |
-| [Sym⁵ Griffiths density](ABSTRACTS.md#infinite-dimensional-symmetric-fifth-griffiths-groups-for-almost-all-elliptic-curves-over-q)                                                         | One computer-assisted local nonvanishing at 23, amplified along towers of 3-isogenies and spread by Chebotarev's theorem and a sieve, gives infinite-dimensionality for density one of curves.              |
+| Mechanism                | Paper                                                                                                                                                                                      | Leverage                                                                                                                                                                                                    |
+|--------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Decision invariant       | [Transversal groups of MDS–CSS codes](ABSTRACTS.md#exact-transversal-logical-groups-of-quantum-mdscss-codes)                                                                               | Over odd prime fields, the codimension of one Schur square decides the exact transversal logical group, in place of a search over products of single-qudit unitaries.                                       |
+| Decision invariant       | [Divisor products on abelian varieties](ABSTRACTS.md#ramification-and-integral-products-of-divisors-on-abelian-varieties)                                                                  | Whether a prime p divides the divisor-product index in codimension k is read off from k and the ramification indices of the real field above p.                                                             |
+| Reconstruction invariant | [Continuation graphs](ABSTRACTS.md#reconstructing-projective-frames-from-their-continuation-graphs)                                                                                        | Uncoloured pairwise conflicts recover the field and its coordinates, with O(n²) recognition, optimal for deterministic adjacency queries, and checkable coordinate certificates.                            |
+| Reconstruction invariant | [Passant-line code](ABSTRACTS.md#reconstructing-pg213-its-conic-and-polarity-from-the-minimum-words-of-a-binary-conic-code)                                                                | Pair data in the minimum supports reconstruct the whole plane, its conic and polarity; unary statistics are constant, so reconstruction has exact arity two.                                                |
+| Obstruction certificate  | [Secant defects](ABSTRACTS.md#secant-defects-with-prescribed-holes-arcs-caps-and-matching-designs) and [secant–hyperplane defects](ABSTRACTS.md#secanthyperplane-defects-of-complete-caps) | The slack in the counting bound is a sum of nonnegative local terms; its prescribed share on each hyperplane restricts section sizes to a finite set and excludes five complete caps at the counting bound. |
+| Obstruction certificate  | [Quadratic trades](ABSTRACTS.md#quadratic-trade-rigidity-and-cubic-orientation-in-conic-matching-quotients)                                                                                | Targeted modular detectors, made exhaustive by Faber's tame subgroup theorem, exclude every conic-matching orbit except B₃/F₇ and H₃/F₁₁ without a field census.                                            |
+| Structural reduction     | [Local-unitary rigidity of AME states](ABSTRACTS.md#robust-local-unitary-rigidity-of-stabilizer-ame-states)                                                                                | Product-unitary equivalence collapses to Clifford equivalence, decided in prime dimension by a four-variable quadratic reduction in O(m³ + log q) field operations.                                         |
+| Structural reduction     | [Reed–Solomon cosets](ABSTRACTS.md#high-weight-cosets-of-generalized-and-extended-reedsolomon-codes)                                                                                       | A simultaneous contraction reduces arbitrary redundancy to a cubic terminal problem.                                                                                                                        |
+| Compositional summary    | [Compositional linear recovery](ABSTRACTS.md#exact-compositional-transfer-of-bounded-linear-recovery)                                                                                      | Labelled recovery costs compose associatively through concatenated codes and return coefficient witnesses, so a tower's repair costs follow from its blocks.                                                |
+| Witness amplification    | [Sym⁵ Griffiths density](ABSTRACTS.md#infinite-dimensional-symmetric-fifth-griffiths-groups-for-almost-all-elliptic-curves-over-q)                                                         | One computer-assisted local nonvanishing at 23, amplified along towers of 3-isogenies and spread by Chebotarev's theorem and a sieve, gives infinite-dimensionality for density one of curves.              |
+
+The table records leverage proved in the papers. It does not claim that each mechanism is implemented in `ergodis`; the compositional-recovery results are, and the others are mathematical results that stand on their own.
 
 ---
 
@@ -295,6 +312,14 @@ Examples from the portfolio:
 `ergodis` is an exact, structure-compiling solver and reasoning engine in Rust. It began as the implementation of the labelled-cost and quotient-compression theory of *Exact Compositional Transfer of Bounded Linear Recovery*, and still computes prescribed-coset repair costs, composes concatenation towers with coefficient witnesses and schedules simultaneous repairs. It now also covers discrete optimization and multi-budget scheduling, recursive relational queries (positive Datalog), structured Boolean satisfiability, and checked SMT-LIB 2 solving for quantifier-free uninterpreted functions with linear integer arithmetic (`QF_UFLIA`), alongside storage repair, GPU checkpoint recovery and exact quantum error-correction code distance.
 
 Instead of flattening a model into generic clauses or inequalities, `ergodis` compiles its symmetries, linear relations, repeated blocks and budget grids up front into native and WebAssembly kernels. It decides or collapses the structured core and fails closed on the rest, so it can run alone or in front of a general-purpose solver such as CP-SAT, Gurobi, Z3 or Kissat. Its answers carry certificates that the solver-free `ergodis-verify` crate replays. The benchmark page compares it with matched CP-SAT, Z3, Soufflé and SAT-solver controls and lists the losses beside the wins. These are engineering measurements on declared inputs, not a general solver ranking and not evidence for any mathematical theorem.
+
+The longer-term aim is to make the discovery and use of mathematical shortcuts progressively more systematic. The analogy is with partial evaluation and compiler optimization: rather than repeatedly solving individual instances of a general problem, one discovers mathematical facts about a problem family and compiles them into a specialized solving mechanism, so that mathematical research acts as offline optimization of future reasoning. This raises questions of its own:
+
+- Which structural properties predict the existence of cheap witnesses?
+- Can the discovery of useful invariants itself be automated?
+- How can independently discovered reductions be composed?
+- When does the cost of discovering a reduction justify its reuse?
+- Can failed reductions reveal precisely what information a solver must retain?
 
 ---
 
