@@ -8,6 +8,7 @@
 [Clebsch & Conference Series](#the-clebsch-and-conference-matrix-series) ·
 [Finite Geometry & Coding](#finite-geometry-arcs-and-reedsolomon-codes) ·
 [Quantum & Recovery](#quantum-information-and-linear-recovery) ·
+[Cheap Witnesses](#examples-of-cheap-witnesses) ·
 [ergodis](#research-software-ergodis) ·
 [Abstracts](ABSTRACTS.md) ·
 [Verification](VERIFICATION.md)
@@ -253,6 +254,34 @@ flowchart LR
 | **Robust Local-Unitary Rigidity of Stabilizer AME States** | Every product-unitary intertwiner is factorwise Clifford; robust rounding within `min{O(q⁻¹ᐟ²), O(m⁻¹ᐟ²)}`; `O(m³ + log q)` prime-field recognition & marginal tests. | Arbitrary additive stabilizer `AME(2m,q)` states, every prime power `q = pᵉ`, `m ≥ 2`. | [PDF](https://github.com/tavisrudd/ame-lu/blob/main/ame-lu.pdf) · [repo](https://github.com/tavisrudd/ame-lu) · [DOI](https://doi.org/10.5281/zenodo.21681856) · [first release 2026-07-29](https://doi.org/10.5281/zenodo.21681857) · [abstract](ABSTRACTS.md#robust-local-unitary-rigidity-of-stabilizer-ame-states) |
 | **Exact Transversal Logical Groups of Quantum MDS–CSS Codes** | Conductor dimension fixes `F_q² ⋊ T` vs. `F_q² ⋊ SL₂(q)` over odd primes; over `F_{p^e}`, additive conductors give `GL_d(K_C)`, `Sp_{2d}(K_C)`, or `GU_{2d}(K₀)` (with `[K_C:K₀] = 2`) and full Clifford preimage. | Linear `[2m,m,m+1]_q` MDS codes (`m ≥ 2`): odd primes (`F_q`-linear case) and all prime powers `q = pᵉ` (additive-label trichotomy). | [PDF](https://github.com/tavisrudd/mds-css-transversal-groups/blob/main/mds-css-transversal-groups.pdf) · [repo](https://github.com/tavisrudd/mds-css-transversal-groups) · [DOI](https://doi.org/10.5281/zenodo.21766797) · [first release 2026-08-03](https://doi.org/10.5281/zenodo.21766798) · [abstract](ABSTRACTS.md#exact-transversal-logical-groups-of-quantum-mdscss-codes) |
 | **Exact Compositional Transfer of Bounded Linear Recovery** | Associative labelled-cost composition with witnesses; outer target-touching dual weight `> r+1` confines all minimal repair supports of size `≤ r` without inner-dual-distance hypotheses. | Represented inner encoders, compatible outer codes, and any fixed nonzero helper-recoverable target space. | [PDF](https://github.com/tavisrudd/compositional-recovery/blob/main/compositional_recovery.pdf) · [repo](https://github.com/tavisrudd/compositional-recovery) · [ergodis](https://github.com/tavisrudd/ergodis) · [DOI](https://doi.org/10.5281/zenodo.22051903) · [first release 2026-08-22](https://doi.org/10.5281/zenodo.22051904) · [abstract](ABSTRACTS.md#exact-compositional-transfer-of-bounded-linear-recovery) |
+
+---
+
+## Examples of Cheap Witnesses
+
+Much of this work looks for a mathematical reason why a whole class of answers can be obtained cheaply, rather than for a single answer. The shortcuts take a few recurring forms:
+
+- a cheap witness of existence, nonexistence, or optimality;
+- an invariant that eliminates large parts of a search space;
+- a compressed representation that keeps exactly the information a decision needs;
+- a compositional law that avoids solving the global problem from scratch;
+- an exact algorithm specialized to the intrinsic structure of a problem class;
+- a cheaply checkable certificate that separates the cost of discovery from the cost of verification.
+
+Examples from the portfolio:
+
+| Paper                                                                                                                                                                                      | Computational leverage                                                                                                                                                                                      |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [Transversal groups of MDS–CSS codes](ABSTRACTS.md#exact-transversal-logical-groups-of-quantum-mdscss-codes)                                                                               | Over odd prime fields, the codimension of one Schur square decides the exact transversal logical group, in place of a search over products of single-qudit unitaries.                                       |
+| [Local-unitary rigidity of AME states](ABSTRACTS.md#robust-local-unitary-rigidity-of-stabilizer-ame-states)                                                                                | Product-unitary equivalence collapses to Clifford equivalence, decided in prime dimension by a four-variable quadratic reduction in O(m³ + log q) field operations.                                         |
+| [Compositional linear recovery](ABSTRACTS.md#exact-compositional-transfer-of-bounded-linear-recovery)                                                                                      | Labelled recovery costs compose associatively through concatenated codes and return coefficient witnesses, so a tower's repair costs follow from its blocks.                                                |
+| [Continuation graphs](ABSTRACTS.md#reconstructing-projective-frames-from-their-continuation-graphs)                                                                                        | Uncoloured pairwise conflicts recover the field and its coordinates, with O(n²) recognition, optimal for deterministic adjacency queries, and checkable coordinate certificates.                            |
+| [Reed–Solomon cosets](ABSTRACTS.md#high-weight-cosets-of-generalized-and-extended-reedsolomon-codes)                                                                                       | A simultaneous contraction reduces arbitrary redundancy to a cubic terminal problem.                                                                                                                        |
+| [Secant defects](ABSTRACTS.md#secant-defects-with-prescribed-holes-arcs-caps-and-matching-designs) and [secant–hyperplane defects](ABSTRACTS.md#secanthyperplane-defects-of-complete-caps) | The slack in the counting bound is a sum of nonnegative local terms; its prescribed share on each hyperplane restricts section sizes to a finite set and excludes five complete caps at the counting bound. |
+| [Quadratic trades](ABSTRACTS.md#quadratic-trade-rigidity-and-cubic-orientation-in-conic-matching-quotients)                                                                                | Targeted modular detectors, made exhaustive by Faber's tame subgroup theorem, exclude every other orbit without a field census.                                                                             |
+| [Passant-line code](ABSTRACTS.md#reconstructing-pg213-its-conic-and-polarity-from-the-minimum-words-of-a-binary-conic-code)                                                                | Pair data in the minimum supports reconstruct the whole plane, its conic and polarity; unary statistics are constant, so reconstruction has exact arity two.                                                |
+| [Divisor products on abelian varieties](ABSTRACTS.md#ramification-and-integral-products-of-divisors-on-abelian-varieties)                                                                  | Whether a prime p divides the divisor-product index in codimension k is read off from k and the ramification indices of the real field above p.                                                             |
+| [Sym⁵ Griffiths density](ABSTRACTS.md#infinite-dimensional-symmetric-fifth-griffiths-groups-for-almost-all-elliptic-curves-over-q)                                                         | One computer-assisted local nonvanishing at 23, amplified along towers of 3-isogenies and spread by Chebotarev's theorem and a sieve, gives infinite-dimensionality for density one of curves.              |
 
 ---
 
