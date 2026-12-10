@@ -318,7 +318,7 @@ Identifies the `A₅`-invariant cubic pencil on six points in every characterist
 
 ### Equivariant Pfaffian Presentations of the Icosahedral Cubic Pencil
 
-[PDF](https://github.com/tavisrudd/icosahedral-cubic-pencil/blob/main/icosahedral_cubic_pencil.pdf) · [Repository](https://github.com/tavisrudd/icosahedral-cubic-pencil)
+[PDF](https://github.com/tavisrudd/icosahedral-cubic-pencil/blob/main/icosahedral_cubic_pencil.pdf) · [Repository](https://github.com/tavisrudd/icosahedral-cubic-pencil) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25031479-blue.svg)](https://doi.org/10.5281/zenodo.25031479) · Originally published 2026-12-10 ([10.5281/zenodo.25031480](https://doi.org/10.5281/zenodo.25031480))
 
 The sixth paper of the Clebsch series: the pencil that carries the earlier papers' cubics, with its equivariant Pfaffian presentations counted by a torsor of order three and placed on the modular curve `X₀(3)`.
 
