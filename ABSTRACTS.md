@@ -316,6 +316,16 @@ Identifies the `A₅`-invariant cubic pencil on six points in every characterist
 
 ---
 
+### Equivariant Pfaffian Presentations of the Icosahedral Cubic Pencil
+
+[PDF](https://github.com/tavisrudd/icosahedral-cubic-pencil/blob/main/icosahedral_cubic_pencil.pdf) · [Repository](https://github.com/tavisrudd/icosahedral-cubic-pencil)
+
+The sixth paper of the Clebsch series: the pencil that carries the earlier papers' cubics, with its equivariant Pfaffian presentations counted by a torsor of order three and placed on the modular curve `X₀(3)`.
+
+> **Abstract.** The cubic threefolds invariant under the icosahedral group A₅, acting irreducibly on ℙ⁴, form a pencil, spanned by the Segre cubic and the six-nodal conference cubic and containing the Fermat and Klein cubics. We prove that every member is the Pfaffian of a skew matrix of linear forms equivariant for the binary icosahedral group, as Ballard, Duncan and Zhang expected; this gives a second proof that the smooth members are A₅-unirational. A smooth member has exactly three such presentations, and the number three is arithmetic: the presentations form a torsor under the A₅-fixed part of the intermediate Jacobian, a group of order three with the Galois structure of the kernel of a three-isogeny of elliptic curves parametrized by the modular curve X₀(3). The same curves govern the whole pencil. The intermediate Jacobian of each smooth member is isogenous to the fifth power of one of them, and the Fermat and Klein cubics are exactly the members at two complex multiplication points of X₀(3).
+
+---
+
 ### Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy
 
 [PDF](https://github.com/tavisrudd/conference-cut-spectra/blob/main/conference_cut_spectra.pdf) · [Repository](https://github.com/tavisrudd/conference-cut-spectra) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21766747-blue.svg)](https://doi.org/10.5281/zenodo.21766747) · Originally published 2026-08-03 ([10.5281/zenodo.21766748](https://doi.org/10.5281/zenodo.21766748))
