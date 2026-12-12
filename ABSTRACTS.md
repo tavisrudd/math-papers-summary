@@ -142,9 +142,9 @@ Keeps the refined framed-monodromy count `ν₆` and its two unresolved comparis
 
 [PDF](https://github.com/tavisrudd/skewness-distribution/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/skewness-distribution) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25112671-blue.svg)](https://doi.org/10.5281/zenodo.25112671) · Originally published 2026-12-12 ([10.5281/zenodo.25112672](https://doi.org/10.5281/zenodo.25112672))
 
-For six observations the density has a corner at zero and vertical tangents at ±1/√2. Section 4 gives a single real formula on the two positive intervals.
+For six observations the density has a corner at zero and vertical tangents at ±1/√2. Section 4 gives a single real formula on the two positive intervals. Sections 5–9 give the order bounds and monodromy groups.
 
-> **Abstract.** How can we recover the distribution of sample skewness for a given number of independent observations from a common normal distribution? We prove that for every sample size n ≥ 3, a linear differential system of dimension n − 2 determines the density from its upper endpoint. Integration by parts on a sphere gives the system. At each critical value we give the correction that converts analytic continuation into the density on the next interval. For six observations the derivative of the density satisfies a minimal second-order equation. A single real integral of a Gauss hypergeometric function gives the density and, with a linear weight, the distribution function.
+> **Abstract.** We prove that a system of n − 2 differential equations reconstructs the density of signed sample skewness from its upper endpoint for n ≥ 3 independent observations from a common normal distribution. How many derivatives does the density alone require? On every interval between critical values we determine the least order of a linear differential equation and of a polynomial differential equation. Allowing nonlinear terms saves exactly one derivative for odd n and none for even n. The proof follows the density around the critical values and computes how its continuations transform. We also obtain sharp bounds for recurrences of the even moments. For six observations the density has order three, its derivative has order two and one real hypergeometric integral gives the density.
 
 ---
 
