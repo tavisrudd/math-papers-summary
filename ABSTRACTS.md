@@ -488,7 +488,7 @@ A `q = 13` counterpart to Clebsch syndrome rigidity: weighted pair concurrences 
 
 ### Recognizing Symplectic Graphs from Affine Designs
 
-[PDF](https://github.com/tavisrudd/symplectic-graph-reconstruction/blob/main/main.pdf) · [Repository](https://github.com/tavisrudd/symplectic-graph-reconstruction) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25136068-blue.svg)](https://doi.org/10.5281/zenodo.25136068) · Originally published 2026-12-12 ([10.5281/zenodo.25136069](https://doi.org/10.5281/zenodo.25136069))
+[PDF](https://github.com/tavisrudd/symplectic-graph-reconstruction/blob/main/main.pdf) · [Repository](https://github.com/tavisrudd/symplectic-graph-reconstruction) · [Recognition guide](https://github.com/tavisrudd/symplectic-graph-reconstruction/blob/main/visual_proof/recognition-guide.pdf) · [Fano proof](https://github.com/tavisrudd/symplectic-graph-reconstruction/blob/main/visual_proof/fano-proof.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25136068-blue.svg)](https://doi.org/10.5281/zenodo.25136068) · Originally published 2026-12-12 ([10.5281/zenodo.25136069](https://doi.org/10.5281/zenodo.25136069))
 
 Two rings give graphs with the same degree and common-neighbour counts. Either adjacency rule still distinguishes the rings. The proof recovers the affine spaces inside the graph and tests how their hyperplanes fit together.
 
