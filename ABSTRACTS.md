@@ -40,7 +40,7 @@ Combined with the one-stabilization lower bound above, this paper shows that sta
 
 ### Theta Reconstruction of Cubic Threefolds and Their Degenerations
 
-[PDF](https://github.com/tavisrudd/cubic-theta-notes/blob/main/main.pdf) · [Repository](https://github.com/tavisrudd/cubic-theta-notes)
+[PDF](https://github.com/tavisrudd/cubic-theta-notes/blob/main/main.pdf) · [Repository](https://github.com/tavisrudd/cubic-theta-notes) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25111797-blue.svg)](https://doi.org/10.5281/zenodo.25111797) · Originally published 2026-12-12 ([10.5281/zenodo.25111798](https://doi.org/10.5281/zenodo.25111798))
 
 These working notes distinguish the local branches of a period image from the cubic limits they determine. For a general smooth plane quartic the two ways of ordering a bitangent’s contacts give the same limiting cubic. The reconstruction and normalization arguments are provisional.
 
