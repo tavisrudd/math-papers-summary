@@ -128,6 +128,16 @@ Keeps the refined framed-monodromy count `ν₆` and its two unresolved comparis
 
 ## Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions
 
+### A K3 Period for the Density of Sample Skewness at Zero
+
+[PDF](https://github.com/tavisrudd/skewness-k3/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/skewness-k3) · [visual companion](https://github.com/tavisrudd/skewness-k3/blob/main/visual_proof/skewness_visual_proof.pdf)
+
+The probability of skewness within a small tolerance h of zero is asymptotic to 1.37820… times h.
+
+> **Abstract.** How often do six independent draws from the same normal distribution give a sample with almost no skewness? The sampling law of skewness has been studied since Fisher's work in 1930. For six observations the density of unadjusted skewness has a corner at zero. We prove that its height is 0.68910… and evaluate it exactly in terms of Gamma values at fractions with denominator 120. This gives a local benchmark for approximations to the sampling law. We identify a cycle on a K3 surface and compare its period with elliptic periods. This comparison leaves a discrete ambiguity in the scale, which a certified interval resolves.
+
+---
+
 ### Infinite-Dimensional Griffiths Groups of E³ for Cofinitely Many Bounded-Degree j-Invariants
 
 [PDF](https://github.com/tavisrudd/sym3-griffiths-cofinite/blob/main/sym3_griffiths_cofinite.pdf) · [Repository](https://github.com/tavisrudd/sym3-griffiths-cofinite) · [DOI](https://doi.org/10.5281/zenodo.24956772) · Originally published 2026-12-07 ([10.5281/zenodo.24956773](https://doi.org/10.5281/zenodo.24956773))
