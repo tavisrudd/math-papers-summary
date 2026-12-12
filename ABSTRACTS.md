@@ -138,6 +138,16 @@ Keeps the refined framed-monodromy count `ν₆` and its two unresolved comparis
 
 ## Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions
 
+### The Picard–Fuchs Order of the Two-Dimensional Sunset Pencil
+
+[PDF](https://github.com/tavisrudd/sunset-order/blob/main/sunset-order.pdf) · [repo](https://github.com/tavisrudd/sunset-order) · [visual companion](https://github.com/tavisrudd/sunset-order/blob/main/visual_proof/sunset-guide.pdf)
+
+For four distinct masses the order is six, even when two pairs have the same total mass. Repeating one mass drops the order to five. Sections 2–4 count the derivatives for a single planar walk integral. Sections 5–6 explain why that count applies to the whole family of closed periods.
+
+> **Abstract.** We prove the order formula conjectured by Lairez and Vanhove for the two-dimensional sunset pencil with unit propagator powers. For n ≥ 2 edges with distinct positive masses, the least order of a nonzero differential operator in the external momentum squared that makes the projective form exact is $2^n-\binom{n+1}{\lfloor(n+1)/2\rfloor}$. The primitive has no additional spatial poles. We give the order for every pattern of repeated positive masses. Coincident signed sums can merge thresholds without lowering the order. Two Laplace transforms give the minimal order for one torus period by shortening each surviving Jordan chain one place at a time. The holomorphic residue on a resolution of the pencil shows that its minimal equation holds for all closed periods. For a planar random walk with these masses as step lengths, the same order is the least possible maximum degree of the polynomial coefficients in a recurrence for the moments of the squared displacement. We allow any finite width and require the recurrence only for sufficiently large indices.
+
+---
+
 ### Reconstructing the Distribution of Sample Skewness at Fixed Sample Size
 
 [PDF](https://github.com/tavisrudd/skewness-distribution/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/skewness-distribution) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25112671-blue.svg)](https://doi.org/10.5281/zenodo.25112671) · Originally published 2026-12-12 ([10.5281/zenodo.25112672](https://doi.org/10.5281/zenodo.25112672))
