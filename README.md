@@ -51,14 +51,27 @@ The long-term objective is not only to solve individual problems more efficientl
 
 [**The Hidden Structure of Hard Problems**](visual_proof/research-programme/guide.pdf) follows six axes from an icosahedron into coding theory, algebra and oscillator dynamics. The four-page introduction ends with a clickable map of nine papers in the Clebsch and conference-matrix programme.
 
-<details>
-<summary>Read the four-page programme introduction here</summary>
-
 [![Cover. An antipodal pair of vertices marks one of six axes of an icosahedron.](visual_proof/research-programme/pages/page-1.png)](visual_proof/research-programme/guide.pdf)
+
+<p>
+<a id="programme-thumbnails" name="programme-thumbnails"></a><a name="user-content-programme-thumbnails"></a>
+<a href="#user-content-programme-plate-1"><img src="visual_proof/research-programme/pages/page-2.png" width="30%" alt="Go to programme plate 1"></a>
+<a href="#user-content-programme-plate-2"><img src="visual_proof/research-programme/pages/page-3.png" width="30%" alt="Go to programme plate 2"></a>
+<a href="#user-content-programme-plate-3"><img src="visual_proof/research-programme/pages/page-4.png" width="30%" alt="Go to programme plate 3"></a>
+</p>
+
+<details>
+<summary><strong>Show or hide all 3 plates</strong></summary>
+
+<a id="programme-plate-1" name="programme-plate-1"></a><a name="user-content-programme-plate-1"></a>[↑ Thumbnails](#user-content-programme-thumbnails)
 
 [![Plate 1. The six axes give fifteen pairs. Solid and dashed edges record the signs of a conference matrix.](visual_proof/research-programme/pages/page-2.png)](visual_proof/research-programme/guide.pdf)
 
+<a id="programme-plate-2" name="programme-plate-2"></a><a name="user-content-programme-plate-2"></a>[↑ Thumbnails](#user-content-programme-thumbnails)
+
 [![Plate 2. Twelve directions missed by the chords determine the original six points.](visual_proof/research-programme/pages/page-3.png)](visual_proof/research-programme/guide.pdf)
+
+<a id="programme-plate-3" name="programme-plate-3"></a><a name="user-content-programme-plate-3"></a>[↑ Thumbnails](#user-content-programme-thumbnails)
 
 [![Plate 3. Nine linked manuscripts follow the same objects through geometry, coding theory and dynamics.](visual_proof/research-programme/pages/page-4.png)](visual_proof/research-programme/guide.pdf)
 
@@ -66,26 +79,57 @@ The long-term objective is not only to solve individual problems more efficientl
 
 [**Clebsch: Rigidity from Sparse Shadows**](visual_proof/clebsch-series/guide.pdf) takes a closer look at the six Clebsch papers. Start with the points missed by fifteen lines. How much of the original configuration do those absences determine?
 
-<details>
-<summary>Read the ten-page Clebsch series guide here</summary>
-
 [![Cover. Rigidity from Sparse Shadows introduces the six Clebsch papers.](visual_proof/clebsch-series/pages/page-1.png)](visual_proof/clebsch-series/guide.pdf)
+
+<p>
+<a id="clebsch-thumbnails" name="clebsch-thumbnails"></a><a name="user-content-clebsch-thumbnails"></a>
+<a href="#user-content-clebsch-plate-1"><img src="visual_proof/clebsch-series/pages/page-2.png" width="80" alt="Go to Clebsch plate 1"></a>
+<a href="#user-content-clebsch-plate-2"><img src="visual_proof/clebsch-series/pages/page-3.png" width="80" alt="Go to Clebsch plate 2"></a>
+<a href="#user-content-clebsch-plate-3"><img src="visual_proof/clebsch-series/pages/page-4.png" width="80" alt="Go to Clebsch plate 3"></a>
+<a href="#user-content-clebsch-plate-4"><img src="visual_proof/clebsch-series/pages/page-5.png" width="80" alt="Go to Clebsch plate 4"></a>
+<a href="#user-content-clebsch-plate-5"><img src="visual_proof/clebsch-series/pages/page-6.png" width="80" alt="Go to Clebsch plate 5"></a>
+<a href="#user-content-clebsch-plate-6"><img src="visual_proof/clebsch-series/pages/page-7.png" width="80" alt="Go to Clebsch plate 6"></a>
+<a href="#user-content-clebsch-plate-7"><img src="visual_proof/clebsch-series/pages/page-8.png" width="80" alt="Go to Clebsch plate 7"></a>
+<a href="#user-content-clebsch-plate-8"><img src="visual_proof/clebsch-series/pages/page-9.png" width="80" alt="Go to Clebsch plate 8"></a>
+<a href="#user-content-clebsch-plate-9"><img src="visual_proof/clebsch-series/pages/page-10.png" width="80" alt="Go to Clebsch plate 9"></a>
+</p>
+
+<details>
+<summary><strong>Show or hide all 9 plates</strong></summary>
+
+<a id="clebsch-plate-1" name="clebsch-plate-1"></a><a name="user-content-clebsch-plate-1"></a>[↑ Thumbnails](#user-content-clebsch-thumbnails)
 
 [![Plate 1. Reconstruction starts with the information that survives a change of representation.](visual_proof/clebsch-series/pages/page-2.png)](visual_proof/clebsch-series/guide.pdf)
 
+<a id="clebsch-plate-2" name="clebsch-plate-2"></a><a name="user-content-clebsch-plate-2"></a>[↑ Thumbnails](#user-content-clebsch-thumbnails)
+
 [![Plate 2. The sixty rotations permute six unoriented axes.](visual_proof/clebsch-series/pages/page-3.png)](visual_proof/clebsch-series/guide.pdf)
+
+<a id="clebsch-plate-3" name="clebsch-plate-3"></a><a name="user-content-clebsch-plate-3"></a>[↑ Thumbnails](#user-content-clebsch-thumbnails)
 
 [![Plate 3. The missing syndromes and the supports of minimum words give two reconstruction problems.](visual_proof/clebsch-series/pages/page-4.png)](visual_proof/clebsch-series/guide.pdf)
 
+<a id="clebsch-plate-4" name="clebsch-plate-4"></a><a name="user-content-clebsch-plate-4"></a>[↑ Thumbnails](#user-content-clebsch-thumbnails)
+
 [![Plate 4. A triangle product survives a change of signs at the vertices.](visual_proof/clebsch-series/pages/page-5.png)](visual_proof/clebsch-series/guide.pdf)
+
+<a id="clebsch-plate-5" name="clebsch-plate-5"></a><a name="user-content-clebsch-plate-5"></a>[↑ Thumbnails](#user-content-clebsch-thumbnails)
 
 [![Plate 5. Four marked constructions give the same normalized cubic.](visual_proof/clebsch-series/pages/page-6.png)](visual_proof/clebsch-series/guide.pdf)
 
+<a id="clebsch-plate-6" name="clebsch-plate-6"></a><a name="user-content-clebsch-plate-6"></a>[↑ Thumbnails](#user-content-clebsch-thumbnails)
+
 [![Plate 6. Real sections show how equations in the pencil change shape.](visual_proof/clebsch-series/pages/page-7.png)](visual_proof/clebsch-series/guide.pdf)
+
+<a id="clebsch-plate-7" name="clebsch-plate-7"></a><a name="user-content-clebsch-plate-7"></a>[↑ Thumbnails](#user-content-clebsch-thumbnails)
 
 [![Plate 7. The cubic retains information about frames and skew-matrix presentations.](visual_proof/clebsch-series/pages/page-8.png)](visual_proof/clebsch-series/guide.pdf)
 
+<a id="clebsch-plate-8" name="clebsch-plate-8"></a><a name="user-content-clebsch-plate-8"></a>[↑ Thumbnails](#user-content-clebsch-thumbnails)
+
 [![Plate 8. A reading map links to each of the six papers.](visual_proof/clebsch-series/pages/page-9.png)](visual_proof/clebsch-series/guide.pdf)
+
+<a id="clebsch-plate-9" name="clebsch-plate-9"></a><a name="user-content-clebsch-plate-9"></a>[↑ Thumbnails](#user-content-clebsch-thumbnails)
 
 [![Plate 9. The coda arranges the six reconstructions around their shared geometry.](visual_proof/clebsch-series/pages/page-10.png)](visual_proof/clebsch-series/guide.pdf)
 
