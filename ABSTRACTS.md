@@ -38,6 +38,16 @@ Combined with the one-stabilization lower bound above, this paper shows that sta
 
 ---
 
+### Theta Reconstruction of Cubic Threefolds and Their Degenerations
+
+[PDF](https://github.com/tavisrudd/cubic-theta-notes/blob/main/main.pdf) · [Repository](https://github.com/tavisrudd/cubic-theta-notes)
+
+These working notes distinguish the local branches of a period image from the cubic limits they determine. For a general smooth plane quartic the two ways of ordering a bitangent’s contacts give the same limiting cubic. The reconstruction and normalization arguments are provisional.
+
+> **Abstract.** How much of a singular cubic threefold can one recover from a limit of intermediate Jacobians? We study the cubic Taylor term of a theta function after rescaling it at the boundary. We give working arguments for an open immersion on the nodal locus and describe how to recover cubics with one or two cusps and additional nodes. For two labelled elliptic tails and a general smooth plane quartic, the calculation gives 56 marked local branches, one for each choice of a bitangent and one of its two contacts. We track the choices as the quartic acquires nodes. Near the Segre cubic we give an isogeny criterion in seven period directions and an argument for stable birational rigidity of a very general member of a specific nine-dimensional family among smooth cubic threefolds. Other sections treat minimal curve classes and a tangent cone at a product of five elliptic curves.
+
+---
+
 ### Integral Divisor Products on the Nonstandard A₅-Invariant Cubic Pencil
 
 [PDF](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/six-axis-cubic-pencil/six_axis_cubic_pencil.pdf) · [Repository](https://github.com/tavisrudd/cubic-stabilization-m1) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21909943-blue.svg)](https://doi.org/10.5281/zenodo.21909943) · Originally published 2026-08-12 ([10.5281/zenodo.21909944](https://doi.org/10.5281/zenodo.21909944))
