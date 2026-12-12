@@ -138,6 +138,16 @@ Keeps the refined framed-monodromy count `ν₆` and its two unresolved comparis
 
 ## Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions
 
+### Reconstructing the Distribution of Sample Skewness at Fixed Sample Size
+
+[PDF](https://github.com/tavisrudd/skewness-distribution/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/skewness-distribution)
+
+For six observations the density has a corner at zero and vertical tangents at ±1/√2. Section 4 gives a single real formula on the two positive intervals.
+
+> **Abstract.** How can we recover the distribution of sample skewness for a given number of independent observations from a common normal distribution? We prove that for every sample size n ≥ 3, a linear differential system of dimension n − 2 determines the density from its upper endpoint. Integration by parts on a sphere gives the system. At each critical value we give the correction that converts analytic continuation into the density on the next interval. For six observations the derivative of the density satisfies a minimal second-order equation. A single real integral of a Gauss hypergeometric function gives the density and, with a linear weight, the distribution function.
+
+---
+
 ### A K3 Period for the Density of Sample Skewness at Zero
 
 [PDF](https://github.com/tavisrudd/skewness-k3/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/skewness-k3) · [visual companion](https://github.com/tavisrudd/skewness-k3/blob/main/visual_proof/skewness_visual_proof.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25111166-blue.svg)](https://doi.org/10.5281/zenodo.25111166) · Originally published 2026-12-12 ([10.5281/zenodo.25111167](https://doi.org/10.5281/zenodo.25111167))
