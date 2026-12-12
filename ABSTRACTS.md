@@ -130,7 +130,7 @@ Keeps the refined framed-monodromy count `ν₆` and its two unresolved comparis
 
 ### A K3 Period for the Density of Sample Skewness at Zero
 
-[PDF](https://github.com/tavisrudd/skewness-k3/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/skewness-k3) · [visual companion](https://github.com/tavisrudd/skewness-k3/blob/main/visual_proof/skewness_visual_proof.pdf)
+[PDF](https://github.com/tavisrudd/skewness-k3/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/skewness-k3) · [visual companion](https://github.com/tavisrudd/skewness-k3/blob/main/visual_proof/skewness_visual_proof.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25111166-blue.svg)](https://doi.org/10.5281/zenodo.25111166) · Originally published 2026-12-12 ([10.5281/zenodo.25111167](https://doi.org/10.5281/zenodo.25111167))
 
 The probability of skewness within a small tolerance h of zero is asymptotic to 1.37820… times h.
 
