@@ -1,11 +1,13 @@
 # Reconstruction, Rigidity, and Computational Tractability through Mathematical Structure
 
-*47 manuscripts including companions · 5 areas · 1 exact Rust solver · claim-level verification*
+*49 manuscripts including companions · 7 areas · 1 exact Rust solver · claim-level verification*
 
 [Visual guides](#visual-guides) ·
 [Portfolio Map](#portfolio-map) ·
 [Algebraic Geometry](#algebraic-geometry-and-hodge-theory) ·
 [Arithmetic Geometry](#arithmetic-geometry-cycles-selmer-groups-and-l-functions) ·
+[Feynman Integrals and Monodromy](#feynman-integrals-and-monodromy) ·
+[Exact Sampling Distributions](#exact-sampling-distributions) ·
 [Clebsch & Conference Series](#the-clebsch-and-conference-matrix-series) ·
 [Finite Geometry & Coding](#finite-geometry-arcs-and-reedsolomon-codes) ·
 [Quantum & Recovery](#quantum-information-and-linear-recovery) ·
@@ -91,107 +93,129 @@ The long-term objective is not only to solve individual problems more efficientl
 
 ## Portfolio Map
 
-*This diagram is a thematic map of shared objects and methods, not a logical dependency DAG; most manuscripts stand on their own, and any explicit cross-paper imports are documented inside each paper.*
+*Each manuscript has its own node. Follow the arrows for related reading. Dotted links mark shared objects or methods. Each paper states which results it uses.*
 
 ```mermaid
 flowchart LR
-  subgraph AG["Algebraic Geometry & Hodge Theory"]
+  subgraph AG["Algebraic Geometry and Hodge Theory"]
     direction TB
-    M1["One-Stabilization Irrationality<br/>(all 17 rank-1 Fano families)"]
-    M2["Sharp Level-2 Stabilization<br/>(3-param cubics · dP₄ × A²)"]
-    A5["A₅ Cubic Pencil<br/>(CH₀-trivial + X×P¹ irrational)"]
-    HA["Hodge-Atom Marker Ledger"]
-    DF["Discrepancy-One Flips (ν = 1)"]
-    TH["Blown-Up Theta Lattice<br/>(rank 130 · mod-3 RHL failure)"]
-    FM["Framed Formal Monodromy<br/>(conditional)"]
-    IH["Integral Hodge on Elliptic Products<br/>(codim ≤ 4 · powers of four curves)"]
-    GR["A₅ Discriminant Resolvent<br/>(X₀(6) · r² = T)"]
-    RT["Divisor products on RM and CM varieties<br/>(ramification threshold in every degree)"]
-    IH -. integral divisor lattices .-> RT
-    CTN["Theta Reconstruction of Cubic Threefolds<br/>(working notes)"]
-    TH -. saturation quotient .-> CTN
-    M1 -. Hodge conservation .-> CTN
-    M1 --> M2
-    M1 --> A5
-    A5 --> GR
-    HA -. formal spine .-> M1
-    DF -. blow-up input .-> M1
-    IH -. powers of J(X) .-> A5
+    cubic_stabilization_m1__irrationality_after_one_stabilization["One-Stabilization Irrationality<br/>(all 17 rank-1 Fano families)"]
+    cubic_stabilization_irrationality["Sharp Level-2 Stabilization<br/>(3-param cubics · dP₄ × A²)"]
+    cubic_stabilization_m1__six_axis_cubic_pencil["A₅ Cubic Pencil<br/>(CH₀-trivial + X×P¹ irrational)"]
+    hodge_atom_marker_ledger["Hodge-Atom Marker Ledger"]
+    discrepancy_one_flips["Discrepancy-One Flips (ν = 1)"]
+    blown_up_theta_lattice["Blown-Up Theta Lattice<br/>(rank 130 · mod-3 RHL failure)"]
+    cubic_stabilization_m1__cubic_framed_monodromy["Framed Formal Monodromy<br/>(conditional)"]
+    elliptic_integral_hodge["Integral Hodge on Elliptic Products<br/>(codim ≤ 4 · powers of four curves)"]
+    cubic_gluing_resolvent["A₅ Discriminant Resolvent<br/>(X₀(6) · r² = T)"]
+    cm_divisor_threshold["Divisor products on RM and CM varieties<br/>(ramification threshold in every degree)"]
+    elliptic_integral_hodge -. integral divisor lattices .-> cm_divisor_threshold
+    cubic_theta_notes["Theta Reconstruction of Cubic Threefolds<br/>(working notes)"]
+    blown_up_theta_lattice -. saturation quotient .-> cubic_theta_notes
+    cubic_stabilization_m1__irrationality_after_one_stabilization -. Hodge conservation .-> cubic_theta_notes
+    cubic_stabilization_m1__irrationality_after_one_stabilization --> cubic_stabilization_irrationality
+    cubic_stabilization_m1__irrationality_after_one_stabilization --> cubic_stabilization_m1__six_axis_cubic_pencil
+    cubic_stabilization_m1__six_axis_cubic_pencil --> cubic_gluing_resolvent
+    hodge_atom_marker_ledger -. formal spine .-> cubic_stabilization_m1__irrationality_after_one_stabilization
+    discrepancy_one_flips -. blow-up input .-> cubic_stabilization_m1__irrationality_after_one_stabilization
+    elliptic_integral_hodge -. powers of J(X) .-> cubic_stabilization_m1__six_axis_cubic_pencil
   end
 
-  subgraph AR["Arithmetic Geometry: Cycles, Selmer Groups & L-Functions"]
+  subgraph AR["Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions"]
     direction TB
-    SB["Sym⁵ of 176c2<br/>(Selmer rank 2 · analytic order 2)"]
-    HT["Heights of the two Fano cycles<br/>(draft · 44-digit leading-term match)"]
-    FA["Sym⁵ Selmer rank in the Fano family<br/>(density one · Griffiths rank 2)"]
-    GT["Infinite-dimensional Sym⁵ Griffiths group<br/>(3-isogeny tower on 176c2)"]
-    GD["Sym⁵ Griffiths density one<br/>(local certificates at 23 and 47)"]
-    GE["Sym⁵ Griffiths cofinite in rational j<br/>(affine torsor + gonality bound)"]
-    L3["Level-3 Sym⁵ exceptional curves<br/>(8 → 3 curves · two genus-3 models)"]
-    SF["Second Sym⁵ comparison at u = 3/2<br/>(405/29³ matched)"]
-    S3["Sym³ leading-term comparison<br/>(Buhler–Schoen–Top cycles · 1/638976)"]
-    G3["Griffiths groups of E³<br/>(cofinite in every bounded j-degree)"]
-    AD["All-depth Sym⁵ Griffiths classes<br/>(every depth n ≥ 1 on 176c2 · conditional)"]
-    OF["Optimal Selmer fields<br/>(minimal degree 2ʳ × stabilizer index)"]
-    SB -. same cycles .-> HT
-    SB -. same cycles .-> FA
-    SB -. same cycles .-> GT
-    GT --> GD --> GE --> L3
-    GT --> AD
-    AD -. field degrees .-> OF
-    HT -. same pipeline .-> SF
+    sym5_fano_selmer["Sym⁵ of 176c2<br/>(Selmer rank 2 · analytic order 2)"]
+    sym5_fano_heights["Heights of the two Fano cycles<br/>(draft · 44-digit leading-term match)"]
+    sym5_fano_family["Sym⁵ Selmer rank in the Fano family<br/>(density one · Selmer rank ≥ 2)"]
+    sym5_griffiths_tower["Infinite-dimensional Sym⁵ Griffiths group<br/>(176c2 · depths divisible by 3)"]
+    sym5_griffiths_density["Sym⁵ Griffiths density one<br/>(local certificates at 23 and 47)"]
+    sym5_griffiths_exceptional["Sym⁵ Griffiths cofinite in rational j<br/>(affine torsor + gonality bound)"]
+    sym5_griffiths_level3["Level-3 Sym⁵ exceptional curves<br/>(8 → 3 curves · two genus-3 models)"]
+    sym5_fano_second_fibre["Second Sym⁵ comparison at u = 3/2<br/>(405/29³ matched)"]
+    sym3_bst_comparison["Sym³ leading-term comparison<br/>(Buhler–Schoen–Top cycles · 1/638976)"]
+    sym3_griffiths_cofinite["Griffiths groups of E³<br/>(cofinite in every bounded j-degree)"]
+    sym5_griffiths_all_depth["All-depth Sym⁵ Griffiths classes<br/>(every depth n ≥ 1 on 176c2 · conditional)"]
+    optimal_selmer_fields["Optimal Selmer fields<br/>(minimal degree 2ʳ × stabilizer index)"]
+    sym5_fano_selmer -. same cycles .-> sym5_fano_heights
+    sym5_fano_selmer -. same cycles .-> sym5_fano_family
+    sym5_fano_selmer -. same cycles .-> sym5_griffiths_tower
+    sym5_griffiths_tower --> sym5_griffiths_density --> sym5_griffiths_exceptional --> sym5_griffiths_level3
+    sym5_griffiths_tower --> sym5_griffiths_all_depth
+    sym5_griffiths_all_depth -. field degrees .-> optimal_selmer_fields
+    sym5_fano_heights -. same pipeline .-> sym5_fano_second_fibre
   end
 
-  A5 -. same icosahedral pencil .-> SB
+  cubic_stabilization_m1__six_axis_cubic_pencil -. same icosahedral pencil .-> sym5_fano_selmer
 
-  subgraph CL["Clebsch & Conference Series"]
+  subgraph FI["Feynman Integrals and Monodromy"]
     direction TB
-    CR["Clebsch Deep-Hole Rigidity<br/>([6,3,4]₁₁ · q=11 unique)"]
-    CF["Quadratic Trade Rigidity<br/>(B₃/F₇ & H₃/F₁₁)"]
-    CP["Hitchin Double Cover<br/>(z² = 5J₀ · Gaunt cubic)"]
-    CC["Chordal vs. Conference Cubics<br/>(golden frame determinants)"]
-    CS["Conference Cut Spectra<br/>(order 6 unique · holonomy)"]
-    CM["Clebsch Cubic-Phase Magic<br/>([[22,10,2]]₁₁ · [[14,6,2]]₇)"]
-    NM["Noise Chooses Six States<br/>(10 Kuramoto oscillators · C² = 9I)"]
-    Q13["q = 13 Passant-Line Code<br/>(364 min-words → PG(2,13))"]
-    IP["Icosahedral Pencil (VI)<br/>(Pfaffian torsor · X₀(3))"]
-    CR --> CC
-    CF --> CC
-    CP --> CC
-    CF --> CM
-    CP --> CS
-    CS --> NM
-    CC --> IP
+    sunset_order["Sunset Picard–Fuchs order<br/>Positive mass multiplicities"]
+    sunset_monodromy__sunset_monodromy["Integral sunset monodromy<br/>Closed periods · n ≥ 3"]
+    sunset_monodromy__sunset_congruence["Congruence images · odd n ≥ 3<br/>Distinct subset sums · level 48 at n = 5"]
+    sunset_order -. same pencil .-> sunset_monodromy__sunset_monodromy
+    sunset_monodromy__sunset_monodromy --> sunset_monodromy__sunset_congruence
   end
 
-  subgraph FG["Finite Geometry & Reed–Solomon"]
+  subgraph ST["Exact Sampling Distributions"]
     direction TB
-    GRS["High-Weight GRS/EGRS Cosets<br/>(r ≥ 6 · every char)"]
-    SD["Secant Defects with Holes<br/>(arcs · PG(3,q) caps · designs)"]
-    IS["Integral Secant (k,n)-Arcs<br/>(q = 3ʰ three-line bound)"]
-    CG["Continuation-Graph Rigidity<br/>(fields with ≥ 9 elements · O(n²) cert)"]
-    FE["Frobenius-Equivariant 8-Arcs<br/>(s ≥ 5 · F₂₅ min 32)"]
-    SH["Secant–Hyperplane Cap Defects<br/>(PG(d,q) · five sizes excluded)"]
-    M0["Forgetful-Map Graphs on M₀,ₙ<br/>(Aut = Sₙ × Aut(F))"]
-    SD -. integer refinement .-> IS
-    SD --> SH
-    CG -. graph rigidity .-> M0
+    skewness_distribution["Normal sample skewness<br/>Full density · n ≥ 3"]
+    skewness_k3["K3 period for six observations<br/>Density at zero"]
+    skewness_distribution -. central value .-> skewness_k3
   end
 
-  subgraph QI["Quantum Codes & Linear Recovery"]
+  sunset_order -. differential order .-> skewness_distribution
+  subgraph CL["The Clebsch and Conference-Matrix Series"]
     direction TB
-    AME["Stabilizer AME LU Rigidity<br/>(exact + robust · O(m³+log q))"]
-    MDS["MDS–CSS Transversal Groups<br/>(GL_d / Sp_2d / GU_2d)"]
-    REC["Compositional Linear Recovery<br/>(labelled costs · confinement)"]
+    clebsch_rigidity__clebsch_rigidity["Clebsch code from deep holes<br/>Six-arcs in PG(2,11)"]
+    clebsch_rigidity__clebsch_rigidity_computational_companion["Computational companion<br/>Conic-filling six-arcs force q = 11"]
+    clebsch_rigidity__clebsch_rigidity --> clebsch_rigidity__clebsch_rigidity_computational_companion
+    clebsch_factorization["Quadratic Trade Rigidity<br/>(B₃/F₇ & H₃/F₁₁)"]
+    clebsch_passages["Hitchin Double Cover<br/>(z² = 5J₀ · Gaunt cubic)"]
+    chordal_conference_reconstruction["Chordal vs. Conference Cubics<br/>(golden frame determinants)"]
+    conference_cut_spectra["Conference Cut Spectra<br/>(order 6 unique · holonomy)"]
+    clebsch_cubic_phase["Clebsch Cubic-Phase Magic<br/>([[22,10,2]]₁₁ · [[14,6,2]]₇)"]
+    conference_noise_metastability["Noise Chooses Six States<br/>(10 Kuramoto oscillators · C² = 9I)"]
+    icosahedral_cubic_pencil["Icosahedral Pencil (VI)<br/>(Pfaffian torsor · X₀(3))"]
+    clebsch_rigidity__clebsch_rigidity --> chordal_conference_reconstruction
+    clebsch_factorization --> chordal_conference_reconstruction
+    clebsch_passages --> chordal_conference_reconstruction
+    clebsch_factorization --> clebsch_cubic_phase
+    clebsch_passages --> conference_cut_spectra
+    conference_cut_spectra --> conference_noise_metastability
+    chordal_conference_reconstruction --> icosahedral_cubic_pencil
+  end
+
+  subgraph FG["Finite Geometry, Arcs, and Reed–Solomon Codes"]
+    direction TB
+    high_weight_grs_cosets["High-Weight GRS/EGRS Cosets<br/>(r ≥ 6 · every char)"]
+    arcs_complete_outside_conic["Secant Defects with Holes<br/>(arcs · PG(3,q) caps · designs)"]
+    integral_secant_arcs["Integral Secant (k,n)-Arcs<br/>(q = 3ʰ three-line bound)"]
+    continuation_graph_rigidity["Continuation-Graph Rigidity<br/>(fields with ≥ 9 elements · O(n²) cert)"]
+    equivariant_robust_completion["Frobenius-Equivariant 8-Arcs<br/>(s ≥ 5 · at least four pairs over F₂₅)"]
+    secant_hyperplane_defects["Secant–Hyperplane Cap Defects<br/>(PG(d,q) · five sizes excluded)"]
+    m0n_forgetful_rigidity["Forgetful-Map Graphs on M₀,ₙ<br/>(Aut = Sₙ × Aut(F))"]
+    q13_passant_code["Binary conic code<br/>364 minimum words recover PG(2,13)"]
+    symplectic_graph_reconstruction["Symplectic graph recognition<br/>Affine fibres · rank ≥ 3"]
+    continuation_graph_rigidity -. graph reconstruction .-> symplectic_graph_reconstruction
+    q13_passant_code -. recovering polarity .-> symplectic_graph_reconstruction
+    arcs_complete_outside_conic -. integer refinement .-> integral_secant_arcs
+    arcs_complete_outside_conic --> secant_hyperplane_defects
+    continuation_graph_rigidity -. graph rigidity .-> m0n_forgetful_rigidity
+  end
+
+  subgraph QI["Quantum Information and Linear Recovery"]
+    direction TB
+    ame_lu["Stabilizer AME LU Rigidity<br/>(exact + robust · O(m³+log q))"]
+    mds_css_transversal_groups["MDS–CSS Transversal Groups<br/>(GL_d / Sp_2d / GU_2d)"]
+    compositional_recovery["Compositional Linear Recovery<br/>(labelled costs · confinement)"]
     ERG["ergodis (Rust exact solver)"]
-    AME --> MDS
-    REC --> ERG
+    ame_lu --> mds_css_transversal_groups
+    compositional_recovery --> ERG
   end
 
-  SD -. generalizes .-> CR
-  CC -. same pencil .-> A5
-  IP -. same pencil .-> A5
-  IP -. X₀(3) .-> SB
+  arcs_complete_outside_conic -. chord defect .-> clebsch_rigidity__clebsch_rigidity
+  chordal_conference_reconstruction -. same pencil .-> cubic_stabilization_m1__six_axis_cubic_pencil
+  icosahedral_cubic_pencil -. same pencil .-> cubic_stabilization_m1__six_axis_cubic_pencil
+  icosahedral_cubic_pencil -. X₀(3) .-> sym5_fano_selmer
 ```
 
 ---
@@ -233,23 +257,18 @@ flowchart LR
 
 - **Infinite-dimensional Griffiths groups of `E³` for cofinitely many `j`-invariants of every bounded degree.** For every integer `d ≥ 1`, outside a finite ineffective set of `j`-invariants of degree at most `d`, the rational Griffiths group of one-cycles on `E³` over `ℚ̄` is infinite-dimensional, without local valuation, sign, or Galois-image hypotheses. The explicit rational value `j = 13027640977/21609` satisfies the conclusion without Cadoret’s specialisation theorem or Serre’s open image theorem. ([PDF](https://github.com/tavisrudd/sym3-griffiths-cofinite/blob/main/sym3_griffiths_cofinite.pdf))
 - **Infinite-dimensional `Sym⁵` Griffiths groups for all but finitely many rational `j`-invariants, with level-three obstructions reduced from eight curves to three.** Starting from Fano-surface cycles along 3-isogeny towers on `X₀(3)` and computer-assisted local certificates at 23 and 47, a mod-`ℓ` Abel–Jacobi torsor with full affine monodromy, a gonality bound, and a Galois-image criterion prove that the `Sym⁵` summand of the rational Griffiths group of `E⁵` is infinite-dimensional over `ℚ̄` and `ℂ` for all but finitely many rational `j` (not effective; tower, density-one, and cofinite papers in draft). Comparing the eight level-three avoiding subgroups against the Rouse–Sutherland–Zureick-Brown 3-adic image classification and a curve of Elkies excludes non-CM rational points on five of the eight curves and maps two of the remaining three to explicit genus-three curves. ([Cofinite PDF](https://github.com/tavisrudd/sym5-griffiths-exceptional/blob/main/sym5_griffiths_exceptional.pdf) · [Level-3 PDF](https://github.com/tavisrudd/sym5-griffiths-level3/blob/main/sym5_griffiths_level3.pdf))
-- **For 176c2, the symmetric fifth power has Selmer rank two and analytic order two, extending to density one of the Fano family.** In a computer-assisted proof assuming no Riemann hypothesis, the Fano surfaces of two icosahedral cubic threefolds give cycles on `E⁵` whose Abel–Jacobi classes form a `Z_7`-basis of the integral Bloch–Kato Selmer lattice; integral reciprocity and three nonzero quadratic-twist values force central vanishing over `ℚ`, and a certified nonzero second derivative gives exact order two at `s = 3`. Across the one-parameter Fano family (draft), the same two cycles yield Selmer rank and Griffiths rank at least two for density one of fibres. ([176c2 PDF](https://github.com/tavisrudd/sym5-fano-selmer/blob/main/sym5_fano_selmer.pdf) · [Family DOI](https://doi.org/10.5281/zenodo.24882643))
+- **For 176c2, the symmetric fifth power has Selmer rank two and analytic order two.** In a computer-assisted proof assuming no Riemann hypothesis, the Fano surfaces of two icosahedral cubic threefolds give cycles on `E⁵` whose Abel–Jacobi classes form a `Z_7`-basis of the integral Bloch–Kato Selmer lattice; integral reciprocity and three nonzero quadratic-twist values force central vanishing over `ℚ`, and a certified nonzero second derivative gives exact order two at `s = 3`. Across the family they give 7-adic Selmer rank at least two for density one of rational parameters ordered by height. Outside the CM exceptions they also give Griffiths rank at least two on those fibres. ([176c2 PDF](https://github.com/tavisrudd/sym5-fano-selmer/blob/main/sym5_fano_selmer.pdf) · [Family DOI](https://doi.org/10.5281/zenodo.24882643))
 - **Beilinson–Bloch height and leading-term `L''` comparisons for `Sym⁵` and `Sym³` (drafts).** For 176c2, independent height and interval `L''` calculations give `|q/q₀ − 1| < 5.08·10⁻⁴⁵` for `q = L''(Sym⁵E,3)/(2ΩR)` and `q₀ = 1/(2¹³·11³)` (rationality and equality remain open). The same pipeline at a second `Sym⁵` fibre (`u = 3/2`) matches `405/29³` to relative `1.13·10⁻⁶`, and for `Sym³` of 39a4 at `t = 5/2` (Buhler–Schoen–Top cycles) matches `1/638976` to thirteen digits, each under stated input hypotheses. ([176c2 Heights DOI](https://doi.org/10.5281/zenodo.24852205) · [u = 3/2 DOI](https://doi.org/10.5281/zenodo.24886283) · [Sym³ DOI](https://doi.org/10.5281/zenodo.24886219))
 
 ### Catalogue
 
 | Paper | Main Result | Scope / Quantifier | Links |
 |---|---|---|---|
-| **The Picard–Fuchs Order of the Two-Dimensional Sunset Pencil** | We prove the conjectured closed order d for distinct positive masses and determine it for all multiplicities. The uncut integral has homogeneous order d + 1 and order d with polynomial forcing. Nonlinear polynomial equations over the closed period field still require order d. | Working notes. Closed periods and the uncut integral in two dimensions, n ≥ 2 edges with unit propagator powers. | [PDF](https://github.com/tavisrudd/sunset-order/blob/main/sunset-order.pdf) · [repo](https://github.com/tavisrudd/sunset-order) · [visual companion](https://github.com/tavisrudd/sunset-order/blob/main/visual_proof/sunset-guide.pdf) · [DOI](https://doi.org/10.5281/zenodo.25128649) · [first release 2026-12-12](https://doi.org/10.5281/zenodo.25128650) · [abstract](ABSTRACTS.md#the-picardfuchs-order-of-the-two-dimensional-sunset-pencil) |
-| **Integral Monodromy of the Two-Dimensional Sunset Pencil** | Momentum loops generate a group of finite index under explicit separation conditions. The complex Zariski closure is the full symplectic or orthogonal group for every positive mass list. | Working notes. Closed periods, n ≥ 3. The finite-index hypotheses allow some repeated masses and threshold collisions. | [PDF](https://github.com/tavisrudd/sunset-monodromy/blob/main/sunset-monodromy.pdf) · [repo](https://github.com/tavisrudd/sunset-monodromy) · [visual companion](https://github.com/tavisrudd/sunset-monodromy/blob/main/visual_proof/integral-guide.pdf) · [DOI](https://doi.org/10.5281/zenodo.25133022) · [first release 2026-12-12](https://doi.org/10.5281/zenodo.25133023) · [abstract](ABSTRACTS.md#integral-monodromy-of-the-two-dimensional-sunset-pencil) |
-| **Congruence Images of the Fixed-Mass Sunset Group** | A finite test decides which integral symplectic transformations arise from momentum loops. For five edges the least modulus is 48. | Working notes. Companion. Odd n ≥ 3 and positive masses with distinct subset sums. | [PDF](https://github.com/tavisrudd/sunset-monodromy/blob/main/sunset-congruence.pdf) · [repo](https://github.com/tavisrudd/sunset-monodromy) · [visual companion](https://github.com/tavisrudd/sunset-monodromy/blob/main/visual_proof/level-guide.pdf) · [DOI](https://doi.org/10.5281/zenodo.25133022) · [first release 2026-12-12](https://doi.org/10.5281/zenodo.25133023) · [abstract](ABSTRACTS.md#congruence-images-of-the-fixed-mass-sunset-group) |
-| **Reconstructing the Distribution of Sample Skewness at Fixed Sample Size** | A system of n − 2 equations reconstructs the density. The least linear and polynomial differential orders agree for even n and differ by one for odd n. The integral monodromy groups at six and seven are thin. At six, K3 periods explain the congruence defects at 2 and 5. At seven, the congruence closure has index 480 and exact level 30. In determinant-one monodromy, matrix residues and odd-order quotients are independent. The congruence closure contains an involution invisible in every odd-order quotient. | Working notes. Signed sample skewness for n ≥ 3 independent draws from one nondegenerate normal distribution. Both central moments use divisor n. | [PDF](https://github.com/tavisrudd/skewness-distribution/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/skewness-distribution) · [DOI](https://doi.org/10.5281/zenodo.25112671) · [first release 2026-12-12](https://doi.org/10.5281/zenodo.25112672) · [abstract](ABSTRACTS.md#reconstructing-the-distribution-of-sample-skewness-at-fixed-sample-size) |
-| **A K3 Period for the Density of Sample Skewness at Zero** | The central density of unadjusted sample skewness is a fourth root of a Gamma product divided by √640. Five linking numbers enter the normalization of a K3 period. | Six independent draws from one nondegenerate normal distribution. The density has one-sided slopes ±5/12 at zero. | [PDF](https://github.com/tavisrudd/skewness-k3/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/skewness-k3) · [DOI](https://doi.org/10.5281/zenodo.25111166) · [first release 2026-12-12](https://doi.org/10.5281/zenodo.25111167) · [abstract](ABSTRACTS.md#a-k3-period-for-the-density-of-sample-skewness-at-zero) |
 | **Infinite-Dimensional Griffiths Groups of E³ for Cofinitely Many Bounded-Degree j-Invariants** | The rational Griffiths group of one-cycles on `E³` over `ℚ̄` is infinite-dimensional; also proved for `j = 13027640977/21609` without Cadoret or Serre. | Every bounded degree of `j`, outside a finite ineffective exceptional set; no local valuation, sign, or Galois-image hypotheses. | [PDF](https://github.com/tavisrudd/sym3-griffiths-cofinite/blob/main/sym3_griffiths_cofinite.pdf) · [repo](https://github.com/tavisrudd/sym3-griffiths-cofinite) · [DOI](https://doi.org/10.5281/zenodo.24956772) · [first release 2026-12-07](https://doi.org/10.5281/zenodo.24956773) · [abstract](ABSTRACTS.md#infinite-dimensional-griffiths-groups-of-e³-for-cofinitely-many-bounded-degree-j-invariants) |
 | **Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve** | Two Fano cycles span the integral Selmer lattice of `Sym⁵T_7(E)(−2)` over `Z_7`. Its rank and the central order of `L(Sym⁵E, s)` are both two. | 176c2 over Q. The discrete seven-primary Bloch–Kato quotient vanishes and the real factor equals one. The normalized leading coefficient is conjecturally a 7-unit. | [PDF](https://github.com/tavisrudd/sym5-fano-selmer/blob/main/sym5_fano_selmer.pdf) · [repo](https://github.com/tavisrudd/sym5-fano-selmer) · [DOI](https://doi.org/10.5281/zenodo.24802771) · [first release 2026-12-04](https://doi.org/10.5281/zenodo.24802772) · [abstract](ABSTRACTS.md#fano-surfaces-of-cubic-threefolds-and-a-rank-two-selmer-group-for-the-symmetric-fifth-power-of-an-elliptic-curve) |
 | **Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve** | Draft. Computer-assisted: `L''(Sym⁵E,3)/(2ΩR)` matches `1/(2¹³·11³)` to relative `5·10⁻⁴⁵`, with the heights computed independently of the L-value; dual Selmer index five at five if the Selmer rank is two. | The two Fano cycles of 176c2 on `E⁵`. | [PDF](https://github.com/tavisrudd/sym5-fano-heights/blob/main/sym5_fano_heights.pdf) · [repo](https://github.com/tavisrudd/sym5-fano-heights) · [DOI](https://doi.org/10.5281/zenodo.24852205) · [first release 2026-12-05](https://doi.org/10.5281/zenodo.24852206) · [abstract](ABSTRACTS.md#finite-height-contributions-of-two-fano-cycles-on-the-fifth-power-of-an-elliptic-curve) |
-| **Selmer Rank in a Symmetric Fifth-Power Family** | Draft. Selmer rank and Griffiths-group rank at least two for `Sym⁵` of density one of the curves `E_u`, exceptions `O(H^{3/2} log H)`; rests on a companion paper for the seed fibre. | The same two Fano cycles across a one-parameter family. | [PDF](https://github.com/tavisrudd/sym5-fano-family/blob/main/sym5_fano_family.pdf) · [repo](https://github.com/tavisrudd/sym5-fano-family) · [DOI](https://doi.org/10.5281/zenodo.24882643) · [first release 2026-12-06](https://doi.org/10.5281/zenodo.24882644) · [abstract](ABSTRACTS.md#selmer-rank-in-a-symmetric-fifth-power-family) |
-| **Induced Galois Representations in the Symmetric-Fifth Griffiths Group of an Elliptic Curve** | Draft. For `E` = 176c2 (non-CM), the conjugates of Fano cycles along a 3-isogeny tower span absolutely irreducible induced Galois representations of dimension 3ⁿ in the `Sym⁵` Griffiths summand of `E⁵`, with exact fields of definition; the summand is infinite-dimensional over `ℚ̄` and `ℂ`. One nonvanishing at 23 is a displayed hypothesis, proved with computer assistance in a companion paper and recomputed independently. | Fano cycles along a 3-isogeny tower on `X₀(3)`. | [PDF](https://github.com/tavisrudd/sym5-griffiths-tower/blob/main/sym5_griffiths_tower.pdf) · [repo](https://github.com/tavisrudd/sym5-griffiths-tower) · [DOI](https://doi.org/10.5281/zenodo.24886193) · [first release 2026-12-06](https://doi.org/10.5281/zenodo.24886194) · [abstract](ABSTRACTS.md#induced-galois-representations-in-the-symmetric-fifth-griffiths-group-of-an-elliptic-curve) |
+| **Selmer Rank in a Symmetric Fifth-Power Family** | The 7-adic Selmer rank is at least two for density one of rational parameters by height. The same lower bound holds for Griffiths rank there outside the CM exceptions. The seed fibre uses a companion paper. | The same two Fano cycles across a one-parameter family. | [PDF](https://github.com/tavisrudd/sym5-fano-family/blob/main/sym5_fano_family.pdf) · [repo](https://github.com/tavisrudd/sym5-fano-family) · [DOI](https://doi.org/10.5281/zenodo.24882643) · [first release 2026-12-06](https://doi.org/10.5281/zenodo.24882644) · [abstract](ABSTRACTS.md#selmer-rank-in-a-symmetric-fifth-power-family) |
+| **Induced Galois Representations in the Symmetric-Fifth Griffiths Group of an Elliptic Curve** | Draft. For `E` = 176c2 (non-CM), the conjugates of Fano cycles along a 3-isogeny tower span absolutely irreducible induced Galois representations of dimension 3ⁿ in the `Sym⁵` Griffiths summand of `E⁵`, with exact fields of definition; the summand is infinite-dimensional over `ℚ̄` and `ℂ`. One nonvanishing at 23 is a displayed hypothesis, proved with computer assistance in a companion paper and recomputed independently. | Tower depths `n` divisible by three on `X₀(3)`. | [PDF](https://github.com/tavisrudd/sym5-griffiths-tower/blob/main/sym5_griffiths_tower.pdf) · [repo](https://github.com/tavisrudd/sym5-griffiths-tower) · [DOI](https://doi.org/10.5281/zenodo.24886193) · [first release 2026-12-06](https://doi.org/10.5281/zenodo.24886194) · [abstract](ABSTRACTS.md#induced-galois-representations-in-the-symmetric-fifth-griffiths-group-of-an-elliptic-curve) |
 | **All-Depth Griffiths Classes and Selmer Growth in a Symmetric Fifth Power** | Conditional on the Fano-cycle construction, trace identity, and 3-adic transport model of the companion papers, upgrades `176c2` from depths `3 \| n` to every depth `n ≥ 1`: embeds `ℚ ⊕ ⊕_{n≥1} Uₙ` (`dim Uₙ = 3ⁿ`, Galois group `C₂^{3ⁿ} ⋊ Hₙ`) into `Griff³(E⁵)^{Sym⁵}` and 17-adic Bloch–Kato Selmer groups, plus opposite-parity, depths `(3,6,9,12)` (`551,880` classes), and two-sided odd-depth squareclass independence. | All-depth finite-state Kummer certificates at `17, 43, 107`, Néron specialization + `a(8)b(8) ≡ 12² (mod 43)`, and doubly verified C/Rust `p = 43` (`𝔽_{43²}`) fixed-line detector (`4 mod 17`). | [PDF](https://github.com/tavisrudd/sym5-griffiths-all-depth/blob/main/sym5_griffiths_all_depth.pdf) · [repo](https://github.com/tavisrudd/sym5-griffiths-all-depth) · [DOI](https://doi.org/10.5281/zenodo.24990695) · [first release 2026-12-08](https://doi.org/10.5281/zenodo.24990696) · [abstract](ABSTRACTS.md#all-depth-griffiths-classes-and-selmer-growth-in-a-symmetric-fifth-power) |
 | **Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over Q** | Draft. For a density-one set of `E/ℚ`, for every `E` with good reduction at 23 and `a₂₃ = ±3`, and for density-one parameters in thin families `j = f(v)` (e.g. `j = 1728 − dv²` when `−d ∈ ℚ₂₃^{×2}` or `d ∈ ℚ₄₇^{×2}`), the `Sym⁵` summand of the rational Griffiths group of `E⁵` is infinite-dimensional over `ℚ̄` and `ℂ`; the certificates at 23 and 47 are proved in the paper with computer assistance. | Local certificates, 3-isogeny towers of Fano-surface cycles, Chebotarev propagation from rational lifts, and a sieve. | [PDF](https://github.com/tavisrudd/sym5-griffiths-density/blob/main/sym5_griffiths_density.pdf) · [repo](https://github.com/tavisrudd/sym5-griffiths-density) · [DOI](https://doi.org/10.5281/zenodo.24909205) · [first release 2026-12-07](https://doi.org/10.5281/zenodo.24909206) · [abstract](ABSTRACTS.md#infinite-dimensional-symmetric-fifth-griffiths-groups-for-almost-all-elliptic-curves-over-q) |
 | **Infinite-Dimensional Symmetric-Fifth Griffiths Groups for All but Finitely Many Rational j-Invariants** | Draft. For all but finitely many rational `j` (not effective) and every `E` with that `j`, the `Sym⁵` summand of the rational Griffiths group of `E⁵` is infinite-dimensional over `ℚ̄` and `ℂ`. | Mod-ℓ Abel–Jacobi torsor with full affine monodromy, Galois-image criterion, affine monodromy gonality bound, change of coefficient prime. | [PDF](https://github.com/tavisrudd/sym5-griffiths-exceptional/blob/main/sym5_griffiths_exceptional.pdf) · [repo](https://github.com/tavisrudd/sym5-griffiths-exceptional) · [DOI](https://doi.org/10.5281/zenodo.24942644) · [first release 2026-12-07](https://doi.org/10.5281/zenodo.24942645) · [abstract](ABSTRACTS.md#infinite-dimensional-symmetric-fifth-griffiths-groups-for-all-but-finitely-many-rational-j-invariants) |
@@ -257,6 +276,29 @@ flowchart LR
 | **Optimal Fields for Signed-Permutation Selmer Representations** | Proves unconditionally that for a full signed-permutation representation with permutation group `H`, the minimum extension degree realizing `r` invariant dimensions is `2ʳ` times the least `r`-point stabilizer index in `H`; gives the exact closed formula `mₙ(r)` for the mod-3 Borel preimage `Hₙ ≤ PGL₂(ℤ/3ⁿℤ)` and the two-sided minimum `4N₊N₋`; conditionally yields `Sym⁵` Selmer rank `≥ r + 2` in degree `≤ (27/4) 2ʳ r³`. | Signed-permutation Galois descent, pointwise stabilizer capacity in `PGL₂(ℤ/3ⁿℤ)`, and exact Python verification through `n = 10`. | [PDF](https://github.com/tavisrudd/optimal-selmer-fields/blob/main/optimal_selmer_fields.pdf) · [repo](https://github.com/tavisrudd/optimal-selmer-fields) · [DOI](https://doi.org/10.5281/zenodo.24989954) · [first release 2026-12-08](https://doi.org/10.5281/zenodo.24989955) · [abstract](ABSTRACTS.md#optimal-fields-for-signed-permutation-selmer-representations) |
 | **A Second Leading-Term Comparison for a Symmetric Fifth Power** | Draft. At the fibre `u = 3/2`, under stated inputs (finite height coefficients, local factors at 2 and 3), the normalized ratio is within relative `1.13·10⁻⁶` of `405/29³`; under the leading-term hypotheses it lies in one of eight square classes. | The same two Fano cycles at a second fibre. | [PDF](https://github.com/tavisrudd/sym5-fano-second-fibre/blob/main/sym5_fano_second_fibre.pdf) · [repo](https://github.com/tavisrudd/sym5-fano-second-fibre) · [DOI](https://doi.org/10.5281/zenodo.24886283) · [first release 2026-12-06](https://doi.org/10.5281/zenodo.24886284) · [abstract](ABSTRACTS.md#a-second-leading-term-comparison-for-a-symmetric-fifth-power) |
 | **A Symmetric Cube Leading-Term Comparison for the Buhler–Schoen–Top Cycles** | Draft. For `Sym³` of 39a4 at `t = 5/2`, under stated hypotheses on the heights and the `L`-value evaluation, `L″(2)/(2ΩR)` agrees with `1/638976` to about thirteen digits, and every other rational in the certified interval has denominator above `1.5×10¹³`. | Buhler–Schoen–Top's projected Ceresa cycles. | [PDF](https://github.com/tavisrudd/sym3-bst-comparison/blob/main/sym3-bst-comparison.pdf) · [repo](https://github.com/tavisrudd/sym3-bst-comparison) · [DOI](https://doi.org/10.5281/zenodo.24886219) · [first release 2026-12-06](https://doi.org/10.5281/zenodo.24886220) · [abstract](ABSTRACTS.md#a-symmetric-cube-leading-term-comparison-for-the-buhlerschoentop-cycles) |
+
+---
+
+## Feynman Integrals and Monodromy
+
+How many derivatives does a sunset integral require? The first paper answers this for fixed positive masses. The next two ask what happens to the closed periods when the momentum travels around a loop, down to a test modulo 48 for five edges with distinct subset sums.
+
+| Paper | Main Result | Scope / Quantifier | Links |
+|---|---|---|---|
+| **The Picard–Fuchs Order of the Two-Dimensional Sunset Pencil** | We prove the conjectured closed order d for distinct positive masses and determine it for all multiplicities. The uncut integral has homogeneous order d + 1 and order d with polynomial forcing. Nonlinear polynomial equations over the closed period field still require order d. | Working notes. Closed periods and the uncut integral in two dimensions, n ≥ 2 edges with unit propagator powers. | [PDF](https://github.com/tavisrudd/sunset-order/blob/main/sunset-order.pdf) · [repo](https://github.com/tavisrudd/sunset-order) · [visual companion](https://github.com/tavisrudd/sunset-order/blob/main/visual_proof/sunset-guide.pdf) · [DOI](https://doi.org/10.5281/zenodo.25128649) · [first release 2026-12-12](https://doi.org/10.5281/zenodo.25128650) · [abstract](ABSTRACTS.md#the-picardfuchs-order-of-the-two-dimensional-sunset-pencil) |
+| **Integral Monodromy of the Two-Dimensional Sunset Pencil** | Momentum loops generate a group of finite index under explicit separation conditions. The complex Zariski closure is the full symplectic or orthogonal group for every positive mass list. | Working notes. Closed periods, n ≥ 3. The finite-index hypotheses allow some repeated masses and threshold collisions. | [PDF](https://github.com/tavisrudd/sunset-monodromy/blob/main/sunset-monodromy.pdf) · [repo](https://github.com/tavisrudd/sunset-monodromy) · [visual companion](https://github.com/tavisrudd/sunset-monodromy/blob/main/visual_proof/integral-guide.pdf) · [DOI](https://doi.org/10.5281/zenodo.25133022) · [first release 2026-12-12](https://doi.org/10.5281/zenodo.25133023) · [abstract](ABSTRACTS.md#integral-monodromy-of-the-two-dimensional-sunset-pencil) |
+| **Congruence Images of the Fixed-Mass Sunset Group** | A finite test decides which integral symplectic transformations arise from momentum loops. For five edges the least modulus is 48. | Working notes. Companion. Odd n ≥ 3 and positive masses with distinct subset sums. | [PDF](https://github.com/tavisrudd/sunset-monodromy/blob/main/sunset-congruence.pdf) · [repo](https://github.com/tavisrudd/sunset-monodromy) · [visual companion](https://github.com/tavisrudd/sunset-monodromy/blob/main/visual_proof/level-guide.pdf) · [DOI](https://doi.org/10.5281/zenodo.25133022) · [first release 2026-12-12](https://doi.org/10.5281/zenodo.25133023) · [abstract](ABSTRACTS.md#congruence-images-of-the-fixed-mass-sunset-group) |
+
+---
+
+## Exact Sampling Distributions
+
+For independent draws from one normal distribution, a system of differential equations recovers the full skewness density. At six observations its value at zero can also be read from a K3 surface. The [sunset papers](#feynman-integrals-and-monodromy) use related methods to study differential order and monodromy.
+
+| Paper | Main Result | Scope / Quantifier | Links |
+|---|---|---|---|
+| **Reconstructing the Distribution of Sample Skewness at Fixed Sample Size** | A system of n − 2 equations reconstructs the density. The least linear and polynomial differential orders agree for even n and differ by one for odd n. The integral monodromy groups at six and seven are thin. At six, K3 periods explain the congruence defects at 2 and 5. At seven, the congruence closure has index 480 and exact level 30. In determinant-one monodromy, matrix residues and odd-order quotients are independent. The congruence closure contains an involution invisible in every odd-order quotient. | Working notes. Signed sample skewness for n ≥ 3 independent draws from one nondegenerate normal distribution. Both central moments use divisor n. | [PDF](https://github.com/tavisrudd/skewness-distribution/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/skewness-distribution) · [DOI](https://doi.org/10.5281/zenodo.25112671) · [first release 2026-12-12](https://doi.org/10.5281/zenodo.25112672) · [abstract](ABSTRACTS.md#reconstructing-the-distribution-of-sample-skewness-at-fixed-sample-size) |
+| **A K3 Period for the Density of Sample Skewness at Zero** | The central density of unadjusted sample skewness is a fourth root of a Gamma product divided by √640. Five linking numbers enter the normalization of a K3 period. | Six independent draws from one nondegenerate normal distribution. The density has one-sided slopes ±5/12 at zero. | [PDF](https://github.com/tavisrudd/skewness-k3/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/skewness-k3) · [DOI](https://doi.org/10.5281/zenodo.25111166) · [first release 2026-12-12](https://doi.org/10.5281/zenodo.25111167) · [abstract](ABSTRACTS.md#a-k3-period-for-the-density-of-sample-skewness-at-zero) |
 
 ---
 
@@ -283,7 +325,6 @@ flowchart LR
 | **Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy** | Order 6 is the unique nontrivial cut-constant symmetric conference order (`{1/5, 4/5, 4/5}`); Hermitian triangle holonomy gives exact Pareto frontier and Frobenius stability. | Every symmetric conference matrix and balanced half; Hermitian order 6. | [PDF](https://github.com/tavisrudd/conference-cut-spectra/blob/main/conference_cut_spectra.pdf) · [repo](https://github.com/tavisrudd/conference-cut-spectra) · [DOI](https://doi.org/10.5281/zenodo.21766747) · [first release 2026-08-03](https://doi.org/10.5281/zenodo.21766748) · [abstract](ABSTRACTS.md#balanced-cuts-of-conference-matrices-squared-spectrum-rigidity-and-hermitian-holonomy) |
 | **Noise Chooses Six States: Barrierless Switching of Ten Kuramoto Oscillators** | Arbitrarily weak noise selects the six binary states of a degenerate ground-state network; on timescale `ε^{−3/2}` the dynamics converge to a six-state Markov chain with arc conductance `√30·π⁴/96`, so switching is polynomially slow with no barrier. | Ten identical Kuramoto oscillators with conference-matrix couplings (`C² = 9I`), under any fixed smooth perturbation `εV`; six oscillators relax at Arrhenius rates. | [PDF](https://github.com/tavisrudd/conference-noise-metastability/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/conference-noise-metastability) · [DOI](https://doi.org/10.5281/zenodo.24986561) · [first release 2026-12-08](https://doi.org/10.5281/zenodo.24986562) · [abstract](ABSTRACTS.md#noise-chooses-six-states-barrierless-switching-of-ten-kuramoto-oscillators) |
 | **Strength-Two Trades and Transversal Cubic Gates: The Clebsch Cubic-Phase Codes and Their Magic** | Strength-two trades yield `[[2p,p−1,2]]_p` cubic-phase codes; `[[22,10,2]]₁₁` is non-product across every bipartition; `[[14,6,2]]₇` beats independent distillation menu. | Translation family for all primes `p ≥ 5`; conic examples at `p = 7, 11` under stated noise model. | [PDF](https://github.com/tavisrudd/clebsch-cubic-phase/blob/main/clebsch-cubic-phase.pdf) · [repo](https://github.com/tavisrudd/clebsch-cubic-phase) · [DOI](https://doi.org/10.5281/zenodo.22666172) · [first release 2026-09-08](https://doi.org/10.5281/zenodo.22666173) · [abstract](ABSTRACTS.md#strength-two-trades-and-transversal-cubic-gates-the-clebsch-cubic-phase-codes-and-their-magic) |
-| **Reconstructing PG(2,13), Its Conic, and Polarity from the Minimum Words of a Binary Conic Code** | Weighted pair concurrences of the 364 minimum words of the `[78,36,12]₂` passant-line code recover the code, `PG(2,13)`, its conic, and polarity. | Binary passant-line conic code over `F₁₃`. | [PDF](https://github.com/tavisrudd/q13-passant-code/blob/main/passant_code_q13.pdf) · [repo](https://github.com/tavisrudd/q13-passant-code) · [DOI](https://doi.org/10.5281/zenodo.21783970) · [first release 2026-08-04](https://doi.org/10.5281/zenodo.21783971) · [abstract](ABSTRACTS.md#reconstructing-pg213-its-conic-and-polarity-from-the-minimum-words-of-a-binary-conic-code) |
 
 ---
 
@@ -305,9 +346,10 @@ flowchart LR
 | **Secant Defects with Prescribed Holes: Arcs, Caps, and Matching Designs** | Pointwise-nonnegative secant-defect identity; zero defect ⇒ `MATCH(k,⌊k/2⌋,1)` design; `\|A\| ≥ √(2q) + 3/2 − 8/√(2q)` outside `q+1` holes; `PG(3,q)` cap bound. | Every `k`-arc (`k ≥ 3`) in every finite projective plane and any disjoint hole set. | [PDF](https://github.com/tavisrudd/arcs-complete-outside-conic/blob/main/arcs_complete_outside_conic.pdf) · [repo](https://github.com/tavisrudd/arcs-complete-outside-conic) · [DOI](https://doi.org/10.5281/zenodo.21682567) · [first release 2026-07-29](https://doi.org/10.5281/zenodo.21682568) · [abstract](ABSTRACTS.md#secant-defects-with-prescribed-holes-arcs-caps-and-matching-designs) |
 | **Secant–Hyperplane Defects of Complete Caps** | Every hyperplane carries a prescribed quadratic share of a complete cap's overlap loss, so section sizes lie in a finite admissible set; excludes complete caps of sizes 31, 37, 97 in `PG(4,7)`, `PG(4,8)`, `PG(4,16)` and 293, 387 in `PG(6,8)`, `PG(6,9)`, each at the counting bound. | Complete caps in `PG(d,q)`; also caps complete outside a prescribed hole set. | [PDF](https://github.com/tavisrudd/secant-hyperplane-defects/blob/main/secant_hyperplane_defects.pdf) · [repo](https://github.com/tavisrudd/secant-hyperplane-defects) · [DOI](https://doi.org/10.5281/zenodo.22556906) · [first release 2026-09-07](https://doi.org/10.5281/zenodo.22556907) · [abstract](ABSTRACTS.md#secanthyperplane-defects-of-complete-caps) |
 | **Integral Secant Distributions and Line-Code Obstructions for Complete (k,n)-Arcs** | Integer degree envelopes sharpen classical incidence bounds on rational equality families; ternary three-line obstruction gives `t_{2q/3+1}(2,q) ≥ q²/3 + 5q/3 − o(q)`. | Rational equality families `λ = uv` with external coverage; `q = 3^h` asymptotically. | [PDF](https://github.com/tavisrudd/integral-secant-arcs/blob/main/integral_secant_arcs.pdf) · [repo](https://github.com/tavisrudd/integral-secant-arcs) · [DOI](https://doi.org/10.5281/zenodo.22087679) · [first release 2026-08-25](https://doi.org/10.5281/zenodo.22087680) · [abstract](ABSTRACTS.md#integral-secant-distributions-and-line-code-obstructions-for-complete-kn-arcs) |
-| **Recognizing Symplectic Graphs from Affine Designs** | A double-perpendicular count detects compatible coordinates. Each adjacency rule gives two types in odd characteristic and four over the binary field. | Working notes. Ordinary affine fibres over a symplectic design of rank at least three. Ring separation begins in rank two. | [PDF](https://github.com/tavisrudd/symplectic-graph-reconstruction/blob/main/main.pdf) · [Repository](https://github.com/tavisrudd/symplectic-graph-reconstruction) |
+| **Reconstructing PG(2,13), Its Conic, and Polarity from the Minimum Words of a Binary Conic Code** | Weighted pair concurrences of the 364 minimum words of the `[78,36,12]₂` passant-line code recover the code, `PG(2,13)`, its conic, and polarity. | Binary passant-line conic code over `F₁₃`. | [PDF](https://github.com/tavisrudd/q13-passant-code/blob/main/passant_code_q13.pdf) · [repo](https://github.com/tavisrudd/q13-passant-code) · [DOI](https://doi.org/10.5281/zenodo.21783970) · [first release 2026-08-04](https://doi.org/10.5281/zenodo.21783971) · [abstract](ABSTRACTS.md#reconstructing-pg213-its-conic-and-polarity-from-the-minimum-words-of-a-binary-conic-code) |
+| **Recognizing Symplectic Graphs from Affine Designs** | A double-perpendicular count detects compatible coordinates. Each adjacency rule gives two types in odd characteristic and four over the binary field. | Working notes. Ordinary affine fibres over a symplectic design of rank at least three. Ring separation begins in rank two. | [PDF](https://github.com/tavisrudd/symplectic-graph-reconstruction/blob/main/main.pdf) · [Repository](https://github.com/tavisrudd/symplectic-graph-reconstruction) · [DOI](https://doi.org/10.5281/zenodo.25136068) · [first release 2026-12-12](https://doi.org/10.5281/zenodo.25136069) · [abstract](ABSTRACTS.md#recognizing-symplectic-graphs-from-affine-designs) |
 | **Reconstructing Projective Frames from Their Continuation Graphs** | Uncoloured continuation graph determines the field and extends every isomorphism uniquely to a semilinear equivalence; optimal `O(n²)` recognition with coordinate certificate. | Four-point frames in `PG(2,F)` for every field with `\|F\| ≥ 9`, finite or infinite; finite census closes `5 ≤ q < 9`. | [PDF](https://github.com/tavisrudd/continuation-graph-rigidity/blob/main/continuation_graph_rigidity.pdf) · [repo](https://github.com/tavisrudd/continuation-graph-rigidity) · [DOI](https://doi.org/10.5281/zenodo.22651105) · [first release 2026-09-08](https://doi.org/10.5281/zenodo.22651106) · [abstract](ABSTRACTS.md#reconstructing-projective-frames-from-their-continuation-graphs) |
-| **Combinatorial Rigidity of Forgetful-Map Graphs on M₀,ₙ(F)** | Every isomorphism `Gₙ(F) → Gₙ(F′)` forces `F ≅ F′` and is uniquely induced by `Sₙ × Iso(F,F′)`, so `Aut(Gₙ(F)) ≅ Sₙ × Aut(F)`; sharp clique bound `\|C\| ≤ 10` at `n = 5`; deterministic `O(\|V\| + \|E\|·n²)` recognizer. | `n ≥ 7` with `\|F\| ≥ n`, `n = 6` with `\|F\| ≥ 10`, `n = 5` with `\|F\| ≥ 14`, plus computed small fields. | [PDF](https://github.com/tavisrudd/m0n-forgetful-rigidity/blob/main/m0n_forgetful_rigidity.pdf) · [repo](https://github.com/tavisrudd/m0n-forgetful-rigidity) · [DOI](https://doi.org/10.5281/zenodo.24607948) · [first release 2026-11-27](https://doi.org/10.5281/zenodo.24607949) · [abstract](ABSTRACTS.md#combinatorial-rigidity-of-forgetful-map-graphs-on-m₀ₙf) |
+| **Combinatorial Rigidity of Forgetful-Map Graphs on M₀,ₙ(F)** | Every isomorphism `Gₙ(F) → Gₙ(F′)` forces `F ≅ F′` and is uniquely induced by `Sₙ × Iso(F,F′)`, so `Aut(Gₙ(F)) ≅ Sₙ × Aut(F)`; sharp clique bound `\|C\| ≤ 10` at `n = 5`; deterministic `O(\|V\| + \|E\|·n²)` finite-field recognizer for `n ≥ 6`. | `n ≥ 7` with `\|F\| ≥ n`, `n = 6` with `\|F\| ≥ 10`, `n = 5` with `\|F\| ≥ 14`, plus computed small fields. | [PDF](https://github.com/tavisrudd/m0n-forgetful-rigidity/blob/main/m0n_forgetful_rigidity.pdf) · [repo](https://github.com/tavisrudd/m0n-forgetful-rigidity) · [DOI](https://doi.org/10.5281/zenodo.24607948) · [first release 2026-11-27](https://doi.org/10.5281/zenodo.24607949) · [abstract](ABSTRACTS.md#combinatorial-rigidity-of-forgetful-map-graphs-on-m₀ₙf) |
 | **Frobenius-Equivariant Pair Extension and Robust Repair of Eight-Arcs** | Carrierwise conjugate-pair counts with exact collision corrections: every invariant 8-arc extends (`≥ 4` pairs over `F₂₅`, min `32` for 2-fixed-point profile; `≥ 319` for `s ≥ 7`). | Quadratic Frobenius-invariant 8-arcs in `PG(2,s²)` for every prime power `s ≥ 5`. | [PDF](https://github.com/tavisrudd/equivariant-robust-completion/blob/main/equivariant-robust-completion.pdf) · [repo](https://github.com/tavisrudd/equivariant-robust-completion) · [DOI](https://doi.org/10.5281/zenodo.22051735) · [first release 2026-08-22](https://doi.org/10.5281/zenodo.22051736) · [abstract](ABSTRACTS.md#frobenius-equivariant-pair-extension-and-robust-repair-of-eight-arcs) |
 
 ---
