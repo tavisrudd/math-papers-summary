@@ -140,7 +140,7 @@ Keeps the refined framed-monodromy count `ν₆` and its two unresolved comparis
 
 ### The Picard–Fuchs Order of the Two-Dimensional Sunset Pencil
 
-[PDF](https://github.com/tavisrudd/sunset-order/blob/main/sunset-order.pdf) · [repo](https://github.com/tavisrudd/sunset-order) · [visual companion](https://github.com/tavisrudd/sunset-order/blob/main/visual_proof/sunset-guide.pdf)
+[PDF](https://github.com/tavisrudd/sunset-order/blob/main/sunset-order.pdf) · [repo](https://github.com/tavisrudd/sunset-order) · [visual companion](https://github.com/tavisrudd/sunset-order/blob/main/visual_proof/sunset-guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25128649-blue.svg)](https://doi.org/10.5281/zenodo.25128649) · Originally published 2026-12-12 ([10.5281/zenodo.25128650](https://doi.org/10.5281/zenodo.25128650))
 
 For four distinct masses the order is six, even when two pairs have the same total mass. Repeating one mass drops the order to five. Sections 2–4 count the derivatives for a single planar walk integral. Sections 5–6 explain why that count applies to the whole family of closed periods.
 
