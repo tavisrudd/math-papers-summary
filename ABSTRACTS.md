@@ -480,6 +480,16 @@ Replaces the real quadratic incidence relaxation for complete `(k,n)`-arcs with 
 
 ---
 
+### Recognizing Symplectic Graphs from Affine Designs
+
+[PDF](https://github.com/tavisrudd/symplectic-graph-reconstruction/blob/main/main.pdf) · [Repository](https://github.com/tavisrudd/symplectic-graph-reconstruction)
+
+Two rings give graphs with the same degree and common-neighbour counts. Either adjacency rule still distinguishes the rings. The proof recovers the affine spaces inside the graph and tests how their hyperplanes fit together.
+
+> **Abstract.** Place an affine space at each point of a finite symplectic space. For each pair of orthogonal points, match two parallel classes of hyperplanes, one in each fibre. How much freedom in these matchings can a graph detect? In symplectic rank at least three we prove that a double-perpendicular count characterizes the graphs whose matchings become translations with shifts satisfying a linearity condition on totally isotropic lines. We classify the graphs that pass this test. Each of two adjacency rules gives exactly two types in odd characteristic. In characteristic two there is one split type and a projective line of further types modulo field automorphisms. Testing only matched pairs suffices precisely when the field has more than two elements. Already in rank two the construction includes the symplectic graphs over finite commutative rings with three ideals and separates the dual numbers from the length-two Witt ring.
+
+---
+
 ### Reconstructing Projective Frames from Their Continuation Graphs
 
 [PDF](https://github.com/tavisrudd/continuation-graph-rigidity/blob/main/continuation_graph_rigidity.pdf) · [Repository](https://github.com/tavisrudd/continuation-graph-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22651105-blue.svg)](https://doi.org/10.5281/zenodo.22651105) · Originally published 2026-09-08 ([10.5281/zenodo.22651106](https://doi.org/10.5281/zenodo.22651106))
