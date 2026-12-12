@@ -150,7 +150,7 @@ For four distinct masses the closed order is six, even when two pairs have the s
 
 ### Integral Monodromy of the Two-Dimensional Sunset Pencil
 
-[PDF](https://github.com/tavisrudd/sunset-monodromy/blob/main/sunset-monodromy.pdf) · [repo](https://github.com/tavisrudd/sunset-monodromy) · [visual companion](https://github.com/tavisrudd/sunset-monodromy/blob/main/visual_proof/integral-guide.pdf)
+[PDF](https://github.com/tavisrudd/sunset-monodromy/blob/main/sunset-monodromy.pdf) · [repo](https://github.com/tavisrudd/sunset-monodromy) · [visual companion](https://github.com/tavisrudd/sunset-monodromy/blob/main/visual_proof/integral-guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25133022-blue.svg)](https://doi.org/10.5281/zenodo.25133022) · Originally published 2026-12-12 ([10.5281/zenodo.25133023](https://doi.org/10.5281/zenodo.25133023))
 
 One crossing fixes the scale of an integral pairing. The translates of the shrinking sphere generate a lattice of index 192 for five pairwise distinct masses. The last sections identify enough transformations obtained by varying momentum alone to prove finite index under the stated hypotheses.
 
@@ -160,7 +160,7 @@ One crossing fixes the scale of an integral pairing. The translates of the shrin
 
 ### Congruence Images of the Fixed-Mass Sunset Group
 
-[PDF](https://github.com/tavisrudd/sunset-monodromy/blob/main/sunset-congruence.pdf) · [repo](https://github.com/tavisrudd/sunset-monodromy) · [visual companion](https://github.com/tavisrudd/sunset-monodromy/blob/main/visual_proof/level-guide.pdf)
+[PDF](https://github.com/tavisrudd/sunset-monodromy/blob/main/sunset-congruence.pdf) · [repo](https://github.com/tavisrudd/sunset-monodromy) · [visual companion](https://github.com/tavisrudd/sunset-monodromy/blob/main/visual_proof/level-guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25133022-blue.svg)](https://doi.org/10.5281/zenodo.25133022) · Originally published 2026-12-12 ([10.5281/zenodo.25133023](https://doi.org/10.5281/zenodo.25133023))
 
 Part I computes the simultaneous local images. Part II explains why the five-edge membership test needs both modulus 16 and modulus 3. Part III measures what is lost by looking only at the discriminant group.
 
