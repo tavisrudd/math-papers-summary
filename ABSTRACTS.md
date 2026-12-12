@@ -140,7 +140,7 @@ Keeps the refined framed-monodromy count `ν₆` and its two unresolved comparis
 
 ### Reconstructing the Distribution of Sample Skewness at Fixed Sample Size
 
-[PDF](https://github.com/tavisrudd/skewness-distribution/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/skewness-distribution)
+[PDF](https://github.com/tavisrudd/skewness-distribution/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/skewness-distribution) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25112671-blue.svg)](https://doi.org/10.5281/zenodo.25112671) · Originally published 2026-12-12 ([10.5281/zenodo.25112672](https://doi.org/10.5281/zenodo.25112672))
 
 For six observations the density has a corner at zero and vertical tangents at ±1/√2. Section 4 gives a single real formula on the two positive intervals.
 
