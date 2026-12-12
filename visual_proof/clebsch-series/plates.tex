@@ -1,0 +1,355 @@
+\head{01 / RECONSTRUCTION}{Clebsch: Rigidity from Sparse Shadows}{An introduction to the six papers by Tavis Rudd}
+\leftcol
+\sub{How many points determine a circle?}
+Infinitely many circles pass through two distinct points. Give us a third point, off the line through the first two, and there is exactly one circle.
+\begin{center}
+\begin{tikzpicture}[scale=.92]
+\begin{scope}
+\draw[muted,dashed,line width=.7pt] (0,.75) circle(1.25);
+\draw[muted,dotted,line width=.9pt] (0,-.75) circle(1.25);
+\draw[muted,line width=.65pt] (0,0) circle(1);
+\foreach \x in {-1,1}{\fill[red] (\x,0) circle(2.7pt);}
+\node[below] at (0,-2.08){Two points: many circles};
+\end{scope}
+\draw[arr] (1.65,0)--(3,0);\node[above,font=\small\itshape] at (2.33,.08){add a point};
+\begin{scope}[xshift=4.65cm]
+\draw[blue,line width=1.15pt] (0,.75) circle(1.25);
+\foreach \x in {-1,1}{\fill[red] (\x,0) circle(2.7pt);}\fill[red] (0,2) circle(2.7pt);
+\node[below] at (0,-2.08){Three points: one circle};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\captiontext{01}{Two points leave a choice of circles; three noncollinear points determine the circle.}
+This is an example of \emph{rigidity}: the data determine the object, perhaps only up to a change of coordinates. We call such partial data a sparse shadow.
+
+We can ask the same question of a code, a set of points or a polynomial. Which data suffice to recover it? If several objects fit the data, can we describe all the possibilities?
+\rightcol
+\sub{Why Clebsch?}
+Take the six axes through opposite vertices of a regular icosahedron. A direction through the origin, without a choice of end, is a point of the real projective plane. Each axis gives such a point. Join the six points in pairs: fifteen lines. In ten of the fifteen ways to partition the points into pairs, the three joining lines meet at a point. This exceptional arrangement is known as the Clebsch hexagon. It and the classical diagonal cubic surface bear the name of Alfred Clebsch (1833--1872).
+\begin{center}
+\resizebox{.42\linewidth}{!}{\input{icosa.tex}}
+\end{center}
+\captiontext{02}{A regular icosahedron, viewed in projection. The marked opposite vertices determine one of its six axes. The rear edges are dashed.}
+The six papers begin with these and other classical geometries. They recover structure from the hardest errors of codes, counts of pairs, signs on triangles and the equations of cubic varieties.
+\finishcols
+\closingnote{The series asks when partial data determine a geometric or algebraic object.}
+\head{02 / SYMMETRY}{Six axes, fifteen pairs, sixty rotations}{The rotations of an icosahedron explain the numbers that recur in the series.}
+\leftcol
+\sub{From twelve vertices to six directions}
+A regular icosahedron has twenty triangular faces and twelve vertices. Join each vertex to its opposite through the centre. There are six axes. Rotating the solid permutes these six lines, without any need to choose a direction on them.
+\begin{center}
+\begin{tikzpicture}[scale=1.01]
+\begin{scope}[shift={(-3.05,0)},scale=.86]
+\draw[muted!65!white,dashed] (0.62656,-0.65408)--(-1.10457,0.33456);
+\draw[muted!65!white,dashed] (0.62656,-0.65408)--(0.62656,1.29868);
+\draw[muted!65!white,dashed] (0.62656,1.29868)--(-1.10457,0.33456);
+\draw[muted!65!white,dashed] (0.62656,-0.65408)--(-0.92198,-1.49616);
+\draw[muted!65!white,dashed] (-0.92198,-1.49616)--(-1.10457,0.33456);
+\draw[muted!65!white,dashed] (0.62656,-0.65408)--(1.87903,0.06383);
+\draw[muted!65!white,dashed] (0.62656,-0.65408)--(0.92198,-1.66348);
+\draw[muted!65!white,dashed] (-0.92198,1.66348)--(-1.10457,0.33456);
+\draw[muted!65!white,dashed] (0.62656,1.29868)--(1.87903,0.06383);
+\draw[muted!65!white,dashed] (0.62656,1.29868)--(-0.92198,1.66348);
+\draw[muted!65!white,dashed] (-1.10457,0.33456)--(-1.87903,-0.06383);
+\draw[muted!65!white,dashed] (-0.92198,-1.49616)--(0.92198,-1.66348);
+\draw[muted!65!white,dashed] (0.62656,1.29868)--(0.92198,1.49616);
+\draw[muted!65!white,dashed] (-0.92198,-1.49616)--(-1.87903,-0.06383);
+\draw[muted!65!white,dashed] (0.92198,-1.66348)--(1.87903,0.06383);
+\draw[blue,line width=.9pt] (-0.92198,1.66348)--(-1.87903,-0.06383);
+\draw[blue,line width=.9pt] (0.92198,1.49616)--(1.87903,0.06383);
+\draw[blue,line width=.9pt] (-0.62656,-1.29868)--(-0.92198,-1.49616);
+\draw[blue,line width=.9pt] (-0.92198,1.66348)--(0.92198,1.49616);
+\draw[blue,line width=.9pt] (1.87903,0.06383)--(1.10457,-0.33456);
+\draw[blue,line width=.9pt] (-0.62656,-1.29868)--(0.92198,-1.66348);
+\draw[blue,line width=.9pt] (-0.62656,-1.29868)--(-1.87903,-0.06383);
+\draw[blue,line width=.9pt] (0.92198,-1.66348)--(1.10457,-0.33456);
+\draw[blue,line width=.9pt] (-0.62656,0.65408)--(-0.92198,1.66348);
+\draw[blue,line width=.9pt] (-0.62656,0.65408)--(-1.87903,-0.06383);
+\draw[blue,line width=.9pt] (0.92198,1.49616)--(1.10457,-0.33456);
+\draw[blue,line width=.9pt] (-0.62656,0.65408)--(0.92198,1.49616);
+\draw[blue,line width=.9pt] (-0.62656,-1.29868)--(1.10457,-0.33456);
+\draw[blue,line width=.9pt] (-0.62656,-1.29868)--(-0.62656,0.65408);
+\draw[blue,line width=.9pt] (-0.62656,0.65408)--(1.10457,-0.33456);
+\draw[red,dash dot,line width=.8pt] (0.62656,-0.65408)--(-0.62656,0.65408);
+\filldraw[red] (0.62656,-0.65408) circle(2.2pt);
+\filldraw[white,draw=muted] (-1.10457,0.33456) circle(2.2pt);
+\filldraw[white,draw=muted] (0.62656,1.29868) circle(2.2pt);
+\filldraw[white,draw=muted] (-0.92198,-1.49616) circle(2.2pt);
+\filldraw[white,draw=muted] (1.87903,0.06383) circle(2.2pt);
+\filldraw[white,draw=muted] (-0.92198,1.66348) circle(2.2pt);
+\filldraw[ink] (0.92198,-1.66348) circle(2.2pt);
+\filldraw[ink] (-1.87903,-0.06383) circle(2.2pt);
+\filldraw[ink] (0.92198,1.49616) circle(2.2pt);
+\filldraw[ink] (-0.62656,-1.29868) circle(2.2pt);
+\filldraw[ink] (1.10457,-0.33456) circle(2.2pt);
+\filldraw[red] (-0.62656,0.65408) circle(2.2pt);
+\end{scope}
+\draw[arr] (-1.15,0)--(.6,0);\node[above,font=\small\itshape] at (-.275,.08){pair opposites};
+\begin{scope}[shift={(2.6,0)},scale=.86]
+\foreach \x/\y in {1.10457/-.33456,.62656/1.29868,.92198/1.49616,1.87903/.06383,.92198/-1.66348}{\draw[blue,line width=.8pt] (\x,\y)--(-\x,-\y);\fill[blue] (\x,\y) circle(1.9pt);\fill[blue] (-\x,-\y) circle(1.9pt);}
+\draw[red,dash dot,line width=1.2pt] (.62656,-.65408)--(-.62656,.65408);\fill[red] (.62656,-.65408) circle(2.6pt);\fill[red] (-.62656,.65408) circle(2.6pt);
+\end{scope}
+\node at (-3.05,-1.85){12 vertices};\node at (2.6,-1.85){6 axes};
+\end{tikzpicture}\end{center}
+\captiontext{03}{The same projected coordinates in both drawings; the highlighted axis is unchanged.}
+How many rotations carry the solid onto itself? There are twelve choices for the image of a vertex, and then five choices for the image of a particular neighbouring vertex. This gives $12\times5=60$ rotations. They form a \emph{group}: we can combine rotations and undo them. This group is isomorphic to $A_5$, the even permutations of five symbols (those obtainable by an even number of swaps). Here the same group permutes six axes.
+\rightcol
+\sub{The proportion behind the symmetry}
+In a regular pentagon, the ratio of the diagonal to the side is the golden ratio, $\phi$. The fivefold symmetry around an icosahedral vertex brings that same proportion into the solid.
+\begin{center}
+\begin{tikzpicture}[scale=.92]
+\foreach \i in {0,...,4}{\coordinate (p\i) at ({90-72*\i}:1.55);}
+\draw[blue,line width=1.1pt] (p0)--(p1)--(p2)--(p3)--(p4)--cycle;
+\draw[red,dashed,line width=1.1pt] (p0)--(p2)--(p4)--(p1)--(p3)--cycle;
+\draw[blue,line width=2pt] (p0)--(p1) node[midway,above right,fill=white,inner sep=1pt]{$1$};
+\draw[red,line width=1.6pt] (p0)--(p2) node[pos=.6,right,fill=white,inner sep=1pt]{$\phi$};
+\node[anchor=west,font=\large] at (2.12,.6){$\displaystyle\phi=\frac{1+\sqrt5}{2}$};
+\node[anchor=west,font=\large] at (2.12,-.55){$\phi^2=\phi+1$};
+\end{tikzpicture}\end{center}
+\captiontext{04}{Regular pentagon, with the side taken as one unit. The solid diagonal has length $\phi$.}
+We can also solve $x^2=x+1$ with arithmetic modulo eleven. Numbers wrap around at eleven, as on a clock; the residues $0,\ldots,10$ form the finite field $\mathbb F_{11}$. Now $4^2=16\equiv5=4+1$ and $8^2=64\equiv9=8+1$. The golden equation has two roots, even though there is no notion of Euclidean length in this field.
+\sub{Pairs and triples}
+Six axes give $\binom62=15$ pairs and $\binom63=20$ triples. We shall put signs on the pairs, then multiply three signs around each triangle to obtain the coefficients of a cubic polynomial.
+\finishcols
+\closingnote{The six-axis action of $A_5$ is the symmetry behind the Clebsch hexagon and the cubic pencil.}
+\head{03 / FINITE GEOMETRY AND CODING}{Geometry from absence}{Papers I and IV ask what a code's behaviour reveals about its construction.}
+\leftcol\setlength{\parskip}{4pt}
+\sub{The hardest errors}
+To protect a single bit against errors, we might transmit it five times: $00000$ or $11111$. Decode by choosing the closer of the two valid words, counting the positions in which they differ.
+\par\begingroup\centering\begin{tikzpicture}[x=.88cm,y=.60cm]
+\foreach \lab/\yy in {valid/2,received/1,valid/0}{\node[anchor=east,font=\small] at (-.25,\yy){\lab};}
+\foreach \b [count=\i from 0] in {0,0,0,0,0}{\node[font=\ttfamily\large] at (\i,2){\b};}
+\foreach \b [count=\i from 0] in {0,0,1,1,1}{\node[font=\ttfamily\large] at (\i,1){\b};}
+\foreach \b [count=\i from 0] in {1,1,1,1,1}{\node[font=\ttfamily\large] at (\i,0){\b};}
+\foreach \i in {2,3,4}{\draw[red,dashed] (\i,1.73)--(\i,1.27);}\foreach \i in {0,1}{\draw[blue,line width=1pt] (\i,.73)--(\i,.27);}
+\node[anchor=west,text=red] at (4.55,1.65){3 changes};\node[anchor=west,text=blue] at (4.55,.35){2 changes};
+\end{tikzpicture}\par\endgroup
+\captiontext{05}{A word at maximum distance from the toy code: its nearest valid word is two changes away.}
+A \emph{syndrome} records the failures of a code's linear checks. Here it has three coordinates; nonzero scalar multiples define the same direction. One changed coordinate gives one of six directions; two changes give a direction on one of their fifteen joining lines. Directions off these lines need three changes: they describe the \emph{deep holes}, the words furthest from the code.
+\par\begingroup\centering\begin{tikzpicture}[scale=.55]
+\draw[blue,line width=.9pt] (0,0) circle(1.05);\foreach \i in {0,...,11}{\filldraw[fill=white,draw=blue,line width=.8pt] ({30*\i}:1.05) circle(2.6pt);}
+\draw[arr] (1.45,0)--(5.3,0);\node[above,font=\small\itshape] at (3.375,.1){forces};
+\begin{scope}[shift={(7.1,0)},scale=.85]
+\coordinate (p1) at (-1.35,-.825);\coordinate (p3) at (1.35,-.825);\coordinate (p5) at (0,1.515);\coordinate (p2) at (-.2306075,-.17824);\coordinate (p4) at (.2306075,-.17824);\coordinate (p6) at (0,-.44976);
+\foreach \i in {1,...,5}{\pgfmathtruncatemacro{\jstart}{\i+1}\foreach \j in {\jstart,...,6}{\draw[muted!60!white,line width=.6pt] (p\i)--(p\j);}}
+\foreach \i in {1,...,6}{\fill[red] (p\i) circle(3.2pt);}
+\end{scope}
+\node[below] at (0,-1.35){12 missed directions};\node[below] at (7.1,-1.35){6 code directions};
+\end{tikzpicture}\par\endgroup
+\captiontext{06}{The circle at left represents the twelve finite-field conic points schematically. At right is the real golden normal form, not a drawing of the finite plane.}
+Over $\mathbb F_{11}$, suppose no three of the six directions lie on a line. Paper I shows that if the missed directions lie on a conic (a quadratic curve), the six points must form the Clebsch hexagon up to projective change of coordinates. All twelve points of that conic are missed.
+\rightcol\setlength{\parskip}{4pt}
+\sub{What pair counts forget}
+Suppose all we know about a collection of triples is how often each pair occurs. Can we recover the triples? Not in general. Here two different collections give exactly the same pair counts.
+\par\begingroup\centering\begin{tikzpicture}[x=.9cm,y=.58cm]
+\node[font=\ttfamily\small,text=blue] at (1.3,2.55){COLLECTION A};\node[font=\ttfamily\small,text=red] at (5.9,2.55){COLLECTION B};
+\foreach \a/\b/\y in {123/124/1.8,145/135/1.05,246/236/.3,356/456/-.45}{\node[font=\ttfamily\large] at (1.3,\y){\a};\node[font=\ttfamily\large] at (5.9,\y){\b};}
+\node[font=\large] at (3.6,.65){$\ne$};
+\draw[arr] (1.3,-.82)--(2.5,-1.08);\draw[arr] (5.9,-.82)--(4.7,-1.08);
+\node[align=center,font=\small] at (3.6,-2.35){Same pairs, once each:\\ \ttfamily 12 13 14 15 23 24\\ \ttfamily 26 35 36 45 46 56};
+\end{tikzpicture}\par\endgroup
+\captiontext{07}{Exact elementary example. The pair counts coincide, even though no triple is shared.}
+Paper IV starts with a binary code built from the points and lines of a conic geometry over $\mathbb F_{13}$. Exactly 364 nonzero words have the minimum weight of twelve, meaning that twelve of their bits are 1. For each pair of positions, count the minimum words with a 1 in both positions.
+From the counts alone the paper recovers the code and the entire projective plane, including its conic and polarity (the correspondence between points and lines defined by the conic). Neither coordinates nor triple counts are needed. This geometry is separate from the icosahedral construction.
+\finishcols
+\closingnote{Missed points recover six code directions; pair counts recover a whole plane.}
+\head{04 / COMBINATORICS AND INVARIANTS}{What survives a change of signs?}{Papers II and III distinguish recovery of a structure from recovery of an orientation.}
+\leftcol
+\sub{Pairing the points of a conic}
+Mark an even number of points on a conic and pair them off. Such a pairing is a perfect matching: every point belongs to exactly one pair. If we erase the joining lines, different matchings may leave the same set of points.
+\begin{center}\begin{tikzpicture}[scale=.72]
+\foreach \s in {0,1}{\begin{scope}[xshift={\s*5.25cm}]
+\draw[muted!75!white,line width=.65pt] (0,0) circle(1.46);
+\foreach \i in {0,...,5}{\coordinate (p\i) at ({90-60*\i}:1.46);\fill[ink] (p\i) circle(2.4pt);\node at ({90-60*\i}:1.76){\small\i};}
+\ifnum\s=0\relax\foreach \a/\b in {0/1,2/3,4/5}{\draw[positive] (p\a)--(p\b);}\else\foreach \a/\b in {0/3,1/5,2/4}{\draw[negative] (p\a)--(p\b);}\fi
+\end{scope}}
+\node[below] at (0,-2){One matching};\node[below] at (5.25,-2){Another matching};\node at (2.62,0){$\ne$};
+\end{tikzpicture}\end{center}
+\captiontext{08}{Two matchings of the same six points. This elementary example is schematic; Paper II works with full projective orbits of matchings.}
+Paper II considers all projective images of a matching. A particular balance of pairwise evaluations (a strength-two trade) occurs for just two types, over $\mathbb F_7$ and $\mathbb F_{11}$. The balance recovers a division into two classes, without naming one positive and the other negative. A signed cubic records the missing choice. The matching hypothesis is essential.
+\par\vspace{1mm}Return now to the six axes of the icosahedron.\par\begin{minipage}[c]{.33\linewidth}\centering
+\begin{tikzpicture}[scale=.64]
+\coordinate (p0) at (0,0);\foreach \i in {1,...,5}{\coordinate (p\i) at ({90-72*(\i-1)}:1.53);}
+\foreach \i in {1,...,5}{\draw[positive] (p0)--(p\i);\pgfmathtruncatemacro{\j}{mod(\i,5)+1}\draw[positive] (p\i)--(p\j);\pgfmathtruncatemacro{\k}{mod(\i+1,5)+1}\draw[negative] (p\i)--(p\k);}
+\foreach \i in {0,...,5}{\fill[ink] (p\i) circle(2.6pt);}
+\end{tikzpicture}
+\end{minipage}\hfill\begin{minipage}[c]{.63\linewidth}\captiontext{09}{The signed pentagon encodes all fifteen pair signs of the six axes, in a suitable choice of vectors and labels. Solid links are positive, dashed links negative.}
+\end{minipage}
+\rightcol
+\sub{An invariant you can see}
+Choose a unit vector on each of the six axes. Two chosen vectors make either an acute or an obtuse angle; label their pair $+$ or $-$ accordingly. Reverse one vector. All five signs involving it flip, but on any triangle containing that axis two signs flip. The product of the three signs stays the same.
+\begin{center}\begin{tikzpicture}[scale=.82]
+\foreach \s in {0,1}{\begin{scope}[xshift={\s*5.35cm}]
+\coordinate (a) at (0,1.3);\coordinate (b) at (-1.35,-.9);\coordinate (c) at (1.35,-.9);
+\ifnum\s=0\relax\draw[positive] (a)--(b) node[midway,left]{$+$};\draw[positive] (a)--(c) node[midway,right]{$+$};\else\draw[negative] (a)--(b) node[midway,left,text=red]{$-$};\draw[negative] (a)--(c) node[midway,right,text=red]{$-$};\fi
+\draw[positive] (b)--(c) node[midway,below]{$+$};\foreach \v in {a,b,c}{\fill[ink] (\v) circle(3pt);}
+\node[above] at (a){$A$};\node[below] at (-1.45,-1.12){$B$};\node[below] at (1.45,-1.12){$C$};
+\ifnum\s=0\relax\node at (0,-1.8){$+\times+\times+=+1$};\else\node at (0,-1.8){$-\times-\times+=+1$};\fi
+\end{scope}}
+\draw[arr] (1.75,.2)--(3.6,.2);\node[above,font=\small\itshape,align=center] at (2.675,.32){reverse\\vector $A$};
+\end{tikzpicture}\end{center}
+\captiontext{10}{Switching a chosen vector changes the pair signs, not their triangle product. An invariant is a quantity unchanged by a specified operation.}
+Write the fifteen pair signs into a symmetric $6\times6$ matrix $C$, putting zeros on the diagonal. This is a conference matrix: $C^2=5I$, so its rows are orthogonal and have squared length five. Its eigenvalues are $\sqrt5$ and $-\sqrt5$, each with a three-dimensional eigenspace. Give each axis a variable $x_i$. The triangle $ijk$ contributes the monomial $x_ix_jx_k$ with its triangle sign as coefficient.
+Paper III relates this cubic to Hitchin's double cover of the space of harmonic cubics. Over the particular cubic $xyz$, the two points of the marked fibre give $C$ and $-C$, and hence opposite triangle cubics.
+\finishcols
+\closingnote{Changing the chosen vectors preserves the twenty triangle signs; negating the entire matrix reverses them.}
+\head{05 / FOUR CONSTRUCTIONS}{Four formulas for one cubic}{Paper III obtains the same cubic by four different calculations.}
+\begingroup\setlength{\topsep}{2pt}\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}\fontsize{10.8}{12.6}\selectfont\leftcol\setlength{\parskip}{3pt}
+\sub{1. Multiply around triangles}
+Label the axes $0,\ldots,5$ and assign variables $x_0,\ldots,x_5$. Here is one choice of pair signs, the marked matrix $C$ of Paper III:
+\begin{center}
+\begin{minipage}[c]{.43\linewidth}\centering
+\begin{tikzpicture}[scale=.65]
+\foreach \i in {0,...,5}{\coordinate (p\i) at ({90-60*\i}:1.56);}
+\foreach \i/\j in {0/3,2/3,2/4,3/5}{\draw[blue!45!white,line width=.65pt] (p\i)--(p\j);}
+\foreach \i/\j in {0/4,0/5,1/3,1/4,1/5,2/5,3/4,4/5}{\draw[muted!45!white,dashed,line width=.6pt] (p\i)--(p\j);}
+\draw[positive] (p0)--(p1) node[midway,right]{$+$};
+\draw[positive] (p0)--(p2) node[midway,left]{$+$};
+\draw[negative] (p1)--(p2) node[midway,right,text=red]{$-$};
+\foreach \i in {0,...,5}{\fill[ink] (p\i) circle(2.4pt);\node at ({90-60*\i}:1.86){$\i$};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.53\linewidth}\centering
+$\displaystyle C=\begin{pmatrix}
+0&1&1&1&-1&-1\\
+1&0&-1&-1&-1&-1\\
+1&-1&0&1&1&-1\\
+1&-1&1&0&-1&1\\
+-1&-1&1&-1&0&-1\\
+-1&-1&-1&1&-1&0
+\end{pmatrix}$
+\end{minipage}
+\end{center}
+\[
+ c(x)=\sum_{i<j<k}\underbrace{C_{ij}C_{jk}C_{ki}}_{\epsilon_{ijk}}\,x_ix_jx_k .
+\]
+\captiontext{11}{The signed graph and its matrix are two descriptions of the same pair data. Triangle $012$ contributes $-x_0x_1x_2$.}
+\sub{2. Take complementary minors}
+Instead of multiplying the three signs within $012$, take the $3\times3$ submatrix with rows $345$ and columns $012$:
+\[
+ M=C[345,012]=\begin{pmatrix}1&-1&1\\-1&-1&1\\-1&-1&-1\end{pmatrix},\qquad \det M=4 .
+\]
+Moving $345$ past $012$ takes nine swaps, giving the sign $-1$. Divide the signed determinant by four: $-4/4=-1$, just as for the triangle. The same rule holds for all twenty triples. In exterior algebra the signed minors form the diagonal of $*\bigwedge^3 C$.
+\rightcol\setlength{\parskip}{3pt}
+\sub{3. Sum over matchings}
+Put $D=\operatorname{diag}(x_0,\ldots,x_5)$ and replace each entry $C_{ij}$ by $(x_i-x_j)C_{ij}$. The new matrix is skew-symmetric, meaning $A_{ji}=-A_{ij}$.
+\[
+ A=[D,C]=DC-CD,\qquad c=\tfrac14\operatorname{Pf}(A).
+\]
+The Pfaffian adds one signed product of three factors for each matching. The term for the matching below is $-(x_0-x_1)(x_2-x_3)(x_4-x_5)$. The sum of the fifteen terms is $4c$. In particular $\det A=16c^2$.
+\begin{center}\begin{tikzpicture}[scale=.39]
+\foreach \i in {0,...,5}{\coordinate (p\i) at ({90-60*\i}:1.35);\fill[ink] (p\i) circle(2.6pt);\node at ({90-60*\i}:2.0){$\i$};}
+\foreach \a/\b in {0/1,2/3}{\draw[positive] (p\a)--(p\b);}\draw[negative] (p4)--(p5);
+\node[align=left,anchor=west] at (2.0,0){One matching: two $+$ pairs, one $-$ pair};
+\end{tikzpicture}\end{center}
+\captiontext{12}{The Pfaffian sums over the fifteen ways to pair six labels. The agreement with the triangle formula is a special property of this conference matrix.}
+\sub{4. Take a three-by-three determinant}
+The eigenspaces $V_+$ and $V_-$ from page 4 are perpendicular. For a vector in $V_+$, multiply its six coordinates by the corresponding $x_i$, then project the result onto $V_-$:
+\begin{center}\begin{tikzpicture}[scale=.8]
+\node[draw=blue,inner sep=6pt,align=center] (p) at (0,0) {$V_+$\\$+\sqrt5$};
+\node[draw=blue,inner sep=6pt,align=center] (m) at (5.4,0) {$V_-$\\$-\sqrt5$};
+\draw[arr] (p.east)--(m.west) node[midway,above] {$P_-D|_{V_+}$} node[midway,below,font=\small] {three-by-three map};
+\end{tikzpicture}\end{center}
+\[
+ P_-=\tfrac12(I-C/\sqrt5),\qquad
+ c=10\sqrt5\,\det(P_-D|_{V_+}).
+\]
+Use oriented orthonormal bases, with the sign convention of Paper III. The determinant vanishes when the map loses rank.
+\finishcols\endgroup
+\closingnote{All four formulas give exactly $c(x)$, with the marking and normalization of \href{https://github.com/tavisrudd/clebsch-passages}{Paper III}.}
+\head{06 / GEOMETRIC REPRESENTATIONS}{When equations become shapes}{A section gives a picture of part of the set where a polynomial vanishes.}
+The conference cubic $c$, the Segre form $s=\sum_i x_i^3$ and the two chordal forms $5s\pm3\sqrt5\,c$ are four members of one family. Each equation is considered on $\sum_i x_i=0$. To compare them, set
+$\ x=(u,v,1,2-u,v+1,-2v-4)\ $ (the six coordinates sum to zero).
+\begin{center}
+\resizebox{.74\linewidth}{!}{\begin{tikzpicture}\input{sections.tex}\end{tikzpicture}}
+\end{center}
+\captiontext{13}{Numerical zero sets on the same real affine plane, with $-5\leq u,v\leq5$ in each panel. The chordal members are isomorphic after relabelling. These are sections of the threefolds.}
+\vspace{1mm}
+\begingroup\fontsize{10.8}{12.6}\selectfont\leftcol\setlength{\parskip}{3pt}
+\sub{From cubics to the Segre threefold}
+Paper III obtains six cubics $Z_T$ by relabelling the conference cubic with compatible signs. Their values satisfy the two Segre equations below. In those new coordinates the section $Z_T=0$ is the classical diagonal Clebsch surface.
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm]
+\node[anchor=west,font=\small] (a) at (0,1.9) {Six signed cubics $Z_T$};
+\node[anchor=west,font=\small] (b) at (0,.8) {Segre: $\sum Z_T=\sum Z_T^3=0$};
+\node[anchor=west,font=\small] (d) at (0,-.3) {Diagonal Clebsch surface};
+\draw[arr] (.22,1.64)--(.22,1.07) node[midway,right,font=\scriptsize,text=muted] {use as coordinates};
+\draw[arr] (.22,.54)--(.22,-.03) node[midway,right,font=\scriptsize,text=muted] {section $Z_T=0$};
+\end{tikzpicture}\end{center}
+\rightcol\setlength{\parskip}{3pt}
+\sub{The diagonal Clebsch surface}
+\begin{minipage}[c]{.50\linewidth}\centering
+\includegraphics[width=\linewidth,height=32mm,keepaspectratio]{clebsch-surface.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{.46\linewidth}
+The surface is given by two equations in five projective coordinates $z_0,\ldots,z_4$:
+\[
+\sum z_i=0,\quad \sum z_i^3=0.
+\]
+Set $z_4=1$ and use the first equation to eliminate $z_3$. One cubic equation in three real variables remains, which we can plot.
+\end{minipage}
+\captiontext{14}{Numerical mesh of the diagonal Clebsch surface, with $z_4=1$ and $|z_0|,|z_1|,|z_2|\leq2.8$. This is a section of the Segre threefold, not the conference threefold.}
+\finishcols\endgroup
+\par\vfill\hr\vspace{10pt}\footer{6/9}
+\head{07 / ALGEBRAIC GEOMETRY}{What an equation remembers}{Reconstruction from cubics and the number of their matrix presentations.}
+\leftcol\fontsize{11}{13}\selectfont\setlength{\parskip}{3pt}\setlength{\topsep}{2pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\sub{One operator, three cubic forms}
+Over the complex numbers, on $\sum_i x_i=0$, the $A_5$-invariant cubics are the linear combinations of $s$ and $c$. The equations $s+tc=0$, together with $c=0$ at $t=\infty$, form a \emph{pencil} of cubic threefolds in projective four-space.
+\begin{center}\begin{tikzpicture}[x=1.7cm,y=.8cm]
+\draw[muted,line width=.75pt,Stealth-Stealth] (-2.35,0)--(2.35,0);
+\fill[blue] (0,0) circle(2.6pt);\node[above] at (0,.12){$0$};\node[below] at (0,-.12){Segre};
+\foreach \sgn in {-1,1}{\draw[red,line width=1pt] ({\sgn*3/sqrt(5)},0) circle(2.8pt);\node[below] at ({\sgn*3/sqrt(5)},-.12){Chordal};}
+\node[above] at ({-3/sqrt(5)},.12){$-3/\sqrt5$};\node[above] at ({3/sqrt(5)},.12){$3/\sqrt5$};
+\node[anchor=west,font=\small] at (-2.3,-.85){$s+tc$};\node[anchor=east,font=\small] at (2.3,-.85){Conference: $t=\infty$};
+\end{tikzpicture}\end{center}
+\captiontext{15}{Selected real members, labelled by $t$. This is a line of equations, not a picture of their zero sets.}
+Split $D$ into four blocks using $V_+\oplus V_-$, with $D_{\alpha\beta}=P_\alpha D|_{V_\beta}$. Their three-by-three determinants give:
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node at (3.1,2.75){$V_+$};\node at (7.6,2.75){$V_-$};
+\node at (.4,1.92){$V_+$};\node at (.4,.62){$V_-$};
+\draw[red,line width=.65pt,fill=red!4] (.95,1.35) rectangle (5.25,2.5);
+\draw[blue,line width=.65pt,fill=blue!4] (5.45,1.35) rectangle (9.75,2.5);
+\draw[blue,line width=.65pt,fill=blue!4] (.95,.05) rectangle (5.25,1.2);
+\draw[gold,line width=.65pt,fill=gold!4] (5.45,.05) rectangle (9.75,1.2);
+\node[text=red] at (3.1,2.21){$D_{++}$};
+\node at (3.1,1.68){$300\det D_{++}=5s+3\sqrt5\,c$};
+\node[text=blue] at (7.6,2.21){$D_{+-}$};
+\node at (7.6,1.68){$10\sqrt5\det D_{+-}=c$};
+\node[text=blue] at (3.1,.91){$D_{-+}$};
+\node at (3.1,.38){$10\sqrt5\det D_{-+}=c$};
+\node[text=gold] at (7.6,.91){$D_{--}$};
+\node at (7.6,.38){$300\det D_{--}=5s-3\sqrt5\,c$};
+\end{tikzpicture}\end{center}
+\captiontext{16}{The two cross blocks are transposes in orthonormal bases. The chosen orientations give the sign in the cross-block formula.}
+The conference cubic has six singular points: the six-point configuration. One chordal cubic has too much symmetry to determine those points or $A_5$. The pair recovers both, as does the conference cubic (Paper V).
+\rightcol\fontsize{11}{13}\selectfont\setlength{\parskip}{3pt}\setlength{\topsep}{2pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\sub{Why three presentations?}
+Paper VI seeks Pfaffian presentations respecting the binary icosahedral group (a double cover of $A_5$). A combination $aN_0+bN_\infty$ of two particular skew matrices gives the cubic with parameter
+\[
+ \rho=\sqrt5\,b/a,\qquad
+ t=\frac{3\rho(\rho^2+3)}{5-9\rho^2}.
+\]
+For finite $t$ this is cubic in $\rho$. For a smooth member (one without singularities) over $\mathbb C$ it has three distinct roots. Paper VI proves that these give all the inequivalent equivariant presentations. Existence holds over algebraically closed fields of characteristic zero or prime characteristic at least seven.
+\begin{center}\begin{tikzpicture}[scale=.52]
+\foreach \i in {0,1,2}{\coordinate (m\i) at ({90-120*\i}:2.03);}
+\foreach \i in {0,1,2}{\pgfmathtruncatemacro{\j}{mod(\i+1,3)}\draw[gold,line width=.9pt,-{Stealth[length=2mm]},shorten >=14pt,shorten <=14pt] (m\i) to[bend left=15] (m\j);}
+\foreach \i in {0,1,2}{\pgfmathtruncatemacro{\k}{\i+1}\node[draw=blue,fill=white,inner sep=5pt] at (m\i){$\rho_{\k}$};\draw[arr,shorten >=15pt,shorten <=14pt] (m\i)--(0,0);}
+\node[font=\Large] at (0,0){$t$};
+\node[below,font=\small] at (0,-1.68){three presentations of one cubic};
+\end{tikzpicture}\end{center}
+\captiontext{17}{Three distinct roots for a smooth member, shown schematically. The arrows around the triangle represent a cyclic action, not a preferred ordering of the roots.}
+A group of order three acts freely and transitively on these choices, making them a \emph{torsor}: there is no preferred starting point. In characteristic zero its Galois action comes from the kernel of a degree-three map of elliptic curves (an isogeny). The presentations need not all be defined over the original field.
+\finishcols
+\closingnote{The conference cubic recovers its six-point geometry; a smooth cubic of the pencil has three symmetry-respecting presentations.}
+\head{08 / THE SIX PAPERS}{The six papers}{The order is expository; each paper can be read independently.}
+\leftcol
+\paper{I / FINITE GEOMETRY AND CODING}{Can the hardest errors reveal the code itself?}{A conic of deep-hole syndromes forces the Clebsch hexagon over $\mathbb F_{11}$. Nearest-error ambiguity recovers a conference matrix up to switching and global negation.}{Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus}{clebsch-rigidity}
+\paper{II / COMBINATORICS AND INVARIANT THEORY}{What can counting recover without choosing a sign?}{A quadratic balance of evaluations singles out two matching types, $B_3$ over $\mathbb F_7$ and $H_3$ over $\mathbb F_{11}$, among full projective matching orbits. A cubic records which of the two classes is chosen.}{Quadratic Trade Rigidity and Cubic Orientation in Conic Matching Quotients}{clebsch-factorization}
+\paper{III / ALGEBRAIC GEOMETRY AND OPERATORS}{Why do different constructions give the same cubic?}{Paper III identifies the quadratic twist by 5 in Hitchin's double cover. In the marked fibre over $xyz$, the two points give opposite conference pairs. Three matrix formulas recover the triangle cubic.}{The Clebsch Cubic: Hitchin's Icosahedral Double Cover and Conference-Matrix Rigidity}{clebsch-passages}
+\rightcol
+\paper{IV / FINITE GEOMETRY AND CODING}{Can pair counts reconstruct an entire plane?}{Counts of pairs of 1s in the 364 minimum-weight words recover the code and the whole projective plane over $\mathbb F_{13}$, with its conic and polarity.}{Reconstructing $\operatorname{PG}(2,13)$, Its Conic, and Polarity from the Minimum Words of a Binary Conic Code}{q13-passant-code}
+\paper{V / ALGEBRAIC GEOMETRY AND REPRESENTATION THEORY}{How much of a geometry survives in its equations?}{Determinants in the two golden eigenspaces give the chordal cubics. Together they recover the six points and the group $A_5$, as does the conference cubic alone. One chordal cubic does not suffice.}{Chordal and Conference Cubics: Golden Frame Determinants of the Icosahedral Pencil}{chordal-conference-reconstruction}
+\paper{VI / ALGEBRAIC AND ARITHMETIC GEOMETRY}{Why are there exactly three presentations?}{Each smooth member has exactly three inequivalent Pfaffian presentations respecting the binary icosahedral symmetry over the complex numbers. Their arithmetic in characteristic zero is governed by a three-isogeny kernel.}{Equivariant Pfaffian Presentations of the Icosahedral Cubic Pencil}{icosahedral-cubic-pencil}
+\finishcols
+\vfill\hr\vspace{10pt}
+{\fontsize{9.5}{11.5}\selectfont\color{muted} The italicized titles link to the papers' GitHub repositories, including the manuscripts and verification materials. For the classical surface, see John Baez, \href{https://blogs.ams.org/visualinsight/2016/03/01/clebsch-surface/}{\textit{Clebsch Surface}} (Visual Insight, 2016). Consult the individual papers for precise hypotheses and proofs.\par}
+\vspace{15pt}\footer{8/9}

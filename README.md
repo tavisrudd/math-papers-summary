@@ -2,6 +2,7 @@
 
 *47 manuscripts including companions · 5 areas · 1 exact Rust solver · claim-level verification*
 
+[Visual guides](#visual-guides) ·
 [Portfolio Map](#portfolio-map) ·
 [Algebraic Geometry](#algebraic-geometry-and-hodge-theory) ·
 [Arithmetic Geometry](#arithmetic-geometry-cycles-selmer-groups-and-l-functions) ·
@@ -43,6 +44,50 @@ The long-term objective is not only to solve individual problems more efficientl
 > **Status.** These manuscripts have not been externally refereed; each is written to stand on its own. Verification is claim-specific rather than end-to-end, separating prose proofs, cited inputs, Lean kernel checks, certificate-checked computations, and trusted executions. See [VERIFICATION.md](VERIFICATION.md) for the portfolio verification guide and [ABSTRACTS.md](ABSTRACTS.md) for all verbatim abstracts and claim-level attribution boundaries.
 
 ---
+
+## Visual guides
+
+[**The Hidden Structure of Hard Problems**](visual_proof/research-programme/guide.pdf) follows six axes from an icosahedron into coding theory, algebra and oscillator dynamics. The four-page introduction ends with a clickable map of nine papers in the Clebsch and conference-matrix programme.
+
+<details>
+<summary>Read the four-page programme introduction here</summary>
+
+[![Cover. An antipodal pair of vertices marks one of six axes of an icosahedron.](visual_proof/research-programme/pages/page-1.png)](visual_proof/research-programme/guide.pdf)
+
+[![Plate 1. The six axes give fifteen pairs. Solid and dashed edges record the signs of a conference matrix.](visual_proof/research-programme/pages/page-2.png)](visual_proof/research-programme/guide.pdf)
+
+[![Plate 2. Twelve directions missed by the chords determine the original six points.](visual_proof/research-programme/pages/page-3.png)](visual_proof/research-programme/guide.pdf)
+
+[![Plate 3. Nine linked manuscripts follow the same objects through geometry, coding theory and dynamics.](visual_proof/research-programme/pages/page-4.png)](visual_proof/research-programme/guide.pdf)
+
+</details>
+
+[**Clebsch: Rigidity from Sparse Shadows**](visual_proof/clebsch-series/guide.pdf) takes a closer look at the six Clebsch papers. Start with the points missed by fifteen lines. How much of the original configuration do those absences determine?
+
+<details>
+<summary>Read the ten-page Clebsch series guide here</summary>
+
+[![Cover. Rigidity from Sparse Shadows introduces the six Clebsch papers.](visual_proof/clebsch-series/pages/page-1.png)](visual_proof/clebsch-series/guide.pdf)
+
+[![Plate 1. Reconstruction starts with the information that survives a change of representation.](visual_proof/clebsch-series/pages/page-2.png)](visual_proof/clebsch-series/guide.pdf)
+
+[![Plate 2. The sixty rotations permute six unoriented axes.](visual_proof/clebsch-series/pages/page-3.png)](visual_proof/clebsch-series/guide.pdf)
+
+[![Plate 3. The missing syndromes and the supports of minimum words give two reconstruction problems.](visual_proof/clebsch-series/pages/page-4.png)](visual_proof/clebsch-series/guide.pdf)
+
+[![Plate 4. A triangle product survives a change of signs at the vertices.](visual_proof/clebsch-series/pages/page-5.png)](visual_proof/clebsch-series/guide.pdf)
+
+[![Plate 5. Four marked constructions give the same normalized cubic.](visual_proof/clebsch-series/pages/page-6.png)](visual_proof/clebsch-series/guide.pdf)
+
+[![Plate 6. Real sections show how equations in the pencil change shape.](visual_proof/clebsch-series/pages/page-7.png)](visual_proof/clebsch-series/guide.pdf)
+
+[![Plate 7. The cubic retains information about frames and skew-matrix presentations.](visual_proof/clebsch-series/pages/page-8.png)](visual_proof/clebsch-series/guide.pdf)
+
+[![Plate 8. A reading map links to each of the six papers.](visual_proof/clebsch-series/pages/page-9.png)](visual_proof/clebsch-series/guide.pdf)
+
+[![Plate 9. The coda arranges the six reconstructions around their shared geometry.](visual_proof/clebsch-series/pages/page-10.png)](visual_proof/clebsch-series/guide.pdf)
+
+</details>
 
 ## Portfolio Map
 

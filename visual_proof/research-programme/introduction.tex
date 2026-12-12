@@ -1,0 +1,124 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,top=14mm,bottom=15mm,left=15mm,right=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{stix2}
+\usepackage{plex-mono}
+\usepackage{amsmath,tikz,xcolor,hyperref,fancyhdr,microtype}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{282820}\definecolor{blue}{HTML}{254C87}\definecolor{red}{HTML}{AD3D28}\definecolor{gold}{HTML}{94712B}\definecolor{muted}{HTML}{514F45}\definecolor{rule}{HTML}{F0F0EF}
+\hypersetup{hidelinks,pdflang={en},pdfauthor={Tavis Rudd},
+  pdftitle={The Hidden Structure of Hard Problems},
+  pdfsubject={An introduction to nine papers on Clebsch geometry and conference matrices}}
+\pagestyle{empty}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\fontsize{9}{11}\selectfont #1}}
+\newcommand{\footer}[1]{\par\begingroup\setlength{\parskip}{0pt}
+  \vspace{14pt}\noindent\href{https://github.com/tavisrudd/math-papers-summary}{\mono{github.com/tavisrudd/math-papers-summary}}\hfill\mono{#1}\par\endgroup}
+\newcommand{\ruleline}{{\color{rule}\hrule height .8pt}}
+
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\color{ink}
+\newcommand{\head}[3]{\mono{VISUAL GUIDE / #1}\par\vspace{8pt}
+  {\fontsize{22}{25}\selectfont #2\par}\vspace{4pt}
+  {\fontsize{12}{14}\selectfont #3\par}\vspace{11pt}\ruleline\vspace{13pt}}
+\newcommand{\sub}[1]{\par{\fontsize{16}{18}\selectfont #1\par}}
+\newcommand{\captiontext}[1]{{\color{rule}\hrule height .75pt}\vspace{2mm}{\fontsize{9.5}{11.5}\selectfont\color{muted}#1\par}}
+\newcommand{\leftcol}{\begin{minipage}[t]{.483\textwidth}\raggedright\vspace{0pt}\setlength{\parskip}{6pt}}
+\newcommand{\rightcol}{\end{minipage}\hfill\begin{minipage}[t]{.483\textwidth}\raggedright\vspace{0pt}\setlength{\parskip}{6pt}}
+\newcommand{\finishcols}{\end{minipage}}
+\newcommand{\closingnote}[1]{\vfill\ruleline\vspace{10pt}{\centering\fontsize{13}{16}\selectfont\bfseries #1\par}}
+\newcommand{\paper}[4]{\par\begingroup\setlength{\parskip}{1.5pt}
+  \mono{#1}\par{\fontsize{12}{14}\selectfont\color{blue}\href{https://github.com/tavisrudd/#4}{#2}\par}
+  #3\par\vspace{3pt}\ruleline\vspace{5pt}\endgroup}
+\begin{document}\fontsize{10.5}{12.6}\selectfont
+\mono{VISUAL GUIDE / CLEBSCH AND CONFERENCE MATRICES}\par\vfill
+\leftcol
+{\fontsize{36}{40}\selectfont The hidden structure\\of hard problems\par}
+\vspace{4mm}{\fontsize{15}{19}\selectfont An introduction to the series\par}\vspace{6mm}
+What can be learned about an object from the information it leaves behind? A code from its hardest errors; a geometry from its incidences; an operator from its signs; the motion of a noisy system from the shape of its ground states.
+
+The papers in this series begin with a small collection of unusually fertile mathematical objects. Rather than confine them to one discipline, they follow the objects through finite geometry, algebra, quantum information and dynamics. The same symmetry can look quite different in each language.
+
+The guiding questions are reconstruction and rigidity: what determines the original object, and what exceptional structure is forced when a bound becomes an equality? A third question is computational: what can be decided or certified without searching through every possibility?
+\par\vspace{4mm}\mono{Tavis Rudd / December 2026}
+\rightcol
+\centering\input{icosa.tex}\par\vspace{3mm}
+\raggedright\captiontext{FIGURE A / SIX AXES OF AN ICOSAHEDRON. Opposite vertices determine six unoriented axes. The sixty proper rotations permute these axes; the group is $A_5$. Orthographic projection of the real regular icosahedron, with edges on the rear half dashed according to midpoint depth. Ringed vertices form one antipodal pair.}
+\finishcols
+\closingnote{Follow the object, rather than the boundaries between subjects.}\footer{A visual guide in three plates}
+\newpage
+\head{01 / SYMMETRY}{Six axes, fifteen pairs, sixty rotations}{The icosahedron gives a geometric way to meet the group $A_5$.}
+\leftcol
+\sub{The group behind the geometry}
+The alternating group $A_5$ consists of the sixty even permutations of five letters. It is also the rotation group of the regular icosahedron. The solid has twelve vertices, thirty edges and twenty triangular faces. A vertex and its opposite define an axis of fivefold rotation. There are six such axes, and each determines a cyclic subgroup of order five.
+
+The action on these six axes is different from the familiar action on five letters. It gives a six-object geometry with fifteen unordered pairs and twenty unordered triples. These small sets recur in the papers, sometimes as chords, sometimes as entries of a matrix or monomials of a cubic.
+\[
+\binom62=15,\qquad \binom63=20.
+\]
+\sub{Why the golden ratio appears}
+With $\phi=(1+\sqrt5)/2$, the twelve points
+\[
+(0,\pm1,\pm\phi),\quad (\pm1,\pm\phi,0),\quad (\pm\phi,0,\pm1)
+\]
+are vertices of a regular icosahedron. Identifying opposite vertices gives six real projective points. The golden relation $\phi^2=\phi+1$ is built into this geometry; in the Clebsch proof, incidence forces the same equation rather than assuming it.
+\rightcol
+\sub{The six-axis signed geometry}
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\coordinate (p0) at (0,0);\foreach \i in {1,...,5}{\coordinate (p\i) at ({90-72*(\i-1)}:2.15);}
+\foreach \i in {1,...,5}{\draw[blue,line width=.8pt] (p0)--(p\i);\pgfmathtruncatemacro{\j}{mod(\i,5)+1}\draw[blue,line width=1pt] (p\i)--(p\j);\pgfmathtruncatemacro{\k}{mod(\i+1,5)+1}\draw[gold,dashed,line width=.8pt] (p\i)--(p\k);}
+\foreach \i in {0,...,5}\fill[ink] (p\i) circle(3pt);
+\foreach \i in {1,...,5}\node at ({90-72*(\i-1)}:2.51){\i};
+\node[fill=white,inner sep=1pt] at (.25,.22){0};
+\node[blue] at (-2.8,-2.65){$+$ solid};\node[gold] at (2.8,-2.65){$-$ dashed};
+\end{tikzpicture}
+\end{center}
+\captiontext{FIGURE B / SIGNED PENTAGON. After choosing signs on the six axes, the five outer vertices form a pentagon with positive sides and negative diagonals; the central vertex has positive links to all five. This is a signed graph, not a spatial projection.}
+The signed adjacency matrix $B$ has zero diagonal, entries $\pm1$ off the diagonal, and $B^2=5I$. Its rows are mutually orthogonal. Reversing an axis changes the corresponding row and column signs, but preserves the products $B_{ij}B_{jk}B_{ki}$ on triangles.
+\finishcols
+\closingnote{The same six axes admit geometric, combinatorial and operator descriptions.}\footer{1/3}
+\newpage
+\head{02 / RECONSTRUCTION}{What survives when information is lost?}{A small invariant can sometimes recover an entire structure; sometimes it leaves a precise ambiguity.}
+\leftcol
+\sub{From errors to geometry}
+An error-correcting code specifies which words are valid. A parity-check matrix maps an error to its syndrome, and the least number of altered coordinates needed to produce that syndrome measures its decoding difficulty. A deep hole is as far from the code as possible.
+
+For six parity-check directions in the projective plane over $\mathbb F_{11}$, the fifteen chords account for the syndromes obtainable using two coordinates. The directions they miss are the deep-hole syndromes. The reconstruction theorem says that if those missed points lie on a conic, the six-point geometry is forced, up to projective equivalence. The code is thus recognized up to monomial equivalence.
+\begin{center}\begin{tikzpicture}[scale=1.12]
+\draw[blue] (0,0) circle(1.45);\foreach \i in {0,...,11}{\filldraw[fill=white,draw=blue] ({30*\i}:1.45) circle(2.7pt);}
+\draw[-{Stealth},muted] (1.9,0)--(3.25,0);\node[above,font=\small\itshape] at (2.58,.18){forces};
+\begin{scope}[shift={(5.1,0)}]\coordinate (p1) at (-1.35,-.825);\coordinate (p3) at (1.35,-.825);\coordinate (p5) at (0,1.515);\coordinate (p2) at (-.2306075,-.17824);\coordinate (p4) at (.2306075,-.17824);\coordinate (p6) at (0,-.44976);\foreach \i in {1,...,5}{\pgfmathtruncatemacro{\jstart}{\i+1}\foreach \j in {\jstart,...,6}{\draw[muted!55!white] (p\i)--(p\j);}}\foreach \i in {1,...,6}{\fill[red] (p\i) circle(2.7pt);}\end{scope}
+\node[below,font=\small] at (0,-1.65){12 missed directions};\node[below,font=\small] at (5.1,-1.65){6 code directions};
+\end{tikzpicture}\end{center}
+\captiontext{FIGURE C / GEOMETRY FROM ABSENCE. The conic is schematic; the six-point drawing uses the real golden normal form. Neither is an incidence embedding of the finite plane.}
+\rightcol
+\sub{From geometry to algebra}
+The ambiguity among nearest errors reveals matchings of the six positions. The matchings in turn recover a signed conference operator, up to changes of sign on axes and overall negation. Its square is scalar, and its two real eigenspaces have eigenvalues $\pm\sqrt5$.
+
+Signs on triples are a way to retain information that is invisible in unsigned pair data. Cubic polynomials package those triple interactions. The series follows these cubics into invariant theory and algebraic geometry, where different constructions can remember different aspects of the same carrier.
+\sub{Three recurring questions}
+\textbf{Reconstruction.} Which observations determine an object, up to the natural equivalences? A code's deep holes and a binary code's minimum words are two complementary kinds of observation.
+
+\textbf{Rigidity.} When does an equality, spectrum or balancing identity allow only a few configurations? The exceptional cases can reveal more than the generic ones.
+
+\textbf{Residual ambiguity.} If two or three possibilities remain, what datum distinguishes them? A sign, a sheet of a cover, or a choice of presentation can carry exactly the information the first invariant forgot.
+\finishcols
+\closingnote{Discarding information is useful only when we know what the remaining information determines.}\footer{2/3}
+\newpage
+\head{03 / THE PAPERS}{A map of the series}{Nine papers grouped by subject. Select a title to open the paper and its verification materials.}
+\fontsize{10.5}{12.4}\selectfont
+\leftcol
+\paper{FINITE GEOMETRY / CODING}{Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus}{The uncovered conic identifies the exceptional six-arc over $\mathbb F_{11}$ and recovers its signed operator. A computational companion supplies further finite classifications.}{clebsch-rigidity}
+\paper{COMBINATORICS}{Quadratic Trade Rigidity and Cubic Orientation in Conic Matching Quotients}{Balanced matching data single out the $B_3$ and $H_3$ cases over fields of orders seven and eleven; a cubic distinguishes orientations.}{clebsch-factorization}
+\paper{ALGEBRAIC GEOMETRY}{The Clebsch Cubic: Hitchin's Icosahedral Double Cover and Conference-Matrix Rigidity}{An arithmetic double cover and its conference cubic connect marked operators to icosahedral geometry.}{clebsch-passages}
+\paper{FINITE GEOMETRY / CODING}{Reconstructing $\operatorname{PG}(2,13)$, Its Conic, and Polarity from the Minimum Words of a Binary Conic Code}{Weighted incidences among minimum words reconstruct a marked projective plane.}{q13-passant-code}
+\paper{INVARIANT THEORY}{Chordal and Conference Cubics: Golden Frame Determinants of the Icosahedral Pencil}{Different cubic constructions recover the six axes; the golden eigenspaces account for the chordal members of the pencil.}{chordal-conference-reconstruction}
+\rightcol
+\paper{ALGEBRAIC GEOMETRY}{Equivariant Pfaffian Presentations of the Icosahedral Cubic Pencil}{Studies skew-matrix presentations of the invariant family and the three choices available on smooth characteristic-zero members.}{icosahedral-cubic-pencil}
+\paper{SPECTRAL RIGIDITY}{Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy}{The nontrivial cut-independent symmetric conference order is six; complex triangle phases govern a related optimization problem.}{conference-cut-spectra}
+\paper{QUANTUM INFORMATION}{Strength-Two Trades and Transversal Cubic Gates: The Clebsch Cubic-Phase Codes and Their Magic}{Balanced signed data become quantum codes with logical cubic phase gates, with resource advantages under specified models.}{clebsch-cubic-phase}
+\paper{MATHEMATICAL DYNAMICS}{Noise Chooses Six States: Barrierless Switching of Ten Kuramoto Oscillators}{Ten conference-coupled oscillators have thirty ground-state arcs. Noise concentrates near six junctions and produces switching on the $\varepsilon^{-3/2}$ timescale, without an energy barrier.}{conference-noise-metastability}
+{\small\color{muted} The links between papers are thematic; explicit mathematical imports are identified in the manuscripts. This is a thematic guide to the December 2026 catalogue, not a proof of its results. The manuscripts have not been externally refereed; see the \href{https://github.com/tavisrudd/math-papers-summary}{portfolio} for current versions and claim-specific verification.}
+\finishcols\vfill\footer{3/3}
+\end{document}

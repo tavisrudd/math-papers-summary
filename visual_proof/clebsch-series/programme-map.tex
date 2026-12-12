@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+  paper/.style={font=\fontsize{11}{13}\selectfont,align=center,inner sep=2pt,text=ink},
+  carrier/.style={circle,draw=blue,line width=.75pt,minimum size=25mm,inner sep=2pt,align=center},
+  spoke/.style={font=\fontsize{9.5}{11}\selectfont,align=center,text=muted,fill=white,inner sep=2pt},
+  relation/.style={draw=blue!70!ink,line width=.65pt}]
+\node[carrier] (c) at (0,0) {{\fontsize{19}{21}\selectfont $\Omega$}\\[.7mm] six points\\[-.1mm] $A_5$};
+\node[paper] (p1) at (0,4.5) {\paperlabel{I}{\shortstack{Deep-hole conic\\over $\mathbb F_{11}$}}{clebsch-rigidity}};
+\node[paper] (p2) at (5.05,2.45) {\paperlabel{II}{\shortstack{Matching cubic\\over $\mathbb F_7,\mathbb F_{11}$}}{clebsch-factorization}};
+\node[paper] (p3) at (5.05,-2.45) {\paperlabel{III}{\shortstack{Hitchin cover,\\conference cubic}}{clebsch-passages}};
+\node[paper] (p4) at (0,-4.5) {\paperlabel{IV}{\shortstack{Conic of\\$\operatorname{PG}(2,13)$}}{q13-passant-code}};
+\node[paper] (p5) at (-5.05,-2.45) {\paperlabel{V}{\shortstack{Chordal and\\conference cubics}}{chordal-conference-reconstruction}};
+\node[paper] (p6) at (-5.05,2.45) {\paperlabel{VI}{\shortstack{The pencil\\over $X_0(3)$}}{icosahedral-cubic-pencil}};
+\draw[relation] (c)--(p1) node[pos=.55,right=2pt,spoke] {$z=0$};
+\draw[relation] (c)--(p2) node[pos=.54,spoke] {Klein mod $11$};
+\draw[relation] (c)--(p3) node[pos=.56,spoke] {$z=0$};
+\draw[relation,dashed] (c)--(p4) node[pos=.52,right=2pt,spoke,align=left] {sign torsor\\vs. $\mathbb F_8$};
+\draw[relation] (c)--(p5) node[pos=.56,spoke] {$z=5$};
+\draw[relation] (c)--(p6) node[pos=.54,spoke] {all $z$; Fermat,\\Klein at CM};
+\end{tikzpicture}
