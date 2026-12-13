@@ -41,14 +41,15 @@ const atlas = {
     "sym3_griffiths_cofinite",
     "sym5_griffiths_all_depth",
     "optimal_selmer_fields",
-    "sym5_griffiths_certificates"
+    "sym5_griffiths_certificates",
+    "projective_nine_signs"
    ],
    "window": [
     558,
     14,
     460
    ],
-   "range": "12–23, 52"
+   "range": "12–23, 52–53"
   },
   "FI": {
    "label": "Mathematical physics",
@@ -567,6 +568,14 @@ const atlas = {
    "area": "AR",
    "n": "52",
    "headline": "Draft. If F has a real place or a place above 3 of odd local degree, the Sym⁵ Griffiths group is infinite-dimensional for all but finitely many j in F.",
+   "subject": null
+  },
+  "projective_nine_signs": {
+   "title": "When Do Square Roots over Projective 9-Division Fields Retain Full Degree?",
+   "url": "https://github.com/tavisrudd/projective-nine-signs",
+   "area": "AR",
+   "n": "53",
+   "headline": "A pair of factors can cost a sign infinitely often. Just three ratios of rational marks escape.",
    "subject": null
   },
   "ERG": {
@@ -1598,6 +1607,13 @@ const atlas = {
     30
    ],
    [
+    "projective_nine_signs",
+    942,
+    186,
+    49,
+    30
+   ],
+   [
     "ERG",
     135,
     696,
@@ -1829,6 +1845,13 @@ const atlas = {
     "sym5_griffiths_certificates",
     853,
     256,
+    49,
+    30
+   ],
+   [
+    "projective_nine_signs",
+    942,
+    186,
     49,
     30
    ]

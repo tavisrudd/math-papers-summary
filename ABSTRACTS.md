@@ -248,6 +248,18 @@ Reduces the level-three exceptional locus of the symmetric-fifth Griffiths probl
 
 ---
 
+### When Do Square Roots over Projective 9-Division Fields Retain Full Degree?
+
+[PDF](https://github.com/tavisrudd/projective-nine-signs/blob/main/main.pdf) · [Repository](https://github.com/tavisrudd/projective-nine-signs) · Pending first deposit
+
+[Visual guide](https://github.com/tavisrudd/projective-nine-signs/blob/main/visual_proof/signs-guide.pdf)
+
+The twelve points above `j` come in four triples. Within each triple, the three values of a product multiply to a square, leaving at most eight independent signs per product. The test for retaining all the signs for all but finitely many rational `j` uses every combination of the original products after cancelling squares.
+
+> **Abstract.** On the modular curve X₀(9) we take products of quadratics x² + ax + a² with nonzero rational marks a having distinct finite modular images away from 0, 1728. We adjoin square roots of their values at all twelve points above j to the projective 9-division field. Let r be the number of independent products modulo squares. The relative degree is 2⁸ʳ for all but finitely many rational j if and only if two conditions hold. After cancelling squares, no combination leaves just one quadratic. Whenever exactly two remain, their marks have ratio −1, −3 or −1/3. If the least nonzero weight of a combination is δ ≥ 2, the minimum genus of a quotient detecting a degree drop is δ − 1. Over a fixed number field we reduce the borderline case to rational points on explicit quartics and their twists.
+
+---
+
 ### Optimal Fields for Signed-Permutation Selmer Representations
 
 [PDF](https://github.com/tavisrudd/optimal-selmer-fields/blob/main/optimal_selmer_fields.pdf) · [Repository](https://github.com/tavisrudd/optimal-selmer-fields) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24989954-blue.svg)](https://doi.org/10.5281/zenodo.24989954) · First public deposit 2026-12-08 ([10.5281/zenodo.24989955](https://doi.org/10.5281/zenodo.24989955))

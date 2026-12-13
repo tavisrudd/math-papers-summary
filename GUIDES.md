@@ -38,6 +38,10 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [The Cubic at the Boundary](https://github.com/tavisrudd/cubic-theta-notes/blob/main/visual_proof/cubic-guide.pdf) · [Working notes](https://github.com/tavisrudd/cubic-theta-notes/blob/main/main.pdf)
 - [From one local class to almost every curve](https://github.com/tavisrudd/sym5-griffiths-density/blob/main/visual_proof/guide.pdf) · [Paper](https://github.com/tavisrudd/sym5-griffiths-density/blob/main/sym5_griffiths_density.pdf)
 
+## Arithmetic geometry
+
+- [Where did the eighth sign go?](https://github.com/tavisrudd/projective-nine-signs/blob/main/visual_proof/signs-guide.pdf) · [Paper](https://github.com/tavisrudd/projective-nine-signs/blob/main/main.pdf) · 5 plates plus cover
+
 ## Feynman integrals
 
 - [How a walk counts the order of a sunset period](https://github.com/tavisrudd/sunset-order/blob/main/visual_proof/sunset-guide.pdf) · [Working notes](https://github.com/tavisrudd/sunset-order/blob/main/sunset-order.pdf)
