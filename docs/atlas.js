@@ -80,12 +80,10 @@ function targets(id) {
 function directory() {
   notes.append(make('div','Map key','kicker'), make('h2','Where we’ve been'));
   keys.forEach((key,i) => {
-    const {members,label,color} = fields[key];
+    const {range,label,color} = fields[key];
     const id = fieldId(key), a = pair(link(id, '', 'field'), id);
     a.style.setProperty('--shade', color);
     a.style.setProperty('--pos', -(21+78*i)+'px');
-    const range = members.length === 1 ? papers[members[0]].n :
-      papers[members[0]].n + '–' + papers[members.at(-1)].n;
     a.append(make('i'),make('span',range,'number'),make('span',label));
     if (key === 'CL') a.lastChild.append(make('small','Clebsch and conference matrices'));
     notes.append(a);

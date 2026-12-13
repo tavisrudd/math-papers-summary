@@ -22,7 +22,8 @@ const atlas = {
     131,
     5,
     465
-   ]
+   ],
+   "range": "01–11"
   },
   "AR": {
    "label": "Arithmetic geometry",
@@ -39,13 +40,15 @@ const atlas = {
     "sym3_bst_comparison",
     "sym3_griffiths_cofinite",
     "sym5_griffiths_all_depth",
-    "optimal_selmer_fields"
+    "optimal_selmer_fields",
+    "sym5_griffiths_certificates"
    ],
    "window": [
     558,
     14,
     460
-   ]
+   ],
+   "range": "12–23, 52"
   },
   "FI": {
    "label": "Mathematical physics",
@@ -59,7 +62,8 @@ const atlas = {
     647,
     534,
     422
-   ]
+   ],
+   "range": "24–26"
   },
   "ST": {
    "label": "Statistics",
@@ -73,7 +77,8 @@ const atlas = {
     654,
     307,
     404
-   ]
+   ],
+   "range": "27–29"
   },
   "CL": {
    "label": "Algebraic combinatorics",
@@ -93,7 +98,8 @@ const atlas = {
     237,
     254,
     497
-   ]
+   ],
+   "range": "30–38"
   },
   "FG": {
    "label": "Finite geometry",
@@ -114,7 +120,8 @@ const atlas = {
     0,
     233,
     440
-   ]
+   ],
+   "range": "39–48"
   },
   "QI": {
    "label": "Quantum information",
@@ -128,7 +135,8 @@ const atlas = {
     226,
     511,
     423
-   ]
+   ],
+   "range": "49–51"
   },
   "E": {
    "label": "Optimization",
@@ -140,7 +148,8 @@ const atlas = {
     10,
     574,
     335
-   ]
+   ],
+   "range": "E"
   }
  },
  "papers": {
@@ -550,6 +559,14 @@ const atlas = {
    "area": "QI",
    "n": "51",
    "headline": "Small tables of helper counts and recoverable linear combinations suffice to find a cheapest repair across blocks.",
+   "subject": null
+  },
+  "sym5_griffiths_certificates": {
+   "title": "Symmetric-Fifth Griffiths Groups for Algebraic j-Invariants",
+   "url": "https://github.com/tavisrudd/sym5-griffiths-certificates",
+   "area": "AR",
+   "n": "52",
+   "headline": "Draft. If F has a real place or a place above 3 of odd local degree, the Sym⁵ Griffiths group is infinite-dimensional for all but finitely many j in F.",
    "subject": null
   },
   "ERG": {
@@ -1574,6 +1591,13 @@ const atlas = {
     30
    ],
    [
+    "sym5_griffiths_certificates",
+    853,
+    256,
+    49,
+    30
+   ],
+   [
     "ERG",
     135,
     696,
@@ -1798,6 +1822,13 @@ const atlas = {
     "optimal_selmer_fields",
     891,
     296,
+    49,
+    30
+   ],
+   [
+    "sym5_griffiths_certificates",
+    853,
+    256,
     49,
     30
    ]

@@ -228,6 +228,16 @@ Draft. For all but finitely many rational j (not effective) and every elliptic c
 
 ---
 
+### Symmetric-Fifth Griffiths Groups for Algebraic j-Invariants
+
+[PDF](https://github.com/tavisrudd/sym5-griffiths-certificates/blob/main/main.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-certificates)
+
+Working notes. A conic detects when local certificates are obstructed. The criterion extends the cofinite rational `j` theorem to number fields with a real place or a place above 3 of odd local degree. For rational `j`, the asymptotic densities of certificate primes are governed by the Galois action on the lines of `E[3]`.
+
+> **Abstract.** We prove that if a number field F has a real place or a place of odd local degree above 3, then for all but finitely many j ∈ F and every elliptic curve E over a number field with invariant j, the symmetric-fifth summand of the rational Griffiths group of codimension-three cycles on E⁵ is infinite-dimensional over both ℚ̄ and ℂ. This field condition is necessary and sufficient for all but finitely many j in F to admit certificates at the roots of the modular quartic at a positive lower density of rational primes. A conic detects the obstruction, and ramification forces independent sign choices above the lines of E[3]. We count the obstructed parameters by height. For rational j, the lower and upper densities of certificate primes tend to 3/16 or 3/8 as height grows, according as the quartic is irreducible or reducible over ℚ.
+
+---
+
 ### Three-Adic Images and the Level-Three Exceptional Curves of the Symmetric-Fifth Griffiths Problem
 
 [PDF](https://github.com/tavisrudd/sym5-griffiths-level3/blob/main/sym5_griffiths_level3.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-level3) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24955034-blue.svg)](https://doi.org/10.5281/zenodo.24955034) · First public deposit 2026-12-07 ([10.5281/zenodo.24955035](https://doi.org/10.5281/zenodo.24955035))
