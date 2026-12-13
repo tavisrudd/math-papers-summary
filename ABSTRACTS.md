@@ -662,6 +662,16 @@ Seven points carry the seven nonzero binary triples. Draw the edges of their pun
 
 ---
 
+### Two-Batch Recovery of Projective Line Records at the Unique Decoding Radius
+
+[PDF](https://github.com/tavisrudd/projective-block-recovery/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/projective-block-recovery) · [visual guide](https://github.com/tavisrudd/projective-block-recovery/blob/main/visual_proof/access.pdf)
+
+A few damaged lines can make a local prediction ambiguous. If two lines each see most of the allowed damage, their neighborhoods must overlap. The first uncertain line tells the reader where to spend the second batch, even when later digits have yet to be decoded.
+
+> **Abstract.** We study the number of records needed to recover a whole message from a corrupted array indexed by the lines of a finite projective space. Each record measures how the lifted points on one line depart from linearity. For a fixed field and $U$ points, we prove that two batches of randomized reads suffice with $O(U)$ probes at the full unique decoding radius. Both fixed randomized lists and deterministic adaptive strategies require $\Omega(U^2)$ probes for the same success probability of two thirds. With probability at least two thirds, the first inconclusive local vote, if any, identifies enough lines to cover every later request for data. The bounds hold at every finite precision when a probe returns the complete record. Deciding whether the input meets the fault promise requires order $U^2$ probes even with randomized adaptation.
+
+---
+
 ### Robust Recovery of Sign Matrices from Balanced Fourth Traces
 
 [PDF](https://github.com/tavisrudd/balanced-trace-decoding/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/balanced-trace-decoding) · [visual guide](https://github.com/tavisrudd/balanced-trace-decoding/blob/main/visual_proof/matchings.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25167389-blue.svg)](https://doi.org/10.5281/zenodo.25167389) · First public deposit 2026-12-13 ([10.5281/zenodo.25167390](https://doi.org/10.5281/zenodo.25167390))
