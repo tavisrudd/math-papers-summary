@@ -348,7 +348,7 @@ For positive step lengths, two different choices of how many steps to reverse in
 
 ### Sharp Radial Moment Counts for Planar Random Walks with Unknown Gaussian Noise
 
-[PDF](https://github.com/tavisrudd/radial-moment-inversion/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/radial-moment-inversion) · [visual guide](https://github.com/tavisrudd/radial-moment-inversion/blob/main/visual_proof/radial.pdf)
+[PDF](https://github.com/tavisrudd/radial-moment-inversion/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/radial-moment-inversion) · [visual guide](https://github.com/tavisrudd/radial-moment-inversion/blob/main/visual_proof/radial.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25167016-blue.svg)](https://doi.org/10.5281/zenodo.25167016) · First public deposit 2026-12-13 ([10.5281/zenodo.25167017](https://doi.org/10.5281/zenodo.25167017))
 
 A receiver observes power without phase. Five moments can put the weakest of three paths on either side of a threshold. The sixth separates every pair of fits, but the error in estimating the parameters can still fall as slowly as the inverse twelfth root of the sample size.
 
@@ -360,7 +360,7 @@ A receiver observes power without phase. Five moments can put the weakest of thr
 
 ### Sharp Support Bounds for Offline and Streaming Softmax Attention
 
-[PDF](https://github.com/tavisrudd/attention-subset-cost/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/attention-subset-cost) · [visual guide](https://github.com/tavisrudd/attention-subset-cost/blob/main/visual_proof/support.pdf)
+[PDF](https://github.com/tavisrudd/attention-subset-cost/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/attention-subset-cost) · [visual guide](https://github.com/tavisrudd/attention-subset-cost/blob/main/visual_proof/support.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25166984-blue.svg)](https://doi.org/10.5281/zenodo.25166984) · First public deposit 2026-12-13 ([10.5281/zenodo.25166985](https://doi.org/10.5281/zenodo.25166985))
 
 If five pairs suffice to explain a finished answer, why might the cache need six slots? A final token can reveal which earlier records the answer must use.
 
@@ -370,7 +370,7 @@ If five pairs suffice to explain a finished answer, why might the cache need six
 
 ### Minimax Reconstruction of Ordered Families in Total Variation
 
-[PDF](https://github.com/tavisrudd/ordered-reconstruction/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/ordered-reconstruction) · [visual guide](https://github.com/tavisrudd/ordered-reconstruction/blob/main/visual_proof/ordered.pdf)
+[PDF](https://github.com/tavisrudd/ordered-reconstruction/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/ordered-reconstruction) · [visual guide](https://github.com/tavisrudd/ordered-reconstruction/blob/main/visual_proof/ordered.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25166997-blue.svg)](https://doi.org/10.5281/zenodo.25166997) · First public deposit 2026-12-13 ([10.5281/zenodo.25166998](https://doi.org/10.5281/zenodo.25166998))
 
 A detector retained the pulse locations but lost their signs. Can a single distribution on signs approximate every setting of the detector? The probability shared by successive settings determines the answer.
 
@@ -380,7 +380,7 @@ A detector retained the pulse locations but lost their signs. Can a single distr
 
 ### Private Simulation of Product Laws from a Known Law or an Observed Sample
 
-[PDF](https://github.com/tavisrudd/private-multisampling/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/private-multisampling) · [visual guide](https://github.com/tavisrudd/private-multisampling/blob/main/visual_proof/simulation.pdf)
+[PDF](https://github.com/tavisrudd/private-multisampling/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/private-multisampling) · [visual guide](https://github.com/tavisrudd/private-multisampling/blob/main/visual_proof/simulation.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25167005-blue.svg)](https://doi.org/10.5281/zenodo.25167005) · First public deposit 2026-12-13 ([10.5281/zenodo.25167006](https://doi.org/10.5281/zenodo.25167006))
 
 The simulator protects either a known distribution or an entire sample from it. The density constraint acts before sampling error smooths the release. This ordering determines the extra privacy budget.
 
