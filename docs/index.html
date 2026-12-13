@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our map of mathematics · Tavis Rudd</title>
+<meta name="description" content="Explore a map of mathematical papers, trace objects across fields and follow the questions they raised.">
+<link rel="stylesheet" href="atlas.css">
+<script defer src="data.js"></script>
+<script defer src="atlas.js"></script>
+</head>
+<body>
+<header>
+  <div class="imprint"><a href="https://github.com/tavisrudd/math-papers-summary">Tavis Rudd</a>　/　A field guide to the papers</div>
+  <h1>Our map of mathematics</h1>
+  <nav aria-label="Map views"><a href="#papers">Papers</a><a href="#r0">Objects</a><a href="#q0">Questions</a></nav>
+</header>
+<main>
+  <section aria-label="Interactive map">
+    <div id="tools">
+      <span id="help">Choose a region or a numbered landmark.</span>
+      <div><button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button></div>
+    </div>
+    <div id="viewport" tabindex="0" aria-label="Map. Zoom in with the plus button, then scroll to explore.">
+      <div id="sheet">
+        <img id="world" width="2200" height="1708" src="art/world.png" alt="A chart of mathematical fields. Matching landmarks and dotted roads group papers in each region.">
+        <img id="overlay" width="2200" height="1708" src="art/papers.png" alt="">
+        <div id="targets"></div>
+      </div>
+    </div>
+    <div id="tip" role="tooltip" hidden></div>
+  </section>
+  <aside aria-label="Field notes" id="notes"><noscript>For an offline edition with linked landmarks, open the PDF below.</noscript></aside>
+</main>
+<footer>
+  <a href="https://github.com/tavisrudd/math-papers-summary">Research portfolio ↗</a>
+  <a href="https://github.com/tavisrudd/math-papers-summary/blob/main/ABSTRACTS.md">Paper catalogue ↗</a>
+  <a id="pdf" href="https://github.com/tavisrudd/math-papers-summary/raw/refs/heads/main/atlas/atlas.pdf">Download the atlas (PDF) ↓</a>
+</footer>
+</body>
+</html>

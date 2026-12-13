@@ -165,8 +165,14 @@ For another way in, follow a [random walk into a Feynman integral](#feynman-inte
 
 ### Portfolio Map
 
+How far is it from a cubic threefold to a question about six readings from a bell curve? One trail takes us there by way of ten noisy oscillators.
+
+**[Download the linked atlas (PDF)](https://github.com/tavisrudd/math-papers-summary/raw/refs/heads/main/atlas/atlas.pdf)** and open it in a PDF reader. Under **Papers**, choose a region for a closer look or a numbered landmark for the paper itself. **Objects** traces six journeys across the map. **Questions** lets you start with a puzzle.
+
+[![Our map of mathematics. Dotted roads join numbered papers in seven regions. The windmill on its own island marks Ergodis.](atlas/map.png)](atlas/atlas.pdf)
+
 <details>
-<summary>Open the map of the research areas</summary>
+<summary>See the connections between individual papers</summary>
 
 
 *Each manuscript has its own node. Follow the arrows for related reading. Dotted links mark shared objects or methods. Each paper states which results it uses.*
