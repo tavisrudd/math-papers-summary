@@ -49,31 +49,53 @@ The long-term objective is not only to solve individual problems more efficientl
 
 ## Visual guides
 
-[**The Hidden Structure of Hard Problems**](visual_proof/research-programme/guide.pdf) follows six axes from an icosahedron into coding theory, algebra and oscillator dynamics. The four-page introduction ends with a clickable map of nine papers in the Clebsch and conference-matrix programme.
+[**The Hidden Structure of Hard Problems**](visual_proof/research-programme/guide.pdf)
 
-[![Cover. An antipodal pair of vertices marks one of six axes of an icosahedron.](visual_proof/research-programme/pages/page-1.png)](visual_proof/research-programme/guide.pdf)
+Lose a codebook and keep only the check readings for the hardest errors. How much of the code can you put back together? In one small example, scattered dots on a grid turn out to lie on a parabola. That is enough to recognize the whole code. Much of this work began with the habit of looking twice at what a calculation leaves behind.
+
+[![Cover. A pair of opposite vertices marks one of the six axes that share the symmetries of the code.](visual_proof/research-programme/pages/page-1.png)](visual_proof/research-programme/guide.pdf)
 
 <p>
 <a id="programme-thumbnails" name="programme-thumbnails"></a><a name="user-content-programme-thumbnails"></a>
-<a href="#user-content-programme-plate-1"><img src="visual_proof/research-programme/pages/page-2.png" width="30%" alt="Go to programme plate 1"></a>
-<a href="#user-content-programme-plate-2"><img src="visual_proof/research-programme/pages/page-3.png" width="30%" alt="Go to programme plate 2"></a>
-<a href="#user-content-programme-plate-3"><img src="visual_proof/research-programme/pages/page-4.png" width="30%" alt="Go to programme plate 3"></a>
+<a href="#user-content-programme-plate-1"><img src="visual_proof/research-programme/pages/page-2.png" width="110" alt="Go to programme plate 1"></a>
+<a href="#user-content-programme-plate-2"><img src="visual_proof/research-programme/pages/page-3.png" width="110" alt="Go to programme plate 2"></a>
+<a href="#user-content-programme-plate-3"><img src="visual_proof/research-programme/pages/page-4.png" width="110" alt="Go to programme plate 3"></a>
+<a href="#user-content-programme-plate-4"><img src="visual_proof/research-programme/pages/page-5.png" width="110" alt="Go to programme plate 4"></a>
+<a href="#user-content-programme-plate-5"><img src="visual_proof/research-programme/pages/page-6.png" width="110" alt="Go to programme plate 5"></a>
+<a href="#user-content-programme-plate-6"><img src="visual_proof/research-programme/pages/page-7.png" width="110" alt="Go to programme plate 6"></a>
+<a href="#user-content-programme-plate-7"><img src="visual_proof/research-programme/pages/page-8.png" width="110" alt="Go to programme plate 7"></a>
 </p>
 
 <details>
-<summary><strong>Show or hide all 3 plates</strong></summary>
+<summary><strong>Show or hide all 7 plates</strong></summary>
 
 <a id="programme-plate-1" name="programme-plate-1"></a><a name="user-content-programme-plate-1"></a>[↑ Thumbnails](#user-content-programme-thumbnails)
 
-[![Plate 1. The six axes give fifteen pairs. Solid and dashed edges record the signs of a conference matrix.](visual_proof/research-programme/pages/page-2.png)](visual_proof/research-programme/guide.pdf)
+[![Plate 1. Twelve directions missed by fifteen lines trace a conic that identifies a six-position code.](visual_proof/research-programme/pages/page-2.png)](visual_proof/research-programme/guide.pdf)
 
 <a id="programme-plate-2" name="programme-plate-2"></a><a name="user-content-programme-plate-2"></a>[↑ Thumbnails](#user-content-programme-thumbnails)
 
-[![Plate 2. Twelve directions missed by the chords determine the original six points.](visual_proof/research-programme/pages/page-3.png)](visual_proof/research-programme/guide.pdf)
+[![Plate 2. The four soft directions at each junction give it more room than the open arcs between oscillator states.](visual_proof/research-programme/pages/page-3.png)](visual_proof/research-programme/guide.pdf)
 
 <a id="programme-plate-3" name="programme-plate-3"></a><a name="user-content-programme-plate-3"></a>[↑ Thumbnails](#user-content-programme-thumbnails)
 
-[![Plate 3. Nine linked manuscripts follow the same objects through geometry, coding theory and dynamics.](visual_proof/research-programme/pages/page-4.png)](visual_proof/research-programme/guide.pdf)
+[![Plate 3. The twenty balanced samples give a corner at zero. A certified interval picks out one power of two and fixes the height.](visual_proof/research-programme/pages/page-4.png)](visual_proof/research-programme/guide.pdf)
+
+<a id="programme-plate-4" name="programme-plate-4"></a><a name="user-content-programme-plate-4"></a>[↑ Thumbnails](#user-content-programme-thumbnails)
+
+[![Plate 4. Ten opposite pairs mark a singular cubic. Smooth examples stay distinct with one spare variable and become rational with two.](visual_proof/research-programme/pages/page-5.png)](visual_proof/research-programme/guide.pdf)
+
+<a id="programme-plate-5" name="programme-plate-5"></a><a name="user-content-programme-plate-5"></a>[↑ Thumbnails](#user-content-programme-thumbnails)
+
+[![Plate 5. Twenty affine points at 23 and one at infinity give trace three. Tests at two primes leave 49 of 64 squares outside.](visual_proof/research-programme/pages/page-6.png)](visual_proof/research-programme/guide.pdf)
+
+<a id="programme-plate-6" name="programme-plate-6"></a><a name="user-content-programme-plate-6"></a>[↑ Thumbnails](#user-content-programme-thumbnails)
+
+[![Plate 6. Cover the cheap copy of a missing bit. The two other rows recover it for two coins.](visual_proof/research-programme/pages/page-7.png)](visual_proof/research-programme/guide.pdf)
+
+<a id="programme-plate-7" name="programme-plate-7"></a><a name="user-content-programme-plate-7"></a>[↑ Thumbnails](#user-content-programme-thumbnails)
+
+[![Plate 7. Recovery laws become an Ergodis compiler. An independent computation checks 262 matrix ranks in a study of Hodge classes.](visual_proof/research-programme/pages/page-8.png)](visual_proof/research-programme/guide.pdf)
 
 </details>
 
