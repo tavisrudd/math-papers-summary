@@ -710,6 +710,16 @@ Classifies the exact fixed-coordinate, site-dependent projective transversal log
 
 ---
 
+### Minimum-Cost Spanning Families Resilient to One Subspace Loss
+
+[PDF](https://github.com/tavisrudd/surviving-block-loss/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/surviving-block-loss) · [visual guide](https://github.com/tavisrudd/surviving-block-loss/blob/main/visual_proof/width.pdf)
+
+Moving two fragments between storage racks can change the cheapest safe repair even when all the rows and prices stay the same. The algorithm tracks which partial sums can still cancel, then keeps the cheapest ways to finish a basis.
+
+> **Abstract.** A purchase supplies a subspace of a finite vector space. We seek a minimum-cost family that still spans after any one purchase is lost. For a fixed finite field and bounded purchase dimension, we prove that the problem admits a deterministic algorithm with rank dependence $2^{O(r\log(r+1))}$ and linear dependence on the number of candidates after input reduction. The algorithm carries a small space of partial sums across each cut in the input order. Relations must project onto every purchased subspace, so that a whole missing block can be replaced. We determine the sharp worst-case cut dimension for inclusion-minimal resilient families of single vectors. For larger blocks our upper and lower bounds differ by at most one dimension.
+
+---
+
 ### Exact Compositional Transfer of Bounded Linear Recovery
 
 [PDF](https://github.com/tavisrudd/compositional-recovery/blob/main/compositional_recovery.pdf) · [Repository](https://github.com/tavisrudd/compositional-recovery) · [ergodis](https://github.com/tavisrudd/ergodis) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22051903-blue.svg)](https://doi.org/10.5281/zenodo.22051903) · First public deposit 2026-08-22 ([10.5281/zenodo.22051904](https://doi.org/10.5281/zenodo.22051904))
