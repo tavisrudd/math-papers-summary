@@ -230,7 +230,7 @@ Draft. For all but finitely many rational j (not effective) and every elliptic c
 
 ### Symmetric-Fifth Griffiths Groups for Algebraic j-Invariants
 
-[PDF](https://github.com/tavisrudd/sym5-griffiths-certificates/blob/main/main.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-certificates)
+[PDF](https://github.com/tavisrudd/sym5-griffiths-certificates/blob/main/main.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-certificates) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25144270-blue.svg)](https://doi.org/10.5281/zenodo.25144270) · First public deposit 2026-12-13 ([10.5281/zenodo.25144271](https://doi.org/10.5281/zenodo.25144271))
 
 Working notes. A conic detects when local certificates are obstructed. The criterion extends the cofinite rational `j` theorem to number fields with a real place or a place above 3 of odd local degree. For rational `j`, the asymptotic densities of certificate primes are governed by the Galois action on the lines of `E[3]`.
 
