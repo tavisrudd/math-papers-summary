@@ -2,43 +2,21 @@
 
 *49 manuscripts including companions · 7 areas · 1 exact Rust solver · unrefereed manuscripts · claim-level verification*
 
-[Discover](#discover) · [Explore](#explore) · [Investigate](#investigate) · [All visual guides](GUIDES.md) · [Ergodis](#research-software-ergodis)
+[Intro](#intro) · [Discover](#discover) · [Explore](#explore) · [Investigate](#investigate) · [All visual guides](GUIDES.md) · [Ergodis](#research-software-ergodis)
 
-## Discover
+## Intro
 
-Draw six points in a finite plane, no three on a line. Join every pair with a line. Now erase the lines and the six points, leaving only the places the lines missed. **Can you put the drawing back?**
+This research programme investigates how intrinsic mathematical structure can make difficult problems of reconstruction, classification, decision, optimization, and verification tractable.
 
-We came to this puzzle by way of a chessboard. A [game of non-attacking queens](https://github.com/tavisrudd/queens-nimbers) led us to games on finite planes, then to the errors that are hardest for a code to correct. For the Clebsch code, the missing points trace a conic. Its twelve points give away the whole drawing, up to a change of coordinates.
+We seek small but sufficient invariants, cheap witnesses, exact obstructions, compositional laws, and alternative representations that replace expensive searches with substantially cheaper mathematical arguments or algorithms. What information can we discard without changing the answer? What must we retain to reconstruct a solution or use it in a larger problem?
 
-Sometimes a few traces are enough to reconstruct an object. Sometimes they tell us why a familiar experiment behaves oddly. Our [illustrated introduction](visual_proof/research-programme/guide.pdf) begins with a surprise in six measurements and ends with [**Ergodis**](#research-software-ergodis), the **exact solver** we use to find patterns and put the resulting theorems to work.
+Our approach is object-driven, in the spirit of John Horton Conway. We select mathematically fertile objects with rich symmetry, multiple representations, and connections to apparently unrelated theories, then follow their structure wherever it leads. This is why the portfolio grows in interconnected clusters of papers. The Clebsch hexagon and conference matrices, for example, lead from finite geometry and coding theory through algebraic geometry to quantum codes and coupled-oscillator dynamics.
 
-### Six places to start
+The programme began, fittingly, in combinatorial game theory, with the non-attacking queens game. We solved the 16 × 16 board in 13 seconds, against about 23 hours for the previous search, settled the open 18 × 18 board as a first-player win, and extended the game's Sprague–Grundy values in [OEIS A344227](https://oeis.org/A344227) ([solver and verification](https://github.com/tavisrudd/queens-nimbers)). Most of the speedup came from recognizing structure in the game. From there we followed a trail through cap-placement games on finite projective geometries, arcs and caps, the deep holes of a Reed–Solomon code over the field of eleven elements, and the Clebsch hexagon, which we have followed outward ever since.
 
-**Probability** · [Paper](https://github.com/tavisrudd/skewness-k3/blob/main/main.pdf) · [Visual guide](https://github.com/tavisrudd/skewness-k3/blob/main/visual_proof/skewness_visual_proof.pdf)
+The theoretical research and the development of [**Ergodis**](#research-software-ergodis), our **exact solver and reasoning engine**, reinforce each other. Mathematical discoveries provide new reductions, algorithms, and verification mechanisms. The faster solver exposes new phenomena, permits larger exact investigations, and suggests further mathematical questions.
 
-*How often do six readings almost balance?* The skewness density has a corner at zero. A period of a K3 surface gives its exact height for six independent normal observations.
-
-**Dynamics** · [Paper](https://github.com/tavisrudd/conference-noise-metastability/blob/main/main.pdf) · [Visual guide](https://github.com/tavisrudd/conference-noise-metastability/blob/main/visual_proof/noise_visual_proof.pdf)
-
-*Where will ten noisy clocks spend their time?* Thirty arcs have the same minimum energy. At the six junctions the landscape flattens, and a small amount of noise favours those spots.
-
-**Geometry** · [Paper](https://github.com/tavisrudd/clebsch-rigidity/blob/main/clebsch_rigidity.pdf) · [Visual guide](https://github.com/tavisrudd/clebsch-rigidity/blob/main/visual_proof/guide.pdf)
-
-*What makes twelve missing points so distinctive?* In the plane over the field with eleven elements, if the points missed by the fifteen lines lie on a conic, they fill it. Those twelve points identify the Clebsch code up to permutation and rescaling.
-
-**Computation** · [Paper](https://github.com/tavisrudd/compositional-recovery/blob/main/compositional_recovery.pdf) · [Visual guide](https://github.com/tavisrudd/compositional-recovery/blob/main/visual_proof/guide.pdf)
-
-*Why keep the second-cheapest repair?* A repair that looks expensive in one block can be the key to a cheaper repair across several blocks. We can work out exactly what each block must remember.
-
-**Algebraic geometry** · [Paper](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/irrationality_after_one_stabilization.pdf) · [Visual guide](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/visual_proof/guide.pdf)
-
-*Can an extra variable make a cubic threefold rational?* For every smooth complex cubic threefold, one extra variable fails. For some, two suffice. Quantum multiplication detects the obstruction that survives the first step.
-
-**Arithmetic geometry** · [Paper](https://github.com/tavisrudd/sym5-griffiths-density/blob/main/sym5_griffiths_density.pdf) · [Visual guide](https://github.com/tavisrudd/sym5-griffiths-density/blob/main/visual_proof/guide.pdf)
-
-*How far can one calculation at the prime 23 take us?* A local calculation starts a construction of infinitely many independent classes of cycles on the fifth power of an elliptic curve. The argument reaches almost every elliptic curve over the rationals.
-
-## Visual guides
+<a name="visual-guides"></a>
 
 [**The Hidden Structure of Hard Problems**](visual_proof/research-programme/guide.pdf)
 
@@ -101,6 +79,36 @@ To see where the corner comes from, put three readings one unit above the mean a
 
 </details>
 
+## Discover
+
+### Six places to start
+
+**Probability** · [Paper](https://github.com/tavisrudd/skewness-k3/blob/main/main.pdf) · [Visual guide](https://github.com/tavisrudd/skewness-k3/blob/main/visual_proof/skewness_visual_proof.pdf)
+
+*How often do six readings almost balance?* The skewness density has a corner at zero. A period of a K3 surface gives its exact height for six independent normal observations.
+
+**Dynamics** · [Paper](https://github.com/tavisrudd/conference-noise-metastability/blob/main/main.pdf) · [Visual guide](https://github.com/tavisrudd/conference-noise-metastability/blob/main/visual_proof/noise_visual_proof.pdf)
+
+*Where will ten noisy clocks spend their time?* Thirty arcs have the same minimum energy. At the six junctions the landscape flattens, and a small amount of noise favours those spots.
+
+**Geometry** · [Paper](https://github.com/tavisrudd/clebsch-rigidity/blob/main/clebsch_rigidity.pdf) · [Visual guide](https://github.com/tavisrudd/clebsch-rigidity/blob/main/visual_proof/guide.pdf)
+
+*What makes twelve missing points so distinctive?* In the plane over the field with eleven elements, if the points missed by the fifteen lines lie on a conic, they fill it. Those twelve points identify the Clebsch code up to permutation and rescaling.
+
+**Computation** · [Paper](https://github.com/tavisrudd/compositional-recovery/blob/main/compositional_recovery.pdf) · [Visual guide](https://github.com/tavisrudd/compositional-recovery/blob/main/visual_proof/guide.pdf)
+
+*Why keep the second-cheapest repair?* A repair that looks expensive in one block can be the key to a cheaper repair across several blocks. We can work out exactly what each block must remember.
+
+**Algebraic geometry** · [Paper](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/irrationality_after_one_stabilization.pdf) · [Visual guide](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/visual_proof/guide.pdf)
+
+*Can an extra variable make a cubic threefold rational?* For every smooth complex cubic threefold, one extra variable fails. For some, two suffice. Quantum multiplication detects the obstruction that survives the first step.
+
+**Arithmetic geometry** · [Paper](https://github.com/tavisrudd/sym5-griffiths-density/blob/main/sym5_griffiths_density.pdf) · [Visual guide](https://github.com/tavisrudd/sym5-griffiths-density/blob/main/visual_proof/guide.pdf)
+
+*How far can one calculation at the prime 23 take us?* A local calculation starts a construction of infinitely many independent classes of cycles on the fifth power of an elliptic curve. The argument reaches almost every elliptic curve over the rationals.
+
+### The Clebsch series
+
 [**Clebsch: Rigidity from Sparse Shadows**](visual_proof/clebsch-series/guide.pdf) takes a closer look at the six Clebsch papers. Start with the points missed by fifteen lines. How much of the original configuration do those absences determine?
 
 [![Cover. Rigidity from Sparse Shadows introduces the six Clebsch papers.](visual_proof/clebsch-series/pages/page-1.png)](visual_proof/clebsch-series/guide.pdf)
@@ -161,9 +169,7 @@ To see where the corner comes from, put three readings one unit above the mean a
 
 ## Explore
 
-**Where the trail began.** In the queens game, players take turns placing a queen where none of the others can attack it. We found the value of the 16 × 16 board in 13 seconds, down from about 23 hours, and settled the 18 × 18 board as a first-player win. The [sequence of game values](https://oeis.org/A344227) records the results. What becomes of the game if the board is a finite plane and the forbidden moves are the points on lines through two earlier moves?
-
-**From lines to clocks.** The [Clebsch construction](#visual-guides) gives us a six-by-six matrix of signs with zeros on the diagonal. A larger matrix of the same kind tells ten oscillators which pairs should attract and which should repel. [**Common Threads**](THREADS.md) follows objects like this across the papers and explains which arguments travel with them.
+**From lines to clocks.** The [Clebsch construction](#the-clebsch-series) gives us a six-by-six matrix of signs with zeros on the diagonal. A larger matrix of the same kind tells ten oscillators which pairs should attract and which should repel. [**Common Threads**](THREADS.md) follows objects like this across the papers and explains which arguments travel with them.
 
 For another way in, follow a [random walk into a Feynman integral](#feynman-integrals-and-monodromy), or see how much of a [probability distribution](#exact-sampling-distributions) we can recover from a differential equation.
 
