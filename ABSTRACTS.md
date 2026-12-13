@@ -664,7 +664,7 @@ Seven points carry the seven nonzero binary triples. Draw the edges of their pun
 
 ### Robust Recovery of Sign Matrices from Balanced Fourth Traces
 
-[PDF](https://github.com/tavisrudd/balanced-trace-decoding/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/balanced-trace-decoding) · [visual guide](https://github.com/tavisrudd/balanced-trace-decoding/blob/main/visual_proof/matchings.pdf)
+[PDF](https://github.com/tavisrudd/balanced-trace-decoding/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/balanced-trace-decoding) · [visual guide](https://github.com/tavisrudd/balanced-trace-decoding/blob/main/visual_proof/matchings.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25167389-blue.svg)](https://doi.org/10.5281/zenodo.25167389) · First public deposit 2026-12-13 ([10.5281/zenodo.25167390](https://doi.org/10.5281/zenodo.25167390))
 
 Choose half the vertices of a signed complete graph and read one bit from its fourth trace. Changing two choices independently gives four readings whose sum modulo two isolates the edges between the two pairs. Moving each test to fresh halves protects the decoder against bad readings.
 
