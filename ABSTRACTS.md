@@ -324,7 +324,7 @@ The probability of skewness within a small tolerance h of zero is asymptotic to 
 
 ### Recovering Rare Peaks of Sample Skewness from Graph Moments
 
-[Repository](https://github.com/tavisrudd/skewness-peaks) · [PDF](https://github.com/tavisrudd/skewness-peaks/blob/main/main.pdf)
+[Repository](https://github.com/tavisrudd/skewness-peaks) · [PDF](https://github.com/tavisrudd/skewness-peaks/blob/main/main.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25141297-blue.svg)](https://doi.org/10.5281/zenodo.25141297) · First public deposit 2026-12-13 ([10.5281/zenodo.25141298](https://doi.org/10.5281/zenodo.25141298))
 
 Imagine estimating a sum of 1 and a millionth. A calculation accurate to one part in a thousand could miss the smaller term entirely. Which normal samples contribute to a high moment of skewness? Counting large components in a random graph lets us measure the contribution that the total can hide.
 
@@ -546,7 +546,7 @@ Establishes a carrierwise theory of Frobenius-compatible conjugate-pair extensio
 
 ### Reconstructing a Conic from Two Punctured Cubes
 
-[Repository](https://github.com/tavisrudd/punctured-conic-reconstruction) · [PDF](https://github.com/tavisrudd/punctured-conic-reconstruction/blob/main/main.pdf)
+[Repository](https://github.com/tavisrudd/punctured-conic-reconstruction) · [PDF](https://github.com/tavisrudd/punctured-conic-reconstruction/blob/main/main.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25141307-blue.svg)](https://doi.org/10.5281/zenodo.25141307) · First public deposit 2026-12-13 ([10.5281/zenodo.25141308](https://doi.org/10.5281/zenodo.25141308))
 
 Seven points carry the seven nonzero binary triples. Draw the edges of their punctured cube, then invert the labels in the field of eight elements and draw the edges again. Why should the two drawings together force a conic?
 
