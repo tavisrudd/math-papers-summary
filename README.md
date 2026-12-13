@@ -53,7 +53,7 @@ The long-term objective is not only to solve individual problems more efficientl
 
 Take six readings from a bell curve. There’s a small surprise at the peak of the distribution of their skewness. It comes to a sharp point. Follow the ten ways those readings can balance, three against three, and the same ten patterns turn up on a cubic threefold.
 
-A different trail led from the price of repairing a single lost bit to [**Ergodis**](https://github.com/tavisrudd/ergodis), an **exact solver and reasoning engine** that now helps us explore other mathematical questions.
+[**Ergodis**](https://github.com/tavisrudd/ergodis) is an **exact solver and reasoning engine**. We use it to explore larger families of examples and look for patterns that suggest theorems. Sometimes the proof shows how to skip almost all the work. We build that shortcut into Ergodis, and the next family comes within reach. See [the benchmark charts](https://tavisrudd.github.io/ergodis/demos/benchmarks) for comparisons across scheduling, graph queries, logic and coding theory.
 
 [![Cover. Ten ways to divide six readings into two triples surround a sketch of the skewness density. The same ten splits give the nodes of the Segre cubic.](visual_proof/research-programme/pages/page-1.png)](visual_proof/research-programme/guide.pdf)
 
@@ -66,10 +66,11 @@ A different trail led from the price of repairing a single lost bit to [**Ergodi
 <a href="#user-content-programme-plate-5"><img src="visual_proof/research-programme/pages/page-6.png" width="110" alt="Go to programme plate 5"></a>
 <a href="#user-content-programme-plate-6"><img src="visual_proof/research-programme/pages/page-7.png" width="110" alt="Go to programme plate 6"></a>
 <a href="#user-content-programme-plate-7"><img src="visual_proof/research-programme/pages/page-8.png" width="110" alt="Go to programme plate 7"></a>
+<a href="#user-content-programme-plate-8"><img src="visual_proof/research-programme/pages/page-9.png" width="110" alt="Go to programme plate 8"></a>
 </p>
 
 <details>
-<summary><strong>Show or hide all 7 plates</strong></summary>
+<summary><strong>Show or hide all 8 plates</strong></summary>
 
 <a id="programme-plate-1" name="programme-plate-1"></a><a name="user-content-programme-plate-1"></a>[↑ Thumbnails](#user-content-programme-thumbnails)
 
@@ -97,7 +98,11 @@ A different trail led from the price of repairing a single lost bit to [**Ergodi
 
 <a id="programme-plate-7" name="programme-plate-7"></a><a name="user-content-programme-plate-7"></a>[↑ Thumbnails](#user-content-programme-thumbnails)
 
-[![Plate 7. Recovery laws become an Ergodis compiler. An independent computation checks 262 matrix ranks in a study of Hodge classes.](visual_proof/research-programme/pages/page-8.png)](visual_proof/research-programme/guide.pdf)
+[![Plate 7. Ergodis performance on four application problems, SMT-LIB, MATA automata, the IBM gross code and structured SAT.](visual_proof/research-programme/pages/page-8.png)](visual_proof/research-programme/guide.pdf)
+
+<a id="programme-plate-8" name="programme-plate-8"></a><a name="user-content-programme-plate-8"></a>[↑ Thumbnails](#user-content-programme-thumbnails)
+
+[![Plate 8. A faster Ergodis reveals new patterns. Proven shortcuts make Ergodis faster in turn. Four thousand scheduling requests reduce to six kinds.](visual_proof/research-programme/pages/page-9.png)](visual_proof/research-programme/guide.pdf)
 
 </details>
 
