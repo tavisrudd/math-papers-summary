@@ -51,9 +51,15 @@ The long-term objective is not only to solve individual problems more efficientl
 
 [**The Hidden Structure of Hard Problems**](visual_proof/research-programme/guide.pdf)
 
-Take six readings from a bell curve. There’s a small surprise at the peak of the distribution of their skewness. It comes to a sharp point. Follow the ten ways those readings can balance, three against three, and the same ten patterns turn up on a cubic threefold.
+Six people can split into two teams of three in ten ways. All ten are drawn on the cover. What are they doing around the peak of a probability curve?
 
-[**Ergodis**](https://github.com/tavisrudd/ergodis) is an **exact solver and reasoning engine**. We use it to explore larger families of examples and look for patterns that suggest theorems. Sometimes the proof shows how to skip almost all the work. We build that shortcut into Ergodis, and the next family comes within reach. See [the benchmark charts](https://tavisrudd.github.io/ergodis/demos/benchmarks) for comparisons across scheduling, graph queries, logic and coding theory.
+Draw six independent readings from a bell curve. Their *skewness* measures how lopsided the sample is. The bell curve is smooth, yet the density of the skewness has a sharp corner at zero.
+
+To see where the corner comes from, put three readings one unit above the mean and three one unit below. There are twenty arrangements. Forget which team is above the mean and we’re back to ten. We met those same ten pairs of opposite points in algebraic geometry, where they give the **ten singular points of the Segre cubic**.
+
+**How much can we forget and still recover what matters?** In coding theory we found a code we could identify just from the shape of the twelve holes it left in a finite plane. Yet even to mend a single bit, we sometimes need to know the second-cheapest way to do it.
+
+The same question shapes [**Ergodis**](https://github.com/tavisrudd/ergodis), our **exact solver and reasoning engine**. It helps us spot patterns. Once we prove which details we can safely ignore, we build that shortcut into Ergodis and use the faster solver to explore larger families of examples.
 
 [![Cover. Ten ways to divide six readings into two triples surround a sketch of the skewness density. The same ten splits give the nodes of the Segre cubic.](visual_proof/research-programme/pages/page-1.png)](visual_proof/research-programme/guide.pdf)
 
@@ -485,16 +491,24 @@ The table records leverage proved in the papers. It does not claim that each mec
 
 ## Research Software: `ergodis`
 
-[Source, installation, and CLI guide](https://github.com/tavisrudd/ergodis) ·
-[Live browser demo](https://tavisrudd.github.io/ergodis/) ·
-[Benchmarks, wins and losses](https://github.com/tavisrudd/ergodis/blob/main/BENCHMARKS.md) ·
-[Mathematical paper](https://github.com/tavisrudd/compositional-recovery/blob/main/compositional_recovery.pdf)
+[**Ergodis**](https://github.com/tavisrudd/ergodis) is an **exact solver and reasoning engine** written in Rust. Much of its speed comes from finding a smaller mathematical problem with the same answer.
 
-`ergodis` is an exact, structure-compiling solver and reasoning engine in Rust. It began as the implementation of the labelled-cost and quotient-compression theory of *Exact Compositional Transfer of Bounded Linear Recovery*, and still computes prescribed-coset repair costs, composes concatenation towers with coefficient witnesses and schedules simultaneous repairs. It now also covers discrete optimization and multi-budget scheduling, recursive relational queries (positive Datalog), structured Boolean satisfiability, and checked SMT-LIB 2 solving for quantifier-free uninterpreted functions with linear integer arithmetic (`QF_UFLIA`), alongside storage repair, GPU checkpoint recovery and exact quantum error-correction code distance.
+Take [a schedule with 4,000 requests](https://github.com/tavisrudd/ergodis/blob/main/BENCHMARKS.md#negative-control-tier). An early run examined 172 million transitions in 1.29 seconds. Look closely at the requests, though, and there are only **six kinds**. Swap two of the same kind and nothing changes. So we taught Ergodis to decide how many of each kind to accept. A later run found the same optimum of 300 requests in **2.16 milliseconds**.
 
-Instead of flattening a model into generic clauses or inequalities, `ergodis` compiles its symmetries, linear relations, repeated blocks and budget grids up front into native and WebAssembly kernels. It decides or collapses the structured core and fails closed on the rest, so it can run alone or in front of a general-purpose solver such as CP-SAT, Gurobi, Z3 or Kissat. Its answers carry certificates that the solver-free `ergodis-verify` crate replays. The benchmark page compares it with matched CP-SAT, Z3, Soufflé and SAT-solver controls and lists the losses beside the wins. These are engineering measurements on declared inputs, not a general solver ranking and not evidence for any mathematical theorem.
+**The mathematics and the software improve each other.** Ergodis helps us find patterns and the exceptions that tell us where a conjecture needs work. The resulting theorems go straight back into its algorithms. Ergodis began with [*Exact Compositional Transfer of Bounded Linear Recovery*](https://github.com/tavisrudd/compositional-recovery/blob/main/compositional_recovery.pdf). Its recovery algorithm uses the paper’s composition laws to combine tables of costs across layers of a code and reconstruct the cheapest repair.
 
-The longer-term aim is to make the discovery and use of mathematical shortcuts progressively more systematic. The analogy is with partial evaluation and compiler optimization: rather than repeatedly solving individual instances of a general problem, one discovers mathematical facts about a problem family and compiles them into a specialized solving mechanism, so that mathematical research acts as offline optimization of future reasoning. This raises questions of its own:
+[**Evolve**](https://github.com/tavisrudd/ergodis/blob/main/DESIGN.md) lets Ergodis look for shortcuts during a computation. An independent checker must establish that a shortcut preserves the answer before the solver can use it to rule out cases. A counterexample gives the search a new clue.
+
+Applications range from recovering GPU checkpoints to computing the minimum distance of a quantum code. Ergodis handles discrete optimization, recursive queries (positive Datalog), structured SAT and SMT-LIB problems in `QF_UFLIA`. It can run alone or simplify a problem and pass the remainder to a general-purpose solver. The `ergodis-verify` crate checks certificates independently, without running the solver.
+
+On [four application benchmarks](https://tavisrudd.github.io/ergodis/demos/benchmarks) for scheduling, cloud repair, sparse codes and checkpoint recovery, Ergodis ran **127 to 2,439 times faster** than the leading solver shown for each workload. Across the 580 [SMT-LIB 2025 problems](https://github.com/tavisrudd/ergodis/blob/main/BENCHMARKS.md#smt-lib-qf_uflia-against-z3) in `QF_UFLIA` that both solvers decided, Ergodis was **5.41 times faster** than Z3 with proofs enabled, by geometric mean.
+
+[Try Ergodis in the browser](https://tavisrudd.github.io/ergodis/) ·
+[Compare solver timings](https://tavisrudd.github.io/ergodis/demos/benchmarks) ·
+[Benchmark methods and replay instructions](https://github.com/tavisrudd/ergodis/blob/main/BENCHMARKS.md) ·
+[Source, installation and CLI guide](https://github.com/tavisrudd/ergodis)
+
+**Which parts of mathematical discovery could a solver learn to do for itself?**
 
 - Which structural properties predict the existence of cheap witnesses?
 - Can the discovery of useful invariants itself be automated?
