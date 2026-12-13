@@ -322,6 +322,16 @@ The probability of skewness within a small tolerance h of zero is asymptotic to 
 
 ---
 
+### Recovering Rare Peaks of Sample Skewness from Graph Moments
+
+[Repository](https://github.com/tavisrudd/skewness-peaks) · [PDF](https://github.com/tavisrudd/skewness-peaks/blob/main/main.pdf)
+
+Imagine estimating a sum of 1 and a millionth. A calculation accurate to one part in a thousand could miss the smaller term entirely. Which normal samples contribute to a high moment of skewness? Counting large components in a random graph lets us measure the contribution that the total can hide.
+
+> **Abstract.** A high moment can be known to small relative error even if an entire peak of the contributing samples has been missed. Let $G$ be the skewness of a normal sample of size $n$. We prove that under bias by $G^{2m}$, the probabilities of the two peaks of $\sqrt n\,G^2$ each agree with an exact graph probability to exponentially small relative error. This holds in a fixed neighbourhood of the transition in $m/\sqrt n$, even when one peak is exponentially rare. We separate the peaks by applying a polynomial approximation to groups of terms held fixed across moment orders. Evaluating the graph probabilities by a saddle point gives relative error $O(m^{-1/2})$ on each side. We also obtain conditional Gaussian weak limits at both peaks.
+
+---
+
 ## The Clebsch and Conference-Matrix Series
 
 ### Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus
@@ -531,6 +541,16 @@ Establishes a carrierwise theory of Frobenius-compatible conjugate-pair extensio
 > **Abstract.** Let φ be the quadratic Frobenius involution of PG(2,s²). We study extensions of φ-invariant arcs by fresh nonfixed conjugate pairs, or equivalently Frobenius-compatible two-column extensions of the associated dimension-three MDS codes. Every pair lies on a unique fixed mate line. Counting pairs carrier by carrier gives a uniform lower bound, and an exact correction records secant orbits that disappear at fixed centers and visible orbits that collide on one candidate.
 >
 > Every invariant eight-arc over every prime-power base order s ≥ 5 admits such an extension. Over F₂₅ there are at least four legal pairs; the exceptional two-fixed-point profile has exact minimum 32. For s ≥ 7 there are at least 319 legal pairs. These bounds yield alternate repairs after deletion of a selected orbit, and a parameterized criterion gives the corresponding result for invariant (k+2)-arcs. The structural reductions have human-scale Lean support. A separate Mathlib-only certificate checks the normalized exceptional census; the projective normalizations and semantic transport are manuscript arguments.
+
+---
+
+### Reconstructing a Conic from Two Punctured Cubes
+
+[Repository](https://github.com/tavisrudd/punctured-conic-reconstruction) · [PDF](https://github.com/tavisrudd/punctured-conic-reconstruction/blob/main/main.pdf)
+
+Seven points carry the seven nonzero binary triples. Draw the edges of their punctured cube, then invert the labels in the field of eight elements and draw the edges again. Why should the two drawings together force a conic?
+
+> **Abstract.** We prove that $2d+1$ prescribed concurrences of chords determine a labelled arc of $q-1$ points in the projective plane over any field $K$, where $q=2^d\ge8$. The projective classes correspond to the embeddings of $\mathbb F_q$ into $K$, each giving a conic with two points omitted. Two punctured binary cubes give additive coordinates whose compatibility under inversion forces the conic. After arbitrary erasures leaving at least $7q/8$ labels, a linear number of chord tests still suffices if chosen after the erasures.
 
 ---
 

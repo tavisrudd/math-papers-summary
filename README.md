@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Computational Tractability through Mathematical Structure
 
-*49 manuscripts including companions · 7 areas · 1 exact Rust solver*
+*51 manuscripts including companions · 7 areas · 1 exact Rust solver*
 
 [Intro](#intro) · [Discover](#discover) · [Explore](#explore) · [Investigate](#investigate) · [All visual guides](GUIDES.md) · [Ergodis](#research-software-ergodis)
 
@@ -241,6 +241,8 @@ flowchart LR
     direction TB
     skewness_distribution["Normal sample skewness<br/>Full density · n ≥ 3"]
     skewness_k3["K3 period for six observations<br/>Density at zero"]
+    skewness_peaks["Two peaks of sample skewness<br/>Rare mass from graph moments"]
+    skewness_distribution -. high moments .-> skewness_peaks
     skewness_distribution -. central value .-> skewness_k3
   end
 
@@ -277,6 +279,8 @@ flowchart LR
     m0n_forgetful_rigidity["Forgetful-Map Graphs on M₀,ₙ<br/>(Aut = Sₙ × Aut(F))"]
     q13_passant_code["Binary conic code<br/>364 minimum words recover PG(2,13)"]
     symplectic_graph_reconstruction["Symplectic graph recognition<br/>Affine fibres · rank ≥ 3"]
+    punctured_conic_reconstruction["Two punctured cubes<br/>Recovering a labelled conic"]
+    q13_passant_code -. conic reconstruction .-> punctured_conic_reconstruction
     continuation_graph_rigidity -. graph reconstruction .-> symplectic_graph_reconstruction
     q13_passant_code -. recovering polarity .-> symplectic_graph_reconstruction
     arcs_complete_outside_conic -. integer refinement .-> integral_secant_arcs
@@ -399,12 +403,13 @@ How many derivatives does a sunset integral require? The first paper answers thi
 
 ## Exact Sampling Distributions
 
-For independent draws from one normal distribution, a system of differential equations recovers the full skewness density. At six observations its value at zero can also be read from a K3 surface. The [sunset papers](#feynman-integrals-and-monodromy) use related methods to study differential order and monodromy.
+For independent draws from one normal distribution, a system of differential equations recovers the full skewness density. At six observations its value at zero can also be read from a K3 surface. Give more weight to samples with large skewness and a second peak appears. Graph counts detect it even while it is exponentially rare. The [sunset papers](#feynman-integrals-and-monodromy) use related methods to study differential order and monodromy.
 
 | Paper | Main Result | Scope / Quantifier | Links |
 |---|---|---|---|
 | **Reconstructing the Distribution of Sample Skewness at Fixed Sample Size** | A system of n − 2 equations reconstructs the density. The least linear and polynomial differential orders agree for even n and differ by one for odd n. The integral monodromy groups at six and seven are thin. At six, K3 periods explain the congruence defects at 2 and 5. At seven, the congruence closure has index 480 and exact level 30. In determinant-one monodromy, matrix residues and odd-order quotients are independent. The congruence closure contains an involution invisible in every odd-order quotient. | **Working notes.** Signed sample skewness for n ≥ 3 independent draws from one nondegenerate normal distribution. Both central moments use divisor n. | [PDF](https://github.com/tavisrudd/skewness-distribution/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/skewness-distribution) · [DOI](https://doi.org/10.5281/zenodo.25112671) · [first release 2026-12-12](https://doi.org/10.5281/zenodo.25112672) · [abstract](ABSTRACTS.md#reconstructing-the-distribution-of-sample-skewness-at-fixed-sample-size) |
 | **A K3 Period for the Density of Sample Skewness at Zero** | The central density of unadjusted sample skewness is a fourth root of a Gamma product divided by √640. Five linking numbers enter the normalization of a K3 period. | Six independent draws from one nondegenerate normal distribution. The density has one-sided slopes ±5/12 at zero. | [PDF](https://github.com/tavisrudd/skewness-k3/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/skewness-k3) · [DOI](https://doi.org/10.5281/zenodo.25111166) · [first release 2026-12-12](https://doi.org/10.5281/zenodo.25111167) · [abstract](ABSTRACTS.md#a-k3-period-for-the-density-of-sample-skewness-at-zero) |
+| **Recovering Rare Peaks of Sample Skewness from Graph Moments** | Two graph probabilities recover the masses of both peaks of moment-biased sample skewness with exponentially small relative error, even when one peak is exponentially rare. | Independent normal observations near the transition in $m/\sqrt n$. The explicit saddle formula has relative error $O(m^{-1/2})$ on each side. | [Repository](https://github.com/tavisrudd/skewness-peaks) · [PDF](https://github.com/tavisrudd/skewness-peaks/blob/main/main.pdf) · [abstract](ABSTRACTS.md#recovering-rare-peaks-of-sample-skewness-from-graph-moments) |
 
 ---
 
@@ -457,6 +462,7 @@ For independent draws from one normal distribution, a system of differential equ
 | **Reconstructing Projective Frames from Their Continuation Graphs** | Uncoloured continuation graph determines the field and extends every isomorphism uniquely to a semilinear equivalence; optimal `O(n²)` recognition with coordinate certificate. | Four-point frames in `PG(2,F)` for every field with `\|F\| ≥ 9`, finite or infinite; finite census closes `5 ≤ q < 9`. | [PDF](https://github.com/tavisrudd/continuation-graph-rigidity/blob/main/continuation_graph_rigidity.pdf) · [repo](https://github.com/tavisrudd/continuation-graph-rigidity) · [DOI](https://doi.org/10.5281/zenodo.22651105) · [first release 2026-09-08](https://doi.org/10.5281/zenodo.22651106) · [abstract](ABSTRACTS.md#reconstructing-projective-frames-from-their-continuation-graphs) |
 | **Combinatorial Rigidity of Forgetful-Map Graphs on M₀,ₙ(F)** | Every isomorphism `Gₙ(F) → Gₙ(F′)` forces `F ≅ F′` and is uniquely induced by `Sₙ × Iso(F,F′)`, so `Aut(Gₙ(F)) ≅ Sₙ × Aut(F)`; sharp clique bound `\|C\| ≤ 10` at `n = 5`; deterministic `O(\|V\| + \|E\|·n²)` finite-field recognizer for `n ≥ 6`. | `n ≥ 7` with `\|F\| ≥ n`, `n = 6` with `\|F\| ≥ 10`, `n = 5` with `\|F\| ≥ 14`, plus computed small fields. | [PDF](https://github.com/tavisrudd/m0n-forgetful-rigidity/blob/main/m0n_forgetful_rigidity.pdf) · [repo](https://github.com/tavisrudd/m0n-forgetful-rigidity) · [DOI](https://doi.org/10.5281/zenodo.24607948) · [first release 2026-11-27](https://doi.org/10.5281/zenodo.24607949) · [abstract](ABSTRACTS.md#combinatorial-rigidity-of-forgetful-map-graphs-on-m₀ₙf) |
 | **Frobenius-Equivariant Pair Extension and Robust Repair of Eight-Arcs** | Carrierwise conjugate-pair counts with exact collision corrections: every invariant 8-arc extends (`≥ 4` pairs over `F₂₅`, min `32` for 2-fixed-point profile; `≥ 319` for `s ≥ 7`). | Quadratic Frobenius-invariant 8-arcs in `PG(2,s²)` for every prime power `s ≥ 5`. | [PDF](https://github.com/tavisrudd/equivariant-robust-completion/blob/main/equivariant-robust-completion.pdf) · [repo](https://github.com/tavisrudd/equivariant-robust-completion) · [DOI](https://doi.org/10.5281/zenodo.22051735) · [first release 2026-08-22](https://doi.org/10.5281/zenodo.22051736) · [abstract](ABSTRACTS.md#frobenius-equivariant-pair-extension-and-robust-repair-of-eight-arcs) |
+| **Reconstructing a Conic from Two Punctured Cubes** | For $q=2^d\ge 8$, just $2d+1$ chord concurrences force a labelled arc of $q-1$ points onto a conic and recover a copy of the label field. | **Working notes.** Any ambient field. After erasures leaving at least $7q/8$ labels, a linear number of tests suffices if chosen after the erasures. | [Repository](https://github.com/tavisrudd/punctured-conic-reconstruction) · [PDF](https://github.com/tavisrudd/punctured-conic-reconstruction/blob/main/main.pdf) · [abstract](ABSTRACTS.md#reconstructing-a-conic-from-two-punctured-cubes) |
 
 ---
 

@@ -41,9 +41,6 @@ aside p,aside a { overflow-wrap:anywhere }
 .paper { align-items:baseline; font-size:1rem }
 .jump { font-size:1rem }
 select { border:1px solid var(--blue); background:white; color:var(--blue); font:inherit; padding:.4em; width:100%; margin:.45em 0 .75em }
-.stop { font-size:1.02rem; margin:0 0 1em }
-.stop .number { color:var(--rust) }
-.stop .paper { font-size:1.1em; padding-bottom:.3em }
 footer { flex-wrap:wrap; justify-content:space-between; border-top:1px solid var(--rule); margin-top:1.2em; padding-top:1em }
 @media (min-width:1001px) { section { position:sticky; top:.5rem; align-self:start } }
 @media (max-width:1000px) {
@@ -67,4 +64,34 @@ small { display:block; margin-top:.18em; color:#514f45; font:italic .91rem/1.25 
 #tip { font-weight:bold; color:var(--blue) }
 @media (min-width:1001px) {
   main.reading { grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) }
+}
+
+.journey #world { display:none }
+.journey #overlay { position:static; aspect-ratio:9/7 }
+.journey #tools select { flex:1; max-width:none }
+#hint { margin-top:.55em; font-style:italic; color:#514f45; font-size:1rem }
+.journey aside { padding:0 }
+.journey h2,.journey .lede { margin:0 0 .7em }
+.journey ol { margin:0; padding:0; list-style:none }
+.stop { position:relative; border-top:1px solid var(--rule); padding:.88em 0 1em 2.3em }
+.stop h3 { display:flex; align-items:baseline; flex-wrap:wrap; gap:.15em .7em; font-weight:bold }
+.letter { position:absolute; left:0; top:1.04em; width:1.85em; border-radius:50%;
+  color:white; background:#ad3d28; font:bold 1rem/1.85 var(--mono); text-align:center }
+.stop.lit .letter,.stop:focus-within .letter { outline:2px solid var(--rust); outline-offset:3px }
+.subject { font:italic 1rem/1.2 "STIX Two Text",Georgia,serif }
+.stop p { margin:.3em 0 .55em; line-height:1.37 }
+.source { display:block; font-size:1rem; font-weight:bold }
+.source::after { content:" ↗" }
+.stop summary { cursor:pointer; width:fit-content; padding:.45em 0; color:var(--blue); font:14px/1.35 var(--mono) }
+.stop summary:focus-visible { outline:2px solid var(--rust) }
+.stop .result { margin:0; color:#514f45 }
+@media (max-width:600px) {
+  .journey #tools { flex-wrap:wrap; gap:6px }
+  .journey #tools select { max-width:100%; font-size:16px }
+  .journey #tools div { margin-left:auto }
+  .journey h2 { font-size:1.5rem }
+  .stop { padding-left:2em }
+}
+@media (max-width:380px) {
+  .journey #tools select { flex-basis:100% }
 }

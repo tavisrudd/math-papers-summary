@@ -33,11 +33,11 @@ function pair(a, id) {
   for (const event of ['mouseleave','blur']) a.addEventListener(event, () => locate(id, false));
   return a;
 }
-function paper(id, letter) {
+function paper(id) {
   const p = papers[id], a = pair(link(id, '', 'paper'), id);
-  a.append(make('span', letter || p.n, 'number'), make('span', p.title));
-  if (!letter) a.lastChild.append(make('span',p.headline,'result'));
-  a.title = p.title;
+  a.append(make('span', p.n, 'number'), make('span', p.title));
+  a.lastChild.append(make('span',p.headline,'result'));
+  a.title = p.title + ' · GitHub';
   return a;
 }
 function hide() { tip.hidden = true; }
@@ -54,11 +54,21 @@ function show(a) {
 function targets(id) {
   hide();
   el('targets').replaceChildren();
-  el('overlay').src = 'art/' + id + '.png';
+  const item = id[0] === 'r' ? routes[+id.slice(1)] : id[0] === 'q' ? questions[+id.slice(1)] : null;
+  const overlay = el('overlay');
+  overlay.src = 'art/' + id + '.png';
+  overlay.alt = item ? item.title + '. ' + item.stops.map(stop => stop.label).join(' → ') : '';
   const seen = new Set();
   for (const [dest,x,y,w,h] of links[id]) {
     const a = link(dest);
-    a.setAttribute('aria-label', (papers[dest] ? papers[dest].n + ' · ' : '') + title(dest));
+    const index = item?.stops.findIndex(stop => stop.id === dest);
+    const start = item ? String.fromCharCode(65+index) + ' · ' + item.stops[index].label + ' · ' : '';
+    a.setAttribute('aria-label', start + (papers[dest] ? papers[dest].n + ' · ' : '') + title(dest));
+    if (item) {
+      const mark = on => notes.querySelectorAll('.stop')[index]?.classList.toggle('lit', on);
+      for (const event of ['mouseenter','focus']) a.addEventListener(event, () => mark(true));
+      for (const event of ['mouseleave','blur']) a.addEventListener(event, () => mark(false));
+    }
     if (seen.has(dest)) a.tabIndex = -1;
     seen.add(dest);
     Object.assign(a.style,{left:x/11+'%',top:y/8.54+'%',width:w/11+'%',height:h/8.54+'%'});
@@ -104,30 +114,36 @@ function region(key) {
     }
   }
 }
-function selectView(prefix,i) {
+function journey(prefix, i) {
   const items = prefix === 'q' ? questions : routes;
-  const label = make('label',prefix === 'q' ? 'Choose a question' : 'Follow an object or idea','label');
-  label.htmlFor = 'choose';
+  const {area, question, intro, stops} = items[i];
   const select = make('select');
+  select.setAttribute('aria-label', question ? 'Choose a question' : 'Follow an object or idea');
   select.id = 'choose';
   items.forEach(({title},j) => select.add(new Option(String(j+1).padStart(2,'0')+' / '+title,prefix+j)));
   select.selectedIndex = i;
   select.onchange = () => { location.hash = select.value; };
-  notes.append(label,select);
-  if (prefix === 'q') {
-    const {area,question,text,refs} = items[i];
-    notes.append(make('h2',question),make('p',text));
-    for (const k of refs) notes.append(paper(k));
-    notes.append(link(fieldId(area),area === 'CL' ? 'Back to the Clebsch series →' : 'More in '+fields[area].label.toLowerCase()+' →','jump'));
-  } else {
-    const {intro,stops} = items[i];
-    notes.append(make('p',intro,'lede'));
-    stops.forEach(({id,text},j) => {
-      const stop = make('div','','stop');
-      stop.append(paper(id,String.fromCharCode(65+j)),make('div',text));
-      notes.append(stop);
-    });
-  }
+  el('help').replaceWith(select);
+  notes.append(make(question ? 'h2' : 'p', question || intro, question ? '' : 'lede'));
+  const list = make('ol');
+  stops.forEach(({id, label, text}, j) => {
+    const p = papers[id], letter = String.fromCharCode(65+j);
+    const stop = make('li', '', 'stop');
+    const heading = make('h3');
+    heading.append(make('span', letter, 'letter'), make('span', label),
+      link(fieldId(p.area), p.subject || fields[p.area].label, 'subject'));
+    const source = link(id, p.title, 'source');
+    source.title = 'Visit the GitHub repository';
+    const detail = make('details');
+    const summary = make('summary', (id === 'ERG' ? 'Software' : 'Paper '+p.n) + ' · headline');
+    detail.append(summary, make('p', p.headline, 'result'));
+    stop.append(heading, make('p', text), source, detail);
+    for (const event of ['mouseenter','focusin']) stop.addEventListener(event, () => locate(id,true));
+    for (const event of ['mouseleave','focusout']) stop.addEventListener(event, () => locate(id,false));
+    list.append(stop);
+  });
+  notes.append(list);
+  if (area) notes.append(link(fieldId(area), '‹ Back to '+fields[area].label, 'jump'));
   const next = (i+1)%items.length;
   notes.append(link(prefix+next,'Next · '+items[next].title+' →','jump'));
 }
@@ -136,27 +152,30 @@ function render() {
   const id = Object.hasOwn(links,hash) ? hash : 'papers';
   const mode = id[0] === 'q' ? 2 : id[0] === 'r' ? 1 : 0;
   const fromSelect = document.activeElement?.id;
+  const fromNotes = notes.contains(document.activeElement);
   const regional = id.startsWith('field');
-  if (el('region')) {
+  const control = el('region') || el('choose');
+  if (control) {
     const label = make('span');
     label.id = 'help';
-    el('region').replaceWith(label);
+    control.replaceWith(label);
   }
   document.querySelector('main').classList.toggle('reading', id !== 'papers');
+  document.querySelector('main').classList.toggle('journey', !!mode);
   tabs.forEach((a,i) => i === mode ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
   document.title = (id === 'papers' ? '' : title(id)+' · ') + 'Our map of mathematics · Tavis Rudd';
-  el('help').textContent = ['Choose a region or open a numbered paper.',
-    'Follow the red trail from A. Each stop opens a paper.',
-    'Choose a numbered question to see what we found.'][mode];
+  el('help').textContent = 'Choose a region. Numbered towns link to GitHub.';
+  el('hint').hidden = !mode;
   targets(id);
   notes.replaceChildren();
   if (id === 'papers') directory();
   else if (!mode) region(id.slice(5));
-  else selectView(id[0],+id.slice(1));
+  else journey(id[0],+id.slice(1));
   if (['choose','region'].includes(fromSelect)) el(fromSelect)?.focus({preventScroll:true});
+  if (fromNotes) document.querySelector('#tools select, #viewport')?.focus({preventScroll:true});
   if (regional) frameRegion(fields[id.slice(5)].window);
   else resize(1);
-  if (innerWidth > 1000 && window.scrollY > 100) window.scrollTo(0,0);
+  if (window.scrollY > 100) window.scrollTo(0,0);
 }
 let zoom = 1;
 function frameRegion([x,y,span]) {
