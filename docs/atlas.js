@@ -35,14 +35,16 @@ function pair(a, id) {
 }
 function paper(id, letter) {
   const p = papers[id], a = pair(link(id, '', 'paper'), id);
-  a.append(make('span', letter || p.n, 'number'), make('span', letter ? p.short : p.title));
-  if (p.subject && !letter) a.lastChild.append(make('small',p.subject));
+  a.append(make('span', letter || p.n, 'number'), make('span', p.title));
+  if (!letter) a.lastChild.append(make('span',p.headline,'result'));
   a.title = p.title;
   return a;
 }
 function hide() { tip.hidden = true; }
 function show(a) {
   tip.textContent = a.getAttribute('aria-label');
+  const p = papers[a.dataset.id];
+  if (p) tip.append(make('span',p.headline,'result'));
   tip.hidden = false;
   const b = a.getBoundingClientRect();
   tip.style.left = Math.min(innerWidth - tip.offsetWidth - 10, Math.max(10,b.left)) + 'px';
@@ -83,12 +85,24 @@ function directory() {
 }
 function region(key) {
   const {members,label} = fields[key];
-  const q = questionId(key);
-  notes.append(link('papers','← All regions','kicker'), make('h2',label),
-    key === 'CL' ? make('p','Where do the six points of the Clebsch code take us?','lede')
-                 : link(q,questions[+q.slice(1)].question,'lede'),make('p'));
-  for (const k of members) notes.append(paper(k));
-  notes.append(link(q,key === 'CL' ? 'Why do ten oscillators settle near six states? →' : 'Explore the question →','jump'));
+  const q = questionId(key), question = questions[+q.slice(1)];
+  notes.append(link('papers','‹ All regions','kicker'), make('h2',label));
+  const group = make('select');
+  group.setAttribute('aria-label','Choose another region');
+  for (const area of keys) group.add(new Option(fields[area].label,fieldId(area)));
+  group.value = fieldId(key);
+  group.id = 'region';
+  group.onchange = () => { location.hash = group.value; };
+  el('tools').replaceChild(group,el('help'));
+  const refs = question.refs.map(id => papers[id].n).join(' & ');
+  for (const k of members) {
+    notes.append(paper(k));
+    if (k === question.refs.filter(id => members.includes(id)).at(-1)) {
+      const related = link(q,'','related');
+      related.append(make('span','A question from / '+refs,'kicker'),make('span',question.question+' ›'));
+      notes.append(related);
+    }
+  }
 }
 function selectView(prefix,i) {
   const items = prefix === 'q' ? questions : routes;
@@ -121,7 +135,14 @@ function render() {
   const hash = location.hash.slice(1);
   const id = Object.hasOwn(links,hash) ? hash : 'papers';
   const mode = id[0] === 'q' ? 2 : id[0] === 'r' ? 1 : 0;
-  const fromSelect = document.activeElement?.id === 'choose';
+  const fromSelect = document.activeElement?.id;
+  const regional = id.startsWith('field');
+  if (el('region')) {
+    const label = make('span');
+    label.id = 'help';
+    el('region').replaceWith(label);
+  }
+  document.querySelector('main').classList.toggle('reading', id !== 'papers');
   tabs.forEach((a,i) => i === mode ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
   document.title = (id === 'papers' ? '' : title(id)+' · ') + 'Our map of mathematics · Tavis Rudd';
   el('help').textContent = ['Choose a region or open a numbered paper.',
@@ -132,13 +153,23 @@ function render() {
   if (id === 'papers') directory();
   else if (!mode) region(id.slice(5));
   else selectView(id[0],+id.slice(1));
-  if (fromSelect && el('choose')) el('choose').focus({preventScroll:true});
+  if (['choose','region'].includes(fromSelect)) el(fromSelect)?.focus({preventScroll:true});
+  if (regional) frameRegion(fields[id.slice(5)].window);
+  else resize(1);
   if (innerWidth > 1000 && window.scrollY > 100) window.scrollTo(0,0);
 }
 let zoom = 1;
+function frameRegion([x,y,span]) {
+  zoom = 1100/span;
+  view.classList.remove('fitted');
+  view.classList.add('detail');
+  sheet.style.width = zoom*100 + '%';
+  view.scrollTo(sheet.offsetWidth*x/1100,sheet.offsetHeight*y/854);
+}
 function resize(factor) {
   const x = (view.scrollLeft + view.clientWidth/2)/sheet.offsetWidth;
   const y = (view.scrollTop + view.clientHeight/2)/sheet.offsetHeight;
+  view.classList.remove('detail');
   zoom = Math.max(1,Math.min(4,factor));
   sheet.style.width = zoom*100 + '%';
   view.classList.toggle('fitted',zoom===1);
@@ -147,7 +178,11 @@ function resize(factor) {
 if (location.protocol === 'file:') el('pdf').href = '../atlas/atlas.pdf';
 el('plus').onclick = () => resize(zoom*1.6);
 el('minus').onclick = () => resize(zoom/1.6);
-el('fit').onclick = () => resize(1);
+el('fit').onclick = () => {
+  const id = location.hash.slice(1);
+  if (id.startsWith('field') && fields[id.slice(5)]) frameRegion(fields[id.slice(5)].window);
+  else resize(1);
+};
 window.addEventListener('hashchange',render);
 window.addEventListener('scroll',hide,true);
 window.addEventListener('keydown',e => { if (e.key === 'Escape') hide(); });

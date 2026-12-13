@@ -56,3 +56,15 @@ footer { flex-wrap:wrap; justify-content:space-between; border-top:1px solid var
   .field, .paper { padding:.5em 0 }
 }
 small { display:block; margin-top:.18em; color:#514f45; font:italic .91rem/1.25 "STIX Two Text",Georgia,serif }
+#viewport.detail { aspect-ratio:696/552; max-height:none; overflow:auto; scrollbar-width:thin }
+#tools select { max-width:70%; min-width:0; margin:0; width:auto; font-style:normal }
+.reading .paper { font-size:1.11rem; padding:.72em 0; }
+.result { display:block; margin-top:.35em; font-size:1rem; font-weight:normal; color:var(--ink); line-height:1.35 }
+.paper:hover { text-decoration:none }
+.paper:hover > span:last-child { color:var(--rust) }
+.related { display:grid; gap:.3em; padding:.55em 0 1.2em 2.2em; font-style:italic }
+.related .kicker { font-size:13px; color:var(--rust) }
+#tip { font-weight:bold; color:var(--blue) }
+@media (min-width:1001px) {
+  main.reading { grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) }
+}

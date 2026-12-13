@@ -17,6 +17,11 @@ const atlas = {
     "cubic_gluing_resolvent",
     "cm_divisor_threshold",
     "cubic_theta_notes"
+   ],
+   "window": [
+    131,
+    5,
+    465
    ]
   },
   "AR": {
@@ -35,6 +40,11 @@ const atlas = {
     "sym3_griffiths_cofinite",
     "sym5_griffiths_all_depth",
     "optimal_selmer_fields"
+   ],
+   "window": [
+    558,
+    14,
+    460
    ]
   },
   "FI": {
@@ -44,6 +54,11 @@ const atlas = {
     "sunset_order",
     "sunset_monodromy__sunset_monodromy",
     "sunset_monodromy__sunset_congruence"
+   ],
+   "window": [
+    647,
+    534,
+    422
    ]
   },
   "ST": {
@@ -52,6 +67,11 @@ const atlas = {
    "members": [
     "skewness_distribution",
     "skewness_k3"
+   ],
+   "window": [
+    654,
+    307,
+    404
    ]
   },
   "CL": {
@@ -67,6 +87,11 @@ const atlas = {
     "clebsch_cubic_phase",
     "conference_noise_metastability",
     "icosahedral_cubic_pencil"
+   ],
+   "window": [
+    237,
+    254,
+    497
    ]
   },
   "FG": {
@@ -82,6 +107,11 @@ const atlas = {
     "m0n_forgetful_rigidity",
     "q13_passant_code",
     "symplectic_graph_reconstruction"
+   ],
+   "window": [
+    0,
+    233,
+    440
    ]
   },
   "QI": {
@@ -91,6 +121,11 @@ const atlas = {
     "ame_lu",
     "mds_css_transversal_groups",
     "compositional_recovery"
+   ],
+   "window": [
+    226,
+    511,
+    423
    ]
   },
   "E": {
@@ -98,6 +133,11 @@ const atlas = {
    "color": "#296769",
    "members": [
     "ERG"
+   ],
+   "window": [
+    10,
+    574,
+    335
    ]
   }
  },
@@ -107,7 +147,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/irrationality_after_one_stabilization.pdf",
    "area": "AG",
    "n": "01",
-   "short": "One stabilization",
+   "headline": "Across all 17 Picard-rank-one complex Fano threefold families, one stabilization preserves rationality and the rational Hodge structure on H³.",
    "subject": null
   },
   "cubic_stabilization_irrationality": {
@@ -115,7 +155,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/cubic-stabilization-irrationality/blob/main/cubic_stabilization_irrationality.pdf",
    "area": "AG",
    "n": "02",
-   "short": "Two stabilizations",
+   "headline": "In a three-parameter family of smooth cubic threefolds, one extra variable never suffices for rationality. Two always do.",
    "subject": null
   },
   "cubic_stabilization_m1__six_axis_cubic_pencil": {
@@ -123,7 +163,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/six-axis-cubic-pencil/six_axis_cubic_pencil.pdf",
    "area": "AG",
    "n": "03",
-   "short": "Six-axis pencil",
+   "headline": "Every smooth member is universally CH₀-trivial, yet every one stays irrational after adding a variable.",
    "subject": null
   },
   "hodge_atom_marker_ledger": {
@@ -131,7 +171,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/hodge-atom-marker-ledger/blob/main/hodge_atom_marker_ledger.pdf",
    "area": "AG",
    "n": "04",
-   "short": "Hodge atoms",
+   "headline": "Counting repeated Hodge atoms separately gives rules for disjoint unions, blowups and projective bundles.",
    "subject": null
   },
   "discrepancy_one_flips": {
@@ -139,7 +179,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/discrepancy-one-flips/blob/main/discrepancy_one_flips.pdf",
    "area": "AG",
    "n": "05",
-   "short": "Flips",
+   "headline": "We extend the extremal quantum spectrum and Gamma-class results of Shen and Shoemaker to standard flips of discrepancy one.",
    "subject": null
   },
   "blown_up_theta_lattice": {
@@ -147,7 +187,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/blown-up-theta-lattice/blob/main/blown_up_theta_lattice.pdf",
    "area": "AG",
    "n": "06",
-   "short": "Theta lattice",
+   "headline": "For smooth complex cubic threefolds, the theta divisor’s integral IH³ is free of rank 130.",
    "subject": null
   },
   "cubic_stabilization_m1__cubic_framed_monodromy": {
@@ -155,7 +195,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/cubic-framed-monodromy/cubic_framed_monodromy.pdf",
    "area": "AG",
    "n": "07",
-   "short": "Framed monodromy",
+   "headline": "For a smooth cubic threefold X, the count ν₆ doubles from two to four on X × P¹. Birational invariance remains conditional.",
    "subject": null
   },
   "elliptic_integral_hodge": {
@@ -163,7 +203,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/elliptic-integral-hodge/blob/main/elliptic_integral_hodge.pdf",
    "area": "AG",
    "n": "08",
-   "short": "Integral Hodge classes",
+   "headline": "On products of complex elliptic curves, every integral Hodge class of dimension or codimension at most four is algebraic.",
    "subject": null
   },
   "cubic_gluing_resolvent": {
@@ -171,7 +211,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/cubic-gluing-resolvent/blob/main/cubic_gluing_resolvent.pdf",
    "area": "AG",
    "n": "09",
-   "short": "Resolvent",
+   "headline": "The root cover tracks three of the five gluing kernels and the discriminant cover tracks the other two.",
    "subject": null
   },
   "cm_divisor_threshold": {
@@ -179,15 +219,15 @@ const atlas = {
    "url": "https://github.com/tavisrudd/cm-divisor-threshold/blob/main/cm_divisor_threshold.pdf",
    "area": "AG",
    "n": "10",
-   "short": "Divisor products",
+   "headline": "A ramification test gives the integral Hodge conjecture in every degree on the cube of the Jacobian of y² = x⁷ − 1.",
    "subject": null
   },
   "cubic_theta_notes": {
-   "title": "Theta Reconstruction of Cubic Threefolds and Their Degenerations",
+   "title": "Theta Reconstruction of Cubic Threefolds and Their Degenerations (Working Notes)",
    "url": "https://github.com/tavisrudd/cubic-theta-notes/blob/main/main.pdf",
    "area": "AG",
    "n": "11",
-   "short": "Theta reconstruction",
+   "headline": "For a general plane quartic with two labelled elliptic tails, the notes propose 56 local branches, one per marked bitangent contact.",
    "subject": null
   },
   "sym5_fano_selmer": {
@@ -195,7 +235,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/sym5-fano-selmer/blob/main/sym5_fano_selmer.pdf",
    "area": "AR",
    "n": "12",
-   "short": "Selmer rank",
+   "headline": "For 176c2, two Fano cycles form a 7-adic Selmer basis and the symmetric fifth L-function has a central double zero.",
    "subject": null
   },
   "sym5_fano_heights": {
@@ -203,7 +243,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/sym5-fano-heights/blob/main/sym5_fano_heights.pdf",
    "area": "AR",
    "n": "13",
-   "short": "Heights",
+   "headline": "For 176c2, the draft certifies that the normalized leading term agrees with 1/(2¹³ × 11³) to 44 digits.",
    "subject": null
   },
   "sym5_fano_family": {
@@ -211,7 +251,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/sym5-fano-family/blob/main/sym5_fano_family.pdf",
    "area": "AR",
    "n": "14",
-   "short": "Fano family",
+   "headline": "For a density-one set of rational parameters ordered by height, the 7-adic Selmer rank is at least two.",
    "subject": null
   },
   "sym5_griffiths_tower": {
@@ -219,7 +259,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/sym5-griffiths-tower/blob/main/sym5_griffiths_tower.pdf",
    "area": "AR",
    "n": "15",
-   "short": "Isogeny tower",
+   "headline": "At each positive depth n divisible by three in a 3-isogeny tower over 176c2, conjugate Fano cycles span 3ⁿ dimensions.",
    "subject": null
   },
   "sym5_griffiths_density": {
@@ -227,7 +267,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/sym5-griffiths-density/blob/main/sym5_griffiths_density.pdf",
    "area": "AR",
    "n": "16",
-   "short": "Density one",
+   "headline": "For almost every elliptic curve over ℚ by naive height, the Sym⁵ part of the Griffiths group is infinite-dimensional.",
    "subject": null
   },
   "sym5_griffiths_exceptional": {
@@ -235,7 +275,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/sym5-griffiths-exceptional/blob/main/sym5_griffiths_exceptional.pdf",
    "area": "AR",
    "n": "17",
-   "short": "Rational j",
+   "headline": "Outside a finite set of rational j-invariants, the Sym⁵ part of the Griffiths group of E⁵ is infinite-dimensional.",
    "subject": null
   },
   "sym5_griffiths_level3": {
@@ -243,7 +283,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/sym5-griffiths-level3/blob/main/sym5_griffiths_level3.pdf",
    "area": "AR",
    "n": "18",
-   "short": "Level three",
+   "headline": "Five of the eight level-three curves have no rational points above non-CM j-invariants.",
    "subject": null
   },
   "sym5_fano_second_fibre": {
@@ -251,7 +291,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/sym5-fano-second-fibre/blob/main/sym5_fano_second_fibre.pdf",
    "area": "AR",
    "n": "19",
-   "short": "Second fibre",
+   "headline": "At u = 3/2, assuming the stated local factors and finite heights, the ratio lies within 1.13 parts per million of 405/29³.",
    "subject": null
   },
   "sym3_bst_comparison": {
@@ -259,7 +299,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/sym3-bst-comparison/blob/main/sym3-bst-comparison.pdf",
    "area": "AR",
    "n": "20",
-   "short": "Symmetric cube",
+   "headline": "Under the height and L-value assumptions, the draft’s ratio for 39a4 agrees with 1/638976 to about 13 digits.",
    "subject": null
   },
   "sym3_griffiths_cofinite": {
@@ -267,7 +307,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/sym3-griffiths-cofinite/blob/main/sym3_griffiths_cofinite.pdf",
    "area": "AR",
    "n": "21",
-   "short": "Griffiths groups",
+   "headline": "For j of bounded degree, the rational Griffiths group of one-cycles on E³ over the algebraic numbers is infinite-dimensional outside finitely many j.",
    "subject": null
   },
   "sym5_griffiths_all_depth": {
@@ -275,7 +315,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/sym5-griffiths-all-depth/blob/main/sym5_griffiths_all_depth.pdf",
    "area": "AR",
    "n": "22",
-   "short": "All depths",
+   "headline": "Under the cycle, trace and 3-adic transport hypotheses, 176c2 yields Griffiths classes at every positive depth.",
    "subject": null
   },
   "optimal_selmer_fields": {
@@ -283,7 +323,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/optimal-selmer-fields/blob/main/optimal_selmer_fields.pdf",
    "area": "AR",
    "n": "23",
-   "short": "Selmer fields",
+   "headline": "For full signed permutations, the least extension degree giving r invariant dimensions is 2ʳ times the least index of a pointwise stabilizer of r coordinates.",
    "subject": null
   },
   "sunset_order": {
@@ -291,7 +331,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/sunset-order/blob/main/sunset-order.pdf",
    "area": "FI",
    "n": "24",
-   "short": "Sunset order",
+   "headline": "Working notes show that for two or more positive masses, multiplicities alone fix the order of the closed periods.",
    "subject": null
   },
   "sunset_monodromy__sunset_monodromy": {
@@ -299,7 +339,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/sunset-monodromy/blob/main/sunset-monodromy.pdf",
    "area": "FI",
    "n": "25",
-   "short": "Monodromy",
+   "headline": "Working notes find finite-index monodromy for generic positive masses at every loop count from two up.",
    "subject": null
   },
   "sunset_monodromy__sunset_congruence": {
@@ -307,7 +347,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/sunset-monodromy/blob/main/sunset-congruence.pdf",
    "area": "FI",
    "n": "26",
-   "short": "Level 48",
+   "headline": "For five positive masses with distinct subset sums, working notes show that 48 is the least congruence level.",
    "subject": null
   },
   "skewness_distribution": {
@@ -315,7 +355,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/skewness-distribution/blob/main/main.pdf",
    "area": "ST",
    "n": "27",
-   "short": "Skewness",
+   "headline": "For n > 2 independent draws from one normal law, working notes recover the skewness density from n − 2 equations.",
    "subject": null
   },
   "skewness_k3": {
@@ -323,7 +363,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/skewness-k3/blob/main/main.pdf",
    "area": "ST",
    "n": "28",
-   "short": "K3 period",
+   "headline": "For six independent normal draws, a K3 period gives the exact height of the sharp corner at zero in the skewness density.",
    "subject": null
   },
   "clebsch_rigidity__clebsch_rigidity": {
@@ -331,15 +371,15 @@ const atlas = {
    "url": "https://github.com/tavisrudd/clebsch-rigidity/blob/main/clebsch_rigidity.pdf",
    "area": "CL",
    "n": "29",
-   "short": "Clebsch code",
+   "headline": "The twelve points missed by all fifteen chords identify the Clebsch code up to rescaling and permutation.",
    "subject": "Coding theory"
   },
   "clebsch_rigidity__clebsch_rigidity_computational_companion": {
-   "title": "Computational Strengthenings of Clebsch Syndrome Rigidity (companion)",
+   "title": "Computational Strengthenings of Clebsch Syndrome Rigidity",
    "url": "https://github.com/tavisrudd/clebsch-rigidity/blob/main/clebsch_rigidity_computational_companion.pdf",
    "area": "CL",
    "n": "30",
-   "short": "Six-arcs",
+   "headline": "Only over the field of eleven elements can the chords of a six-arc leave exactly a conic uncovered.",
    "subject": "Finite geometry"
   },
   "clebsch_factorization": {
@@ -347,7 +387,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/clebsch-factorization/blob/main/clebsch_factorization.pdf",
    "area": "CL",
    "n": "31",
-   "short": "Quadratic trades",
+   "headline": "In two exceptional conic matching orbits, a cubic moment separates the sides after quadratic moments cancel.",
    "subject": "Algebraic combinatorics"
   },
   "clebsch_passages": {
@@ -355,7 +395,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/clebsch-passages/blob/main/clebsch_passages.pdf",
    "area": "CL",
    "n": "32",
-   "short": "Double cover",
+   "headline": "The fibre over the cubic xyz reveals the factor of five in the equation of Hitchin’s double cover.",
    "subject": "Algebraic geometry"
   },
   "chordal_conference_reconstruction": {
@@ -363,7 +403,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/chordal-conference-reconstruction/blob/main/chordal_conference_reconstruction.pdf",
    "area": "CL",
    "n": "33",
-   "short": "Two cubics",
+   "headline": "Together the two chordal cubics recover the six points of the icosahedral pencil, but neither does so alone.",
    "subject": "Algebraic geometry"
   },
   "conference_cut_spectra": {
@@ -371,7 +411,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/conference-cut-spectra/blob/main/conference_cut_spectra.pdf",
    "area": "CL",
    "n": "34",
-   "short": "Cut spectra",
+   "headline": "Only symmetric conference matrices of orders two and six give the same exchange spectrum for every balanced cut.",
    "subject": "Spectral theory"
   },
   "clebsch_cubic_phase": {
@@ -379,7 +419,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/clebsch-cubic-phase/blob/main/clebsch-cubic-phase.pdf",
    "area": "CL",
    "n": "35",
-   "short": "Cubic phase",
+   "headline": "No Clifford unitary can turn the ten-qudit Clebsch state over the field of eleven elements into a product state.",
    "subject": "Quantum coding"
   },
   "conference_noise_metastability": {
@@ -387,7 +427,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/conference-noise-metastability/blob/main/main.pdf",
    "area": "CL",
    "n": "36",
-   "short": "Ten oscillators",
+   "headline": "Weak noise concentrates the equilibrium law at six junctions even though all thirty connecting arcs have the same minimum energy.",
    "subject": "Stochastic dynamics"
   },
   "icosahedral_cubic_pencil": {
@@ -395,7 +435,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/icosahedral-cubic-pencil/blob/main/icosahedral_cubic_pencil.pdf",
    "area": "CL",
    "n": "37",
-   "short": "Icosahedral pencil",
+   "headline": "In characteristic zero, each smooth cubic in the pencil admits exactly three equivariant Pfaffian presentations.",
    "subject": "Algebraic geometry"
   },
   "high_weight_grs_cosets": {
@@ -403,7 +443,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/high-weight-grs-cosets/blob/main/high-weight-grs-cosets.pdf",
    "area": "FG",
    "n": "38",
-   "short": "Deep holes",
+   "headline": "For redundancy r > 5 and fields above an explicit size bound, we classify all cosets of weight at least r − 1.",
    "subject": null
   },
   "arcs_complete_outside_conic": {
@@ -411,7 +451,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/arcs-complete-outside-conic/blob/main/arcs_complete_outside_conic.pdf",
    "area": "FG",
    "n": "39",
-   "short": "Missed points",
+   "headline": "We account point by point for the gap between an arc’s secant coverage and its counting bound outside chosen holes.",
    "subject": null
   },
   "integral_secant_arcs": {
@@ -419,7 +459,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/integral-secant-arcs/blob/main/integral_secant_arcs.pdf",
    "area": "FG",
    "n": "40",
-   "short": "Integral secants",
+   "headline": "On rational equality families, integer secant counts raise the arc size bound by a term linear in the plane order.",
    "subject": null
   },
   "continuation_graph_rigidity": {
@@ -427,7 +467,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/continuation-graph-rigidity/blob/main/continuation_graph_rigidity.pdf",
    "area": "FG",
    "n": "41",
-   "short": "Continuations",
+   "headline": "For fields with at least nine elements, the graph of incompatible fifth points recovers both frame and field.",
    "subject": null
   },
   "equivariant_robust_completion": {
@@ -435,7 +475,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/equivariant-robust-completion/blob/main/equivariant-robust-completion.pdf",
    "area": "FG",
    "n": "42",
-   "short": "Eight-arcs",
+   "headline": "In PG(2,s²) for s > 4, every eight-arc invariant under the Frobenius involution admits a new conjugate pair.",
    "subject": null
   },
   "secant_hyperplane_defects": {
@@ -443,7 +483,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/secant-hyperplane-defects/blob/main/secant_hyperplane_defects.pdf",
    "area": "FG",
    "n": "43",
-   "short": "Caps",
+   "headline": "Counting overlaps in hyperplane sections rules out five sizes of complete caps at the counting bound.",
    "subject": null
   },
   "m0n_forgetful_rigidity": {
@@ -451,7 +491,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/m0n-forgetful-rigidity/blob/main/m0n_forgetful_rigidity.pdf",
    "area": "FG",
    "n": "44",
-   "short": "Forgetful maps",
+   "headline": "For at least seven labels over a field with at least that many elements, the graph determines the field and all relabellings.",
    "subject": null
   },
   "q13_passant_code": {
@@ -459,7 +499,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/q13-passant-code/blob/main/passant_code_q13.pdf",
    "area": "FG",
    "n": "45",
-   "short": "Conic code",
+   "headline": "Pair counts from 364 minimum words recover the plane PG(2,13), its conic and its polarity without coordinates.",
    "subject": null
   },
   "symplectic_graph_reconstruction": {
@@ -467,7 +507,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/symplectic-graph-reconstruction/blob/main/main.pdf",
    "area": "FG",
    "n": "46",
-   "short": "Symplectic graphs",
+   "headline": "From rank two up, working notes distinguish the graphs over the dual numbers from those over length-two Witt rings.",
    "subject": null
   },
   "ame_lu": {
@@ -475,7 +515,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/ame-lu/blob/main/ame-lu.pdf",
    "area": "QI",
    "n": "47",
-   "short": "Local unitaries",
+   "headline": "For even n > 2, each factor of a product unitary between n-party stabilizer AME states must be Clifford.",
    "subject": null
   },
   "mds_css_transversal_groups": {
@@ -483,7 +523,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/mds-css-transversal-groups/blob/main/mds-css-transversal-groups.pdf",
    "area": "QI",
    "n": "48",
-   "short": "Transversal gates",
+   "headline": "Over odd prime fields, the Schur square of a half-rate MDS code fixes its CSS transversal logical group.",
    "subject": null
   },
   "compositional_recovery": {
@@ -491,7 +531,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/compositional-recovery/blob/main/compositional_recovery.pdf",
    "area": "QI",
    "n": "49",
-   "short": "Repair costs",
+   "headline": "Small tables of helper counts and recoverable linear combinations suffice to find a cheapest repair across blocks.",
    "subject": null
   },
   "ERG": {
@@ -499,7 +539,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/ergodis",
    "area": "E",
    "n": "E",
-   "short": "Ergodis",
+   "headline": "Ergodis exploits structure to solve optimization problems exactly. In one scheduling test, 4,000 requests reduce to six types.",
    "subject": null
   }
  },
@@ -1155,66 +1195,10 @@ const atlas = {
   ],
   "fieldAG": [
    [
-    "fieldAG",
-    240.8,
-    213,
-    246.4,
-    26
-   ],
-   [
-    "fieldAR",
-    644.4,
-    163,
-    259.3,
-    26
-   ],
-   [
-    "fieldFG",
-    87.3,
-    473,
-    195.4,
-    26
-   ],
-   [
-    "fieldCL",
-    337.8,
-    415,
-    306.5,
-    26
-   ],
-   [
-    "fieldQI",
-    293.8,
-    689,
-    270.4,
-    26
-   ],
-   [
-    "fieldST",
-    801.8,
-    399,
-    118.5,
-    26
-   ],
-   [
-    "fieldFI",
-    727.7,
-    729,
-    268.6,
-    26
-   ],
-   [
-    "fieldE",
-    88.3,
-    746,
-    157.4,
-    26
-   ],
-   [
     "cubic_stabilization_m1__irrationality_after_one_stabilization",
     261,
     170,
-    136.4,
+    49,
     30
    ],
    [
@@ -1226,23 +1210,23 @@ const atlas = {
    ],
    [
     "cubic_stabilization_m1__six_axis_cubic_pencil",
-    334.5,
+    392,
     268,
-    106.5,
+    49,
     30
    ],
    [
     "hodge_atom_marker_ledger",
-    182.5,
+    228,
     138,
-    94.5,
+    49,
     30
    ],
    [
     "discrepancy_one_flips",
-    241.6,
+    277,
     105,
-    84.4,
+    49,
     30
    ],
    [
@@ -1284,72 +1268,16 @@ const atlas = {
     "cubic_theta_notes",
     518,
     244,
-    90.4,
+    49,
     30
    ]
   ],
   "fieldAR": [
    [
-    "fieldAG",
-    240.8,
-    213,
-    246.4,
-    26
-   ],
-   [
-    "fieldAR",
-    644.4,
-    163,
-    259.3,
-    26
-   ],
-   [
-    "fieldFG",
-    87.3,
-    473,
-    195.4,
-    26
-   ],
-   [
-    "fieldCL",
-    337.8,
-    415,
-    306.5,
-    26
-   ],
-   [
-    "fieldQI",
-    293.8,
-    689,
-    270.4,
-    26
-   ],
-   [
-    "fieldST",
-    801.8,
-    399,
-    118.5,
-    26
-   ],
-   [
-    "fieldFI",
-    727.7,
-    729,
-    268.6,
-    26
-   ],
-   [
-    "fieldE",
-    88.3,
-    746,
-    157.4,
-    26
-   ],
-   [
     "sym5_fano_selmer",
-    615.8,
+    657,
     233,
-    90.2,
+    49,
     30
    ],
    [
@@ -1370,14 +1298,14 @@ const atlas = {
     "sym5_griffiths_tower",
     746,
     253,
-    110.9,
+    49,
     30
    ],
    [
     "sym5_griffiths_density",
-    740.9,
+    793,
     206,
-    101.1,
+    49,
     30
    ],
    [
@@ -1432,66 +1360,10 @@ const atlas = {
   ],
   "fieldFI": [
    [
-    "fieldAG",
-    240.8,
-    213,
-    246.4,
-    26
-   ],
-   [
-    "fieldAR",
-    644.4,
-    163,
-    259.3,
-    26
-   ],
-   [
-    "fieldFG",
-    87.3,
-    473,
-    195.4,
-    26
-   ],
-   [
-    "fieldCL",
-    337.8,
-    415,
-    306.5,
-    26
-   ],
-   [
-    "fieldQI",
-    293.8,
-    689,
-    270.4,
-    26
-   ],
-   [
-    "fieldST",
-    801.8,
-    399,
-    118.5,
-    26
-   ],
-   [
-    "fieldFI",
-    727.7,
-    729,
-    268.6,
-    26
-   ],
-   [
-    "fieldE",
-    88.3,
-    746,
-    157.4,
-    26
-   ],
-   [
     "sunset_order",
     809,
     604,
-    95.7,
+    49,
     30
    ],
    [
@@ -1505,139 +1377,27 @@ const atlas = {
     "sunset_monodromy__sunset_congruence",
     917,
     682,
-    105.0,
+    49,
     30
    ]
   ],
   "fieldST": [
    [
-    "fieldAG",
-    240.8,
-    213,
-    246.4,
-    26
-   ],
-   [
-    "fieldAR",
-    644.4,
-    163,
-    259.3,
-    26
-   ],
-   [
-    "fieldFG",
-    87.3,
-    473,
-    195.4,
-    26
-   ],
-   [
-    "fieldCL",
-    337.8,
-    415,
-    306.5,
-    26
-   ],
-   [
-    "fieldQI",
-    293.8,
-    689,
-    270.4,
-    26
-   ],
-   [
-    "fieldST",
-    801.8,
-    399,
-    118.5,
-    26
-   ],
-   [
-    "fieldFI",
-    727.7,
-    729,
-    268.6,
-    26
-   ],
-   [
-    "fieldE",
-    88.3,
-    746,
-    157.4,
-    26
-   ],
-   [
     "skewness_distribution",
     824,
     471,
-    113.6,
+    49,
     30
    ],
    [
     "skewness_k3",
-    711.6,
+    733,
     427,
-    70.4,
+    49,
     30
    ]
   ],
   "fieldCL": [
-   [
-    "fieldAG",
-    240.8,
-    213,
-    246.4,
-    26
-   ],
-   [
-    "fieldAR",
-    644.4,
-    163,
-    259.3,
-    26
-   ],
-   [
-    "fieldFG",
-    87.3,
-    473,
-    195.4,
-    26
-   ],
-   [
-    "fieldCL",
-    337.8,
-    415,
-    306.5,
-    26
-   ],
-   [
-    "fieldQI",
-    293.8,
-    689,
-    270.4,
-    26
-   ],
-   [
-    "fieldST",
-    801.8,
-    399,
-    118.5,
-    26
-   ],
-   [
-    "fieldFI",
-    727.7,
-    729,
-    268.6,
-    26
-   ],
-   [
-    "fieldE",
-    88.3,
-    746,
-    157.4,
-    26
-   ],
    [
     "clebsch_rigidity__clebsch_rigidity",
     315,
@@ -1654,9 +1414,9 @@ const atlas = {
    ],
    [
     "clebsch_factorization",
-    313.4,
+    362,
     495,
-    97.6,
+    49,
     30
    ],
    [
@@ -1670,100 +1430,44 @@ const atlas = {
     "chordal_conference_reconstruction",
     421,
     366,
-    96.2,
+    49,
     30
    ],
    [
     "conference_cut_spectra",
     549,
     475,
-    82.0,
+    49,
     30
    ],
    [
     "clebsch_cubic_phase",
     447,
     536,
-    90.9,
+    49,
     30
    ],
    [
     "conference_noise_metastability",
-    596.9,
+    636,
     443,
-    88.1,
+    49,
     30
    ],
    [
     "icosahedral_cubic_pencil",
-    472.9,
+    516,
     334,
-    92.1,
+    49,
     30
    ]
   ],
   "fieldFG": [
    [
-    "fieldAG",
-    240.8,
-    213,
-    246.4,
-    26
-   ],
-   [
-    "fieldAR",
-    644.4,
-    163,
-    259.3,
-    26
-   ],
-   [
-    "fieldFG",
-    87.3,
-    473,
-    195.4,
-    26
-   ],
-   [
-    "fieldCL",
-    337.8,
-    415,
-    306.5,
-    26
-   ],
-   [
-    "fieldQI",
-    293.8,
-    689,
-    270.4,
-    26
-   ],
-   [
-    "fieldST",
-    801.8,
-    399,
-    118.5,
-    26
-   ],
-   [
-    "fieldFI",
-    727.7,
-    729,
-    268.6,
-    26
-   ],
-   [
-    "fieldE",
-    88.3,
-    746,
-    157.4,
-    26
-   ],
-   [
     "high_weight_grs_cosets",
-    123.3,
+    196,
     438,
-    121.7,
+    49,
     30
    ],
    [
@@ -1791,7 +1495,7 @@ const atlas = {
     "equivariant_robust_completion",
     138,
     378,
-    81.4,
+    49,
     30
    ],
    [
@@ -1825,66 +1529,10 @@ const atlas = {
   ],
   "fieldQI": [
    [
-    "fieldAG",
-    240.8,
-    213,
-    246.4,
-    26
-   ],
-   [
-    "fieldAR",
-    644.4,
-    163,
-    259.3,
-    26
-   ],
-   [
-    "fieldFG",
-    87.3,
-    473,
-    195.4,
-    26
-   ],
-   [
-    "fieldCL",
-    337.8,
-    415,
-    306.5,
-    26
-   ],
-   [
-    "fieldQI",
-    293.8,
-    689,
-    270.4,
-    26
-   ],
-   [
-    "fieldST",
-    801.8,
-    399,
-    118.5,
-    26
-   ],
-   [
-    "fieldFI",
-    727.7,
-    729,
-    268.6,
-    26
-   ],
-   [
-    "fieldE",
-    88.3,
-    746,
-    157.4,
-    26
-   ],
-   [
     "ame_lu",
     487,
     632,
-    88.9,
+    49,
     30
    ],
    [
@@ -1898,67 +1546,11 @@ const atlas = {
     "compositional_recovery",
     314,
     607,
-    96.0,
+    49,
     30
    ]
   ],
   "fieldE": [
-   [
-    "fieldAG",
-    240.8,
-    213,
-    246.4,
-    26
-   ],
-   [
-    "fieldAR",
-    644.4,
-    163,
-    259.3,
-    26
-   ],
-   [
-    "fieldFG",
-    87.3,
-    473,
-    195.4,
-    26
-   ],
-   [
-    "fieldCL",
-    337.8,
-    415,
-    306.5,
-    26
-   ],
-   [
-    "fieldQI",
-    293.8,
-    689,
-    270.4,
-    26
-   ],
-   [
-    "fieldST",
-    801.8,
-    399,
-    118.5,
-    26
-   ],
-   [
-    "fieldFI",
-    727.7,
-    729,
-    268.6,
-    26
-   ],
-   [
-    "fieldE",
-    88.3,
-    746,
-    157.4,
-    26
-   ],
    [
     "ERG",
     135,
