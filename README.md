@@ -6,13 +6,13 @@
 
 ## Intro
 
-I’m on a quest to discover hidden structure behind difficult problems. I work with frontier AI models and software we’ve built to search for hidden symmetries, unexpected connections and simpler ways to see a problem.
+I’m on a quest to discover hidden structure behind difficult problems. I work with frontier AI models and software we’ve built to look for connections between problems that seem to have little to do with one another.
 
 Inspired by John Horton Conway, we pick a mathematical object that intrigues us and follow it wherever it leads. **How much of it can we throw away and still reconstruct it?** What can we safely ignore when we solve one problem, and what must we remember when we combine solutions?
 
-We try to replace long searches with short arguments. When we find a shortcut, we want to know why it works, where it breaks down and whether we can use it to settle a whole family of problems.
+We try to replace long searches with short arguments. When we find a shortcut, we try to break it. A single counterexample can tell us just what we need to assume for the argument to work across a whole family of problems.
 
-We use [**Ergodis**](#research-software-ergodis), our **exact solver and reasoning engine**, to explore those questions and spot patterns we might otherwise miss. When we prove a theorem that lets us skip work, we build it into Ergodis. With each gain in speed, we can push our investigations further.
+We use [**Ergodis**](#research-software-ergodis), our **exact solver and reasoning engine**, to explore those questions and spot patterns we might otherwise miss. When we prove a theorem that lets us skip work, we build it into Ergodis. We can then use the faster solver to hunt for counterexamples in cases that were once too large to check.
 
 <a name="visual-guides"></a>
 
