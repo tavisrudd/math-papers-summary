@@ -327,7 +327,7 @@ Part I computes the simultaneous local images. Part II explains why the five-edg
 
 ### Fast Exact Moments and Gradients for Random Phasors
 
-[PDF](https://github.com/tavisrudd/phasor-moments/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/phasor-moments) · [visual guide](https://github.com/tavisrudd/phasor-moments/blob/main/visual_proof/agreement.pdf)
+[PDF](https://github.com/tavisrudd/phasor-moments/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/phasor-moments) · [visual guide](https://github.com/tavisrudd/phasor-moments/blob/main/visual_proof/agreement.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25156719-blue.svg)](https://doi.org/10.5281/zenodo.25156719) · First public deposit 2026-12-13 ([10.5281/zenodo.25156720](https://doi.org/10.5281/zenodo.25156720))
 
 Two systems each draw twice from three collections with probabilities proportional to 1, 2 and 3. Given that their counts agree, the first collection gets an average of 9/49 slots in each batch.
 
@@ -337,9 +337,9 @@ Two systems each draw twice from three collections with probabilities proportion
 
 ### Minimum Recurrence Width for the Moments of a Planar Walk with Prescribed Step Lengths
 
-[PDF](https://github.com/tavisrudd/phasor-recurrences/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/phasor-recurrences) · [visual guide](https://github.com/tavisrudd/phasor-recurrences/blob/main/visual_proof/phasor-width.pdf)
+[PDF](https://github.com/tavisrudd/phasor-recurrences/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/phasor-recurrences) · [visual guide](https://github.com/tavisrudd/phasor-recurrences/blob/main/visual_proof/phasor-width.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25156682-blue.svg)](https://doi.org/10.5281/zenodo.25156682) · First public deposit 2026-12-13 ([10.5281/zenodo.25156683](https://doi.org/10.5281/zenodo.25156683))
 
-Start with lengths 3, 1, 1, 1 and 10 pointing right. Reversing the first step or the three unit steps lands at 10 either way. Increase the first length to 4 and the endpoints split to 9 and 11. The minimum recurrence width stays eight.
+The formula assumes positive step lengths. Start with steps of lengths 3, 1, 1, 1 and 10 pointing right. Reversing the first step or the three unit steps lands at 10 either way. Increase the first length to 4 and the endpoints split to 9 and 11. The minimum recurrence width stays eight.
 
 > **Abstract.** We prove an exact formula for the minimum width of a polynomial recurrence for the moments of squared displacement in a planar walk with independent uniform directions. Group the steps of equal length. Count the choices of how many steps to reverse in each group that leave a positive signed sum. This count is the minimum width, even when several choices give the same sum. Each such choice forces a factor in the leading polynomial of every recurrence. To distinguish coincident sums we use continuation around zero in a Bessel system, where changing one sign still identifies the length that changed. The same count plus one gives the minimum number of terms, even if gaps between shifts are allowed.
 
@@ -359,7 +359,7 @@ For six observations the density has a corner at zero and vertical tangents at �
 
 ### A K3 Period for Sample Skewness with Five Observations
 
-[PDF](https://github.com/tavisrudd/skewness-k3-five/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/skewness-k3-five) · [visual guide](https://github.com/tavisrudd/skewness-k3-five/blob/main/visual_proof/five.pdf)
+[PDF](https://github.com/tavisrudd/skewness-k3-five/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/skewness-k3-five) · [visual guide](https://github.com/tavisrudd/skewness-k3-five/blob/main/visual_proof/five.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25156731-blue.svg)](https://doi.org/10.5281/zenodo.25156731) · First public deposit 2026-12-13 ([10.5281/zenodo.25156732](https://doi.org/10.5281/zenodo.25156732))
 
 Each ordering of the five centered observations contributes the same integral. To identify its absolute size, the proof compares periods on two conjugate elliptic surfaces.
 
@@ -389,9 +389,9 @@ Imagine estimating a sum of 1 and a millionth. A calculation accurate to one par
 
 ### Survival of Singularities in Weighted Sample Skewness
 
-[PDF](https://github.com/tavisrudd/weighted-sphere-moments/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/weighted-sphere-moments) · [visual guide](https://github.com/tavisrudd/weighted-sphere-moments/blob/main/visual_proof/survival.pdf)
+[PDF](https://github.com/tavisrudd/weighted-sphere-moments/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/weighted-sphere-moments) · [visual guide](https://github.com/tavisrudd/weighted-sphere-moments/blob/main/visual_proof/survival.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25156703-blue.svg)](https://doi.org/10.5281/zenodo.25156703) · First public deposit 2026-12-13 ([10.5281/zenodo.25156704](https://doi.org/10.5281/zenodo.25156704))
 
-The weights describe relative precisions. After centering and rescaling, the residual direction is uniform on a sphere. Applying unequal weights to identically distributed measurements generally gives a different law.
+The positive weights are relative precisions normalized to sum to one. After centering and rescaling, the residual direction is uniform on a sphere. Applying unequal weights to identically distributed measurements generally gives a different law. For known n ≥ 3, the inverse algorithm returns the monic polynomial whose roots are the weights, including repetitions. Its arithmetic bound covers construction of this polynomial. Extracting the roots is a separate step.
 
 > **Abstract.** We prove that every critical value of the weighted cubic on a centered unit sphere is a singularity of its density. This is the law of standardized skewness for independent Gaussian measurements of a common mean with known relative precisions. As n varies, two contributions at a shared height can cancel for any prescribed positive odd number of successive orders before a term survives. We separate the oscillations of a product of Airy functions on three rays and transfer their multiplicities to the sphere. These multiplicities determine the least differential order of the characteristic function and the least recurrence width of the even moments. Despite generically exponential width, the first n − 1 nonconstant even moments determine the n weights, with quasi-linear arithmetic in both directions.
 
