@@ -6,13 +6,13 @@
 
 ## Intro
 
-I’m on a quest to discover hidden structure behind difficult problems. I work with frontier AI models and software we’ve built to search for patterns that explain why a problem is hard, what might make it easier, and how it connects to other parts of mathematics.
+I’m on a quest to discover hidden structure behind difficult problems. I work with frontier AI models and software we’ve built to search for hidden symmetries, unexpected connections and simpler ways to see a problem.
 
-In the spirit of John Horton Conway, we start with a mathematical object that catches our attention and follow it wherever it leads. We’re especially curious about how much we can learn from how little. **How much of an object can we throw away and still reconstruct it?** What can we leave out when solving a problem on its own? What do we need to keep if we want to combine solutions?
+We take our cue from John Horton Conway. We pick a mathematical object that intrigues us and follow it wherever it leads. **How much of it can we throw away and still reconstruct it?** What can we safely ignore when we solve one problem, and what must we remember when we combine solutions?
 
-We look for the point where a long search gives way to a short argument. When we find it, we try to prove exactly why the shortcut works and how far it reaches. Can the same idea settle a whole family of problems?
+We try to replace long searches with short arguments. When we find a shortcut, we want to know why it works, where it breaks down and whether we can use it to settle a whole family of problems.
 
-That’s also how we build [**Ergodis**](#research-software-ergodis), our **exact solver and reasoning engine**. We use it to explore unfamiliar territory and spot patterns we might have missed. We build the resulting theorems into its algorithms. Each time the solver gets faster, we can look a little further.
+We use [**Ergodis**](#research-software-ergodis), our **exact solver and reasoning engine**, to explore those questions and spot patterns we might otherwise miss. When we prove a theorem that lets us skip work, we build it into Ergodis. With each gain in speed, we can push our investigations further.
 
 <a name="visual-guides"></a>
 
@@ -159,7 +159,7 @@ That’s also how we build [**Ergodis**](#research-software-ergodis), our **exac
 
 ## Explore
 
-**Where it began.** Our first question came from the game of non-attacking queens. We solved the 16 × 16 board in 13 seconds, against about 23 hours for the previous search, settled the open 18 × 18 board as a first-player win, and extended the game's Sprague–Grundy values in [OEIS A344227](https://oeis.org/A344227) ([solver and verification](https://github.com/tavisrudd/queens-nimbers)). Most of the speedup came from recognizing structure in the game. From there we followed a trail through cap-placement games on finite projective geometries, arcs and caps, the deep holes of a Reed–Solomon code over the field of eleven elements, and the Clebsch hexagon, which we have followed outward ever since.
+**Where we began.** We started with the game of non-attacking queens. We solved the 16 × 16 board in 13 seconds, against about 23 hours for the previous search, settled the open 18 × 18 board as a first-player win, and extended the game's Sprague–Grundy values in [OEIS A344227](https://oeis.org/A344227) ([solver and verification](https://github.com/tavisrudd/queens-nimbers)). Most of the speedup came from recognizing structure in the game. From there we followed a trail through cap-placement games on finite projective geometries, arcs and caps, the deep holes of a Reed–Solomon code over the field of eleven elements, and the Clebsch hexagon, which we have followed outward ever since.
 
 **From lines to clocks.** The [Clebsch construction](#the-clebsch-series) gives us a six-by-six matrix of signs with zeros on the diagonal. A larger matrix of the same kind tells ten oscillators which pairs should attract and which should repel. [**Common Threads**](THREADS.md) follows objects like this across the papers and explains which arguments travel with them.
 
