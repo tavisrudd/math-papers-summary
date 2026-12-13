@@ -6,25 +6,15 @@
 
 ## Intro
 
-This research programme investigates how intrinsic mathematical structure can make difficult problems of reconstruction, classification, decision, optimization, and verification tractable.
+I’m on a quest to discover hidden structure behind difficult problems. I work with frontier AI models and software we’ve built to search for patterns that explain why a problem is hard, what might make it easier, and how it connects to other parts of mathematics.
 
-We seek small but sufficient invariants, cheap witnesses, exact obstructions, compositional laws, and alternative representations that replace expensive searches with substantially cheaper mathematical arguments or algorithms. What information can we discard without changing the answer? What must we retain to reconstruct a solution or use it in a larger problem?
+In the spirit of John Horton Conway, we start with a mathematical object that catches our attention and follow it wherever it leads. We’re especially curious about how much we can learn from how little. **How much of an object can we throw away and still reconstruct it?** What can we leave out when solving a problem on its own? What do we need to keep if we want to combine solutions?
 
-Our approach is object-driven, in the spirit of John Horton Conway. We select mathematically fertile objects with rich symmetry, multiple representations, and connections to apparently unrelated theories, then follow their structure wherever it leads. This is why the portfolio grows in interconnected clusters of papers. The Clebsch hexagon and conference matrices, for example, lead from finite geometry and coding theory through algebraic geometry to quantum codes and coupled-oscillator dynamics.
+We look for the point where a long search gives way to a short argument. When we find it, we try to prove exactly why the shortcut works and how far it reaches. Can the same idea settle a whole family of problems?
 
-The programme began, fittingly, in combinatorial game theory, with the non-attacking queens game. We solved the 16 × 16 board in 13 seconds, against about 23 hours for the previous search, settled the open 18 × 18 board as a first-player win, and extended the game's Sprague–Grundy values in [OEIS A344227](https://oeis.org/A344227) ([solver and verification](https://github.com/tavisrudd/queens-nimbers)). Most of the speedup came from recognizing structure in the game. From there we followed a trail through cap-placement games on finite projective geometries, arcs and caps, the deep holes of a Reed–Solomon code over the field of eleven elements, and the Clebsch hexagon, which we have followed outward ever since.
-
-The theoretical research and the development of [**Ergodis**](#research-software-ergodis), our **exact solver and reasoning engine**, reinforce each other. Mathematical discoveries provide new reductions, algorithms, and verification mechanisms. The faster solver exposes new phenomena, permits larger exact investigations, and suggests further mathematical questions.
+That’s also how we build [**Ergodis**](#research-software-ergodis), our **exact solver and reasoning engine**. We use it to explore unfamiliar territory and spot patterns we might have missed. We build the resulting theorems into its algorithms. Each time the solver gets faster, we can look a little further.
 
 <a name="visual-guides"></a>
-
-[**The Hidden Structure of Hard Problems**](visual_proof/research-programme/guide.pdf)
-
-Six people can split into two teams of three in ten ways. All ten are drawn on the cover. What are they doing around the peak of a probability curve?
-
-Draw six independent readings from a bell curve. Their *skewness* measures how lopsided the sample is. The bell curve is smooth, yet the density of the skewness has a sharp corner at zero.
-
-To see where the corner comes from, put three readings one unit above the mean and three one unit below. There are twenty arrangements. Forget which team is above the mean and we’re back to ten. We met those same ten pairs of opposite points in algebraic geometry, where they give the **ten singular points of the Segre cubic**.
 
 [Browse all visual guides](GUIDES.md) · [See the portfolio map](#portfolio-map)
 
@@ -168,6 +158,8 @@ To see where the corner comes from, put three readings one unit above the mean a
 </details>
 
 ## Explore
+
+**Where it began.** Our first question came from the game of non-attacking queens. We solved the 16 × 16 board in 13 seconds, against about 23 hours for the previous search, settled the open 18 × 18 board as a first-player win, and extended the game's Sprague–Grundy values in [OEIS A344227](https://oeis.org/A344227) ([solver and verification](https://github.com/tavisrudd/queens-nimbers)). Most of the speedup came from recognizing structure in the game. From there we followed a trail through cap-placement games on finite projective geometries, arcs and caps, the deep holes of a Reed–Solomon code over the field of eleven elements, and the Clebsch hexagon, which we have followed outward ever since.
 
 **From lines to clocks.** The [Clebsch construction](#the-clebsch-series) gives us a six-by-six matrix of signs with zeros on the diagonal. A larger matrix of the same kind tells ten oscillators which pairs should attract and which should repel. [**Common Threads**](THREADS.md) follows objects like this across the papers and explains which arguments travel with them.
 
