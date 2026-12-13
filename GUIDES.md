@@ -1,0 +1,45 @@
+# Visual guides
+
+[Back to the portfolio](README.md) · [Abstracts](ABSTRACTS.md) · [Common Threads](THREADS.md)
+
+Each title opens a PDF. The paper links open the corresponding manuscripts.
+
+## Across the papers
+
+- [The Hidden Structure of Hard Problems](visual_proof/research-programme/guide.pdf) · From six measurements to the design of an exact solver
+- [Clebsch: Rigidity from Sparse Shadows](visual_proof/clebsch-series/guide.pdf) · Six papers that begin with the points missed by fifteen lines
+
+## Probability and dynamics
+
+- [How often is skewness almost zero?](https://github.com/tavisrudd/skewness-k3/blob/main/visual_proof/skewness_visual_proof.pdf) · [Paper](https://github.com/tavisrudd/skewness-k3/blob/main/main.pdf)
+- [How does the density cross a critical value?](https://github.com/tavisrudd/skewness-distribution/blob/main/visual_proof/distribution_visual_proof.pdf) · [Working notes](https://github.com/tavisrudd/skewness-distribution/blob/main/main.pdf)
+- [A flat energy landscape becomes a graph](https://github.com/tavisrudd/conference-noise-metastability/blob/main/visual_proof/noise_visual_proof.pdf) · [Paper](https://github.com/tavisrudd/conference-noise-metastability/blob/main/main.pdf)
+
+## Finite geometry and codes
+
+- [Geometry from absence](https://github.com/tavisrudd/clebsch-rigidity/blob/main/visual_proof/guide.pdf) · [Paper](https://github.com/tavisrudd/clebsch-rigidity/blob/main/clebsch_rigidity.pdf)
+- [Why Fifteen Lines Force the Golden Ratio](https://github.com/tavisrudd/clebsch-rigidity/blob/main/visual_proof/golden-ratio/guide.pdf) · [Paper](https://github.com/tavisrudd/clebsch-rigidity/blob/main/clebsch_rigidity.pdf)
+- [What a missed point costs](https://github.com/tavisrudd/arcs-complete-outside-conic/blob/main/visual_proof/guide.pdf) · [Paper](https://github.com/tavisrudd/arcs-complete-outside-conic/blob/main/arcs_complete_outside_conic.pdf)
+- [What the conic forgets](https://github.com/tavisrudd/clebsch-factorization/blob/main/visual_proof/guide.pdf) · [Paper](https://github.com/tavisrudd/clebsch-factorization/blob/main/clebsch_factorization.pdf)
+- [The plane hidden in pairs](https://github.com/tavisrudd/q13-passant-code/blob/main/visual_proof/guide.pdf) · [Paper](https://github.com/tavisrudd/q13-passant-code/blob/main/passant_code_q13.pdf)
+- [When do the pieces fit?](https://github.com/tavisrudd/symplectic-graph-reconstruction/blob/main/visual_proof/recognition-guide.pdf) · [Working notes](https://github.com/tavisrudd/symplectic-graph-reconstruction/blob/main/main.pdf)
+- [Can a graph remember a carry?](https://github.com/tavisrudd/symplectic-graph-reconstruction/blob/main/visual_proof/fano-proof.pdf) · [Working notes](https://github.com/tavisrudd/symplectic-graph-reconstruction/blob/main/main.pdf)
+- [What a repair must remember](https://github.com/tavisrudd/compositional-recovery/blob/main/visual_proof/guide.pdf) · [Paper](https://github.com/tavisrudd/compositional-recovery/blob/main/compositional_recovery.pdf)
+
+## Cubics and algebraic cycles
+
+- [Two configurations, one cubic](https://github.com/tavisrudd/clebsch-passages/blob/main/visual_proof/guide.pdf) · [Paper](https://github.com/tavisrudd/clebsch-passages/blob/main/clebsch_passages.pdf)
+- [The conic seen through six squares](https://github.com/tavisrudd/chordal-conference-reconstruction/blob/main/visual_proof/guide.pdf) · [Paper](https://github.com/tavisrudd/chordal-conference-reconstruction/blob/main/chordal_conference_reconstruction.pdf)
+- [Three presentations of one cubic](https://github.com/tavisrudd/icosahedral-cubic-pencil/blob/main/visual_proof/guide.pdf) · [Paper](https://github.com/tavisrudd/icosahedral-cubic-pencil/blob/main/icosahedral_cubic_pencil.pdf)
+- [The obstruction that survives an extra dimension](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/visual_proof/guide.pdf) · [Paper](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/irrationality_after_one_stabilization.pdf)
+- [Two proofs, one cubic threefold](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/visual_proof/comparison/guide.pdf) · [Paper](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/irrationality_after_one_stabilization.pdf)
+- [Two steps, many partners](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/visual_proof/afterwards/guide.pdf) · [Paper](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/irrationality_after_one_stabilization.pdf)
+- [Where does this fit in the recent literature?](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/visual_proof/stabilization/guide.pdf) · [Paper](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/irrationality_after_one_stabilization.pdf)
+- [The Cubic at the Boundary](https://github.com/tavisrudd/cubic-theta-notes/blob/main/visual_proof/cubic-guide.pdf) · [Working notes](https://github.com/tavisrudd/cubic-theta-notes/blob/main/main.pdf)
+- [From one local class to almost every curve](https://github.com/tavisrudd/sym5-griffiths-density/blob/main/visual_proof/guide.pdf) · [Paper](https://github.com/tavisrudd/sym5-griffiths-density/blob/main/sym5_griffiths_density.pdf)
+
+## Feynman integrals
+
+- [How a walk counts the order of a sunset period](https://github.com/tavisrudd/sunset-order/blob/main/visual_proof/sunset-guide.pdf) · [Working notes](https://github.com/tavisrudd/sunset-order/blob/main/sunset-order.pdf)
+- [What a vanishing sphere generates](https://github.com/tavisrudd/sunset-monodromy/blob/main/visual_proof/integral-guide.pdf) · [Working notes](https://github.com/tavisrudd/sunset-monodromy/blob/main/sunset-monodromy.pdf)
+- [Why the level is forty-eight](https://github.com/tavisrudd/sunset-monodromy/blob/main/visual_proof/level-guide.pdf) · [Working notes](https://github.com/tavisrudd/sunset-monodromy/blob/main/sunset-congruence.pdf)

@@ -1,13 +1,14 @@
 # Common Threads
 
-Our approach is object-driven rather than discipline-driven: we select objects with rich symmetry
-and several representations, then follow their structure wherever it leads ([README](README.md)).
-The common threads on this page are what that approach produces. The clearest case is the six-point
-icosahedral carrier, one object that we have followed into codes, cubic threefolds, arithmetic and
-dynamics. The README groups the papers by area; here we follow the objects and mechanisms that cross
-the areas. The first sections record identities: each is proved in the papers named, follows from
-them by a comparison of coordinates, or is classical and marked as such. The section on recurring
-themes records resemblances between papers that no theorem yet joins.
+What do ten oscillators have in common with the corner in the density of sample skewness?
+Both lead us to the ten ways of splitting six labels into two triples. How far can we follow
+that coincidence?
+
+The [portfolio](README.md) groups the papers by area. Here we ask what crosses the boundaries.
+Sometimes we can match the **labels**. Sometimes, on writing down the equations, we find the
+**same variety**. Two quite different problems can ask for the **same invariant**, such as the
+least order of a differential equation. And we can trace what one proof uses from another,
+from a **technique** that works in both settings to a **theorem** the second proof invokes.
 
 ## The Six-Point Icosahedral Carrier
 
@@ -66,11 +67,48 @@ sum zero the sum-zero module.
   Cubics*).
 - **Oscillators.** Both systems of [*Noise Chooses Six States: Barrierless Switching of Ten Kuramoto
   Oscillators*](ABSTRACTS.md#noise-chooses-six-states-barrierless-switching-of-ten-kuramoto-oscillators) are indexed by this carrier. Its six oscillators are coupled by a symmetric conference
-  matrix of order six, which is S up to switching and relabelling. Its ten oscillators are indexed by
-  the ten splittings of the six points into two triples, which are classically the ten nodes of the
-  Segre cubic, and the six states that noise selects correspond to the six points. The symmetry of
-  the ten-oscillator system is S₆, not A₅, and the identification concerns the index set only, not
-  the dynamics.
+  matrix of order six, which is S up to switching and relabelling. In the ten-oscillator system,
+  write the six selected binary states as columns. Read across any row. Three states give that
+  oscillator one sign and three give it the other. Up to reversing signs, each split occurs
+  exactly once. All of S₆ acts on these labels by signed permutations of the rows.
+
+## Why the Skewness Density Has a Corner
+
+Where do the same ten rows turn up in a sample? Take six independent readings from one normal
+distribution, subtract their mean and divide the resulting vector by its length. Its direction
+is uniform on the four-sphere in the sum-zero space. On this sphere the unadjusted skewness is
+√6 times the cubic s = Σ xᵢ³. So the directions of zero skewness, with opposite directions
+identified, give the real points of the **Segre cubic** itself, the member s = 0 of the pencil above.
+
+At which samples does every small move along the sphere leave skewness unchanged to
+first order? The derivatives of s are 3xᵢ². On the zero level the radial
+derivative already vanishes, so we need all six squares equal. Centering then forces three
+entries of +1/√6 and three of −1/√6. There are twenty ways to choose the three positive
+positions. Reversing every sign pairs them off. The ten pairs give the ten nodes of the cubic.
+This is where the link to the oscillators ends. The splits label the oscillators. Their
+coupling and the way noise selects states require a separate argument.
+
+**What do the nodes explain?** Near each of the twenty points skewness rises in two directions
+and falls in two. In suitable local coordinates it is the difference of two squared radii.
+For a fixed positive difference the first radius must stay away from zero. For a negative
+difference the second must. The switch at zero gives the corner. Together the twenty neighbourhoods
+account for the drop in slope from 5/12 to −5/12.
+The height, 0.68910…, depends on the whole level. Even far from the nodes, a patch where
+skewness changes slowly contributes more per unit area than one where it changes quickly.
+
+[A K3 Period for the Density of Sample Skewness at Zero](ABSTRACTS.md#a-k3-period-for-the-density-of-sample-skewness-at-zero)
+evaluates that weighted area by parametrizing the Segre cubic. The denominator in the integral
+is a quartic. Resolving its five nodes gives a K3 surface. These five belong to the quartic,
+and the ten above belong to the cubic.
+
+The same surface appears in
+[Reconstructing the Distribution of Sample Skewness at Fixed Sample Size](ABSTRACTS.md#reconstructing-the-distribution-of-sample-skewness-at-fixed-sample-size).
+Over the complex numbers, the surface at infinity of every regular six-observation level
+is the section of the Segre cubic by Σ xᵢ² = 0. The paper proves it is isomorphic to the
+resolved quartic. It also uses the earlier **height theorem**. Continuing the density from
+the outer positive interval above the singularity at 1/√2 gives a complex value at zero.
+The continuation argument fixes the ratio of its imaginary part to its real part at −√(5/6).
+The real part is the height just evaluated, so the earlier theorem fixes the scale of both.
 
 ## Residual Information as a Galois Action
 
@@ -100,6 +138,46 @@ E⁵. The parameters satisfy zT = 729, so the norm axis is the second of the two
 the two series do not yet cite each other for this. Level three then runs through the series: the
 modular curves X₀(3) and X₀(6) in the resolvent paper, the towers of 3-isogenies in the
 Griffiths-group papers, and the level-three exceptional curves.
+
+## From Sample Skewness to Feynman Integrals
+
+How many derivatives does it take to write down a linear differential equation for one
+function? The function might be the skewness density between consecutive critical values,
+or the uncut sunset Feynman integral as momentum squared varies. The sunset papers work
+in two spacetime dimensions with at least two fixed positive masses and unit propagator powers.
+Both papers ask for the **least homogeneous linear order** with rational function coefficients.
+The invariant makes sense in both problems. Its value depends on the function.
+
+**Why can’t a shorter equation work?** Follow the function around a singularity in the complex
+plane and return to the starting point. The function may come back as a different branch.
+Every branch still solves the proposed equation. At an ordinary point an equation of order
+r has room for only r linearly independent solutions. Both proofs use this count.
+
+- For **six readings**, the density travels with three other quantities in a system of four
+  equations. Continue the four together and their branches span the full solution space.
+  One independent solution disappears when we keep only the density. That leaves three
+  independent branches, and the equation for the slope has order two, giving order three
+  for the density.
+- For the **sunset integral**, compare each returning branch with the one we started from.
+  [The Picard–Fuchs Order of the Two-Dimensional Sunset Pencil](ABSTRACTS.md#the-picardfuchs-order-of-the-two-dimensional-sunset-pencil)
+  shows that the differences span the d-dimensional space of closed periods. The integral
+  itself adds one more independent solution. The least homogeneous order is d + 1.
+  Allow a polynomial on the right-hand side and order d suffices.
+
+The common technique is counting independent branches. Within the sunset series we can
+also see exactly which theorems travel.
+[Integral Monodromy of the Two-Dimensional Sunset Pencil](ABSTRACTS.md#integral-monodromy-of-the-two-dimensional-sunset-pencil)
+uses the closed order d and the geometric realization of the periods from the order paper.
+It asks which transformations of the integral lattice arise by varying momentum alone.
+[Congruence Images of the Fixed-Mass Sunset Group](ABSTRACTS.md#congruence-images-of-the-fixed-mass-sunset-group)
+then uses the lattice generated by translates of a shrinking sphere and the arithmeticity
+theorem from *Integral Monodromy*.
+
+**How much can a single modulus tell us?** For five sunset edges with distinct subset sums
+of the masses, reduction modulo 48 decides membership in the integral monodromy group.
+For seven observations, reduction modulo 30 decides whether an integral isometry can be
+matched by skewness monodromy at every modulus. That test detects a larger group, the
+congruence closure. It has finite index even though the monodromy group has infinite index.
 
 ## Mechanisms Shared across Areas
 
