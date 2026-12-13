@@ -159,8 +159,6 @@ We use [**Ergodis**](#research-software-ergodis), our **exact solver and reasoni
 
 ## Explore
 
-**Where we began.** We started with the game of non-attacking queens. We solved the 16 × 16 board in 13 seconds, against about 23 hours for the previous search, settled the open 18 × 18 board as a first-player win, and extended the game's Sprague–Grundy values in [OEIS A344227](https://oeis.org/A344227) ([solver and verification](https://github.com/tavisrudd/queens-nimbers)). Most of the speedup came from recognizing structure in the game. From there we followed a trail through cap-placement games on finite projective geometries, arcs and caps, the deep holes of a Reed–Solomon code over the field of eleven elements, and the Clebsch hexagon, which we have followed outward ever since.
-
 **From lines to clocks.** The [Clebsch construction](#the-clebsch-series) gives us a six-by-six matrix of signs with zeros on the diagonal. A larger matrix of the same kind tells ten oscillators which pairs should attract and which should repel. [**Common Threads**](THREADS.md) follows objects like this across the papers and explains which arguments travel with them.
 
 For another way in, follow a [random walk into a Feynman integral](#feynman-integrals-and-monodromy), or see how much of a [probability distribution](#exact-sampling-distributions) we can recover from a differential equation.
