@@ -51,9 +51,11 @@ The long-term objective is not only to solve individual problems more efficientl
 
 [**The Hidden Structure of Hard Problems**](visual_proof/research-programme/guide.pdf)
 
-Lose a codebook and keep only the check readings for the hardest errors. How much of the code can you put back together? In one small example, scattered dots on a grid turn out to lie on a parabola. That is enough to recognize the whole code. Much of this work began with the habit of looking twice at what a calculation leaves behind.
+Take six readings from a bell curve. There’s a small surprise at the peak of the distribution of their skewness. It comes to a sharp point. Follow the ten ways those readings can balance, three against three, and the same ten patterns turn up on a cubic threefold.
 
-[![Cover. A pair of opposite vertices marks one of the six axes that share the symmetries of the code.](visual_proof/research-programme/pages/page-1.png)](visual_proof/research-programme/guide.pdf)
+A different trail led from the price of repairing a single lost bit to [**Ergodis**](https://github.com/tavisrudd/ergodis), an **exact solver and reasoning engine** that now helps us explore other mathematical questions.
+
+[![Cover. Ten ways to divide six readings into two triples surround a sketch of the skewness density. The same ten splits give the nodes of the Segre cubic.](visual_proof/research-programme/pages/page-1.png)](visual_proof/research-programme/guide.pdf)
 
 <p>
 <a id="programme-thumbnails" name="programme-thumbnails"></a><a name="user-content-programme-thumbnails"></a>
