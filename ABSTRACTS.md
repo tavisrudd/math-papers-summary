@@ -9,6 +9,7 @@ quoted from the owning paper's ledger.
 - [Algebraic Geometry and Hodge Theory](#algebraic-geometry-and-hodge-theory)
 - [Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions](#arithmetic-geometry-cycles-selmer-groups-and-l-functions)
 - [Feynman Integrals and Monodromy](#feynman-integrals-and-monodromy)
+- [Random Walks and Exact Moments](#random-walks-and-exact-moments)
 - [Exact Sampling Distributions](#exact-sampling-distributions)
 - [The Clebsch and Conference-Matrix Series](#the-clebsch-and-conference-matrix-series)
 - [Finite Geometry, Arcs, and Reed–Solomon Codes](#finite-geometry-arcs-and-reedsolomon-codes)
@@ -322,6 +323,28 @@ Part I computes the simultaneous local images. Part II explains why the five-edg
 
 ---
 
+## Random Walks and Exact Moments
+
+### Fast Exact Moments and Gradients for Random Phasors
+
+[PDF](https://github.com/tavisrudd/phasor-moments/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/phasor-moments) · [visual guide](https://github.com/tavisrudd/phasor-moments/blob/main/visual_proof/agreement.pdf)
+
+Two systems each draw twice from three collections with probabilities proportional to 1, 2 and 3. Given that their counts agree, the first collection gets an average of 9/49 slots in each batch.
+
+> **Abstract.** Two independent batches of categorical draws can agree on every count even when their orders differ. For positive integer lengths $b_i$ of sum $B$ and draw probabilities $b_i/B$, the agreement probability is a moment of a random sum of planar vectors. We prove that the first $M$ such probabilities and all $n$ conditional mean counts at size $M$ can be computed in $\widetilde{O}((n+M)M\log(2B))$ bit operations for $n$ categories. More generally, we compute the gradient of one rational linear combination of the moments. A formal logarithm separates the lengths from the order and reduces differentiation to one convolution and one polynomial evaluation at all squared lengths. In the other direction, the first $n$ probabilities and the scale $B$ determine the monic polynomial of the squared lengths. We give an exact algorithm that works even when the prime used for series arithmetic divides a logarithmic multiplier.
+
+---
+
+### Minimum Recurrence Width for the Moments of a Planar Walk with Prescribed Step Lengths
+
+[PDF](https://github.com/tavisrudd/phasor-recurrences/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/phasor-recurrences) · [visual guide](https://github.com/tavisrudd/phasor-recurrences/blob/main/visual_proof/phasor-width.pdf)
+
+Start with lengths 3, 1, 1, 1 and 10 pointing right. Reversing the first step or the three unit steps lands at 10 either way. Increase the first length to 4 and the endpoints split to 9 and 11. The minimum recurrence width stays eight.
+
+> **Abstract.** We prove an exact formula for the minimum width of a polynomial recurrence for the moments of squared displacement in a planar walk with independent uniform directions. Group the steps of equal length. Count the choices of how many steps to reverse in each group that leave a positive signed sum. This count is the minimum width, even when several choices give the same sum. Each such choice forces a factor in the leading polynomial of every recurrence. To distinguish coincident sums we use continuation around zero in a Bessel system, where changing one sign still identifies the length that changed. The same count plus one gives the minimum number of terms, even if gaps between shifts are allowed.
+
+---
+
 ## Exact Sampling Distributions
 
 ### Reconstructing the Distribution of Sample Skewness at Fixed Sample Size
@@ -331,6 +354,16 @@ Part I computes the simultaneous local images. Part II explains why the five-edg
 For six observations the density has a corner at zero and vertical tangents at ±1/√2. Section 4 gives a single real formula on the two positive intervals. Sections 5–9 give the order bounds and monodromy groups.
 
 > **Abstract.** How can we recover the exact density of signed sample skewness from its behaviour at one end of its range? For n ≥ 3 independent observations from a common normal distribution, we give a system of n − 2 differential equations that carries the density across every critical value. On each interval between critical values we determine the least order of a scalar differential equation for the density. Allowing polynomial nonlinearities saves one derivative for odd n and none for even n. We also obtain sharp bounds for recurrences of the even moments. Continuing solutions around the critical values gives a group of transformations called monodromy. For six observations one real hypergeometric integral gives the density. Periods of a K3 surface explain the two exceptional primes in the matrix reductions of the monodromy group. For seven observations the group has infinite index in the integral orthogonal group, yet an integral isometry can be matched by monodromy at every modulus exactly when it can be matched modulo 30. The resulting congruence closure has index 480. Finite quotients of odd order separate the elements of determinant-one monodromy but miss an involution in its integral congruence closure.
+
+---
+
+### A K3 Period for Sample Skewness with Five Observations
+
+[PDF](https://github.com/tavisrudd/skewness-k3-five/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/skewness-k3-five) · [visual guide](https://github.com/tavisrudd/skewness-k3-five/blob/main/visual_proof/five.pdf)
+
+Each ordering of the five centered observations contributes the same integral. To identify its absolute size, the proof compares periods on two conjugate elliptic surfaces.
+
+> **Abstract.** We prove that the density at zero of unadjusted sample skewness for five independent observations from the same nondegenerate normal law is $\frac{\Gamma(1/8)\Gamma(3/8)}{6\pi\,\Gamma(5/8)\Gamma(7/8)}$. The density is a normalized K3 period. To determine its absolute scale without equations for an isomorphism, we mark two conjugate elliptic surfaces and bound the denominator of a rational ratio of squared periods. A short rational enclosure then singles out the value.
 
 ---
 
@@ -351,6 +384,16 @@ The probability of skewness within a small tolerance h of zero is asymptotic to 
 Imagine estimating a sum of 1 and a millionth. A calculation accurate to one part in a thousand could miss the smaller term entirely. Which normal samples contribute to a high moment of skewness? Counting large components in a random graph lets us measure the contribution that the total can hide.
 
 > **Abstract.** A high moment can be known to small relative error even if an entire peak of the contributing samples has been missed. Let $G$ be the skewness of a normal sample of size $n$. We prove that under bias by $G^{2m}$, the probabilities of the two peaks of $\sqrt n\,G^2$ each agree with an exact graph probability to exponentially small relative error. This holds in a fixed neighbourhood of the transition in $m/\sqrt n$, even when one peak is exponentially rare. We separate the peaks by applying a polynomial approximation to groups of terms held fixed across moment orders. Evaluating the graph probabilities by a saddle point gives relative error $O(m^{-1/2})$ on each side. We also obtain conditional Gaussian weak limits at both peaks.
+
+---
+
+### Survival of Singularities in Weighted Sample Skewness
+
+[PDF](https://github.com/tavisrudd/weighted-sphere-moments/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/weighted-sphere-moments) · [visual guide](https://github.com/tavisrudd/weighted-sphere-moments/blob/main/visual_proof/survival.pdf)
+
+The weights describe relative precisions. After centering and rescaling, the residual direction is uniform on a sphere. Applying unequal weights to identically distributed measurements generally gives a different law.
+
+> **Abstract.** We prove that every critical value of the weighted cubic on a centered unit sphere is a singularity of its density. This is the law of standardized skewness for independent Gaussian measurements of a common mean with known relative precisions. As n varies, two contributions at a shared height can cancel for any prescribed positive odd number of successive orders before a term survives. We separate the oscillations of a product of Airy functions on three rays and transfer their multiplicities to the sphere. These multiplicities determine the least differential order of the characteristic function and the least recurrence width of the even moments. Despite generically exponential width, the first n − 1 nonconstant even moments determine the n weights, with quasi-linear arithmetic in both directions.
 
 ---
 

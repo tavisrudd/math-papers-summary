@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Computational Tractability through Mathematical Structure
 
-*53 manuscripts including companions · 7 areas · 1 exact Rust solver*
+*57 manuscripts including companions · 8 areas · 1 exact Rust solver*
 
 [Intro](#intro) · [Discover](#discover) · [Explore](#explore) · [Investigate](#investigate) · [All visual guides](GUIDES.md) · [Ergodis](#research-software-ergodis)
 
@@ -241,12 +241,23 @@ flowchart LR
     sunset_monodromy__sunset_monodromy --> sunset_monodromy__sunset_congruence
   end
 
+  subgraph RW["Random Walks and Exact Moments"]
+    direction TB
+    phasor_moments["Random phasors<br/>Exact moments and gradients"]
+    phasor_recurrences["Planar walks<br/>Minimum recurrence width"]
+    phasor_moments -. same moments .-> phasor_recurrences
+  end
+
   subgraph ST["Exact Sampling Distributions"]
     direction TB
     skewness_distribution["Normal sample skewness<br/>Full density · n ≥ 3"]
+    skewness_k3_five["K3 period for five observations<br/>Absolute scale"]
+    weighted_sphere_moments["Weighted skewness<br/>Singularities and inverse moments"]
     skewness_k3["K3 period for six observations<br/>Density at zero"]
     skewness_peaks["Two peaks of sample skewness<br/>Rare mass from graph moments"]
     skewness_distribution -. high moments .-> skewness_peaks
+    skewness_distribution -. central value .-> skewness_k3_five
+    skewness_distribution -. unequal precisions .-> weighted_sphere_moments
     skewness_distribution -. central value .-> skewness_k3
   end
 
@@ -315,6 +326,7 @@ flowchart LR
 [Algebraic Geometry](#algebraic-geometry-and-hodge-theory) ·
 [Arithmetic Geometry](#arithmetic-geometry-cycles-selmer-groups-and-l-functions) ·
 [Feynman Integrals and Monodromy](#feynman-integrals-and-monodromy) ·
+[Random Walks and Exact Moments](#random-walks-and-exact-moments) ·
 [Exact Sampling Distributions](#exact-sampling-distributions) ·
 [Clebsch & Conference Series](#the-clebsch-and-conference-matrix-series) ·
 [Finite Geometry & Coding](#finite-geometry-arcs-and-reedsolomon-codes) ·
@@ -408,15 +420,28 @@ How many derivatives does a sunset integral require? The first paper answers thi
 
 ---
 
+## Random Walks and Exact Moments
+
+Take steps of prescribed lengths in independent uniform directions. How far from the origin will you land? Scale the lengths to sum to one. The moments of the squared distance then measure how often two batches of draws agree on every count. One paper computes the moments directly. The other asks how short a recurrence for them can be. Signed sums of lengths play the role of signed sums of masses in the [sunset integral](#feynman-integrals-and-monodromy).
+
+| Paper | Main Result | Scope / Quantifier | Links |
+|---|---|---|---|
+| **Fast Exact Moments and Gradients for Random Phasors** | The first M agreement probabilities for two batches of draws and the conditional mean counts at size M take $\widetilde{O}((n+M)M\log(2B))$ bit operations. The first n probabilities and B recover the squared lengths with multiplicity. | Independent draws from n categories with probabilities proportional to positive integer lengths of sum B. The inverse assumes exact data. | [PDF](https://github.com/tavisrudd/phasor-moments/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/phasor-moments) · [visual guide](https://github.com/tavisrudd/phasor-moments/blob/main/visual_proof/agreement.pdf) · [abstract](ABSTRACTS.md#fast-exact-moments-and-gradients-for-random-phasors) |
+| **Minimum Recurrence Width for the Moments of a Planar Walk with Prescribed Step Lengths** | Group steps of equal length and count the choices of how many to reverse in each group that leave a positive signed sum. This count gives the minimum width. The minimum number of terms is one more. | Moments of squared displacement for any positive step lengths and independent uniform directions. Coefficients are polynomials in the moment index. | [PDF](https://github.com/tavisrudd/phasor-recurrences/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/phasor-recurrences) · [visual guide](https://github.com/tavisrudd/phasor-recurrences/blob/main/visual_proof/phasor-width.pdf) · [abstract](ABSTRACTS.md#minimum-recurrence-width-for-the-moments-of-a-planar-walk-with-prescribed-step-lengths) |
+
+---
+
 ## Exact Sampling Distributions
 
-For independent draws from one normal distribution, a system of differential equations recovers the full skewness density. At six observations its value at zero can also be read from a K3 surface. Give more weight to samples with large skewness and a second peak appears. Graph counts detect it even while it is exponentially rare. The [sunset papers](#feynman-integrals-and-monodromy) use related methods to study differential order and monodromy.
+For independent draws from one normal distribution, a system of differential equations recovers the full skewness density. At five and six observations its value at zero can also be read from a K3 surface. Give more weight to samples with large skewness and a second peak appears. Graph counts detect it even while it is exponentially rare. A different question arises when the measurements have unequal precisions. The even moments of weighted skewness recover those relative precisions. The [sunset papers](#feynman-integrals-and-monodromy) use related methods to study differential order and monodromy.
 
 | Paper | Main Result | Scope / Quantifier | Links |
 |---|---|---|---|
 | **Reconstructing the Distribution of Sample Skewness at Fixed Sample Size** | A system of n − 2 equations reconstructs the density. The least linear and polynomial differential orders agree for even n and differ by one for odd n. The integral monodromy groups at six and seven are thin. At six, K3 periods explain the congruence defects at 2 and 5. At seven, the congruence closure has index 480 and exact level 30. In determinant-one monodromy, matrix residues and odd-order quotients are independent. The congruence closure contains an involution invisible in every odd-order quotient. | **Working notes.** Signed sample skewness for n ≥ 3 independent draws from one nondegenerate normal distribution. Both central moments use divisor n. | [PDF](https://github.com/tavisrudd/skewness-distribution/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/skewness-distribution) · [DOI](https://doi.org/10.5281/zenodo.25112671) · [first release 2026-12-12](https://doi.org/10.5281/zenodo.25112672) · [abstract](ABSTRACTS.md#reconstructing-the-distribution-of-sample-skewness-at-fixed-sample-size) |
+| **A K3 Period for Sample Skewness with Five Observations** | A quotient of Gamma products gives the density of unadjusted sample skewness at zero. A denominator bound and a rational enclosure fix the scale of the K3 period. | Five independent observations from the same nondegenerate normal law. | [PDF](https://github.com/tavisrudd/skewness-k3-five/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/skewness-k3-five) · [visual guide](https://github.com/tavisrudd/skewness-k3-five/blob/main/visual_proof/five.pdf) · [abstract](ABSTRACTS.md#a-k3-period-for-sample-skewness-with-five-observations) |
 | **A K3 Period for the Density of Sample Skewness at Zero** | The central density of unadjusted sample skewness is a fourth root of a Gamma product divided by √640. Five linking numbers enter the normalization of a K3 period. | Six independent draws from one nondegenerate normal distribution. The density has one-sided slopes ±5/12 at zero. | [PDF](https://github.com/tavisrudd/skewness-k3/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/skewness-k3) · [DOI](https://doi.org/10.5281/zenodo.25111166) · [first release 2026-12-12](https://doi.org/10.5281/zenodo.25111167) · [abstract](ABSTRACTS.md#a-k3-period-for-the-density-of-sample-skewness-at-zero) |
 | **Recovering Rare Peaks of Sample Skewness from Graph Moments** | Two graph probabilities recover the masses of both peaks of moment-biased sample skewness with exponentially small relative error, even when one peak is exponentially rare. | Independent normal observations near the transition in $m/\sqrt n$. The explicit saddle formula has relative error $O(m^{-1/2})$ on each side. | [Repository](https://github.com/tavisrudd/skewness-peaks) · [PDF](https://github.com/tavisrudd/skewness-peaks/blob/main/main.pdf) · [DOI](https://doi.org/10.5281/zenodo.25141297) · [first release 2026-12-13](https://doi.org/10.5281/zenodo.25141298) · [abstract](ABSTRACTS.md#recovering-rare-peaks-of-sample-skewness-from-graph-moments) |
+| **Survival of Singularities in Weighted Sample Skewness** | Every critical value gives a density singularity, even when the first several contributions cancel. The first n − 1 nonconstant even moments recover all n normalized weights with multiplicity. | Weighted skewness for n ≥ 3 independent Gaussian measurements with a common mean and known positive relative precisions. | [PDF](https://github.com/tavisrudd/weighted-sphere-moments/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/weighted-sphere-moments) · [visual guide](https://github.com/tavisrudd/weighted-sphere-moments/blob/main/visual_proof/survival.pdf) · [abstract](ABSTRACTS.md#survival-of-singularities-in-weighted-sample-skewness) |
 
 ---
 

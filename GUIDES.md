@@ -11,8 +11,12 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 
 ## Probability and dynamics
 
+- [When do two batches agree?](https://github.com/tavisrudd/phasor-moments/blob/main/visual_proof/agreement.pdf) · [Paper](https://github.com/tavisrudd/phasor-moments/blob/main/main.pdf)
+- [How many moments does a recurrence need?](https://github.com/tavisrudd/phasor-recurrences/blob/main/visual_proof/phasor-width.pdf) · [Paper](https://github.com/tavisrudd/phasor-recurrences/blob/main/main.pdf)
+- [What fixes the scale?](https://github.com/tavisrudd/skewness-k3-five/blob/main/visual_proof/five.pdf) · [Paper](https://github.com/tavisrudd/skewness-k3-five/blob/main/main.pdf)
 - [How often is skewness almost zero?](https://github.com/tavisrudd/skewness-k3/blob/main/visual_proof/skewness_visual_proof.pdf) · [Paper](https://github.com/tavisrudd/skewness-k3/blob/main/main.pdf)
 - [How does the density cross a critical value?](https://github.com/tavisrudd/skewness-distribution/blob/main/visual_proof/distribution_visual_proof.pdf) · [Working notes](https://github.com/tavisrudd/skewness-distribution/blob/main/main.pdf)
+- [Can two singularities cancel?](https://github.com/tavisrudd/weighted-sphere-moments/blob/main/visual_proof/survival.pdf) · [Paper](https://github.com/tavisrudd/weighted-sphere-moments/blob/main/main.pdf)
 - [A flat energy landscape becomes a graph](https://github.com/tavisrudd/conference-noise-metastability/blob/main/visual_proof/noise_visual_proof.pdf) · [Paper](https://github.com/tavisrudd/conference-noise-metastability/blob/main/main.pdf)
 
 ## Finite geometry and codes
