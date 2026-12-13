@@ -250,7 +250,7 @@ Reduces the level-three exceptional locus of the symmetric-fifth Griffiths probl
 
 ### When Do Square Roots over Projective 9-Division Fields Retain Full Degree?
 
-[PDF](https://github.com/tavisrudd/projective-nine-signs/blob/main/main.pdf) · [Repository](https://github.com/tavisrudd/projective-nine-signs) · Pending first deposit
+[PDF](https://github.com/tavisrudd/projective-nine-signs/blob/main/main.pdf) · [Repository](https://github.com/tavisrudd/projective-nine-signs) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25144046-blue.svg)](https://doi.org/10.5281/zenodo.25144046) · First public deposit 2026-12-13 ([10.5281/zenodo.25144047](https://doi.org/10.5281/zenodo.25144047))
 
 [Visual guide](https://github.com/tavisrudd/projective-nine-signs/blob/main/visual_proof/signs-guide.pdf)
 
