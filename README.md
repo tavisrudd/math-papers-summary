@@ -8,7 +8,7 @@
 
 I’m on a quest to discover hidden structure behind difficult problems. I work with frontier AI models and software we’ve built to search for hidden symmetries, unexpected connections and simpler ways to see a problem.
 
-We take our cue from John Horton Conway. We pick a mathematical object that intrigues us and follow it wherever it leads. **How much of it can we throw away and still reconstruct it?** What can we safely ignore when we solve one problem, and what must we remember when we combine solutions?
+Inspired by John Horton Conway, we pick a mathematical object that intrigues us and follow it wherever it leads. **How much of it can we throw away and still reconstruct it?** What can we safely ignore when we solve one problem, and what must we remember when we combine solutions?
 
 We try to replace long searches with short arguments. When we find a shortcut, we want to know why it works, where it breaks down and whether we can use it to settle a whole family of problems.
 
