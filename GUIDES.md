@@ -9,6 +9,12 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [The Hidden Structure of Hard Problems](visual_proof/research-programme/guide.pdf) · From six measurements to the design of an exact solver
 - [Clebsch: Rigidity from Sparse Shadows](visual_proof/clebsch-series/guide.pdf) · Six papers that begin with the points missed by fifteen lines
 
+## Approximation and Simulation
+
+- [What must survive the last arrival?](https://github.com/tavisrudd/attention-subset-cost/blob/main/visual_proof/support.pdf) · [Paper](https://github.com/tavisrudd/attention-subset-cost/blob/main/main.pdf)
+- [What can one law cover?](https://github.com/tavisrudd/ordered-reconstruction/blob/main/visual_proof/ordered.pdf) · [Paper](https://github.com/tavisrudd/ordered-reconstruction/blob/main/main.pdf)
+- [Why does one ball break into shells?](https://github.com/tavisrudd/private-multisampling/blob/main/visual_proof/simulation.pdf) · [Paper](https://github.com/tavisrudd/private-multisampling/blob/main/main.pdf)
+
 ## Probability and dynamics
 
 - [When do two batches agree?](https://github.com/tavisrudd/phasor-moments/blob/main/visual_proof/agreement.pdf) · [Paper](https://github.com/tavisrudd/phasor-moments/blob/main/main.pdf)

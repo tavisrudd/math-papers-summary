@@ -10,6 +10,7 @@ quoted from the owning paper's ledger.
 - [Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions](#arithmetic-geometry-cycles-selmer-groups-and-l-functions)
 - [Feynman Integrals and Monodromy](#feynman-integrals-and-monodromy)
 - [Random Walks and Exact Moments](#random-walks-and-exact-moments)
+- [Approximation and Simulation](#approximation-and-simulation)
 - [Exact Sampling Distributions](#exact-sampling-distributions)
 - [The Clebsch and Conference-Matrix Series](#the-clebsch-and-conference-matrix-series)
 - [Finite Geometry, Arcs, and Reed–Solomon Codes](#finite-geometry-arcs-and-reedsolomon-codes)
@@ -342,6 +343,38 @@ How can we compute many moments of a random planar sum without enumerating all c
 For positive step lengths, two different choices of how many steps to reverse in each length group can give the same positive displacement. Each choice still contributes to the minimum recurrence width. The guide shows why counting distinct displacements can give too small an answer.
 
 > **Abstract.** We prove an exact formula for the minimum width of a polynomial recurrence for the moments of squared displacement in a planar walk with independent uniform directions. Group the steps of equal length. Count the choices of how many steps to reverse in each group that leave a positive signed sum. This count is the minimum width, even when several choices give the same sum. Each such choice forces a factor in the leading polynomial of every recurrence. To distinguish coincident sums we use continuation around zero in a Bessel system, where changing one sign still identifies the length that changed. The same count plus one gives the minimum number of terms, even if gaps between shifts are allowed.
+
+---
+
+## Approximation and Simulation
+
+### Sharp Support Bounds for Offline and Streaming Softmax Attention
+
+[PDF](https://github.com/tavisrudd/attention-subset-cost/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/attention-subset-cost) · [visual guide](https://github.com/tavisrudd/attention-subset-cost/blob/main/visual_proof/support.pdf)
+
+If five pairs suffice to explain a finished answer, why might the cache need six slots? A final token can reveal which earlier records the answer must use.
+
+> **Abstract.** How many original key–value pairs must remain available to approximate softmax attention uniformly over a ball of queries? We prove sharp asymptotic bounds for two costs. Offline we count the pairs in the final reweighted subset. In a stream we count the peak number still eligible for that subset when deletion is irreversible. Both models use one set of nonnegative weights for all queries. Fix the key dimension $h$, value dimension $d$ and positive query radius. For $N$ unit-ball keys, positive masses and values of diameter at most one, put $L=\log(1/\varepsilon)$ and $R=(L/\log L)^h/h!$. As the uniform error $\varepsilon$ tends to zero, the worst-case offline and deterministic streaming costs are asymptotic to $\min(N,dR)$ and $\min(N,(d+1)R)$ respectively, uniformly in $N$. Offline one can preserve the ratio directly. In a stream a heavy final arrival can expose the normalizing sum, even when the algorithm remembers the entire history and chooses the weights at the end. When values equal keys and diameter two is allowed, both costs are asymptotic to $\min(N,R)$.
+
+---
+
+### Minimax Reconstruction of Ordered Families in Total Variation
+
+[PDF](https://github.com/tavisrudd/ordered-reconstruction/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/ordered-reconstruction) · [visual guide](https://github.com/tavisrudd/ordered-reconstruction/blob/main/visual_proof/ordered.pdf)
+
+A detector retained the pulse locations but lost their signs. Can a single distribution on signs approximate every setting of the detector? The probability shared by successive settings determines the answer.
+
+> **Abstract.** Which single distribution best approximates every law in a family? Consider laws on a finite space indexed by finitely many ordered settings or varying continuously over a compact interval. Assume each outcome probability rises and then falls, with its own peak. We prove that the minimax total variation error equals the maximum, over increasing paths, of the sum of successive distances divided by the number of vertices. A witness needs at most one vertex per outcome. For binomial laws on any closed bias interval we construct an attaining distribution from a partition of the counts and an envelope of cumulative probabilities. With rational endpoints of at most $H$ bits, we certify both a reconstruction and the optimum to error $2^{-P}$ in $(m+1)\mathrm{poly}(P+H+\log(m+1))$ bit operations for $m$ trials. Over the full bias range the best worst-case overlap is asymptotic to $2\sqrt{\log m}/(\pi\sqrt{m})$. Independent reconstruction of the individual trials achieves only $2^{-m}$.
+
+---
+
+### Private Simulation of Product Laws from a Known Law or an Observed Sample
+
+[PDF](https://github.com/tavisrudd/private-multisampling/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/private-multisampling) · [visual guide](https://github.com/tavisrudd/private-multisampling/blob/main/visual_proof/simulation.pdf)
+
+The simulator protects either a known distribution or an entire sample from it. The density constraint acts before sampling error smooths the release. This ordering determines the extra privacy budget.
+
+> **Abstract.** How much privacy budget does it cost to simulate a product law when the simulator learns its parameter from a sample? We require the release probabilities under any two inputs to agree within a factor $e^\epsilon$ and measure total variation on the entire release. For $N$ categorical outputs on a fixed alphabet of $d+1$ letters, we determine the constant following $(d/2)\log N$ in the minimum budget for fixed error, both for a known law and for $n$ observations with $n/N\to C\ge 1$ finite. In the sample model a density bound applies before Gaussian smoothing by the observation error. The unique optimal local component is constant on a ball at $C=1$. For every $C>1$ its support has infinitely many radial shells. The extra budget over knowing the law decreases strictly with $C$ and is of order $1/C$ as $C$ grows after the proportional limit.
 
 ---
 
