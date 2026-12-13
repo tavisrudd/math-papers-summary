@@ -17,6 +17,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 
 ## Probability and dynamics
 
+- [How many radial moments identify a walk?](https://github.com/tavisrudd/radial-moment-inversion/blob/main/visual_proof/radial.pdf) · [Paper](https://github.com/tavisrudd/radial-moment-inversion/blob/main/main.pdf)
 - [When do two batches agree?](https://github.com/tavisrudd/phasor-moments/blob/main/visual_proof/agreement.pdf) · [Paper](https://github.com/tavisrudd/phasor-moments/blob/main/main.pdf)
 - [How many moments does a recurrence need?](https://github.com/tavisrudd/phasor-recurrences/blob/main/visual_proof/phasor-width.pdf) · [Paper](https://github.com/tavisrudd/phasor-recurrences/blob/main/main.pdf)
 - [What fixes the scale?](https://github.com/tavisrudd/skewness-k3-five/blob/main/visual_proof/five.pdf) · [Paper](https://github.com/tavisrudd/skewness-k3-five/blob/main/main.pdf)

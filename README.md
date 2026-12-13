@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Computational Tractability through Mathematical Structure
 
-*60 manuscripts including companions · 9 areas · 1 exact Rust solver*
+*61 manuscripts including companions · 9 areas · 1 exact Rust solver*
 
 [Intro](#intro) · [Discover](#discover) · [Explore](#explore) · [Investigate](#investigate) · [All visual guides](GUIDES.md) · [Ergodis](#research-software-ergodis)
 
@@ -246,6 +246,8 @@ flowchart LR
     phasor_moments["Random phasors<br/>Exact moments and gradients"]
     phasor_recurrences["Planar walks<br/>Minimum recurrence width"]
     phasor_moments -. same moments .-> phasor_recurrences
+    radial_moment_inversion["Unknown Gaussian noise<br/>Sharp radial moment counts"]
+    phasor_moments -. squared displacement .-> radial_moment_inversion
   end
 
   subgraph ASIM["Approximation and Simulation"]
@@ -437,6 +439,7 @@ Take steps of prescribed positive lengths in independent uniform directions. How
 |---|---|---|---|
 | **Fast Exact Moments and Gradients for Random Phasors** | The first M agreement probabilities for two batches of draws and the conditional mean counts at size M take $\widetilde{O}((n+M)M\log(2B))$ bit operations. The first n probabilities and B recover the squared lengths with multiplicity. | Independent draws from n categories with probabilities proportional to positive integer lengths of sum B. The inverse assumes exact data. | [PDF](https://github.com/tavisrudd/phasor-moments/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/phasor-moments) · [visual guide](https://github.com/tavisrudd/phasor-moments/blob/main/visual_proof/agreement.pdf) · [DOI](https://doi.org/10.5281/zenodo.25156719) · [first release 2026-12-13](https://doi.org/10.5281/zenodo.25156720) · [abstract](ABSTRACTS.md#fast-exact-moments-and-gradients-for-random-phasors) |
 | **Minimum Recurrence Width for the Moments of a Planar Walk with Prescribed Step Lengths** | Group steps of equal length and count the choices of how many to reverse in each group that leave a positive signed sum. This count gives the minimum width. The minimum number of terms is one more. | Moments of squared displacement for any positive step lengths and independent uniform directions. Coefficients are polynomials in the moment index. | [PDF](https://github.com/tavisrudd/phasor-recurrences/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/phasor-recurrences) · [visual guide](https://github.com/tavisrudd/phasor-recurrences/blob/main/visual_proof/phasor-width.pdf) · [DOI](https://doi.org/10.5281/zenodo.25156682) · [first release 2026-12-13](https://doi.org/10.5281/zenodo.25156683) · [abstract](ABSTRACTS.md#minimum-recurrence-width-for-the-moments-of-a-planar-walk-with-prescribed-step-lengths) |
+| **Sharp Radial Moment Counts for Planar Random Walks with Unknown Gaussian Noise** | The first n + 3 squared-distance moments identify the squared lengths and noise eigenvalues for two through seven steps. One fewer leaves two regular fits on an open set. | Independent uniform directions and independent centered Gaussian noise of unknown covariance. Zeros and repetitions allowed. | [PDF](https://github.com/tavisrudd/radial-moment-inversion/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/radial-moment-inversion) · [visual guide](https://github.com/tavisrudd/radial-moment-inversion/blob/main/visual_proof/radial.pdf) · [abstract](ABSTRACTS.md#sharp-radial-moment-counts-for-planar-random-walks-with-unknown-gaussian-noise) |
 
 ---
 

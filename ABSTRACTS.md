@@ -346,6 +346,16 @@ For positive step lengths, two different choices of how many steps to reverse in
 
 ---
 
+### Sharp Radial Moment Counts for Planar Random Walks with Unknown Gaussian Noise
+
+[PDF](https://github.com/tavisrudd/radial-moment-inversion/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/radial-moment-inversion) · [visual guide](https://github.com/tavisrudd/radial-moment-inversion/blob/main/visual_proof/radial.pdf)
+
+A receiver observes power without phase. Five moments can put the weakest of three paths on either side of a threshold. The sixth separates every pair of fits, but the error in estimating the parameters can still fall as slowly as the inverse twelfth root of the sample size.
+
+> **Abstract.** Can the distance from the origin determine both the steps of a random walk and the noise added to its endpoint? We consider at most $n$ planar steps with fixed unknown lengths, independent uniform directions and independent centered Gaussian noise of unknown covariance. For $2\le n\le 7$ the first $n+3$ moments of squared distance determine the squared lengths and covariance eigenvalues, including zeros and repetitions. One fewer moment leaves two regular solutions on an open set. On bounded boxes the inverse is uniformly Hölder with exponent $1/(n+3)$. The same count suffices for suitably chosen bounded Stieltjes readings. On boxes containing a relative neighborhood of zero the exponent is sharp and deterministic adaptive queries cannot reduce the count when each query chooses a positive Stieltjes setting or requests the next moment starting at order one. On these boxes the minimax expected parameter error from $N$ independent squared distances has order $N^{-1/(2(n+3))}$. For every $n\ge 2$ a univariate algorithm lists all candidates from $n+3$ moments. A prefix of $n+O(\log n)$ moments suffices for uniqueness.
+
+---
+
 ## Approximation and Simulation
 
 ### Sharp Support Bounds for Offline and Streaming Softmax Attention
