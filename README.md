@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Computational Tractability through Mathematical Structure
 
-*61 manuscripts including companions · 9 areas · 1 exact Rust solver*
+*62 manuscripts including companions · 9 areas · 1 exact Rust solver*
 
 [Intro](#intro) · [Discover](#discover) · [Explore](#explore) · [Investigate](#investigate) · [All visual guides](GUIDES.md) · [Ergodis](#research-software-ergodis)
 
@@ -305,6 +305,8 @@ flowchart LR
     q13_passant_code["Binary conic code<br/>364 minimum words recover PG(2,13)"]
     symplectic_graph_reconstruction["Symplectic graph recognition<br/>Affine fibres · rank ≥ 3"]
     punctured_conic_reconstruction["Two punctured cubes<br/>Recovering a labelled conic"]
+    balanced_trace_decoding["Balanced fourth traces<br/>Seven matchings · error correction"]
+    symplectic_graph_reconstruction -. graph reconstruction .-> balanced_trace_decoding
     q13_passant_code -. conic reconstruction .-> punctured_conic_reconstruction
     continuation_graph_rigidity -. graph reconstruction .-> symplectic_graph_reconstruction
     q13_passant_code -. recovering polarity .-> symplectic_graph_reconstruction
@@ -519,6 +521,7 @@ For independent draws from one normal distribution, a system of differential equ
 | **Combinatorial Rigidity of Forgetful-Map Graphs on M₀,ₙ(F)** | Every isomorphism `Gₙ(F) → Gₙ(F′)` forces `F ≅ F′` and is uniquely induced by `Sₙ × Iso(F,F′)`, so `Aut(Gₙ(F)) ≅ Sₙ × Aut(F)`; sharp clique bound `\|C\| ≤ 10` at `n = 5`; deterministic `O(\|V\| + \|E\|·n²)` finite-field recognizer for `n ≥ 6`. | `n ≥ 7` with `\|F\| ≥ n`, `n = 6` with `\|F\| ≥ 10`, `n = 5` with `\|F\| ≥ 14`, plus computed small fields. | [PDF](https://github.com/tavisrudd/m0n-forgetful-rigidity/blob/main/m0n_forgetful_rigidity.pdf) · [repo](https://github.com/tavisrudd/m0n-forgetful-rigidity) · [DOI](https://doi.org/10.5281/zenodo.24607948) · [first release 2026-11-27](https://doi.org/10.5281/zenodo.24607949) · [abstract](ABSTRACTS.md#combinatorial-rigidity-of-forgetful-map-graphs-on-m₀ₙf) |
 | **Frobenius-Equivariant Pair Extension and Robust Repair of Eight-Arcs** | Carrierwise conjugate-pair counts with exact collision corrections: every invariant 8-arc extends (`≥ 4` pairs over `F₂₅`, min `32` for 2-fixed-point profile; `≥ 319` for `s ≥ 7`). | Quadratic Frobenius-invariant 8-arcs in `PG(2,s²)` for every prime power `s ≥ 5`. | [PDF](https://github.com/tavisrudd/equivariant-robust-completion/blob/main/equivariant-robust-completion.pdf) · [repo](https://github.com/tavisrudd/equivariant-robust-completion) · [DOI](https://doi.org/10.5281/zenodo.22051735) · [first release 2026-08-22](https://doi.org/10.5281/zenodo.22051736) · [abstract](ABSTRACTS.md#frobenius-equivariant-pair-extension-and-robust-repair-of-eight-arcs) |
 | **Reconstructing a Conic from Two Punctured Cubes** | For $q=2^d\ge 8$, just $2d+1$ chord concurrences force a labelled arc of $q-1$ points onto a conic and recover a copy of the label field. | **Working notes.** Any ambient field. After erasures leaving at least $7q/8$ labels, a linear number of tests suffices if chosen after the erasures. | [Repository](https://github.com/tavisrudd/punctured-conic-reconstruction) · [PDF](https://github.com/tavisrudd/punctured-conic-reconstruction/blob/main/main.pdf) · [DOI](https://doi.org/10.5281/zenodo.25141307) · [first release 2026-12-13](https://doi.org/10.5281/zenodo.25141308) · [abstract](ABSTRACTS.md#reconstructing-a-conic-from-two-punctured-cubes) |
+| **Robust Recovery of Sign Matrices from Balanced Fourth Traces** | Seven perfect matchings yield a quadratic list of distinct half-size queries tolerating a fixed fraction of arbitrary errors. The exact clean cost is $n(n-3)/2$ bits. | $n=2d$ with $d\ge 5$ and $d\equiv 1\pmod{4}$. One bit per rounded trace. Recovery up to switching and global reversal. | [PDF](https://github.com/tavisrudd/balanced-trace-decoding/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/balanced-trace-decoding) · [visual guide](https://github.com/tavisrudd/balanced-trace-decoding/blob/main/visual_proof/matchings.pdf) · [abstract](ABSTRACTS.md#robust-recovery-of-sign-matrices-from-balanced-fourth-traces) |
 
 ---
 

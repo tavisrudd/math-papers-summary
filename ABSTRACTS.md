@@ -662,6 +662,16 @@ Seven points carry the seven nonzero binary triples. Draw the edges of their pun
 
 ---
 
+### Robust Recovery of Sign Matrices from Balanced Fourth Traces
+
+[PDF](https://github.com/tavisrudd/balanced-trace-decoding/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/balanced-trace-decoding) · [visual guide](https://github.com/tavisrudd/balanced-trace-decoding/blob/main/visual_proof/matchings.pdf)
+
+Choose half the vertices of a signed complete graph and read one bit from its fourth trace. Changing two choices independently gives four readings whose sum modulo two isolates the edges between the two pairs. Moving each test to fresh halves protects the decoder against bad readings.
+
+> **Abstract.** How much of a symmetric sign matrix with zero diagonal can we recover by reading the fourth spectral moment on half its indices at a time? For order $n=2d$ with $d\ge 5$ and $d\equiv 1\pmod{4}$, a deterministic nonadaptive list of $O(n^2)$ distinct principal submatrices suffices even when an adversary corrupts a fixed positive fraction of the readings. Recovery takes polynomial time up to switching and global reversal. One bit per rounded trace suffices. In this binary model the exact clean cost is $D=\binom{n}{2}-n$, attained using at most two exchanges from a fixed half. For any fixed positive number of errors, logarithmic redundancy over $D$ is necessary and sufficient as $n$ grows. The robust construction uses seven perfect matchings to turn balanced queries into bilinear measurements. Translating each four-query test separately prevents one corrupted trace from damaging several entries of a product code.
+
+---
+
 ## Quantum Information and Linear Recovery
 
 ### Robust Local-Unitary Rigidity of Stabilizer AME States

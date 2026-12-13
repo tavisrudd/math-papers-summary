@@ -36,6 +36,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [When do the pieces fit?](https://github.com/tavisrudd/symplectic-graph-reconstruction/blob/main/visual_proof/recognition-guide.pdf) · [Working notes](https://github.com/tavisrudd/symplectic-graph-reconstruction/blob/main/main.pdf)
 - [Can a graph remember a carry?](https://github.com/tavisrudd/symplectic-graph-reconstruction/blob/main/visual_proof/fano-proof.pdf) · [Working notes](https://github.com/tavisrudd/symplectic-graph-reconstruction/blob/main/main.pdf)
 - [What a repair must remember](https://github.com/tavisrudd/compositional-recovery/blob/main/visual_proof/guide.pdf) · [Paper](https://github.com/tavisrudd/compositional-recovery/blob/main/compositional_recovery.pdf)
+- [What can half the vertices tell us?](https://github.com/tavisrudd/balanced-trace-decoding/blob/main/visual_proof/matchings.pdf) · [Paper](https://github.com/tavisrudd/balanced-trace-decoding/blob/main/main.pdf)
 
 ## Cubics and algebraic cycles
 
