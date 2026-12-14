@@ -696,7 +696,7 @@ Choose half the vertices of a signed complete graph and read one bit from its fo
 
 ### Sharp Product Bounds under Limited Independence and a Distance-Five Threshold for Quantum Codes
 
-[PDF](https://github.com/tavisrudd/limited-independence-leakage/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/limited-independence-leakage)
+[PDF](https://github.com/tavisrudd/limited-independence-leakage/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/limited-independence-leakage) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25213743-blue.svg)](https://doi.org/10.5281/zenodo.25213743) · First public deposit 2026-12-14 ([10.5281/zenodo.25213744](https://doi.org/10.5281/zenodo.25213744))
 
 Three-wise independence allows a product of many weak rotations to implement a logical Pauli while barely disturbing the code. A fourth order of independence changes the error from linear to quadratic and forces a common loss of survival.
 
