@@ -694,6 +694,16 @@ Choose half the vertices of a signed complete graph and read one bit from its fo
 
 ## Quantum Information and Linear Recovery
 
+### Exponential Survival Bounds for Transversal Paths in Stabilizer LDPC Codes
+
+[PDF](https://github.com/tavisrudd/transversal-survival/blob/main/transversal_survival.pdf) · [repo](https://github.com/tavisrudd/transversal-survival)
+
+A logical string can grow around a torus while violating only two checks. A continuous product implementation can nevertheless lose almost the entire code at once. The distinction is between counting violations and asking whether the state passes every check.
+
+> **Abstract.** Can a continuous transversal implementation keep some encoded input close to the code at each instant, even if the input may change? We prove that for qubit stabilizer codes with bounded check weight and incidence, every continuous transversal path between distinct exact logical actions has a common time when the survival probability of every input is exponentially small in the code distance. The partition into bounded-size sites is fixed. We approximate products of rotated code projectors to show that short physical identities still give nearly scalar products after compression. The exponential scale is optimal. For products of single-qubit gates we determine the exact optimum for each logical Pauli on cubical tori.
+
+---
+
 ### Robust Local-Unitary Rigidity of Stabilizer AME States
 
 [PDF](https://github.com/tavisrudd/ame-lu/blob/main/ame-lu.pdf) · [Repository](https://github.com/tavisrudd/ame-lu) · [Reference implementation](https://github.com/tavisrudd/ame-lu/tree/main/software/prime-recognition) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21681856-blue.svg)](https://doi.org/10.5281/zenodo.21681856) · First public deposit 2026-07-29 ([10.5281/zenodo.21681857](https://doi.org/10.5281/zenodo.21681857))
