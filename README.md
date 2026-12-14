@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Computational Tractability through Mathematical Structure
 
-*67 manuscripts including companions · 9 areas · 1 exact Rust solver*
+*68 manuscripts including companions · 9 areas · 1 exact Rust solver*
 
 [Intro](#intro) · [Discover](#discover) · [Explore](#explore) · [Investigate](#investigate) · [All visual guides](GUIDES.md) · [Ergodis](#research-software-ergodis)
 
@@ -321,6 +321,7 @@ flowchart LR
 
   subgraph QI["Quantum Information and Linear Recovery"]
     direction TB
+    limited_independence_leakage["Sharp product bounds<br/>Distance-five threshold"]
     transversal_survival["Transversal paths<br/>Exponential survival bound in distance"]
     ame_lu["Stabilizer AME LU Rigidity<br/>(uniform gap + path leakage)"]
     mds_css_transversal_groups["MDS–CSS Transversal Groups<br/>(GL_d / Sp_2d / GU_2d)"]
@@ -330,6 +331,7 @@ flowchart LR
     surviving_block_loss -. shared costs .-> compositional_recovery
     compositional_recovery["Compositional Linear Recovery<br/>(labelled costs · confinement)"]
     ERG["ergodis (Rust exact solver)"]
+    limited_independence_leakage -. common survival question .-> transversal_survival
     ame_lu -. path leakage .-> transversal_survival
     ame_lu --> mds_css_transversal_groups
     compositional_recovery --> ERG
@@ -544,6 +546,7 @@ For independent draws from one normal distribution, a system of differential equ
 
 ### Highlights
 
+- **Why does distance five matter?** Four-wise independence force a quadratic error in product expectations. In pure codes of distance five or more, a product path between distinct exact physical gates up to phase must then incur leakage on every input at once. At distance four a logical Pauli can have arbitrarily little leakage throughout.
 - **Can a transversal gate keep some input protected throughout?** For stabilizer LDPC codes, every continuous transversal path changing the exact logical action has a time when all inputs have exponentially small survival in the code distance.
 - **Uniform local-unitary rigidity for stabilizer AME states.** A product conversion with vector error at most 1/4 rounds to an exact Clifford conversion at every length 2m ≥ 4 and prime-power dimension. For arbitrary AME encoders, a continuous product path between projectively distinct exact physical gates reaches at least 1/4 average leakage. ([PDF](https://github.com/tavisrudd/ame-lu/blob/main/ame-lu.pdf) · [guide](https://github.com/tavisrudd/ame-lu/blob/main/visual_proof/guide.pdf) · [repo](https://github.com/tavisrudd/ame-lu))
 - **Exact transversal logical groups of quantum MDS–CSS codes.** Over odd prime fields, the zero-or-one-dimensional Schur-square conductor `Cond(C,C⊥) = (C⋆²)⊥` selects between `F_q² ⋊ T` and `F_q² ⋊ SL₂(q)`. Over prime-power fields `F_{p^e}`, additive conductors split into Galois sectors and classify the fixed-coordinate label group as `GL_d(K_C)`, `Sp_{2d}(K_C)`, or `GU_{2d}(K₀)` (for the code's cross-ratio subfield `K_C` and its index-2 involution fixed subfield `K₀`), with AME rigidity ruling out non-Clifford implementations. ([PDF](https://github.com/tavisrudd/mds-css-transversal-groups/blob/main/mds-css-transversal-groups.pdf) · [repo](https://github.com/tavisrudd/mds-css-transversal-groups))
@@ -555,6 +558,7 @@ For independent draws from one normal distribution, a system of differential equ
 
 | Paper | Main Result | Scope / Quantifier | Links |
 |---|---|---|---|
+| **Sharp Product Bounds under Limited Independence and a Distance-Five Threshold for Quantum Codes** | Each extra power of total variance costs two independent coordinates. A simultaneous leakage barrier starts at distance five. | Complex unit-disk variables and pure quantum codes. Continuous product paths between projectively distinct exact physical gates. | [PDF](https://github.com/tavisrudd/limited-independence-leakage/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/limited-independence-leakage) · [abstract](ABSTRACTS.md#sharp-product-bounds-under-limited-independence-and-a-distance-five-threshold-for-quantum-codes) |
 | **Exponential Survival Bounds for Transversal Paths in Stabilizer LDPC Codes** | Exponentially small survival at one common time for every input. Exact optima on cubical tori for single-qubit products. | Qubit stabilizer codes with bounded check weight and incidence, fixed bounded-size sites and distinct projective logical endpoints. | [PDF](https://github.com/tavisrudd/transversal-survival/blob/main/transversal_survival.pdf) · [repo](https://github.com/tavisrudd/transversal-survival) · [DOI](https://doi.org/10.5281/zenodo.25213164) · [first release 2026-12-14](https://doi.org/10.5281/zenodo.25213165) · [abstract](ABSTRACTS.md#exponential-survival-bounds-for-transversal-paths-in-stabilizer-ldpc-codes) |
 | **Robust Local-Unitary Rigidity of Stabilizer AME States** | Exact Clifford conversion at defect ≤1/4, worst-case gate bounds from leakage and O(m³ + log q) prime-field recognition. | Additive stabilizer AME(2m,q), m ≥ 2 and q a prime power. The path bound holds for all AME encoders with m ≥ 2. | [PDF](https://github.com/tavisrudd/ame-lu/blob/main/ame-lu.pdf) · [guide](https://github.com/tavisrudd/ame-lu/blob/main/visual_proof/guide.pdf) · [repo](https://github.com/tavisrudd/ame-lu) · [DOI](https://doi.org/10.5281/zenodo.21681856) · [first release 2026-07-29](https://doi.org/10.5281/zenodo.21681857) · [abstract](ABSTRACTS.md#robust-local-unitary-rigidity-of-stabilizer-ame-states) |
 | **Exact Transversal Logical Groups of Quantum MDS–CSS Codes** | Conductor dimension fixes `F_q² ⋊ T` vs. `F_q² ⋊ SL₂(q)` over odd primes; over `F_{p^e}`, additive conductors give `GL_d(K_C)`, `Sp_{2d}(K_C)`, or `GU_{2d}(K₀)` (with `[K_C:K₀] = 2`) and full Clifford preimage. | Linear `[2m,m,m+1]_q` MDS codes (`m ≥ 2`): odd primes (`F_q`-linear case) and all prime powers `q = pᵉ` (additive-label trichotomy). | [PDF](https://github.com/tavisrudd/mds-css-transversal-groups/blob/main/mds-css-transversal-groups.pdf) · [repo](https://github.com/tavisrudd/mds-css-transversal-groups) · [DOI](https://doi.org/10.5281/zenodo.21766797) · [first release 2026-08-03](https://doi.org/10.5281/zenodo.21766798) · [abstract](ABSTRACTS.md#exact-transversal-logical-groups-of-quantum-mdscss-codes) |
