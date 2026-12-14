@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Computational Tractability through Mathematical Structure
 
-*65 manuscripts including companions · 9 areas · 1 exact Rust solver*
+*66 manuscripts including companions · 9 areas · 1 exact Rust solver*
 
 [Intro](#intro) · [Discover](#discover) · [Explore](#explore) · [Investigate](#investigate) · [All visual guides](GUIDES.md) · [Ergodis](#research-software-ergodis)
 
@@ -205,6 +205,8 @@ flowchart LR
 
   subgraph AR["Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions"]
     direction TB
+    frobenius_avoidance["Forced Frobenius ratios<br/>(one cycle gives the obstruction)"]
+    frobenius_avoidance -. local parameter question .-> sym5_fano_selmer
     sym5_fano_selmer["Sym⁵ of 176c2<br/>(Selmer rank 2 · analytic order 2)"]
     sym5_fano_heights["Heights of the two Fano cycles<br/>(draft · 44-digit leading-term match)"]
     sym5_fano_family["Sym⁵ Selmer rank in the Fano family<br/>(density one · Selmer rank ≥ 2)"]
@@ -424,6 +426,7 @@ The [25 August 2026 deposit](https://doi.org/10.5281/zenodo.22088961) contains t
 | **Optimal Fields for Signed-Permutation Selmer Representations** | Proves unconditionally that for a full signed-permutation representation with permutation group `H`, the minimum extension degree realizing `r` invariant dimensions is `2ʳ` times the least `r`-point stabilizer index in `H`; gives the exact closed formula `mₙ(r)` for the mod-3 Borel preimage `Hₙ ≤ PGL₂(ℤ/3ⁿℤ)` and the two-sided minimum `4N₊N₋`; conditionally yields `Sym⁵` Selmer rank `≥ r + 2` in degree `≤ (27/4) 2ʳ r³`. | Signed-permutation Galois descent, pointwise stabilizer capacity in `PGL₂(ℤ/3ⁿℤ)`, and exact Python verification through `n = 10`. | [PDF](https://github.com/tavisrudd/optimal-selmer-fields/blob/main/optimal_selmer_fields.pdf) · [repo](https://github.com/tavisrudd/optimal-selmer-fields) · [DOI](https://doi.org/10.5281/zenodo.24989954) · [first release 2026-12-08](https://doi.org/10.5281/zenodo.24989955) · [abstract](ABSTRACTS.md#optimal-fields-for-signed-permutation-selmer-representations) |
 | **A Second Leading-Term Comparison for a Symmetric Fifth Power** | Draft. At the fibre `u = 3/2`, under stated inputs (finite height coefficients, local factors at 2 and 3), the normalized ratio is within relative `1.13·10⁻⁶` of `405/29³`; under the leading-term hypotheses it lies in one of eight square classes. | The same two Fano cycles at a second fibre. | [PDF](https://github.com/tavisrudd/sym5-fano-second-fibre/blob/main/sym5_fano_second_fibre.pdf) · [repo](https://github.com/tavisrudd/sym5-fano-second-fibre) · [DOI](https://doi.org/10.5281/zenodo.24886283) · [first release 2026-12-06](https://doi.org/10.5281/zenodo.24886284) · [abstract](ABSTRACTS.md#a-second-leading-term-comparison-for-a-symmetric-fifth-power) |
 | **A Symmetric Cube Leading-Term Comparison for the Buhler–Schoen–Top Cycles** | Draft. For `Sym³` of 39a4 at `t = 5/2`, under stated hypotheses on the heights and the `L`-value evaluation, `L″(2)/(2ΩR)` agrees with `1/638976` to about thirteen digits, and every other rational in the certified interval has denominator above `1.5×10¹³`. | Buhler–Schoen–Top's projected Ceresa cycles. | [PDF](https://github.com/tavisrudd/sym3-bst-comparison/blob/main/sym3-bst-comparison.pdf) · [repo](https://github.com/tavisrudd/sym3-bst-comparison) · [DOI](https://doi.org/10.5281/zenodo.24886219) · [first release 2026-12-06](https://doi.org/10.5281/zenodo.24886220) · [abstract](ABSTRACTS.md#a-symmetric-cube-leading-term-comparison-for-the-buhlerschoentop-cycles) |
+| **Forced Frobenius Ratios in Conjugate-Orthogonal Weil Representations** | A divisor test decides which Frobenius ratios can be excluded while avoiding any finite list of eigenvalues. One actual cycle gives the obstruction. | Irreducible conjugate-orthogonal Weil representations in even dimension over an unramified quadratic extension of a local field of odd residue characteristic. | [PDF](https://github.com/tavisrudd/frobenius-avoidance/blob/main/frobenius_avoidance.pdf) · [repo](https://github.com/tavisrudd/frobenius-avoidance) · [abstract](ABSTRACTS.md#forced-frobenius-ratios-in-conjugate-orthogonal-weil-representations) |
 
 ---
 
