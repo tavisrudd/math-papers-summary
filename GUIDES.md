@@ -1,6 +1,6 @@
 # Visual guides
 
-*38 visual guides · 31 distinct papers linked · 66 manuscripts in the portfolio*
+*39 visual guides · 32 distinct papers linked · 66 manuscripts in the portfolio*
 
 [Back to the portfolio](README.md) · [Abstracts](ABSTRACTS.md) · [Common Threads](THREADS.md)
 
@@ -41,6 +41,10 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [What a repair must remember](https://github.com/tavisrudd/compositional-recovery/blob/main/visual_proof/guide.pdf) · [Paper](https://github.com/tavisrudd/compositional-recovery/blob/main/compositional_recovery.pdf)
 - [Which Lines Should We Read?](https://github.com/tavisrudd/projective-block-recovery/blob/main/visual_proof/access.pdf) · [Paper](https://github.com/tavisrudd/projective-block-recovery/blob/main/main.pdf)
 - [What can half the vertices tell us?](https://github.com/tavisrudd/balanced-trace-decoding/blob/main/visual_proof/matchings.pdf) · [Paper](https://github.com/tavisrudd/balanced-trace-decoding/blob/main/main.pdf)
+
+## Quantum information and linear recovery
+
+- [How close is close enough?](https://github.com/tavisrudd/ame-lu/blob/main/visual_proof/guide.pdf) · [Paper](https://github.com/tavisrudd/ame-lu/blob/main/ame-lu.pdf)
 
 ## Cubics and algebraic cycles
 
