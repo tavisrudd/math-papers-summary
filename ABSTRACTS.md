@@ -294,7 +294,7 @@ Draft. A leading-term comparison for the symmetric cube on Buhler–Schoen–Top
 
 ### Forced Frobenius Ratios in Conjugate-Orthogonal Weil Representations
 
-[PDF](https://github.com/tavisrudd/frobenius-avoidance/blob/main/frobenius_avoidance.pdf) · [Repository](https://github.com/tavisrudd/frobenius-avoidance)
+[PDF](https://github.com/tavisrudd/frobenius-avoidance/blob/main/frobenius_avoidance.pdf) · [Repository](https://github.com/tavisrudd/frobenius-avoidance) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25196853-blue.svg)](https://doi.org/10.5281/zenodo.25196853) · First public deposit 2026-12-14 ([10.5281/zenodo.25196854](https://doi.org/10.5281/zenodo.25196854))
 
 In dimension ten with residue cardinality three and coefficient prime seven, one can arrange to avoid either −1 or a primitive fifth root as a ratio. For a suitable finite set of excluded eigenvalues, avoiding both is impossible. The paper gives the general criterion and realizes every permitted case.
 
