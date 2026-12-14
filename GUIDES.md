@@ -1,6 +1,6 @@
 # Visual guides
 
-*37 visual guides · 30 distinct papers linked · 66 manuscripts in the portfolio*
+*38 visual guides · 31 distinct papers linked · 66 manuscripts in the portfolio*
 
 [Back to the portfolio](README.md) · [Abstracts](ABSTRACTS.md) · [Common Threads](THREADS.md)
 
@@ -56,6 +56,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 
 ## Arithmetic geometry
 
+- [Can two cycles fill the whole lattice?](https://github.com/tavisrudd/sym5-fano-selmer/blob/main/visual_proof/selmer_visual_proof.pdf) · [Paper](https://github.com/tavisrudd/sym5-fano-selmer/blob/main/sym5_fano_selmer.pdf) · 8 plates plus cover
 - [Where did the eighth sign go?](https://github.com/tavisrudd/projective-nine-signs/blob/main/visual_proof/signs-guide.pdf) · [Paper](https://github.com/tavisrudd/projective-nine-signs/blob/main/main.pdf) · 5 plates plus cover
 
 ## Feynman integrals
