@@ -1,5 +1,7 @@
 # Visual guides
 
+*37 visual guides · 30 distinct papers linked · 65 manuscripts in the portfolio*
+
 [Back to the portfolio](README.md) · [Abstracts](ABSTRACTS.md) · [Common Threads](THREADS.md)
 
 Each title opens a PDF. The paper links open the corresponding manuscripts.

@@ -722,7 +722,7 @@ Moving two fragments between storage racks can change the cheapest safe repair e
 
 ### Minimum-Cost Spanning Families under Multiple Subspace Failures
 
-[PDF](https://github.com/tavisrudd/surviving-multiple-losses/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/surviving-multiple-losses)
+[PDF](https://github.com/tavisrudd/surviving-multiple-losses/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/surviving-multiple-losses) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25171746-blue.svg)](https://doi.org/10.5281/zenodo.25171746) · First public deposit 2026-12-14 ([10.5281/zenodo.25171747](https://doi.org/10.5281/zenodo.25171747))
 
 Two copies of a vector cover a single failure. If both can disappear, the surviving purchases must be able to replace them together. The algorithm keeps enough information to test every allowed loss without recording each earlier column.
 
