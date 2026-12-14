@@ -696,7 +696,7 @@ Choose half the vertices of a signed complete graph and read one bit from its fo
 
 ### Exponential Survival Bounds for Transversal Paths in Stabilizer LDPC Codes
 
-[PDF](https://github.com/tavisrudd/transversal-survival/blob/main/transversal_survival.pdf) · [repo](https://github.com/tavisrudd/transversal-survival)
+[PDF](https://github.com/tavisrudd/transversal-survival/blob/main/transversal_survival.pdf) · [repo](https://github.com/tavisrudd/transversal-survival) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25213164-blue.svg)](https://doi.org/10.5281/zenodo.25213164) · First public deposit 2026-12-14 ([10.5281/zenodo.25213165](https://doi.org/10.5281/zenodo.25213165))
 
 A logical string can grow around a torus while violating only two checks. A continuous product implementation can nevertheless lose almost the entire code at once. The distinction is between counting violations and asking whether the state passes every check.
 
