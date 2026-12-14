@@ -720,6 +720,16 @@ Moving two fragments between storage racks can change the cheapest safe repair e
 
 ---
 
+### Minimum-Cost Spanning Families under Multiple Subspace Failures
+
+[PDF](https://github.com/tavisrudd/surviving-multiple-losses/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/surviving-multiple-losses)
+
+Two copies of a vector cover a single failure. If both can disappear, the surviving purchases must be able to replace them together. The algorithm keeps enough information to test every allowed loss without recording each earlier column.
+
+> **Abstract.** A purchase supplies a subspace of a finite vector space. We prove that a cheapest spanning family surviving up to $k$ vulnerable purchase failures can be found deterministically in $m\,2^{O(kr\log(r+1))}$ operations for $m$ purchases in rank $r$, at fixed field size and bounded vulnerable dimension, after input reduction. Safe purchases may have arbitrary dimension. A single polynomial evaluation per certificate encodes relations for all permitted losses. At most $r$ column coefficients need to be stored individually.
+
+---
+
 ### Exact Compositional Transfer of Bounded Linear Recovery
 
 [PDF](https://github.com/tavisrudd/compositional-recovery/blob/main/compositional_recovery.pdf) · [Repository](https://github.com/tavisrudd/compositional-recovery) · [ergodis](https://github.com/tavisrudd/ergodis) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22051903-blue.svg)](https://doi.org/10.5281/zenodo.22051903) · First public deposit 2026-08-22 ([10.5281/zenodo.22051904](https://doi.org/10.5281/zenodo.22051904))
