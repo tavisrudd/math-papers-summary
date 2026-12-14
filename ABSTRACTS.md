@@ -664,7 +664,7 @@ Seven points carry the seven nonzero binary triples. Draw the edges of their pun
 
 ### Two-Batch Recovery of Projective Line Records at the Unique Decoding Radius
 
-[PDF](https://github.com/tavisrudd/projective-block-recovery/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/projective-block-recovery) · [visual guide](https://github.com/tavisrudd/projective-block-recovery/blob/main/visual_proof/access.pdf)
+[PDF](https://github.com/tavisrudd/projective-block-recovery/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/projective-block-recovery) · [visual guide](https://github.com/tavisrudd/projective-block-recovery/blob/main/visual_proof/access.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25171184-blue.svg)](https://doi.org/10.5281/zenodo.25171184) · First public deposit 2026-12-14 ([10.5281/zenodo.25171185](https://doi.org/10.5281/zenodo.25171185))
 
 A few damaged lines can make a local prediction ambiguous. If two lines each see most of the allowed damage, their neighborhoods must overlap. The first uncertain line tells the reader where to spend the second batch, even when later digits have yet to be decoded.
 
@@ -712,7 +712,7 @@ Classifies the exact fixed-coordinate, site-dependent projective transversal log
 
 ### Minimum-Cost Spanning Families Resilient to One Subspace Loss
 
-[PDF](https://github.com/tavisrudd/surviving-block-loss/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/surviving-block-loss) · [visual guide](https://github.com/tavisrudd/surviving-block-loss/blob/main/visual_proof/width.pdf)
+[PDF](https://github.com/tavisrudd/surviving-block-loss/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/surviving-block-loss) · [visual guide](https://github.com/tavisrudd/surviving-block-loss/blob/main/visual_proof/width.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25171262-blue.svg)](https://doi.org/10.5281/zenodo.25171262) · First public deposit 2026-12-14 ([10.5281/zenodo.25171263](https://doi.org/10.5281/zenodo.25171263))
 
 Moving two fragments between storage racks can change the cheapest safe repair even when all the rows and prices stay the same. The algorithm tracks which partial sums can still cancel, then keeps the cheapest ways to finish a basis.
 
