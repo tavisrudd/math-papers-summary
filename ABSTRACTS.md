@@ -421,7 +421,7 @@ A receiver observes power without phase. Five moments can put the weakest of thr
 
 ### Counting Grid Sets with Few Predecessors
 
-[PDF](https://tavisrudd.github.io/edit-robust-summaries/main.pdf) · [repo](https://github.com/tavisrudd/edit-robust-summaries) · [visual guide](https://tavisrudd.github.io/edit-robust-summaries/visual_proof/grid-guide.pdf)
+[PDF](https://tavisrudd.github.io/edit-robust-summaries/main.pdf) · [repo](https://github.com/tavisrudd/edit-robust-summaries) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25258225-blue.svg)](https://doi.org/10.5281/zenodo.25258225) · First public deposit 2026-12-15 ([10.5281/zenodo.25258226](https://doi.org/10.5281/zenodo.25258226)) · [visual guide](https://tavisrudd.github.io/edit-robust-summaries/visual_proof/grid-guide.pdf)
 
 Mark two points on a grid, one southwest of the other. Every rectangle anchored at the lower left that contains the second point also contains the first. Erase the first point and the second can decide the answer.
 
