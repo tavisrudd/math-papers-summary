@@ -192,7 +192,7 @@ Dividing one primitive class by ℓ costs degree ℓ⁶. Dividing both normalize
 
 ### Universal Continuation of Nonvanishing for Odd Symmetric Power L-Functions
 
-[PDF](https://github.com/tavisrudd/odd-symmetric-nonvanishing/blob/main/odd_symmetric_nonvanishing.pdf) · [Repository](https://github.com/tavisrudd/odd-symmetric-nonvanishing)
+[PDF](https://github.com/tavisrudd/odd-symmetric-nonvanishing/blob/main/odd_symmetric_nonvanishing.pdf) · [Repository](https://github.com/tavisrudd/odd-symmetric-nonvanishing) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25253629-blue.svg)](https://doi.org/10.5281/zenodo.25253629) · First public deposit 2026-12-15 ([10.5281/zenodo.25253630](https://doi.org/10.5281/zenodo.25253630))
 
 How much of a single sequence of cyclic fields can we keep when the symmetric power or the twist changes? Only the starting point needs to change.
 
