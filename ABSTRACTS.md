@@ -694,6 +694,16 @@ Choose half the vertices of a signed complete graph and read one bit from its fo
 
 ## Quantum Information and Linear Recovery
 
+### Local-Unitary Equivalence and Canonical Forms for CSS Codes in Prime Dimension
+
+[PDF](https://github.com/tavisrudd/css-local-equivalence/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/css-local-equivalence)
+
+Two codes can have matching shift checks and matching phase checks when each comparison is made separately. A three-site example shows why the two changes of scale must be reciprocal on each site.
+
+> **Abstract.** When do two quantum codes differ only by a change of basis at each site? We prove that for CSS codes on labelled sites of prime dimension, every local-unitary equivalence can be replaced by a local Clifford equivalence. On each common indecomposable block, the two check spaces may be exchanged and their coordinates rescaled by reciprocal factors. Comparing conditional states separates the sites where both Pauli axes mix. On the remaining sites, phases cancel across four coordinate sets. We construct a canonical representative and a conversion in a cubic number of field operations. For a code encoding one qudit, products of single-site Clifford gates realize every logical Clifford exactly when the two check spaces on the block encoding that qudit are diagonally equivalent.
+
+---
+
 ### Sharp Product Bounds under Limited Independence and a Distance-Five Threshold for Quantum Codes
 
 [PDF](https://github.com/tavisrudd/limited-independence-leakage/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/limited-independence-leakage) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25213743-blue.svg)](https://doi.org/10.5281/zenodo.25213743) · First public deposit 2026-12-14 ([10.5281/zenodo.25213744](https://doi.org/10.5281/zenodo.25213744))
