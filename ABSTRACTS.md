@@ -840,7 +840,7 @@ When a repair uses outside helpers, try dropping them. If the remaining local he
 
 ### Repair Prices and Subspace Containment in Linear Codes
 
-[PDF](https://github.com/tavisrudd/repair-prices/blob/main/repair_prices.pdf) · [Repository](https://github.com/tavisrudd/repair-prices)
+[PDF](https://github.com/tavisrudd/repair-prices/blob/main/repair_prices.pdf) · [Repository](https://github.com/tavisrudd/repair-prices) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25245966-blue.svg)](https://doi.org/10.5281/zenodo.25245966) · First public deposit 2026-12-15 ([10.5281/zenodo.25245967](https://doi.org/10.5281/zenodo.25245967))
 
 Can the minimal repair sets tell us whether two columns are parallel? If every label occurs, they determine all column ranks. They can still miss how the span of those same two columns meets the target.
 
