@@ -22,9 +22,9 @@ quoted from the owning paper's ledger.
 
 ### One-Stabilization Irrationality and Hodge Conservation for Fano Threefolds
 
-[PDF](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/irrationality_after_one_stabilization.pdf) · [Repository](https://github.com/tavisrudd/cubic-stabilization-m1) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21909943-blue.svg)](https://doi.org/10.5281/zenodo.21909943) · First public deposit 2026-08-12 ([10.5281/zenodo.21909944](https://doi.org/10.5281/zenodo.21909944))
+[PDF](https://tavisrudd.github.io/cubic-stabilization-m1/irrationality_after_one_stabilization.pdf) · [Repository](https://github.com/tavisrudd/cubic-stabilization-m1) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21909943-blue.svg)](https://doi.org/10.5281/zenodo.21909943) · First public deposit 2026-08-12 ([10.5281/zenodo.21909944](https://doi.org/10.5281/zenodo.21909944))
 
-[Visual guide](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/visual_proof/guide.pdf) · [Compare the proofs](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/visual_proof/comparison/guide.pdf) · [Applications](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/visual_proof/afterwards/guide.pdf) · [Core cubic proof, 25 August 2026](https://doi.org/10.5281/zenodo.22088961)
+[Visual guide](https://tavisrudd.github.io/cubic-stabilization-m1/visual_proof/guide.pdf) · [Compare the proofs](https://tavisrudd.github.io/cubic-stabilization-m1/visual_proof/comparison/guide.pdf) · [Applications](https://tavisrudd.github.io/cubic-stabilization-m1/visual_proof/afterwards/guide.pdf) · [Core cubic proof, 25 August 2026](https://doi.org/10.5281/zenodo.22088961)
 
 Can one extra parameter make an irrational cubic threefold rational? Multiply by `P¹` and a new difficulty appears. A birational change can now involve blowing up a whole surface. The proof picks out generalized eigenspaces of quantum multiplication to which points, curves and surfaces all contribute zero. The resulting test detects irrationality even after we add the parameter, across all nine irrational families of smooth complex Fano threefolds of Picard rank one.
 
@@ -36,7 +36,7 @@ Can one extra parameter make an irrational cubic threefold rational? Multiply by
 
 ### Two-Variable Rationalization and Sharp Stabilization of Cubic Threefolds
 
-[PDF](https://github.com/tavisrudd/cubic-stabilization-irrationality/blob/main/cubic_stabilization_irrationality.pdf) · [Repository](https://github.com/tavisrudd/cubic-stabilization-irrationality) · [Literature ledger (N1–N4)](https://github.com/tavisrudd/cubic-stabilization-irrationality/blob/main/LITERATURE.md) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21937490-blue.svg)](https://doi.org/10.5281/zenodo.21937490) · First public deposit 2026-08-14 ([10.5281/zenodo.21937491](https://doi.org/10.5281/zenodo.21937491))
+[PDF](https://tavisrudd.github.io/cubic-stabilization-irrationality/cubic_stabilization_irrationality.pdf) · [Repository](https://github.com/tavisrudd/cubic-stabilization-irrationality) · [Literature ledger (N1–N4)](https://github.com/tavisrudd/cubic-stabilization-irrationality/blob/main/LITERATURE.md) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21937490-blue.svg)](https://doi.org/10.5281/zenodo.21937490) · First public deposit 2026-08-14 ([10.5281/zenodo.21937491](https://doi.org/10.5281/zenodo.21937491))
 
 Combined with the one-stabilization lower bound above, this paper shows that stabilization level two is sharp: an explicit three-parameter family of smooth cubic threefolds becomes rational after `× P²`, and a rational pencil yields infinitely many pairwise nonbirational irrational fourfolds `X_t × P¹` whose second stabilizations `X_t × P²` are all rational.
 
@@ -46,7 +46,7 @@ Combined with the one-stabilization lower bound above, this paper shows that sta
 
 ### Theta Reconstruction of Cubic Threefolds and Their Degenerations
 
-[PDF](https://github.com/tavisrudd/cubic-theta-notes/blob/main/main.pdf) · [Repository](https://github.com/tavisrudd/cubic-theta-notes) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25111797-blue.svg)](https://doi.org/10.5281/zenodo.25111797) · First public deposit 2026-12-12 ([10.5281/zenodo.25111798](https://doi.org/10.5281/zenodo.25111798))
+[PDF](https://tavisrudd.github.io/cubic-theta-notes/main.pdf) · [Repository](https://github.com/tavisrudd/cubic-theta-notes) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25111797-blue.svg)](https://doi.org/10.5281/zenodo.25111797) · First public deposit 2026-12-12 ([10.5281/zenodo.25111798](https://doi.org/10.5281/zenodo.25111798))
 
 These working notes distinguish the local branches of a period image from the cubic limits they determine. For a general smooth plane quartic the two ways of ordering a bitangent’s contacts give the same limiting cubic. The reconstruction and normalization arguments are provisional.
 
@@ -56,7 +56,7 @@ These working notes distinguish the local branches of a period image from the cu
 
 ### Integral Divisor Products on the Nonstandard A₅-Invariant Cubic Pencil
 
-[PDF](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/six-axis-cubic-pencil/six_axis_cubic_pencil.pdf) · [Repository](https://github.com/tavisrudd/cubic-stabilization-m1) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21909943-blue.svg)](https://doi.org/10.5281/zenodo.21909943) · First public deposit 2026-08-12 ([10.5281/zenodo.21909944](https://doi.org/10.5281/zenodo.21909944))
+[PDF](https://tavisrudd.github.io/cubic-stabilization-m1/companions/six-axis-cubic-pencil/six_axis_cubic_pencil.pdf) · [Repository](https://github.com/tavisrudd/cubic-stabilization-m1) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21909943-blue.svg)](https://doi.org/10.5281/zenodo.21909943) · First public deposit 2026-08-12 ([10.5281/zenodo.21909944](https://doi.org/10.5281/zenodo.21909944))
 
 Universal `CH₀`-triviality is necessary for stable rationality, yet here it coexists with first-stabilization irrationality: every smooth member of this non-isotrivial `A₅`-invariant cubic pencil is universally `CH₀`-trivial while its product with `P¹` remains irrational.
 
@@ -66,7 +66,7 @@ Universal `CH₀`-triviality is necessary for stable rationality, yet here it co
 
 ### The Discriminant Resolvent of the A₅-Cubic Pencil
 
-[PDF](https://github.com/tavisrudd/cubic-gluing-resolvent/blob/main/cubic_gluing_resolvent.pdf) · [Repository](https://github.com/tavisrudd/cubic-gluing-resolvent) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22051120-blue.svg)](https://doi.org/10.5281/zenodo.22051120) · First public deposit 2026-08-22 ([10.5281/zenodo.22051121](https://doi.org/10.5281/zenodo.22051121))
+[PDF](https://tavisrudd.github.io/cubic-gluing-resolvent/cubic_gluing_resolvent.pdf) · [Repository](https://github.com/tavisrudd/cubic-gluing-resolvent) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22051120-blue.svg)](https://doi.org/10.5281/zenodo.22051120) · First public deposit 2026-08-22 ([10.5281/zenodo.22051121](https://doi.org/10.5281/zenodo.22051121))
 
 Identifies the five-sheet packet of stable principal gluing kernels on the nonstandard `A₅`-invariant cubic pencil with the root and discriminant resolvents of the ordered two-torsion torsor on its elliptic norm axis, with the level-six modular diagram, exact monodromy, and chordal boundary geometry.
 
@@ -76,7 +76,7 @@ Identifies the five-sheet packet of stable principal gluing kernels on the nonst
 
 ### Ramification and Integral Products of Divisors on Abelian Varieties
 
-[PDF](https://github.com/tavisrudd/cm-divisor-threshold/blob/main/cm_divisor_threshold.pdf) · [Repository](https://github.com/tavisrudd/cm-divisor-threshold) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24785809-blue.svg)](https://doi.org/10.5281/zenodo.24785809) · First public deposit 2026-12-03 ([10.5281/zenodo.24785810](https://doi.org/10.5281/zenodo.24785810))
+[PDF](https://tavisrudd.github.io/cm-divisor-threshold/cm_divisor_threshold.pdf) · [Repository](https://github.com/tavisrudd/cm-divisor-threshold) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24785809-blue.svg)](https://doi.org/10.5281/zenodo.24785809) · First public deposit 2026-12-03 ([10.5281/zenodo.24785810](https://doi.org/10.5281/zenodo.24785810))
 
 Which divisor products are integral Hodge generators is decided, in every degree, by how primes ramify in the real multiplication field.
 
@@ -88,7 +88,7 @@ Which divisor products are integral Hodge generators is decided, in every degree
 
 ### The Integral Hodge Conjecture in Codimension at Most Four for Products of Elliptic Curves
 
-[PDF](https://github.com/tavisrudd/elliptic-integral-hodge/blob/main/elliptic_integral_hodge.pdf) · [Repository](https://github.com/tavisrudd/elliptic-integral-hodge) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24770027-blue.svg)](https://doi.org/10.5281/zenodo.24770027) · First public deposit 2026-12-03 ([10.5281/zenodo.24770028](https://doi.org/10.5281/zenodo.24770028))
+[PDF](https://tavisrudd.github.io/elliptic-integral-hodge/elliptic_integral_hodge.pdf) · [Repository](https://github.com/tavisrudd/elliptic-integral-hodge) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24770027-blue.svg)](https://doi.org/10.5281/zenodo.24770027) · First public deposit 2026-12-03 ([10.5281/zenodo.24770028](https://doi.org/10.5281/zenodo.24770028))
 
 Rational Hodge classes on products of elliptic curves are known to be algebraic; this paper treats integral classes, where products of divisors already fall short on four factors, and supplies the missing classes from balanced abelian subvarieties.
 
@@ -100,7 +100,7 @@ Rational Hodge classes on products of elliptic curves are known to be algebraic;
 
 ### Integral Cohomology and Modular Decomposition for the Theta Divisor of a Cubic Threefold
 
-[PDF](https://github.com/tavisrudd/blown-up-theta-lattice/blob/main/blown_up_theta_lattice.pdf) · [Repository](https://github.com/tavisrudd/blown-up-theta-lattice) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22036585-blue.svg)](https://doi.org/10.5281/zenodo.22036585) · First public deposit 2026-08-21 ([10.5281/zenodo.22036586](https://doi.org/10.5281/zenodo.22036586))
+[PDF](https://tavisrudd.github.io/blown-up-theta-lattice/blown_up_theta_lattice.pdf) · [Repository](https://github.com/tavisrudd/blown-up-theta-lattice) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22036585-blue.svg)](https://doi.org/10.5281/zenodo.22036585) · First public deposit 2026-08-21 ([10.5281/zenodo.22036586](https://doi.org/10.5281/zenodo.22036586))
 
 If twice a class lies in the Lefschetz image, must the class itself lie there? In the middle lattice of the theta divisor of a smooth complex cubic threefold, there are ten independent ways for this to fail. A different prime turns up when we resolve the singularity. One map between copies of `Z` multiplies by `−3`, so it vanishes modulo three.
 
@@ -112,7 +112,7 @@ If twice a class lies in the Lefschetz image, must the class itself lie there? I
 
 ### Standard Flips of Discrepancy One: Extremal J-Normalization and the Meijer Aperture at ν = 1
 
-[PDF](https://github.com/tavisrudd/discrepancy-one-flips/blob/main/discrepancy_one_flips.pdf) · [Repository](https://github.com/tavisrudd/discrepancy-one-flips) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21924798-blue.svg)](https://doi.org/10.5281/zenodo.21924798) · First public deposit 2026-08-13 ([10.5281/zenodo.21924799](https://doi.org/10.5281/zenodo.21924799))
+[PDF](https://tavisrudd.github.io/discrepancy-one-flips/discrepancy_one_flips.pdf) · [Repository](https://github.com/tavisrudd/discrepancy-one-flips) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21924798-blue.svg)](https://doi.org/10.5281/zenodo.21924798) · First public deposit 2026-08-13 ([10.5281/zenodo.21924799](https://doi.org/10.5281/zenodo.21924799))
 
 A source-local repair extending Shen and Shoemaker's extremal quantum-spectrum and Gamma-class theorem to the omitted discrepancy-one range `r = s + 1`, `s ≥ 1` (which includes every codimension-two blow-up), by proving Givental-cone membership and supplying the valid `ε = 1/2` Barnes sector at `ν = 1`.
 
@@ -124,7 +124,7 @@ A source-local repair extending Shen and Shoemaker's extremal quantum-spectrum a
 
 ### Hodge Atoms as Occurrence-Indexed Marker Ledgers
 
-[PDF](https://github.com/tavisrudd/hodge-atom-marker-ledger/blob/main/hodge_atom_marker_ledger.pdf) · [Repository](https://github.com/tavisrudd/hodge-atom-marker-ledger) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22036390-blue.svg)](https://doi.org/10.5281/zenodo.22036390) · First public deposit 2026-08-21 ([10.5281/zenodo.22036391](https://doi.org/10.5281/zenodo.22036391))
+[PDF](https://tavisrudd.github.io/hodge-atom-marker-ledger/hodge_atom_marker_ledger.pdf) · [Repository](https://github.com/tavisrudd/hodge-atom-marker-ledger) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22036390-blue.svg)](https://doi.org/10.5281/zenodo.22036390) · First public deposit 2026-08-21 ([10.5281/zenodo.22036391](https://doi.org/10.5281/zenodo.22036391))
 
 Isolates the formal categorical mechanism behind abstract Hodge atoms—making occurrence multiplicity, effectivity, and the exact boundary between quantum-cohomological providers and the one-step rank-two bundle obstruction explicit.
 
@@ -134,7 +134,7 @@ Isolates the formal categorical mechanism behind abstract Hodge atoms—making o
 
 ### Framed Formal Monodromy of Cubic Threefolds
 
-[PDF](https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/cubic-framed-monodromy/cubic_framed_monodromy.pdf) · [Repository](https://github.com/tavisrudd/cubic-stabilization-m1) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21909943-blue.svg)](https://doi.org/10.5281/zenodo.21909943) · First public deposit 2026-08-12 ([10.5281/zenodo.21909944](https://doi.org/10.5281/zenodo.21909944))
+[PDF](https://tavisrudd.github.io/cubic-stabilization-m1/companions/cubic-framed-monodromy/cubic_framed_monodromy.pdf) · [Repository](https://github.com/tavisrudd/cubic-stabilization-m1) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21909943-blue.svg)](https://doi.org/10.5281/zenodo.21909943) · First public deposit 2026-08-12 ([10.5281/zenodo.21909944](https://doi.org/10.5281/zenodo.21909944))
 
 Keeps the refined framed-monodromy count `ν₆` and its two unresolved comparison hypotheses cleanly separated from the unconditional one-stabilization proof.
 
@@ -146,7 +146,7 @@ Keeps the refined framed-monodromy count `ν₆` and its two unresolved comparis
 
 ### Infinite-Dimensional Griffiths Groups of E³ for Cofinitely Many Bounded-Degree j-Invariants
 
-[PDF](https://github.com/tavisrudd/sym3-griffiths-cofinite/blob/main/sym3_griffiths_cofinite.pdf) · [Repository](https://github.com/tavisrudd/sym3-griffiths-cofinite) · [DOI](https://doi.org/10.5281/zenodo.24956772) · First public deposit 2026-12-07 ([10.5281/zenodo.24956773](https://doi.org/10.5281/zenodo.24956773))
+[PDF](https://tavisrudd.github.io/sym3-griffiths-cofinite/sym3_griffiths_cofinite.pdf) · [Repository](https://github.com/tavisrudd/sym3-griffiths-cofinite) · [DOI](https://doi.org/10.5281/zenodo.24956772) · First public deposit 2026-12-07 ([10.5281/zenodo.24956773](https://doi.org/10.5281/zenodo.24956773))
 
 For each degree bound, only finitely many j-invariants of that degree or lower are excluded from the infinite-dimensionality theorem for one-cycles on E³ over ℚ̄. A separate argument proves infinite-dimensionality for j = 13027640977/21609 without Cadoret’s specialisation theorem or Serre’s open image theorem.
 
@@ -156,7 +156,7 @@ For each degree bound, only finitely many j-invariants of that degree or lower a
 
 ### Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve
 
-[PDF](https://github.com/tavisrudd/sym5-fano-selmer/blob/main/sym5_fano_selmer.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-selmer) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24802771-blue.svg)](https://doi.org/10.5281/zenodo.24802771) · First public deposit 2026-12-04 ([10.5281/zenodo.24802772](https://doi.org/10.5281/zenodo.24802772))
+[PDF](https://tavisrudd.github.io/sym5-fano-selmer/sym5_fano_selmer.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-selmer) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24802771-blue.svg)](https://doi.org/10.5281/zenodo.24802771) · First public deposit 2026-12-04 ([10.5281/zenodo.24802772](https://doi.org/10.5281/zenodo.24802772))
 
 For 176c2 two algebraic cycles account for the entire rank-two Selmer lattice at 7. The paper gives two conditional proofs of a double zero at the centre of the symmetric fifth-power L-function. The basis theorem is independent of both arguments.
 
@@ -170,7 +170,7 @@ For 176c2 two algebraic cycles account for the entire rank-two Selmer lattice at
 
 ### Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve
 
-[PDF](https://github.com/tavisrudd/sym5-fano-heights/blob/main/sym5_fano_heights.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-heights) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24852205-blue.svg)](https://doi.org/10.5281/zenodo.24852205) · First public deposit 2026-12-05 ([10.5281/zenodo.24852206](https://doi.org/10.5281/zenodo.24852206))
+[PDF](https://tavisrudd.github.io/sym5-fano-heights/sym5_fano_heights.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-heights) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24852205-blue.svg)](https://doi.org/10.5281/zenodo.24852205) · First public deposit 2026-12-05 ([10.5281/zenodo.24852206](https://doi.org/10.5281/zenodo.24852206))
 
 Draft. The heights of the two Fano cycles on `E⁵` for 176c2, computed independently of the L-value, and a computer-assisted comparison with the second central derivative that agrees with `1/(2¹³·11³)` to 44 digits.
 
@@ -182,7 +182,7 @@ Draft. The heights of the two Fano cycles on `E⁵` for 176c2, computed independ
 
 ### Selmer Rank in a Symmetric Fifth-Power Family
 
-[PDF](https://github.com/tavisrudd/sym5-fano-family/blob/main/sym5_fano_family.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-family) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24882643-blue.svg)](https://doi.org/10.5281/zenodo.24882643) · First public deposit 2026-12-06 ([10.5281/zenodo.24882644](https://doi.org/10.5281/zenodo.24882644))
+[PDF](https://tavisrudd.github.io/sym5-fano-family/sym5_fano_family.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-family) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24882643-blue.svg)](https://doi.org/10.5281/zenodo.24882643) · First public deposit 2026-12-06 ([10.5281/zenodo.24882644](https://doi.org/10.5281/zenodo.24882644))
 
 Dividing one primitive class by ℓ costs degree ℓ⁶. Dividing both normalized classes costs ℓ¹².
 
@@ -192,7 +192,7 @@ Dividing one primitive class by ℓ costs degree ℓ⁶. Dividing both normalize
 
 ### Universal Continuation of Nonvanishing for Odd Symmetric Power L-Functions
 
-[PDF](https://github.com/tavisrudd/odd-symmetric-nonvanishing/blob/main/odd_symmetric_nonvanishing.pdf) · [Repository](https://github.com/tavisrudd/odd-symmetric-nonvanishing) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25253629-blue.svg)](https://doi.org/10.5281/zenodo.25253629) · First public deposit 2026-12-15 ([10.5281/zenodo.25253630](https://doi.org/10.5281/zenodo.25253630))
+[PDF](https://tavisrudd.github.io/odd-symmetric-nonvanishing/odd_symmetric_nonvanishing.pdf) · [Repository](https://github.com/tavisrudd/odd-symmetric-nonvanishing) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25253629-blue.svg)](https://doi.org/10.5281/zenodo.25253629) · First public deposit 2026-12-15 ([10.5281/zenodo.25253630](https://doi.org/10.5281/zenodo.25253630))
 
 How much of a single sequence of cyclic fields can we keep when the symmetric power or the twist changes? Only the starting point needs to change.
 
@@ -202,7 +202,7 @@ How much of a single sequence of cyclic fields can we keep when the symmetric po
 
 ### Two Fano Classes Generate the Generic Symmetric Fifth-Power Cohomology
 
-[PDF](https://github.com/tavisrudd/sym5-fano-rigidity/blob/main/sym5_fano_rigidity.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25248139-blue.svg)](https://doi.org/10.5281/zenodo.25248139) · First public deposit 2026-12-15 ([10.5281/zenodo.25248140](https://doi.org/10.5281/zenodo.25248140))
+[PDF](https://tavisrudd.github.io/sym5-fano-rigidity/sym5_fano_rigidity.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25248139-blue.svg)](https://doi.org/10.5281/zenodo.25248139) · First public deposit 2026-12-15 ([10.5281/zenodo.25248140](https://doi.org/10.5281/zenodo.25248140))
 
 Could a third class appear after extending the field of constants? A local calculation at five gives an upper bound that survives every finite extension.
 
@@ -212,7 +212,7 @@ Could a third class appear after extending the field of constants? A local calcu
 
 ### Induced Galois Representations in the Symmetric-Fifth Griffiths Group of an Elliptic Curve
 
-[PDF](https://github.com/tavisrudd/sym5-griffiths-tower/blob/main/sym5_griffiths_tower.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-tower) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886193-blue.svg)](https://doi.org/10.5281/zenodo.24886193) · First public deposit 2026-12-06 ([10.5281/zenodo.24886194](https://doi.org/10.5281/zenodo.24886194))
+[PDF](https://tavisrudd.github.io/sym5-griffiths-tower/sym5_griffiths_tower.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-tower) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886193-blue.svg)](https://doi.org/10.5281/zenodo.24886193) · First public deposit 2026-12-06 ([10.5281/zenodo.24886194](https://doi.org/10.5281/zenodo.24886194))
 
 Draft. For the non-CM curve 176c2, the conjugates of Fano cycles carried along a 3-isogeny tower span absolutely irreducible induced Galois representations of dimension 3ⁿ in the symmetric-fifth Griffiths group, with exact fields of definition; one nonvanishing at 23 is a displayed hypothesis, proved with computer assistance in a companion paper and recomputed independently here.
 
@@ -222,7 +222,7 @@ Draft. For the non-CM curve 176c2, the conjugates of Fano cycles carried along a
 
 ### All-Depth Griffiths Classes and Selmer Growth in a Symmetric Fifth Power
 
-[PDF](https://github.com/tavisrudd/sym5-griffiths-all-depth/blob/main/sym5_griffiths_all_depth.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-all-depth) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24990695-blue.svg)](https://doi.org/10.5281/zenodo.24990695) · First public deposit 2026-12-08 ([10.5281/zenodo.24990696](https://doi.org/10.5281/zenodo.24990696))
+[PDF](https://tavisrudd.github.io/sym5-griffiths-all-depth/sym5_griffiths_all_depth.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-all-depth) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24990695-blue.svg)](https://doi.org/10.5281/zenodo.24990695) · First public deposit 2026-12-08 ([10.5281/zenodo.24990696](https://doi.org/10.5281/zenodo.24990696))
 
 Conditional on the Fano-cycle construction, trace identity, and 3-adic transport model of the companion papers, upgrades 176c2 from depths 3 | n to every depth n ≥ 1 via all-depth Kummer certificates (at 17, 43, 107) and a doubly verified period-one p = 43 (ℓ = 17) Fano fixed-line detector over F_{43²}.
 
@@ -232,7 +232,7 @@ Conditional on the Fano-cycle construction, trace identity, and 3-adic transport
 
 ### Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over Q
 
-[PDF](https://github.com/tavisrudd/sym5-griffiths-density/blob/main/sym5_griffiths_density.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-density) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24909205-blue.svg)](https://doi.org/10.5281/zenodo.24909205) · First public deposit 2026-12-07 ([10.5281/zenodo.24909206](https://doi.org/10.5281/zenodo.24909206))
+[PDF](https://tavisrudd.github.io/sym5-griffiths-density/sym5_griffiths_density.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-density) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24909205-blue.svg)](https://doi.org/10.5281/zenodo.24909205) · First public deposit 2026-12-07 ([10.5281/zenodo.24909206](https://doi.org/10.5281/zenodo.24909206))
 
 Draft. For almost all elliptic curves E over Q (density one by naive height and by j-height), explicitly for every curve with good reduction at 23 and a₂₃ = ±3, and for density-one parameters in thin families j = f(v) (including j = 1728 − dv² when −d is a square in Q₂₃ or d is a square in Q₄₇), the symmetric-fifth summand of the rational Griffiths group of E⁵ is infinite-dimensional; computer-assisted local nonvanishings at 23 and 47 are amplified along 3-isogeny towers and spread by Chebotarev.
 
@@ -242,7 +242,7 @@ Draft. For almost all elliptic curves E over Q (density one by naive height and 
 
 ### Infinite-Dimensional Symmetric-Fifth Griffiths Groups for All but Finitely Many Rational j-Invariants
 
-[PDF](https://github.com/tavisrudd/sym5-griffiths-exceptional/blob/main/sym5_griffiths_exceptional.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-exceptional) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24942644-blue.svg)](https://doi.org/10.5281/zenodo.24942644) · First public deposit 2026-12-07 ([10.5281/zenodo.24942645](https://doi.org/10.5281/zenodo.24942645))
+[PDF](https://tavisrudd.github.io/sym5-griffiths-exceptional/sym5_griffiths_exceptional.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-exceptional) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24942644-blue.svg)](https://doi.org/10.5281/zenodo.24942644) · First public deposit 2026-12-07 ([10.5281/zenodo.24942645](https://doi.org/10.5281/zenodo.24942645))
 
 Draft. For all but finitely many rational j (not effective) and every elliptic curve with that j-invariant, the symmetric-fifth summand of the rational Griffiths group of E⁵ is infinite-dimensional; a mod-ℓ Abel–Jacobi torsor over X₀(3) with full affine monodromy, a Galois-image criterion, an affine monodromy gonality bound and a change of coefficient prime turn the certificate of the density paper into a cofinite statement.
 
@@ -252,7 +252,7 @@ Draft. For all but finitely many rational j (not effective) and every elliptic c
 
 ### Symmetric-Fifth Griffiths Groups for Algebraic j-Invariants
 
-[PDF](https://github.com/tavisrudd/sym5-griffiths-certificates/blob/main/main.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-certificates) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25144270-blue.svg)](https://doi.org/10.5281/zenodo.25144270) · First public deposit 2026-12-13 ([10.5281/zenodo.25144271](https://doi.org/10.5281/zenodo.25144271))
+[PDF](https://tavisrudd.github.io/sym5-griffiths-certificates/main.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-certificates) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25144270-blue.svg)](https://doi.org/10.5281/zenodo.25144270) · First public deposit 2026-12-13 ([10.5281/zenodo.25144271](https://doi.org/10.5281/zenodo.25144271))
 
 Working notes. A conic detects when local certificates are obstructed. The criterion extends the cofinite rational `j` theorem to number fields with a real place or a place above 3 of odd local degree. For rational `j`, the asymptotic densities of certificate primes are governed by the Galois action on the lines of `E[3]`.
 
@@ -262,7 +262,7 @@ Working notes. A conic detects when local certificates are obstructed. The crite
 
 ### Three-Adic Images and the Level-Three Exceptional Curves of the Symmetric-Fifth Griffiths Problem
 
-[PDF](https://github.com/tavisrudd/sym5-griffiths-level3/blob/main/sym5_griffiths_level3.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-level3) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24955034-blue.svg)](https://doi.org/10.5281/zenodo.24955034) · First public deposit 2026-12-07 ([10.5281/zenodo.24955035](https://doi.org/10.5281/zenodo.24955035))
+[PDF](https://tavisrudd.github.io/sym5-griffiths-level3/sym5_griffiths_level3.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-level3) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24955034-blue.svg)](https://doi.org/10.5281/zenodo.24955034) · First public deposit 2026-12-07 ([10.5281/zenodo.24955035](https://doi.org/10.5281/zenodo.24955035))
 
 Reduces the level-three exceptional locus of the symmetric-fifth Griffiths problem for elliptic curves over Q from eight modular-sheet curves to three, proves E₀(Q) ≅ Z and globally excludes the twists d = 31, 93 on the sheet curve Y, constructs cubic-field elliptic covers with rank bounds ≤ 2, ≤ 3, and proves global denominator/parity obstructions plus a height ≤ 5×10⁶ exclusion for H₁.
 
@@ -272,7 +272,7 @@ Reduces the level-three exceptional locus of the symmetric-fifth Griffiths probl
 
 ### Intersections of Division Towers for Hyperelliptic Jacobians with Paired Branch Points
 
-[PDF](https://github.com/tavisrudd/paired-division-fields/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/paired-division-fields) · [visual guide](https://github.com/tavisrudd/paired-division-fields/blob/main/visual_proof/guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25219847-blue.svg)](https://doi.org/10.5281/zenodo.25219847) · First public deposit 2026-12-15 ([10.5281/zenodo.25219848](https://doi.org/10.5281/zenodo.25219848))
+[PDF](https://tavisrudd.github.io/paired-division-fields/main.pdf) · [repo](https://github.com/tavisrudd/paired-division-fields) · [visual guide](https://tavisrudd.github.io/paired-division-fields/visual_proof/guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25219847-blue.svg)](https://doi.org/10.5281/zenodo.25219847) · First public deposit 2026-12-15 ([10.5281/zenodo.25219848](https://doi.org/10.5281/zenodo.25219848))
 
 Knowing every pairwise intersection need not tell us which actions occur simultaneously. How much torsion detects the remaining constraints?
 
@@ -282,9 +282,9 @@ Knowing every pairwise intersection need not tell us which actions occur simulta
 
 ### When Do Square Roots over Projective 9-Division Fields Retain Full Degree?
 
-[PDF](https://github.com/tavisrudd/projective-nine-signs/blob/main/main.pdf) · [Repository](https://github.com/tavisrudd/projective-nine-signs) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25144046-blue.svg)](https://doi.org/10.5281/zenodo.25144046) · First public deposit 2026-12-13 ([10.5281/zenodo.25144047](https://doi.org/10.5281/zenodo.25144047))
+[PDF](https://tavisrudd.github.io/projective-nine-signs/main.pdf) · [Repository](https://github.com/tavisrudd/projective-nine-signs) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25144046-blue.svg)](https://doi.org/10.5281/zenodo.25144046) · First public deposit 2026-12-13 ([10.5281/zenodo.25144047](https://doi.org/10.5281/zenodo.25144047))
 
-[Visual guide](https://github.com/tavisrudd/projective-nine-signs/blob/main/visual_proof/signs-guide.pdf)
+[Visual guide](https://tavisrudd.github.io/projective-nine-signs/visual_proof/signs-guide.pdf)
 
 The twelve points above `j` come in four triples. Within each triple, the three values of a product multiply to a square, leaving at most eight independent signs per product. The test for retaining all the signs for all but finitely many rational `j` uses every combination of the original products after cancelling squares.
 
@@ -294,7 +294,7 @@ The twelve points above `j` come in four triples. Within each triple, the three 
 
 ### Optimal Fields for Signed-Permutation Selmer Representations
 
-[PDF](https://github.com/tavisrudd/optimal-selmer-fields/blob/main/optimal_selmer_fields.pdf) · [Repository](https://github.com/tavisrudd/optimal-selmer-fields) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24989954-blue.svg)](https://doi.org/10.5281/zenodo.24989954) · First public deposit 2026-12-08 ([10.5281/zenodo.24989955](https://doi.org/10.5281/zenodo.24989955))
+[PDF](https://tavisrudd.github.io/optimal-selmer-fields/optimal_selmer_fields.pdf) · [Repository](https://github.com/tavisrudd/optimal-selmer-fields) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24989954-blue.svg)](https://doi.org/10.5281/zenodo.24989954) · First public deposit 2026-12-08 ([10.5281/zenodo.24989955](https://doi.org/10.5281/zenodo.24989955))
 
 How small a field extension will give us `r` independent fixed vectors? Suppose the Galois group permutes coordinates and can change their signs independently. We could fix `r` coordinates, signs included. Could we save on the degree by fixing sums instead? The best choice of coordinates already attains the minimum for this representation. The application to symmetric-fifth Selmer groups gives a conditional upper bound on the degree needed.
 
@@ -304,7 +304,7 @@ How small a field extension will give us `r` independent fixed vectors? Suppose 
 
 ### A Second Leading-Term Comparison for a Symmetric Fifth Power
 
-[PDF](https://github.com/tavisrudd/sym5-fano-second-fibre/blob/main/sym5_fano_second_fibre.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-second-fibre) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886283-blue.svg)](https://doi.org/10.5281/zenodo.24886283) · First public deposit 2026-12-06 ([10.5281/zenodo.24886284](https://doi.org/10.5281/zenodo.24886284))
+[PDF](https://tavisrudd.github.io/sym5-fano-second-fibre/sym5_fano_second_fibre.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-second-fibre) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886283-blue.svg)](https://doi.org/10.5281/zenodo.24886283) · First public deposit 2026-12-06 ([10.5281/zenodo.24886284](https://doi.org/10.5281/zenodo.24886284))
 
 Draft. A second Sym⁵ leading-term comparison, at the fibre u = 3/2 of the Fano family: under stated inputs the ratio agrees with 405/29³ to relative error below 1.13·10⁻⁶ and lies in one of eight square classes.
 
@@ -314,7 +314,7 @@ Draft. A second Sym⁵ leading-term comparison, at the fibre u = 3/2 of the Fano
 
 ### A Symmetric Cube Leading-Term Comparison for the Buhler–Schoen–Top Cycles
 
-[PDF](https://github.com/tavisrudd/sym3-bst-comparison/blob/main/sym3-bst-comparison.pdf) · [Repository](https://github.com/tavisrudd/sym3-bst-comparison) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886219-blue.svg)](https://doi.org/10.5281/zenodo.24886219) · First public deposit 2026-12-06 ([10.5281/zenodo.24886220](https://doi.org/10.5281/zenodo.24886220))
+[PDF](https://tavisrudd.github.io/sym3-bst-comparison/sym3-bst-comparison.pdf) · [Repository](https://github.com/tavisrudd/sym3-bst-comparison) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886219-blue.svg)](https://doi.org/10.5281/zenodo.24886219) · First public deposit 2026-12-06 ([10.5281/zenodo.24886220](https://doi.org/10.5281/zenodo.24886220))
 
 Draft. A leading-term comparison for the symmetric cube on Buhler–Schoen–Top's own cycles.
 
@@ -324,7 +324,7 @@ Draft. A leading-term comparison for the symmetric cube on Buhler–Schoen–Top
 
 ### Forced Frobenius Ratios in Conjugate-Orthogonal Weil Representations
 
-[PDF](https://github.com/tavisrudd/frobenius-avoidance/blob/main/frobenius_avoidance.pdf) · [Repository](https://github.com/tavisrudd/frobenius-avoidance) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25196853-blue.svg)](https://doi.org/10.5281/zenodo.25196853) · First public deposit 2026-12-14 ([10.5281/zenodo.25196854](https://doi.org/10.5281/zenodo.25196854))
+[PDF](https://tavisrudd.github.io/frobenius-avoidance/frobenius_avoidance.pdf) · [Repository](https://github.com/tavisrudd/frobenius-avoidance) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25196853-blue.svg)](https://doi.org/10.5281/zenodo.25196853) · First public deposit 2026-12-14 ([10.5281/zenodo.25196854](https://doi.org/10.5281/zenodo.25196854))
 
 In dimension ten with residue cardinality three and coefficient prime seven, one can arrange to avoid either −1 or a primitive fifth root as a ratio. For a suitable finite set of excluded eigenvalues, avoiding both is impossible. The paper gives the general criterion and realizes every permitted case.
 
@@ -336,7 +336,7 @@ In dimension ten with residue cardinality three and coefficient prime seven, one
 
 ### The Picard–Fuchs Order of the Two-Dimensional Sunset Pencil
 
-[PDF](https://github.com/tavisrudd/sunset-order/blob/main/sunset-order.pdf) · [repo](https://github.com/tavisrudd/sunset-order) · [visual companion](https://github.com/tavisrudd/sunset-order/blob/main/visual_proof/sunset-guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25128649-blue.svg)](https://doi.org/10.5281/zenodo.25128649) · First public deposit 2026-12-12 ([10.5281/zenodo.25128650](https://doi.org/10.5281/zenodo.25128650))
+[PDF](https://tavisrudd.github.io/sunset-order/sunset-order.pdf) · [repo](https://github.com/tavisrudd/sunset-order) · [visual companion](https://tavisrudd.github.io/sunset-order/visual_proof/sunset-guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25128649-blue.svg)](https://doi.org/10.5281/zenodo.25128649) · First public deposit 2026-12-12 ([10.5281/zenodo.25128650](https://doi.org/10.5281/zenodo.25128650))
 
 For four distinct masses the closed order is six, even when two pairs have the same total mass. Repeating one mass drops it to five. Sections 2–6 derive the closed order from a planar walk. Sections 7–9 explain why the positive chain needs one more derivative in a homogeneous equation. Section 10 treats joint independence and Section 11 returns to the walk.
 
@@ -346,7 +346,7 @@ For four distinct masses the closed order is six, even when two pairs have the s
 
 ### Integral Monodromy of the Two-Dimensional Sunset Pencil
 
-[PDF](https://github.com/tavisrudd/sunset-monodromy/blob/main/sunset-monodromy.pdf) · [repo](https://github.com/tavisrudd/sunset-monodromy) · [visual companion](https://github.com/tavisrudd/sunset-monodromy/blob/main/visual_proof/integral-guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25133022-blue.svg)](https://doi.org/10.5281/zenodo.25133022) · First public deposit 2026-12-12 ([10.5281/zenodo.25133023](https://doi.org/10.5281/zenodo.25133023))
+[PDF](https://tavisrudd.github.io/sunset-monodromy/sunset-monodromy.pdf) · [repo](https://github.com/tavisrudd/sunset-monodromy) · [visual companion](https://tavisrudd.github.io/sunset-monodromy/visual_proof/integral-guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25133022-blue.svg)](https://doi.org/10.5281/zenodo.25133022) · First public deposit 2026-12-12 ([10.5281/zenodo.25133023](https://doi.org/10.5281/zenodo.25133023))
 
 One crossing fixes the scale of an integral pairing. The translates of the shrinking sphere generate a lattice of index 192 for five pairwise distinct masses. The last sections identify enough transformations obtained by varying momentum alone to prove finite index under the stated hypotheses.
 
@@ -356,7 +356,7 @@ One crossing fixes the scale of an integral pairing. The translates of the shrin
 
 ### Congruence Images of the Fixed-Mass Sunset Group
 
-[PDF](https://github.com/tavisrudd/sunset-monodromy/blob/main/sunset-congruence.pdf) · [repo](https://github.com/tavisrudd/sunset-monodromy) · [visual companion](https://github.com/tavisrudd/sunset-monodromy/blob/main/visual_proof/level-guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25133022-blue.svg)](https://doi.org/10.5281/zenodo.25133022) · First public deposit 2026-12-12 ([10.5281/zenodo.25133023](https://doi.org/10.5281/zenodo.25133023))
+[PDF](https://tavisrudd.github.io/sunset-monodromy/sunset-congruence.pdf) · [repo](https://github.com/tavisrudd/sunset-monodromy) · [visual companion](https://tavisrudd.github.io/sunset-monodromy/visual_proof/level-guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25133022-blue.svg)](https://doi.org/10.5281/zenodo.25133022) · First public deposit 2026-12-12 ([10.5281/zenodo.25133023](https://doi.org/10.5281/zenodo.25133023))
 
 Part I computes the simultaneous local images. Part II explains why the five-edge membership test needs both modulus 16 and modulus 3. Part III measures what is lost by looking only at the discriminant group.
 
@@ -366,7 +366,7 @@ Part I computes the simultaneous local images. Part II explains why the five-edg
 
 ### Symplectic Images of Strand-Deletion Subgroups of Braid Groups
 
-[PDF](https://github.com/tavisrudd/strand-deletion-images/blob/main/strand_deletion_images.pdf) · [repo](https://github.com/tavisrudd/strand-deletion-images) · [visual guide](https://github.com/tavisrudd/strand-deletion-images/blob/main/visual_proof/guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25222179-blue.svg)](https://doi.org/10.5281/zenodo.25222179) · First public deposit 2026-12-15 ([10.5281/zenodo.25222180](https://doi.org/10.5281/zenodo.25222180))
+[PDF](https://tavisrudd.github.io/strand-deletion-images/strand_deletion_images.pdf) · [repo](https://github.com/tavisrudd/strand-deletion-images) · [visual guide](https://tavisrudd.github.io/strand-deletion-images/visual_proof/guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25222179-blue.svg)](https://doi.org/10.5281/zenodo.25222179) · First public deposit 2026-12-15 ([10.5281/zenodo.25222180](https://doi.org/10.5281/zenodo.25222180))
 
 A matrix can have many braid representatives. Passing several deletion tests with one representative is a stronger demand than passing each test separately. Which parts of the matrix see the difference?
 
@@ -376,7 +376,7 @@ A matrix can have many braid representatives. Passing several deletion tests wit
 
 ### Closed Groups Generated by Powers of Symplectic Transvections
 
-[PDF](https://github.com/tavisrudd/transvection-paths/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/transvection-paths) · [visual guide](https://github.com/tavisrudd/transvection-paths/blob/main/visual_proof/guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25219893-blue.svg)](https://doi.org/10.5281/zenodo.25219893) · First public deposit 2026-12-15 ([10.5281/zenodo.25219894](https://doi.org/10.5281/zenodo.25219894))
+[PDF](https://tavisrudd.github.io/transvection-paths/main.pdf) · [repo](https://github.com/tavisrudd/transvection-paths) · [visual guide](https://tavisrudd.github.io/transvection-paths/visual_proof/guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25219893-blue.svg)](https://doi.org/10.5281/zenodo.25219893) · First public deposit 2026-12-15 ([10.5281/zenodo.25219894](https://doi.org/10.5281/zenodo.25219894))
 
 How much of a group can we recover from its lattice? At two, even fixing the entire lattice and the path costs leaves room for different orders at arbitrarily many precisions.
 
@@ -388,7 +388,7 @@ How much of a group can we recover from its lattice? At two, even fixing the ent
 
 ### Fast Exact Moments and Gradients for Random Phasors
 
-[PDF](https://github.com/tavisrudd/phasor-moments/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/phasor-moments) · [visual guide](https://github.com/tavisrudd/phasor-moments/blob/main/visual_proof/agreement.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25156719-blue.svg)](https://doi.org/10.5281/zenodo.25156719) · First public deposit 2026-12-13 ([10.5281/zenodo.25156720](https://doi.org/10.5281/zenodo.25156720))
+[PDF](https://tavisrudd.github.io/phasor-moments/main.pdf) · [repo](https://github.com/tavisrudd/phasor-moments) · [visual guide](https://tavisrudd.github.io/phasor-moments/visual_proof/agreement.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25156719-blue.svg)](https://doi.org/10.5281/zenodo.25156719) · First public deposit 2026-12-13 ([10.5281/zenodo.25156720](https://doi.org/10.5281/zenodo.25156720))
 
 How can we compute many moments of a random planar sum without enumerating all count vectors? Averaging over directions keeps exactly the pairs of sequences with matching counts. The same calculation gives the expected count of each category conditional on agreement.
 
@@ -398,7 +398,7 @@ How can we compute many moments of a random planar sum without enumerating all c
 
 ### Minimum Recurrence Width for the Moments of a Planar Walk with Prescribed Step Lengths
 
-[PDF](https://github.com/tavisrudd/phasor-recurrences/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/phasor-recurrences) · [visual guide](https://github.com/tavisrudd/phasor-recurrences/blob/main/visual_proof/phasor-width.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25156682-blue.svg)](https://doi.org/10.5281/zenodo.25156682) · First public deposit 2026-12-13 ([10.5281/zenodo.25156683](https://doi.org/10.5281/zenodo.25156683))
+[PDF](https://tavisrudd.github.io/phasor-recurrences/main.pdf) · [repo](https://github.com/tavisrudd/phasor-recurrences) · [visual guide](https://tavisrudd.github.io/phasor-recurrences/visual_proof/phasor-width.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25156682-blue.svg)](https://doi.org/10.5281/zenodo.25156682) · First public deposit 2026-12-13 ([10.5281/zenodo.25156683](https://doi.org/10.5281/zenodo.25156683))
 
 For positive step lengths, two different choices of how many steps to reverse in each length group can give the same positive displacement. Each choice still contributes to the minimum recurrence width. The guide shows why counting distinct displacements can give too small an answer.
 
@@ -408,7 +408,7 @@ For positive step lengths, two different choices of how many steps to reverse in
 
 ### Sharp Radial Moment Counts for Planar Random Walks with Unknown Gaussian Noise
 
-[PDF](https://github.com/tavisrudd/radial-moment-inversion/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/radial-moment-inversion) · [visual guide](https://github.com/tavisrudd/radial-moment-inversion/blob/main/visual_proof/radial.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25167016-blue.svg)](https://doi.org/10.5281/zenodo.25167016) · First public deposit 2026-12-13 ([10.5281/zenodo.25167017](https://doi.org/10.5281/zenodo.25167017))
+[PDF](https://tavisrudd.github.io/radial-moment-inversion/main.pdf) · [repo](https://github.com/tavisrudd/radial-moment-inversion) · [visual guide](https://tavisrudd.github.io/radial-moment-inversion/visual_proof/radial.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25167016-blue.svg)](https://doi.org/10.5281/zenodo.25167016) · First public deposit 2026-12-13 ([10.5281/zenodo.25167017](https://doi.org/10.5281/zenodo.25167017))
 
 A receiver observes power without phase. Five moments can put the weakest of three paths on either side of a threshold. The sixth separates every pair of fits, but the error in estimating the parameters can still fall as slowly as the inverse twelfth root of the sample size.
 
@@ -420,7 +420,7 @@ A receiver observes power without phase. Five moments can put the weakest of thr
 
 ### Rational Cusps of Lovász Theta for Powers of Cycles
 
-[PDF](https://github.com/tavisrudd/cycle-power-cusps/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/cycle-power-cusps) · [visual guide](https://github.com/tavisrudd/cycle-power-cusps/blob/main/visual_proof/guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25221680-blue.svg)](https://doi.org/10.5281/zenodo.25221680) · First public deposit 2026-12-15 ([10.5281/zenodo.25221681](https://doi.org/10.5281/zenodo.25221681))
+[PDF](https://tavisrudd.github.io/cycle-power-cusps/main.pdf) · [repo](https://github.com/tavisrudd/cycle-power-cusps) · [visual guide](https://tavisrudd.github.io/cycle-power-cusps/visual_proof/guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25221680-blue.svg)](https://doi.org/10.5281/zenodo.25221680) · First public deposit 2026-12-15 ([10.5281/zenodo.25221681](https://doi.org/10.5281/zenodo.25221681))
 
 The pentagon has ratio 5/2. Why does a small decrease in the ratio cost so much more than the same increase gains?
 
@@ -430,7 +430,7 @@ The pentagon has ratio 5/2. Why does a small decrease in the ratio cost so much 
 
 ### Sharp Support Bounds for Offline and Streaming Softmax Attention
 
-[PDF](https://github.com/tavisrudd/attention-subset-cost/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/attention-subset-cost) · [visual guide](https://github.com/tavisrudd/attention-subset-cost/blob/main/visual_proof/support.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25166984-blue.svg)](https://doi.org/10.5281/zenodo.25166984) · First public deposit 2026-12-13 ([10.5281/zenodo.25166985](https://doi.org/10.5281/zenodo.25166985))
+[PDF](https://tavisrudd.github.io/attention-subset-cost/main.pdf) · [repo](https://github.com/tavisrudd/attention-subset-cost) · [visual guide](https://tavisrudd.github.io/attention-subset-cost/visual_proof/support.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25166984-blue.svg)](https://doi.org/10.5281/zenodo.25166984) · First public deposit 2026-12-13 ([10.5281/zenodo.25166985](https://doi.org/10.5281/zenodo.25166985))
 
 If five pairs suffice to explain a finished answer, why might the cache need six slots? A final token can reveal which earlier records the answer must use.
 
@@ -440,7 +440,7 @@ If five pairs suffice to explain a finished answer, why might the cache need six
 
 ### Minimax Reconstruction of Ordered Families in Total Variation
 
-[PDF](https://github.com/tavisrudd/ordered-reconstruction/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/ordered-reconstruction) · [visual guide](https://github.com/tavisrudd/ordered-reconstruction/blob/main/visual_proof/ordered.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25166997-blue.svg)](https://doi.org/10.5281/zenodo.25166997) · First public deposit 2026-12-13 ([10.5281/zenodo.25166998](https://doi.org/10.5281/zenodo.25166998))
+[PDF](https://tavisrudd.github.io/ordered-reconstruction/main.pdf) · [repo](https://github.com/tavisrudd/ordered-reconstruction) · [visual guide](https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25166997-blue.svg)](https://doi.org/10.5281/zenodo.25166997) · First public deposit 2026-12-13 ([10.5281/zenodo.25166998](https://doi.org/10.5281/zenodo.25166998))
 
 A detector retained the pulse locations but lost their signs. Can a single distribution on signs approximate every setting of the detector? The probability shared by successive settings determines the answer.
 
@@ -450,7 +450,7 @@ A detector retained the pulse locations but lost their signs. Can a single distr
 
 ### Private Simulation of Product Laws from a Known Law or an Observed Sample
 
-[PDF](https://github.com/tavisrudd/private-multisampling/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/private-multisampling) · [visual guide](https://github.com/tavisrudd/private-multisampling/blob/main/visual_proof/simulation.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25167005-blue.svg)](https://doi.org/10.5281/zenodo.25167005) · First public deposit 2026-12-13 ([10.5281/zenodo.25167006](https://doi.org/10.5281/zenodo.25167006))
+[PDF](https://tavisrudd.github.io/private-multisampling/main.pdf) · [repo](https://github.com/tavisrudd/private-multisampling) · [visual guide](https://tavisrudd.github.io/private-multisampling/visual_proof/simulation.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25167005-blue.svg)](https://doi.org/10.5281/zenodo.25167005) · First public deposit 2026-12-13 ([10.5281/zenodo.25167006](https://doi.org/10.5281/zenodo.25167006))
 
 The simulator protects either a known distribution or an entire sample from it. The density constraint acts before sampling error smooths the release. This ordering determines the extra privacy budget.
 
@@ -462,7 +462,7 @@ The simulator protects either a known distribution or an entire sample from it. 
 
 ### Reconstructing the Distribution of Sample Skewness at Fixed Sample Size
 
-[PDF](https://github.com/tavisrudd/skewness-distribution/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/skewness-distribution) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25112671-blue.svg)](https://doi.org/10.5281/zenodo.25112671) · First public deposit 2026-12-12 ([10.5281/zenodo.25112672](https://doi.org/10.5281/zenodo.25112672))
+[PDF](https://tavisrudd.github.io/skewness-distribution/main.pdf) · [repo](https://github.com/tavisrudd/skewness-distribution) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25112671-blue.svg)](https://doi.org/10.5281/zenodo.25112671) · First public deposit 2026-12-12 ([10.5281/zenodo.25112672](https://doi.org/10.5281/zenodo.25112672))
 
 For six observations the density has a corner at zero and vertical tangents at ±1/√2. Section 4 gives a single real formula on the two positive intervals. Sections 5–9 give the order bounds and monodromy groups.
 
@@ -472,7 +472,7 @@ For six observations the density has a corner at zero and vertical tangents at �
 
 ### A K3 Period for Sample Skewness with Five Observations
 
-[PDF](https://github.com/tavisrudd/skewness-k3-five/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/skewness-k3-five) · [visual guide](https://github.com/tavisrudd/skewness-k3-five/blob/main/visual_proof/five.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25156731-blue.svg)](https://doi.org/10.5281/zenodo.25156731) · First public deposit 2026-12-13 ([10.5281/zenodo.25156732](https://doi.org/10.5281/zenodo.25156732))
+[PDF](https://tavisrudd.github.io/skewness-k3-five/main.pdf) · [repo](https://github.com/tavisrudd/skewness-k3-five) · [visual guide](https://tavisrudd.github.io/skewness-k3-five/visual_proof/five.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25156731-blue.svg)](https://doi.org/10.5281/zenodo.25156731) · First public deposit 2026-12-13 ([10.5281/zenodo.25156732](https://doi.org/10.5281/zenodo.25156732))
 
 Each ordering of the five centered observations contributes the same integral. To identify its absolute size, the proof compares periods on two conjugate elliptic surfaces.
 
@@ -482,7 +482,7 @@ Each ordering of the five centered observations contributes the same integral. T
 
 ### A K3 Period for the Density of Sample Skewness at Zero
 
-[PDF](https://github.com/tavisrudd/skewness-k3/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/skewness-k3) · [visual companion](https://github.com/tavisrudd/skewness-k3/blob/main/visual_proof/skewness_visual_proof.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25111166-blue.svg)](https://doi.org/10.5281/zenodo.25111166) · First public deposit 2026-12-12 ([10.5281/zenodo.25111167](https://doi.org/10.5281/zenodo.25111167))
+[PDF](https://tavisrudd.github.io/skewness-k3/main.pdf) · [repo](https://github.com/tavisrudd/skewness-k3) · [visual companion](https://tavisrudd.github.io/skewness-k3/visual_proof/skewness_visual_proof.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25111166-blue.svg)](https://doi.org/10.5281/zenodo.25111166) · First public deposit 2026-12-12 ([10.5281/zenodo.25111167](https://doi.org/10.5281/zenodo.25111167))
 
 The probability of skewness within a small tolerance h of zero is asymptotic to 1.37820… times h.
 
@@ -492,7 +492,7 @@ The probability of skewness within a small tolerance h of zero is asymptotic to 
 
 ### Recovering Rare Peaks of Sample Skewness from Graph Moments
 
-[Repository](https://github.com/tavisrudd/skewness-peaks) · [PDF](https://github.com/tavisrudd/skewness-peaks/blob/main/main.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25141297-blue.svg)](https://doi.org/10.5281/zenodo.25141297) · First public deposit 2026-12-13 ([10.5281/zenodo.25141298](https://doi.org/10.5281/zenodo.25141298))
+[Repository](https://github.com/tavisrudd/skewness-peaks) · [PDF](https://tavisrudd.github.io/skewness-peaks/main.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25141297-blue.svg)](https://doi.org/10.5281/zenodo.25141297) · First public deposit 2026-12-13 ([10.5281/zenodo.25141298](https://doi.org/10.5281/zenodo.25141298))
 
 Imagine estimating a sum of 1 and a millionth. A calculation accurate to one part in a thousand could miss the smaller term entirely. Which normal samples contribute to a high moment of skewness? Counting large components in a random graph lets us measure the contribution that the total can hide.
 
@@ -502,7 +502,7 @@ Imagine estimating a sum of 1 and a millionth. A calculation accurate to one par
 
 ### Survival of Singularities in Weighted Sample Skewness
 
-[PDF](https://github.com/tavisrudd/weighted-sphere-moments/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/weighted-sphere-moments) · [visual guide](https://github.com/tavisrudd/weighted-sphere-moments/blob/main/visual_proof/survival.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25156703-blue.svg)](https://doi.org/10.5281/zenodo.25156703) · First public deposit 2026-12-13 ([10.5281/zenodo.25156704](https://doi.org/10.5281/zenodo.25156704))
+[PDF](https://tavisrudd.github.io/weighted-sphere-moments/main.pdf) · [repo](https://github.com/tavisrudd/weighted-sphere-moments) · [visual guide](https://tavisrudd.github.io/weighted-sphere-moments/visual_proof/survival.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25156703-blue.svg)](https://doi.org/10.5281/zenodo.25156703) · First public deposit 2026-12-13 ([10.5281/zenodo.25156704](https://doi.org/10.5281/zenodo.25156704))
 
 The positive weights are relative precisions normalized to sum to one. After centering and rescaling, the residual direction is uniform on a sphere. Applying unequal weights to identically distributed measurements generally gives a different law. For known n ≥ 3, the inverse algorithm returns the monic polynomial whose roots are the weights, including repetitions. Its arithmetic bound covers construction of this polynomial. Extracting the roots is a separate step.
 
@@ -514,7 +514,7 @@ The positive weights are relative precisions normalized to sum to one. After cen
 
 ### Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus
 
-[PDF](https://github.com/tavisrudd/clebsch-rigidity/blob/main/clebsch_rigidity.pdf) · [Repository](https://github.com/tavisrudd/clebsch-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21652792-blue.svg)](https://doi.org/10.5281/zenodo.21652792) · First public deposit 2026-07-28 ([10.5281/zenodo.21652793](https://doi.org/10.5281/zenodo.21652793))
+[PDF](https://tavisrudd.github.io/clebsch-rigidity/clebsch_rigidity.pdf) · [Repository](https://github.com/tavisrudd/clebsch-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21652792-blue.svg)](https://doi.org/10.5281/zenodo.21652792) · First public deposit 2026-07-28 ([10.5281/zenodo.21652793](https://doi.org/10.5281/zenodo.21652793))
 
 Draw six points in `PG(2,11)`, no three in a line. Draw all fifteen lines through pairs of them, then erase everything except the points the lines missed. Can we recognize the code those six points defined? If the points left over lie on a conic, they fill it, and the six original points must form a Clebsch hexagon up to projective equivalence. The counting argument is a special case of the identity in *Secant Defects with Prescribed Holes*.
 
@@ -526,7 +526,7 @@ Draw six points in `PG(2,11)`, no three in a line. Draw all fifteen lines throug
 
 #### Computational Strengthenings of Clebsch Syndrome Rigidity *(companion)*
 
-[PDF](https://github.com/tavisrudd/clebsch-rigidity/blob/main/clebsch_rigidity_computational_companion.pdf) · [Repository](https://github.com/tavisrudd/clebsch-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21652792-blue.svg)](https://doi.org/10.5281/zenodo.21652792) · First public deposit 2026-07-28 ([10.5281/zenodo.21652793](https://doi.org/10.5281/zenodo.21652793))
+[PDF](https://tavisrudd.github.io/clebsch-rigidity/clebsch_rigidity_computational_companion.pdf) · [Repository](https://github.com/tavisrudd/clebsch-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21652792-blue.svg)](https://doi.org/10.5281/zenodo.21652792) · First public deposit 2026-07-28 ([10.5281/zenodo.21652793](https://doi.org/10.5281/zenodo.21652793))
 
 Housed in `clebsch-rigidity`, this computational companion separates exhaustive finite checks from the conceptual proof and shows that `q = 11` is the unique field order admitting a conic-filling six-arc.
 
@@ -536,7 +536,7 @@ Housed in `clebsch-rigidity`, this computational companion separates exhaustive 
 
 ### Quadratic Trade Rigidity and Cubic Orientation in Conic Matching Quotients
 
-[PDF](https://github.com/tavisrudd/clebsch-factorization/blob/main/clebsch_factorization.pdf) · [Repository](https://github.com/tavisrudd/clebsch-factorization) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682217-blue.svg)](https://doi.org/10.5281/zenodo.21682217) · First public deposit 2026-07-29 ([10.5281/zenodo.21682218](https://doi.org/10.5281/zenodo.21682218))
+[PDF](https://tavisrudd.github.io/clebsch-factorization/clebsch_factorization.pdf) · [Repository](https://github.com/tavisrudd/clebsch-factorization) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682217-blue.svg)](https://doi.org/10.5281/zenodo.21682217) · First public deposit 2026-07-29 ([10.5281/zenodo.21682218](https://doi.org/10.5281/zenodo.21682218))
 
 Pair up the marked points on a conic and draw a chord for each pair. On the conic itself we see the same endpoints however we pair them. What trace of the pairing survives off the conic? In two exceptional orbits over odd finite fields there is a way to assign two weights to the matchings so that every signed moment through degree two vanishes. A cubic moment finally tells the two groups apart.
 
@@ -550,7 +550,7 @@ Pair up the marked points on a conic and draw a chord for each pair. On the coni
 
 ### The Clebsch Cubic: Hitchin's Icosahedral Double Cover and Conference-Matrix Rigidity
 
-[PDF](https://github.com/tavisrudd/clebsch-passages/blob/main/clebsch_passages.pdf) · [Repository](https://github.com/tavisrudd/clebsch-passages) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682515-blue.svg)](https://doi.org/10.5281/zenodo.21682515) · First public deposit 2026-07-29 ([10.5281/zenodo.21682516](https://doi.org/10.5281/zenodo.21682516))
+[PDF](https://tavisrudd.github.io/clebsch-passages/clebsch_passages.pdf) · [Repository](https://github.com/tavisrudd/clebsch-passages) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682515-blue.svg)](https://doi.org/10.5281/zenodo.21682515) · First public deposit 2026-07-29 ([10.5281/zenodo.21682516](https://doi.org/10.5281/zenodo.21682516))
 
 Determines the exact arithmetic equation `z² = 5J₀` of Hitchin's icosahedral incidence cover, tracks the resulting conference cubic through four equivalent operator descriptions and degree-six harmonics, and independently proves exchange-spectrum rigidity and sharp two-graph reconstruction from aligned four-sets.
 
@@ -564,7 +564,7 @@ Determines the exact arithmetic equation `z² = 5J₀` of Hitchin's icosahedral 
 
 ### Chordal and Conference Cubics: Golden Frame Determinants of the Icosahedral Pencil
 
-[PDF](https://github.com/tavisrudd/chordal-conference-reconstruction/blob/main/chordal_conference_reconstruction.pdf) · [Repository](https://github.com/tavisrudd/chordal-conference-reconstruction) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21895530-blue.svg)](https://doi.org/10.5281/zenodo.21895530) · First public deposit 2026-08-12 ([10.5281/zenodo.21895531](https://doi.org/10.5281/zenodo.21895531))
+[PDF](https://tavisrudd.github.io/chordal-conference-reconstruction/chordal_conference_reconstruction.pdf) · [Repository](https://github.com/tavisrudd/chordal-conference-reconstruction) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21895530-blue.svg)](https://doi.org/10.5281/zenodo.21895530) · First public deposit 2026-08-12 ([10.5281/zenodo.21895531](https://doi.org/10.5281/zenodo.21895531))
 
 Identifies the `A₅`-invariant cubic pencil on six points in every characteristic other than 2, 3 and 5: it is spanned by the Segre cubic and the six-nodal conference cubic, its two chordal members are `5s ± 3√5·c`, and each is the determinant of the frame of the six icosahedral axes in an eigenspace of the conference matrix. The conference cubic or the chordal pair reconstructs the six points and the group; the choice of one chordal cubic is a residual `C₂`-torsor, a square root of 5 twisted by the sign of the two-graph. In characteristic zero a Gröbner-basis computation shows that the only other singular members are two `5A₂`-cubics, and gives the orders of the discriminant on the pencil.
 
@@ -574,7 +574,7 @@ Identifies the `A₅`-invariant cubic pencil on six points in every characterist
 
 ### Equivariant Pfaffian Presentations of the Icosahedral Cubic Pencil
 
-[PDF](https://github.com/tavisrudd/icosahedral-cubic-pencil/blob/main/icosahedral_cubic_pencil.pdf) · [Repository](https://github.com/tavisrudd/icosahedral-cubic-pencil) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25031479-blue.svg)](https://doi.org/10.5281/zenodo.25031479) · First public deposit 2026-12-10 ([10.5281/zenodo.25031480](https://doi.org/10.5281/zenodo.25031480))
+[PDF](https://tavisrudd.github.io/icosahedral-cubic-pencil/icosahedral_cubic_pencil.pdf) · [Repository](https://github.com/tavisrudd/icosahedral-cubic-pencil) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25031479-blue.svg)](https://doi.org/10.5281/zenodo.25031479) · First public deposit 2026-12-10 ([10.5281/zenodo.25031480](https://doi.org/10.5281/zenodo.25031480))
 
 The sixth paper of the Clebsch series: the pencil that carries the earlier papers' cubics, with its equivariant Pfaffian presentations counted by a torsor of order three and placed on the modular curve `X₀(3)`.
 
@@ -584,7 +584,7 @@ The sixth paper of the Clebsch series: the pencil that carries the earlier paper
 
 ### Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy
 
-[PDF](https://github.com/tavisrudd/conference-cut-spectra/blob/main/conference_cut_spectra.pdf) · [Repository](https://github.com/tavisrudd/conference-cut-spectra) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21766747-blue.svg)](https://doi.org/10.5281/zenodo.21766747) · First public deposit 2026-08-03 ([10.5281/zenodo.21766748](https://doi.org/10.5281/zenodo.21766748))
+[PDF](https://tavisrudd.github.io/conference-cut-spectra/conference_cut_spectra.pdf) · [Repository](https://github.com/tavisrudd/conference-cut-spectra) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21766747-blue.svg)](https://doi.org/10.5281/zenodo.21766747) · First public deposit 2026-08-03 ([10.5281/zenodo.21766748](https://doi.org/10.5281/zenodo.21766748))
 
 Split six positions into two teams of three. What changes in the exchange spectrum if we swap players? For a real symmetric conference matrix all ten splits give `1/5, 4/5, 4/5`. To see why, take two rows from one team. Their inner product across the other team has to cancel the contribution from their one remaining teammate. Among real symmetric conference matrices, six is the only nontrivial order with this property.
 
@@ -596,7 +596,7 @@ Split six positions into two teams of three. What changes in the exchange spectr
 
 ### Noise Chooses Six States: Barrierless Switching of Ten Kuramoto Oscillators
 
-[PDF](https://github.com/tavisrudd/conference-noise-metastability/blob/main/main.pdf) · [Repository](https://github.com/tavisrudd/conference-noise-metastability) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24986561-blue.svg)](https://doi.org/10.5281/zenodo.24986561) · First public deposit 2026-12-08 ([10.5281/zenodo.24986562](https://doi.org/10.5281/zenodo.24986562))
+[PDF](https://tavisrudd.github.io/conference-noise-metastability/main.pdf) · [Repository](https://github.com/tavisrudd/conference-noise-metastability) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24986561-blue.svg)](https://doi.org/10.5281/zenodo.24986561) · First public deposit 2026-12-08 ([10.5281/zenodo.24986562](https://doi.org/10.5281/zenodo.24986562))
 
 Ten oscillators coupled by a conference matrix can travel between six states of minimum energy without ever climbing uphill. Why does weak noise keep them near those six states for so long? Where the paths meet, the restoring force loses its linear term in three more directions. The oscillators have more room to wander at almost no energy cost there than along the narrow paths between junctions.
 
@@ -606,7 +606,7 @@ Ten oscillators coupled by a conference matrix can travel between six states of 
 
 ### Strength-Two Trades and Transversal Cubic Gates: The Clebsch Cubic-Phase Codes and Their Magic
 
-[PDF](https://github.com/tavisrudd/clebsch-cubic-phase/blob/main/clebsch-cubic-phase.pdf) · [Repository](https://github.com/tavisrudd/clebsch-cubic-phase) · [![Concept DOI](https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.22666172-blue.svg)](https://doi.org/10.5281/zenodo.22666172) · First public deposit 2026-09-08 ([10.5281/zenodo.22666173](https://doi.org/10.5281/zenodo.22666173))
+[PDF](https://tavisrudd.github.io/clebsch-cubic-phase/clebsch-cubic-phase.pdf) · [Repository](https://github.com/tavisrudd/clebsch-cubic-phase) · [![Concept DOI](https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.22666172-blue.svg)](https://doi.org/10.5281/zenodo.22666172) · First public deposit 2026-09-08 ([10.5281/zenodo.22666173](https://doi.org/10.5281/zenodo.22666173))
 
 Turns strength-two signed trades into high-rate error-detecting qudit codes whose surviving third moment is a transversal logical cubic phase, certifying genuine multipartite non-product magic for `[[22,10,2]]₁₁` and a direct-preparation advantage for `[[14,6,2]]₇` under a declared noise and distillation menu.
 
@@ -618,7 +618,7 @@ Turns strength-two signed trades into high-rate error-detecting qudit codes whos
 
 ### High-Weight Cosets of Generalized and Extended Reed–Solomon Codes
 
-[PDF](https://github.com/tavisrudd/high-weight-grs-cosets/blob/main/high-weight-grs-cosets.pdf) · [Repository](https://github.com/tavisrudd/high-weight-grs-cosets) · [![Version 1 concept DOI](https://img.shields.io/badge/Version_1_concept_DOI-10.5281%2Fzenodo.21682069-blue.svg)](https://doi.org/10.5281/zenodo.21682069) · First public deposit 2026-07-29 ([10.5281/zenodo.21682070](https://doi.org/10.5281/zenodo.21682070))
+[PDF](https://tavisrudd.github.io/high-weight-grs-cosets/high-weight-grs-cosets.pdf) · [Repository](https://github.com/tavisrudd/high-weight-grs-cosets) · [![Version 1 concept DOI](https://img.shields.io/badge/Version_1_concept_DOI-10.5281%2Fzenodo.21682069-blue.svg)](https://doi.org/10.5281/zenodo.21682069) · First public deposit 2026-07-29 ([10.5281/zenodo.21682070](https://doi.org/10.5281/zenodo.21682070))
 
 Classifies every coset of weight at least `r − 1` for arbitrary-redundancy (`r ≥ 6`) point-deleted GRS/EGRS codes in every characteristic above one explicit field bound, turning the top two syndrome shells directly into MDS/NMDS one-column extensions and aggregate weight enumerators.
 
@@ -632,7 +632,7 @@ Classifies every coset of weight at least `r − 1` for arbitrary-redundancy (`r
 
 ### Secant Defects with Prescribed Holes: Arcs, Caps, and Matching Designs
 
-[PDF](https://github.com/tavisrudd/arcs-complete-outside-conic/blob/main/arcs_complete_outside_conic.pdf) · [Repository](https://github.com/tavisrudd/arcs-complete-outside-conic) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682567-blue.svg)](https://doi.org/10.5281/zenodo.21682567) · First public deposit 2026-07-29 ([10.5281/zenodo.21682568](https://doi.org/10.5281/zenodo.21682568))
+[PDF](https://tavisrudd.github.io/arcs-complete-outside-conic/arcs_complete_outside_conic.pdf) · [Repository](https://github.com/tavisrudd/arcs-complete-outside-conic) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682567-blue.svg)](https://doi.org/10.5281/zenodo.21682567) · First public deposit 2026-07-29 ([10.5281/zenodo.21682568](https://doi.org/10.5281/zenodo.21682568))
 
 Join every pair of points of an arc by a line. If we set aside some points of the plane as holes, how close can we come to covering the rest? The shortfall from the counting bound splits into a sum of local costs, each at least zero. What would equality look like? At every multiple crossing outside the arc and the holes, the lines must pair up as many points of the arc as possible.
 
@@ -644,7 +644,7 @@ Join every pair of points of an arc by a line. If we set aside some points of th
 
 ### Secant–Hyperplane Defects of Complete Caps
 
-[PDF](https://github.com/tavisrudd/secant-hyperplane-defects/blob/main/secant_hyperplane_defects.pdf) · [Repository](https://github.com/tavisrudd/secant-hyperplane-defects) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22556906-blue.svg)](https://doi.org/10.5281/zenodo.22556906) · First public deposit 2026-09-07 ([10.5281/zenodo.22556907](https://doi.org/10.5281/zenodo.22556907))
+[PDF](https://tavisrudd.github.io/secant-hyperplane-defects/secant_hyperplane_defects.pdf) · [Repository](https://github.com/tavisrudd/secant-hyperplane-defects) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22556906-blue.svg)](https://doi.org/10.5281/zenodo.22556906) · First public deposit 2026-09-07 ([10.5281/zenodo.22556907](https://doi.org/10.5281/zenodo.22556907))
 
 Distributes the overlap loss of a complete cap in `PG(d,q)` over its hyperplane sections by an exact quadratic identity, and uses the resulting admissible section sizes to exclude five complete caps at the counting bound.
 
@@ -654,7 +654,7 @@ Distributes the overlap loss of a complete cap in `PG(d,q)` over its hyperplane 
 
 ### Integral Secant Distributions and Line-Code Obstructions for Complete (k,n)-Arcs
 
-[PDF](https://github.com/tavisrudd/integral-secant-arcs/blob/main/integral_secant_arcs.pdf) · [Repository](https://github.com/tavisrudd/integral-secant-arcs) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22087679-blue.svg)](https://doi.org/10.5281/zenodo.22087679) · First public deposit 2026-08-25 ([10.5281/zenodo.22087680](https://doi.org/10.5281/zenodo.22087680))
+[PDF](https://tavisrudd.github.io/integral-secant-arcs/integral_secant_arcs.pdf) · [Repository](https://github.com/tavisrudd/integral-secant-arcs) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22087679-blue.svg)](https://doi.org/10.5281/zenodo.22087679) · First public deposit 2026-08-25 ([10.5281/zenodo.22087680](https://doi.org/10.5281/zenodo.22087680))
 
 How much difference can a fraction of a line make? Count the maximal secants through each point, keeping separate tallies on and off the arc. Suppose the average in one tally is halfway between two and three. A point with two lines gives one pair and a point with three gives three pairs. Substituting 2.5 in the formula for counting pairs gives less than their average of two. Across the plane, such discrepancies can raise the lower bound on the size of a complete arc by an amount proportional to the order of the plane.
 
@@ -664,7 +664,7 @@ How much difference can a fraction of a line make? Count the maximal secants thr
 
 ### Reconstructing PG(2,13), Its Conic, and Polarity from the Minimum Words of a Binary Conic Code
 
-[PDF](https://github.com/tavisrudd/q13-passant-code/blob/main/passant_code_q13.pdf) · [Repository](https://github.com/tavisrudd/q13-passant-code) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21783970-blue.svg)](https://doi.org/10.5281/zenodo.21783970) · First public deposit 2026-08-04 ([10.5281/zenodo.21783971](https://doi.org/10.5281/zenodo.21783971))
+[PDF](https://tavisrudd.github.io/q13-passant-code/passant_code_q13.pdf) · [Repository](https://github.com/tavisrudd/q13-passant-code) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21783970-blue.svg)](https://doi.org/10.5281/zenodo.21783970) · First public deposit 2026-08-04 ([10.5281/zenodo.21783971](https://doi.org/10.5281/zenodo.21783971))
 
 A `q = 13` counterpart to Clebsch syndrome rigidity: weighted pair concurrences of the 364 minimum words of the `[78,36,12]₂` passant-line code suffice to reconstruct the code, `PG(2,13)`, its conic, and its polarity with no coordinates or triple concurrences.
 
@@ -678,7 +678,7 @@ A `q = 13` counterpart to Clebsch syndrome rigidity: weighted pair concurrences 
 
 ### Recognizing Symplectic Graphs from Affine Designs
 
-[PDF](https://github.com/tavisrudd/symplectic-graph-reconstruction/blob/main/main.pdf) · [Repository](https://github.com/tavisrudd/symplectic-graph-reconstruction) · [Recognition guide](https://github.com/tavisrudd/symplectic-graph-reconstruction/blob/main/visual_proof/recognition-guide.pdf) · [Fano proof](https://github.com/tavisrudd/symplectic-graph-reconstruction/blob/main/visual_proof/fano-proof.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25136068-blue.svg)](https://doi.org/10.5281/zenodo.25136068) · First public deposit 2026-12-12 ([10.5281/zenodo.25136069](https://doi.org/10.5281/zenodo.25136069))
+[PDF](https://tavisrudd.github.io/symplectic-graph-reconstruction/main.pdf) · [Repository](https://github.com/tavisrudd/symplectic-graph-reconstruction) · [Recognition guide](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf) · [Fano proof](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/fano-proof.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25136068-blue.svg)](https://doi.org/10.5281/zenodo.25136068) · First public deposit 2026-12-12 ([10.5281/zenodo.25136069](https://doi.org/10.5281/zenodo.25136069))
 
 Two rings give graphs with the same degree and common-neighbour counts. Either adjacency rule still distinguishes the rings. The proof recovers the affine spaces inside the graph and tests how their hyperplanes fit together.
 
@@ -688,7 +688,7 @@ Two rings give graphs with the same degree and common-neighbour counts. Either a
 
 ### Reconstructing Projective Frames from Their Continuation Graphs
 
-[PDF](https://github.com/tavisrudd/continuation-graph-rigidity/blob/main/continuation_graph_rigidity.pdf) · [Repository](https://github.com/tavisrudd/continuation-graph-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22651105-blue.svg)](https://doi.org/10.5281/zenodo.22651105) · First public deposit 2026-09-08 ([10.5281/zenodo.22651106](https://doi.org/10.5281/zenodo.22651106))
+[PDF](https://tavisrudd.github.io/continuation-graph-rigidity/continuation_graph_rigidity.pdf) · [Repository](https://github.com/tavisrudd/continuation-graph-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22651105-blue.svg)](https://doi.org/10.5281/zenodo.22651105) · First public deposit 2026-09-08 ([10.5281/zenodo.22651106](https://doi.org/10.5281/zenodo.22651106))
 
 Start with four points in a projective plane, no three on a line. List every legal fifth point and join two candidates whenever taking both would put three points on a line. Can we recover the original four points from this graph alone? Over any field with at least nine elements we can even recover the field. The first clue is that all the candidates on the same line through an original point rule one another out.
 
@@ -698,7 +698,7 @@ Start with four points in a projective plane, no three on a line. List every leg
 
 ### Combinatorial Rigidity of Forgetful-Map Graphs on M₀,ₙ(F)
 
-[PDF](https://github.com/tavisrudd/m0n-forgetful-rigidity/blob/main/m0n_forgetful_rigidity.pdf) · [Repository](https://github.com/tavisrudd/m0n-forgetful-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24607948-blue.svg)](https://doi.org/10.5281/zenodo.24607948) · First public deposit 2026-11-27 ([10.5281/zenodo.24607949](https://doi.org/10.5281/zenodo.24607949))
+[PDF](https://tavisrudd.github.io/m0n-forgetful-rigidity/m0n_forgetful_rigidity.pdf) · [Repository](https://github.com/tavisrudd/m0n-forgetful-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24607948-blue.svg)](https://doi.org/10.5281/zenodo.24607948) · First public deposit 2026-11-27 ([10.5281/zenodo.24607949](https://doi.org/10.5281/zenodo.24607949))
 
 Join two configurations of labelled points on a projective line if they agree up to a change of coordinates after we forget one label. Leave the label off the edge. If every pair in a group is joined, can we forget the same label throughout? With six or more points we always can. With five, as many as ten configurations can agree pairwise this way without any one label working for them all.
 
@@ -712,7 +712,7 @@ Join two configurations of labelled points on a projective line if they agree up
 
 ### Frobenius-Equivariant Pair Extension and Robust Repair of Eight-Arcs
 
-[PDF](https://github.com/tavisrudd/equivariant-robust-completion/blob/main/equivariant-robust-completion.pdf) · [Repository](https://github.com/tavisrudd/equivariant-robust-completion) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22051735-blue.svg)](https://doi.org/10.5281/zenodo.22051735) · First public deposit 2026-08-22 ([10.5281/zenodo.22051736](https://doi.org/10.5281/zenodo.22051736))
+[PDF](https://tavisrudd.github.io/equivariant-robust-completion/equivariant-robust-completion.pdf) · [Repository](https://github.com/tavisrudd/equivariant-robust-completion) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22051735-blue.svg)](https://doi.org/10.5281/zenodo.22051735) · First public deposit 2026-08-22 ([10.5281/zenodo.22051736](https://doi.org/10.5281/zenodo.22051736))
 
 Establishes a carrierwise theory of Frobenius-compatible conjugate-pair extensions of arcs in `PG(2,s²)`, proving every invariant eight-arc over `s ≥ 5` extends with explicit multiplicity bounds and exact `F₂₅` minimum `32` for the exceptional two-fixed-point profile.
 
@@ -724,7 +724,7 @@ Establishes a carrierwise theory of Frobenius-compatible conjugate-pair extensio
 
 ### Reconstructing a Conic from Two Punctured Cubes
 
-[Repository](https://github.com/tavisrudd/punctured-conic-reconstruction) · [PDF](https://github.com/tavisrudd/punctured-conic-reconstruction/blob/main/main.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25141307-blue.svg)](https://doi.org/10.5281/zenodo.25141307) · First public deposit 2026-12-13 ([10.5281/zenodo.25141308](https://doi.org/10.5281/zenodo.25141308))
+[Repository](https://github.com/tavisrudd/punctured-conic-reconstruction) · [PDF](https://tavisrudd.github.io/punctured-conic-reconstruction/main.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25141307-blue.svg)](https://doi.org/10.5281/zenodo.25141307) · First public deposit 2026-12-13 ([10.5281/zenodo.25141308](https://doi.org/10.5281/zenodo.25141308))
 
 Seven points carry the seven nonzero binary triples. Draw the edges of their punctured cube, then invert the labels in the field of eight elements and draw the edges again. Why should the two drawings together force a conic?
 
@@ -734,7 +734,7 @@ Seven points carry the seven nonzero binary triples. Draw the edges of their pun
 
 ### Two-Batch Recovery of Projective Line Records at the Unique Decoding Radius
 
-[PDF](https://github.com/tavisrudd/projective-block-recovery/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/projective-block-recovery) · [visual guide](https://github.com/tavisrudd/projective-block-recovery/blob/main/visual_proof/access.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25171184-blue.svg)](https://doi.org/10.5281/zenodo.25171184) · First public deposit 2026-12-14 ([10.5281/zenodo.25171185](https://doi.org/10.5281/zenodo.25171185))
+[PDF](https://tavisrudd.github.io/projective-block-recovery/main.pdf) · [repo](https://github.com/tavisrudd/projective-block-recovery) · [visual guide](https://tavisrudd.github.io/projective-block-recovery/visual_proof/access.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25171184-blue.svg)](https://doi.org/10.5281/zenodo.25171184) · First public deposit 2026-12-14 ([10.5281/zenodo.25171185](https://doi.org/10.5281/zenodo.25171185))
 
 A few damaged lines can make a local prediction ambiguous. If two lines each see most of the allowed damage, their neighborhoods must overlap. The first uncertain line tells the reader where to spend the second batch, even when later digits have yet to be decoded.
 
@@ -744,7 +744,7 @@ A few damaged lines can make a local prediction ambiguous. If two lines each see
 
 ### Robust Recovery of Sign Matrices from Balanced Fourth Traces
 
-[PDF](https://github.com/tavisrudd/balanced-trace-decoding/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/balanced-trace-decoding) · [visual guide](https://github.com/tavisrudd/balanced-trace-decoding/blob/main/visual_proof/matchings.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25167389-blue.svg)](https://doi.org/10.5281/zenodo.25167389) · First public deposit 2026-12-13 ([10.5281/zenodo.25167390](https://doi.org/10.5281/zenodo.25167390))
+[PDF](https://tavisrudd.github.io/balanced-trace-decoding/main.pdf) · [repo](https://github.com/tavisrudd/balanced-trace-decoding) · [visual guide](https://tavisrudd.github.io/balanced-trace-decoding/visual_proof/matchings.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25167389-blue.svg)](https://doi.org/10.5281/zenodo.25167389) · First public deposit 2026-12-13 ([10.5281/zenodo.25167390](https://doi.org/10.5281/zenodo.25167390))
 
 Choose half the vertices of a signed complete graph and read one bit from its fourth trace. Changing two choices independently gives four readings whose sum modulo two isolates the edges between the two pairs. Moving each test to fresh halves protects the decoder against bad readings.
 
@@ -756,7 +756,7 @@ Choose half the vertices of a signed complete graph and read one bit from its fo
 
 ### Local-Unitary Equivalence and Canonical Forms for CSS Codes in Prime Dimension
 
-[PDF](https://github.com/tavisrudd/css-local-equivalence/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/css-local-equivalence) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25218211-blue.svg)](https://doi.org/10.5281/zenodo.25218211) · First public deposit 2026-12-15 ([10.5281/zenodo.25218212](https://doi.org/10.5281/zenodo.25218212))
+[PDF](https://tavisrudd.github.io/css-local-equivalence/main.pdf) · [repo](https://github.com/tavisrudd/css-local-equivalence) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25218211-blue.svg)](https://doi.org/10.5281/zenodo.25218211) · First public deposit 2026-12-15 ([10.5281/zenodo.25218212](https://doi.org/10.5281/zenodo.25218212))
 
 Two codes can have matching shift checks and matching phase checks when each comparison is made separately. A three-site example shows why the two changes of scale must be reciprocal on each site.
 
@@ -766,7 +766,7 @@ Two codes can have matching shift checks and matching phase checks when each com
 
 ### Sharp Mean Leakage Costs for Transversal Logical Gates
 
-[PDF](https://github.com/tavisrudd/transversal-leakage-cost/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/transversal-leakage-cost) · [visual guide](https://github.com/tavisrudd/transversal-leakage-cost/blob/main/visual_proof/leakage.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25219786-blue.svg)](https://doi.org/10.5281/zenodo.25219786) · First public deposit 2026-12-15 ([10.5281/zenodo.25219787](https://doi.org/10.5281/zenodo.25219787))
+[PDF](https://tavisrudd.github.io/transversal-leakage-cost/main.pdf) · [repo](https://github.com/tavisrudd/transversal-leakage-cost) · [visual guide](https://tavisrudd.github.io/transversal-leakage-cost/visual_proof/leakage.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25219786-blue.svg)](https://doi.org/10.5281/zenodo.25219786) · First public deposit 2026-12-15 ([10.5281/zenodo.25219787](https://doi.org/10.5281/zenodo.25219787))
 
 A randomly timed test and a test at the worst instant reward different gate designs. How much does bounding the peak cost in mean leakage?
 
@@ -776,7 +776,7 @@ A randomly timed test and a test at the worst instant reward different gate desi
 
 ### Sharp Traversal Bounds for Local Quantum Circuits
 
-[PDF](https://github.com/tavisrudd/local-circuit-traversal/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/local-circuit-traversal) · [visual guide](https://github.com/tavisrudd/local-circuit-traversal/blob/main/visual_proof/guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25222050-blue.svg)](https://doi.org/10.5281/zenodo.25222050) · First public deposit 2026-12-15 ([10.5281/zenodo.25222051](https://doi.org/10.5281/zenodo.25222051))
+[PDF](https://tavisrudd.github.io/local-circuit-traversal/main.pdf) · [repo](https://github.com/tavisrudd/local-circuit-traversal) · [visual guide](https://tavisrudd.github.io/local-circuit-traversal/visual_proof/guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25222050-blue.svg)](https://doi.org/10.5281/zenodo.25222050) · First public deposit 2026-12-15 ([10.5281/zenodo.25222051](https://doi.org/10.5281/zenodo.25222051))
 
 To move between 000 and 111 using two-qubit gates, how much probability has to appear on the other six strings?
 
@@ -786,7 +786,7 @@ To move between 000 and 111 using two-qubit gates, how much probability has to a
 
 ### Sharp Product Bounds under Limited Independence and a Distance-Five Threshold for Quantum Codes
 
-[PDF](https://github.com/tavisrudd/limited-independence-leakage/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/limited-independence-leakage) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25213743-blue.svg)](https://doi.org/10.5281/zenodo.25213743) · First public deposit 2026-12-14 ([10.5281/zenodo.25213744](https://doi.org/10.5281/zenodo.25213744))
+[PDF](https://tavisrudd.github.io/limited-independence-leakage/main.pdf) · [repo](https://github.com/tavisrudd/limited-independence-leakage) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25213743-blue.svg)](https://doi.org/10.5281/zenodo.25213743) · First public deposit 2026-12-14 ([10.5281/zenodo.25213744](https://doi.org/10.5281/zenodo.25213744))
 
 Three-wise independence allows a product of many weak rotations to implement a logical Pauli while barely disturbing the code. A fourth order of independence changes the error from linear to quadratic and forces a common loss of survival.
 
@@ -796,7 +796,7 @@ Three-wise independence allows a product of many weak rotations to implement a l
 
 ### Exponential Survival Bounds for Transversal Paths in Stabilizer LDPC Codes
 
-[PDF](https://github.com/tavisrudd/transversal-survival/blob/main/transversal_survival.pdf) · [repo](https://github.com/tavisrudd/transversal-survival) · [visual guide](https://github.com/tavisrudd/transversal-survival/blob/main/visual_proof/guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25213164-blue.svg)](https://doi.org/10.5281/zenodo.25213164) · First public deposit 2026-12-14 ([10.5281/zenodo.25213165](https://doi.org/10.5281/zenodo.25213165))
+[PDF](https://tavisrudd.github.io/transversal-survival/transversal_survival.pdf) · [repo](https://github.com/tavisrudd/transversal-survival) · [visual guide](https://tavisrudd.github.io/transversal-survival/visual_proof/guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25213164-blue.svg)](https://doi.org/10.5281/zenodo.25213164) · First public deposit 2026-12-14 ([10.5281/zenodo.25213165](https://doi.org/10.5281/zenodo.25213165))
 
 Two codes agree on how cheaply every logical Pauli can be generated. Can a single protected qubit survive exponentially better in one of them?
 
@@ -806,7 +806,7 @@ Two codes agree on how cheaply every logical Pauli can be generated. Can a singl
 
 ### Robust Local-Unitary Rigidity of Stabilizer AME States
 
-[PDF](https://github.com/tavisrudd/ame-lu/blob/main/ame-lu.pdf) · [Repository](https://github.com/tavisrudd/ame-lu) · [Reference implementation](https://github.com/tavisrudd/ame-lu/tree/main/software/prime-recognition) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21681856-blue.svg)](https://doi.org/10.5281/zenodo.21681856) · First public deposit 2026-07-29 ([10.5281/zenodo.21681857](https://doi.org/10.5281/zenodo.21681857))
+[PDF](https://tavisrudd.github.io/ame-lu/ame-lu.pdf) · [Repository](https://github.com/tavisrudd/ame-lu) · [Reference implementation](https://github.com/tavisrudd/ame-lu/tree/main/software/prime-recognition) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21681856-blue.svg)](https://doi.org/10.5281/zenodo.21681856) · First public deposit 2026-07-29 ([10.5281/zenodo.21681857](https://doi.org/10.5281/zenodo.21681857))
 
 Uniform two-state rounding, sharp spectral radius for q ≥ 64, tests of encoded conversions and a leakage barrier for continuous product paths. Fixed-label prime-field recognition takes O(m³ + log q) field operations.
 
@@ -818,7 +818,7 @@ Uniform two-state rounding, sharp spectral radius for q ≥ 64, tests of encoded
 
 ### Exact Transversal Logical Groups of Quantum MDS–CSS Codes
 
-[PDF](https://github.com/tavisrudd/mds-css-transversal-groups/blob/main/mds-css-transversal-groups.pdf) · [Repository](https://github.com/tavisrudd/mds-css-transversal-groups) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21766797-blue.svg)](https://doi.org/10.5281/zenodo.21766797) · First public deposit 2026-08-03 ([10.5281/zenodo.21766798](https://doi.org/10.5281/zenodo.21766798))
+[PDF](https://tavisrudd.github.io/mds-css-transversal-groups/mds-css-transversal-groups.pdf) · [Repository](https://github.com/tavisrudd/mds-css-transversal-groups) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21766797-blue.svg)](https://doi.org/10.5281/zenodo.21766797) · First public deposit 2026-08-03 ([10.5281/zenodo.21766798](https://doi.org/10.5281/zenodo.21766798))
 
 Classifies the exact fixed-coordinate, site-dependent projective transversal logical group of `[2m,m,m+1]_q` quantum MDS–CSS codes—by a single Schur-square codimension test over odd prime fields and by a `GL_d / Sp_{2d} / GU_{2d}` Galois-sector trichotomy over prime-power fields `F_{p^e}`, using AME rigidity to rule out non-Clifford implementations.
 
@@ -830,7 +830,7 @@ Classifies the exact fixed-coordinate, site-dependent projective transversal log
 
 ### Minimum-Cost Spanning Families Resilient to One Subspace Loss
 
-[PDF](https://github.com/tavisrudd/surviving-block-loss/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/surviving-block-loss) · [visual guide](https://github.com/tavisrudd/surviving-block-loss/blob/main/visual_proof/width.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25171262-blue.svg)](https://doi.org/10.5281/zenodo.25171262) · First public deposit 2026-12-14 ([10.5281/zenodo.25171263](https://doi.org/10.5281/zenodo.25171263))
+[PDF](https://tavisrudd.github.io/surviving-block-loss/main.pdf) · [repo](https://github.com/tavisrudd/surviving-block-loss) · [visual guide](https://tavisrudd.github.io/surviving-block-loss/visual_proof/width.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25171262-blue.svg)](https://doi.org/10.5281/zenodo.25171262) · First public deposit 2026-12-14 ([10.5281/zenodo.25171263](https://doi.org/10.5281/zenodo.25171263))
 
 Moving two fragments between storage racks can change the cheapest safe repair even when all the rows and prices stay the same. The algorithm tracks which partial sums can still cancel, then keeps the cheapest ways to finish a basis.
 
@@ -840,7 +840,7 @@ Moving two fragments between storage racks can change the cheapest safe repair e
 
 ### Minimum-Cost Spanning Families under Multiple Subspace Failures
 
-[PDF](https://github.com/tavisrudd/surviving-multiple-losses/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/surviving-multiple-losses) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25171746-blue.svg)](https://doi.org/10.5281/zenodo.25171746) · First public deposit 2026-12-14 ([10.5281/zenodo.25171747](https://doi.org/10.5281/zenodo.25171747))
+[PDF](https://tavisrudd.github.io/surviving-multiple-losses/main.pdf) · [repo](https://github.com/tavisrudd/surviving-multiple-losses) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25171746-blue.svg)](https://doi.org/10.5281/zenodo.25171746) · First public deposit 2026-12-14 ([10.5281/zenodo.25171747](https://doi.org/10.5281/zenodo.25171747))
 
 Two copies of a vector cover a single failure. If both can disappear, the surviving purchases must be able to replace them together. The algorithm keeps enough information to test every allowed loss without recording each earlier column.
 
@@ -850,7 +850,7 @@ Two copies of a vector cover a single failure. If both can disappear, the surviv
 
 ### Exact Compositional Transfer of Bounded Linear Recovery
 
-[PDF](https://github.com/tavisrudd/compositional-recovery/blob/main/compositional_recovery.pdf) · [Repository](https://github.com/tavisrudd/compositional-recovery) · [ergodis](https://github.com/tavisrudd/ergodis) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22051903-blue.svg)](https://doi.org/10.5281/zenodo.22051903) · First public deposit 2026-08-22 ([10.5281/zenodo.22051904](https://doi.org/10.5281/zenodo.22051904))
+[PDF](https://tavisrudd.github.io/compositional-recovery/compositional_recovery.pdf) · [Repository](https://github.com/tavisrudd/compositional-recovery) · [ergodis](https://github.com/tavisrudd/ergodis) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22051903-blue.svg)](https://doi.org/10.5281/zenodo.22051903) · First public deposit 2026-08-22 ([10.5281/zenodo.22051904](https://doi.org/10.5281/zenodo.22051904))
 
 When a repair uses outside helpers, try dropping them. If the remaining local helpers cannot supply a requested direction, a linear functional can certify what they miss. This gives a way to find the cheapest repair that really needs another block.
 
@@ -860,7 +860,7 @@ When a repair uses outside helpers, try dropping them. If the remaining local he
 
 ### Repair Prices and Subspace Containment in Linear Codes
 
-[PDF](https://github.com/tavisrudd/repair-prices/blob/main/repair_prices.pdf) · [Repository](https://github.com/tavisrudd/repair-prices) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25245966-blue.svg)](https://doi.org/10.5281/zenodo.25245966) · First public deposit 2026-12-15 ([10.5281/zenodo.25245967](https://doi.org/10.5281/zenodo.25245967))
+[PDF](https://tavisrudd.github.io/repair-prices/repair_prices.pdf) · [Repository](https://github.com/tavisrudd/repair-prices) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25245966-blue.svg)](https://doi.org/10.5281/zenodo.25245966) · First public deposit 2026-12-15 ([10.5281/zenodo.25245967](https://doi.org/10.5281/zenodo.25245967))
 
 Can the minimal repair sets tell us whether two columns are parallel? If every label occurs, they determine all column ranks. They can still miss how the span of those same two columns meets the target.
 
