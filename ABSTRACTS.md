@@ -704,6 +704,16 @@ Two codes can have matching shift checks and matching phase checks when each com
 
 ---
 
+### Sharp Traversal Bounds for Local Quantum Circuits
+
+[PDF](https://github.com/tavisrudd/local-circuit-traversal/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/local-circuit-traversal)
+
+To move between 000 and 111 using two-qubit gates, how much probability has to appear on the other six strings?
+
+> **Abstract.** How little probability can a local circuit leave outside two subspaces while transferring a state from one to the other? Suppose the subspaces are orthogonal and each gate has zero matrix elements from the source to the target. We prove that the sum of the intermediate outside probabilities is at least the final probability in the target. For exact transfer in $m$ gates the peak is therefore at least $1/(m-1)$. Three-qubit gates attain this bound on four qubits for every $m\ge2$. Two-qubit gates attain the same order on the three-qubit example of Gharibian and Sikora. The proof bounds the increase in target probability at each gate by the outside probability immediately before it. Applied to the commuting Hamiltonian of Gosset, Mehta and Vidick, it improves the soundness bound from order $\beta^2/m^6$ to order $\beta/m^2$, where $\beta$ is the lower bound on the input energy.
+
+---
+
 ### Sharp Product Bounds under Limited Independence and a Distance-Five Threshold for Quantum Codes
 
 [PDF](https://github.com/tavisrudd/limited-independence-leakage/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/limited-independence-leakage) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25213743-blue.svg)](https://doi.org/10.5281/zenodo.25213743) · First public deposit 2026-12-14 ([10.5281/zenodo.25213744](https://doi.org/10.5281/zenodo.25213744))
