@@ -1,6 +1,6 @@
 # Visual guides
 
-*47 visual guides · 40 distinct papers linked · 78 preprints in the portfolio*
+*48 visual guides · 41 distinct papers linked · 78 preprints in the portfolio*
 
 [Back to the portfolio](README.md) · [Abstracts](ABSTRACTS.md) · [Common Threads](THREADS.md)
 
@@ -65,6 +65,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 
 ## Arithmetic geometry
 
+- [Can we choose the fields first?](https://github.com/tavisrudd/odd-symmetric-nonvanishing/blob/main/visual_proof/odd_guide.pdf) · [Paper](https://github.com/tavisrudd/odd-symmetric-nonvanishing/blob/main/odd_symmetric_nonvanishing.pdf) · 7 plates plus cover
 - [How far do the towers overlap?](https://github.com/tavisrudd/paired-division-fields/blob/main/visual_proof/guide.pdf) · [Paper](https://github.com/tavisrudd/paired-division-fields/blob/main/main.pdf) · 4 plates plus cover
 - [Can two cycles fill the whole lattice?](https://github.com/tavisrudd/sym5-fano-selmer/blob/main/visual_proof/selmer_visual_proof.pdf) · [Paper](https://github.com/tavisrudd/sym5-fano-selmer/blob/main/sym5_fano_selmer.pdf) · 8 plates plus cover
 - [Where did the eighth sign go?](https://github.com/tavisrudd/projective-nine-signs/blob/main/visual_proof/signs-guide.pdf) · [Paper](https://github.com/tavisrudd/projective-nine-signs/blob/main/main.pdf) · 5 plates plus cover
