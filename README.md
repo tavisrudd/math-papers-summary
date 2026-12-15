@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Computational Tractability through Mathematical Structure
 
-*78 preprints including companions · 9 areas · 1 exact Rust solver*
+*78 preprints including companions · 1 exact Rust solver*
 
 [Intro](#intro) · [Discover](#discover) · [Explore](#explore) · [Investigate](#investigate) · [All visual guides](GUIDES.md) · [Ergodis](#research-software-ergodis)
 
@@ -171,7 +171,7 @@ How far is it from a cubic threefold to a question about six readings from a bel
 
 **[Open the linked atlas (PDF)](https://tavisrudd.github.io/math-papers-summary/atlas/atlas.pdf)**. Under **Papers**, choose a region for a closer look or a numbered landmark for the paper itself. **Objects** traces nine journeys across the map. **Questions** lets you start with a puzzle.
 
-[![Our map of mathematics. Dotted roads join numbered papers in nine regions. The windmill on its own island marks Ergodis.](atlas/map.png)](https://tavisrudd.github.io/math-papers-summary/atlas/atlas.pdf)
+[![Our map of mathematics. Dotted roads join numbered papers across regions. The windmill on its own island marks Ergodis.](atlas/map.png)](https://tavisrudd.github.io/math-papers-summary/atlas/atlas.pdf)
 
 <details>
 <summary>See the connections between individual papers</summary>
