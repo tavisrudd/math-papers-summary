@@ -346,7 +346,7 @@ Part I computes the simultaneous local images. Part II explains why the five-edg
 
 ### Symplectic Images of Strand-Deletion Subgroups of Braid Groups
 
-[PDF](https://github.com/tavisrudd/strand-deletion-images/blob/main/strand_deletion_images.pdf) · [repo](https://github.com/tavisrudd/strand-deletion-images) · [visual guide](https://github.com/tavisrudd/strand-deletion-images/blob/main/visual_proof/guide.pdf)
+[PDF](https://github.com/tavisrudd/strand-deletion-images/blob/main/strand_deletion_images.pdf) · [repo](https://github.com/tavisrudd/strand-deletion-images) · [visual guide](https://github.com/tavisrudd/strand-deletion-images/blob/main/visual_proof/guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25222179-blue.svg)](https://doi.org/10.5281/zenodo.25222179) · First public deposit 2026-12-15 ([10.5281/zenodo.25222180](https://doi.org/10.5281/zenodo.25222180))
 
 A matrix can have many braid representatives. Passing several deletion tests with one representative is a stronger demand than passing each test separately. Which parts of the matrix see the difference?
 
