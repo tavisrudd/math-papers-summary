@@ -190,6 +190,16 @@ Dividing one primitive class by ℓ costs degree ℓ⁶. Dividing both normalize
 
 ---
 
+### Universal Continuation of Nonvanishing for Odd Symmetric Power L-Functions
+
+[PDF](https://github.com/tavisrudd/odd-symmetric-nonvanishing/blob/main/odd_symmetric_nonvanishing.pdf) · [Repository](https://github.com/tavisrudd/odd-symmetric-nonvanishing)
+
+How much of a single sequence of cyclic fields can we keep when the symmetric power or the twist changes? Only the starting point needs to change.
+
+> **Abstract.** We prove a simultaneous nonvanishing theorem for all odd symmetric powers of a fixed finite family of non-CM elliptic curves over ℚ. We construct one sequence of cyclic fields. Given any Dirichlet twist with nonzero central value, we can discard finitely many initial fields so that every finite-order character of the remaining compositum preserves nonvanishing. Each prime-power degree with sufficiently large underlying prime occurs infinitely often. For a finite list of such twists we count cyclic fields of degree $p^m$ that can precede a tail common to the list but depending on the field. The logarithmic exponent in our discriminant lower bound lies within $O(p^{-2})$ of the unrestricted exponent as $p$ grows. Adding a conductor prime multiplies an indexed linear period by a local factor, and the rank of multiplication in a finite group algebra bounds the number of nonzero character evaluations.
+
+---
+
 ### Two Fano Classes Generate the Generic Symmetric Fifth-Power Cohomology
 
 [PDF](https://github.com/tavisrudd/sym5-fano-rigidity/blob/main/sym5_fano_rigidity.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25248139-blue.svg)](https://doi.org/10.5281/zenodo.25248139) · First public deposit 2026-12-15 ([10.5281/zenodo.25248140](https://doi.org/10.5281/zenodo.25248140))
