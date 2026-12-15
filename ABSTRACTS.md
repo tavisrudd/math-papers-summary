@@ -252,7 +252,7 @@ Reduces the level-three exceptional locus of the symmetric-fifth Griffiths probl
 
 ### Intersections of Division Towers for Hyperelliptic Jacobians with Paired Branch Points
 
-[PDF](https://github.com/tavisrudd/paired-division-fields/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/paired-division-fields)
+[PDF](https://github.com/tavisrudd/paired-division-fields/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/paired-division-fields) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25219847-blue.svg)](https://doi.org/10.5281/zenodo.25219847) · First public deposit 2026-12-15 ([10.5281/zenodo.25219848](https://doi.org/10.5281/zenodo.25219848))
 
 Two curves of genus two can share four branch points and a common torsion field of degree eight. The elliptic curve on the shared points can have a four-division field of degree eight that meets it in degree four.
 
