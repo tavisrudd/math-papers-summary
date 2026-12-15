@@ -16,20 +16,22 @@ We use [**Ergodis**](#research-software-ergodis), our **exact solver and reasoni
 
 <a name="visual-guides"></a>
 
+**[One arithmetic, many languages?](guides/one-arithmetic-many-languages/)** · A visual response to Steven Strogatz · [PDF](https://tavisrudd.github.io/math-papers-summary/guides/one-arithmetic-many-languages/guide.pdf)
+
 [Browse all visual guides](GUIDES.md) · [See the portfolio map](#portfolio-map)
 
-[![Cover. Ten ways to divide six readings into two triples surround a sketch of the skewness density. The same ten splits give the nodes of the Segre cubic.](visual_proof/research-programme/pages/page-1.png)](visual_proof/research-programme/guide.pdf)
+[![Cover. Ten ways to divide six readings into two triples surround a sketch of the skewness density. The same ten splits give the nodes of the Segre cubic.](guides/research-programme/pages/page-1.png)](https://tavisrudd.github.io/math-papers-summary/guides/research-programme/guide.pdf)
 
 <p>
 <a id="programme-thumbnails" name="programme-thumbnails"></a><a name="user-content-programme-thumbnails"></a>
-<a href="#user-content-programme-plate-1"><img src="visual_proof/research-programme/pages/page-2.png" width="110" alt="Go to programme plate 1"></a>
-<a href="#user-content-programme-plate-2"><img src="visual_proof/research-programme/pages/page-3.png" width="110" alt="Go to programme plate 2"></a>
-<a href="#user-content-programme-plate-3"><img src="visual_proof/research-programme/pages/page-4.png" width="110" alt="Go to programme plate 3"></a>
-<a href="#user-content-programme-plate-4"><img src="visual_proof/research-programme/pages/page-5.png" width="110" alt="Go to programme plate 4"></a>
-<a href="#user-content-programme-plate-5"><img src="visual_proof/research-programme/pages/page-6.png" width="110" alt="Go to programme plate 5"></a>
-<a href="#user-content-programme-plate-6"><img src="visual_proof/research-programme/pages/page-7.png" width="110" alt="Go to programme plate 6"></a>
-<a href="#user-content-programme-plate-7"><img src="visual_proof/research-programme/pages/page-8.png" width="110" alt="Go to programme plate 7"></a>
-<a href="#user-content-programme-plate-8"><img src="visual_proof/research-programme/pages/page-9.png" width="110" alt="Go to programme plate 8"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/research-programme/guide.pdf#page=2"><img src="guides/research-programme/pages/page-2.png" width="110" alt="Go to programme plate 1"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/research-programme/guide.pdf#page=3"><img src="guides/research-programme/pages/page-3.png" width="110" alt="Go to programme plate 2"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/research-programme/guide.pdf#page=4"><img src="guides/research-programme/pages/page-4.png" width="110" alt="Go to programme plate 3"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/research-programme/guide.pdf#page=5"><img src="guides/research-programme/pages/page-5.png" width="110" alt="Go to programme plate 4"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/research-programme/guide.pdf#page=6"><img src="guides/research-programme/pages/page-6.png" width="110" alt="Go to programme plate 5"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/research-programme/guide.pdf#page=7"><img src="guides/research-programme/pages/page-7.png" width="110" alt="Go to programme plate 6"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/research-programme/guide.pdf#page=8"><img src="guides/research-programme/pages/page-8.png" width="110" alt="Go to programme plate 7"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/research-programme/guide.pdf#page=9"><img src="guides/research-programme/pages/page-9.png" width="110" alt="Go to programme plate 8"></a>
 </p>
 
 <details>
@@ -37,35 +39,35 @@ We use [**Ergodis**](#research-software-ergodis), our **exact solver and reasoni
 
 <a id="programme-plate-1" name="programme-plate-1"></a><a name="user-content-programme-plate-1"></a>[↑ Thumbnails](#user-content-programme-thumbnails)
 
-[![Plate 1. Twelve directions missed by fifteen lines trace a conic that identifies a six-position code.](visual_proof/research-programme/pages/page-2.png)](visual_proof/research-programme/guide.pdf)
+[![Plate 1. Twelve directions missed by fifteen lines trace a conic that identifies a six-position code.](guides/research-programme/pages/page-2.png)](https://tavisrudd.github.io/math-papers-summary/guides/research-programme/guide.pdf#page=2)
 
 <a id="programme-plate-2" name="programme-plate-2"></a><a name="user-content-programme-plate-2"></a>[↑ Thumbnails](#user-content-programme-thumbnails)
 
-[![Plate 2. The four soft directions at each junction give it more room than the open arcs between oscillator states.](visual_proof/research-programme/pages/page-3.png)](visual_proof/research-programme/guide.pdf)
+[![Plate 2. The four soft directions at each junction give it more room than the open arcs between oscillator states.](guides/research-programme/pages/page-3.png)](https://tavisrudd.github.io/math-papers-summary/guides/research-programme/guide.pdf#page=3)
 
 <a id="programme-plate-3" name="programme-plate-3"></a><a name="user-content-programme-plate-3"></a>[↑ Thumbnails](#user-content-programme-thumbnails)
 
-[![Plate 3. The twenty balanced samples give a corner at zero. A certified interval picks out one power of two and fixes the height.](visual_proof/research-programme/pages/page-4.png)](visual_proof/research-programme/guide.pdf)
+[![Plate 3. The twenty balanced samples give a corner at zero. A certified interval picks out one power of two and fixes the height.](guides/research-programme/pages/page-4.png)](https://tavisrudd.github.io/math-papers-summary/guides/research-programme/guide.pdf#page=4)
 
 <a id="programme-plate-4" name="programme-plate-4"></a><a name="user-content-programme-plate-4"></a>[↑ Thumbnails](#user-content-programme-thumbnails)
 
-[![Plate 4. Ten opposite pairs mark a singular cubic. Smooth examples stay distinct with one spare variable and become rational with two.](visual_proof/research-programme/pages/page-5.png)](visual_proof/research-programme/guide.pdf)
+[![Plate 4. Ten opposite pairs mark a singular cubic. Smooth examples stay distinct with one spare variable and become rational with two.](guides/research-programme/pages/page-5.png)](https://tavisrudd.github.io/math-papers-summary/guides/research-programme/guide.pdf#page=5)
 
 <a id="programme-plate-5" name="programme-plate-5"></a><a name="user-content-programme-plate-5"></a>[↑ Thumbnails](#user-content-programme-thumbnails)
 
-[![Plate 5. Twenty affine points at 23 and one at infinity give trace three. Tests at two primes leave 49 of 64 squares outside.](visual_proof/research-programme/pages/page-6.png)](visual_proof/research-programme/guide.pdf)
+[![Plate 5. Twenty affine points at 23 and one at infinity give trace three. Tests at two primes leave 49 of 64 squares outside.](guides/research-programme/pages/page-6.png)](https://tavisrudd.github.io/math-papers-summary/guides/research-programme/guide.pdf#page=6)
 
 <a id="programme-plate-6" name="programme-plate-6"></a><a name="user-content-programme-plate-6"></a>[↑ Thumbnails](#user-content-programme-thumbnails)
 
-[![Plate 6. Cover the cheap copy of a missing bit. The two other rows recover it for two coins.](visual_proof/research-programme/pages/page-7.png)](visual_proof/research-programme/guide.pdf)
+[![Plate 6. Cover the cheap copy of a missing bit. The two other rows recover it for two coins.](guides/research-programme/pages/page-7.png)](https://tavisrudd.github.io/math-papers-summary/guides/research-programme/guide.pdf#page=7)
 
 <a id="programme-plate-7" name="programme-plate-7"></a><a name="user-content-programme-plate-7"></a>[↑ Thumbnails](#user-content-programme-thumbnails)
 
-[![Plate 7. Ergodis performance on four application problems, SMT-LIB, MATA automata, the IBM gross code and structured SAT.](visual_proof/research-programme/pages/page-8.png)](visual_proof/research-programme/guide.pdf)
+[![Plate 7. Ergodis performance on four application problems, SMT-LIB, MATA automata, the IBM gross code and structured SAT.](guides/research-programme/pages/page-8.png)](https://tavisrudd.github.io/math-papers-summary/guides/research-programme/guide.pdf#page=8)
 
 <a id="programme-plate-8" name="programme-plate-8"></a><a name="user-content-programme-plate-8"></a>[↑ Thumbnails](#user-content-programme-thumbnails)
 
-[![Plate 8. A faster Ergodis reveals new patterns. Proven shortcuts make Ergodis faster in turn. Four thousand scheduling requests reduce to six kinds.](visual_proof/research-programme/pages/page-9.png)](visual_proof/research-programme/guide.pdf)
+[![Plate 8. A faster Ergodis reveals new patterns. Proven shortcuts make Ergodis faster in turn. Four thousand scheduling requests reduce to six kinds.](guides/research-programme/pages/page-9.png)](https://tavisrudd.github.io/math-papers-summary/guides/research-programme/guide.pdf#page=9)
 
 </details>
 
@@ -99,21 +101,21 @@ We use [**Ergodis**](#research-software-ergodis), our **exact solver and reasoni
 
 ### The Clebsch series
 
-[**Clebsch: Rigidity from Sparse Shadows**](visual_proof/clebsch-series/guide.pdf) takes a closer look at the six Clebsch papers. Start with the points missed by fifteen lines. How much of the original configuration do those absences determine?
+[**Clebsch: Rigidity from Sparse Shadows**](https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf) takes a closer look at the six Clebsch papers. Start with the points missed by fifteen lines. How much of the original configuration do those absences determine?
 
-[![Cover. Rigidity from Sparse Shadows introduces the six Clebsch papers.](visual_proof/clebsch-series/pages/page-1.png)](visual_proof/clebsch-series/guide.pdf)
+[![Cover. Rigidity from Sparse Shadows introduces the six Clebsch papers.](guides/clebsch-series/pages/page-1.png)](https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf)
 
 <p>
 <a id="clebsch-thumbnails" name="clebsch-thumbnails"></a><a name="user-content-clebsch-thumbnails"></a>
-<a href="#user-content-clebsch-plate-1"><img src="visual_proof/clebsch-series/pages/page-2.png" width="80" alt="Go to Clebsch plate 1"></a>
-<a href="#user-content-clebsch-plate-2"><img src="visual_proof/clebsch-series/pages/page-3.png" width="80" alt="Go to Clebsch plate 2"></a>
-<a href="#user-content-clebsch-plate-3"><img src="visual_proof/clebsch-series/pages/page-4.png" width="80" alt="Go to Clebsch plate 3"></a>
-<a href="#user-content-clebsch-plate-4"><img src="visual_proof/clebsch-series/pages/page-5.png" width="80" alt="Go to Clebsch plate 4"></a>
-<a href="#user-content-clebsch-plate-5"><img src="visual_proof/clebsch-series/pages/page-6.png" width="80" alt="Go to Clebsch plate 5"></a>
-<a href="#user-content-clebsch-plate-6"><img src="visual_proof/clebsch-series/pages/page-7.png" width="80" alt="Go to Clebsch plate 6"></a>
-<a href="#user-content-clebsch-plate-7"><img src="visual_proof/clebsch-series/pages/page-8.png" width="80" alt="Go to Clebsch plate 7"></a>
-<a href="#user-content-clebsch-plate-8"><img src="visual_proof/clebsch-series/pages/page-9.png" width="80" alt="Go to Clebsch plate 8"></a>
-<a href="#user-content-clebsch-plate-9"><img src="visual_proof/clebsch-series/pages/page-10.png" width="80" alt="Go to Clebsch plate 9"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=2"><img src="guides/clebsch-series/pages/page-2.png" width="80" alt="Go to Clebsch plate 1"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=3"><img src="guides/clebsch-series/pages/page-3.png" width="80" alt="Go to Clebsch plate 2"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=4"><img src="guides/clebsch-series/pages/page-4.png" width="80" alt="Go to Clebsch plate 3"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=5"><img src="guides/clebsch-series/pages/page-5.png" width="80" alt="Go to Clebsch plate 4"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=6"><img src="guides/clebsch-series/pages/page-6.png" width="80" alt="Go to Clebsch plate 5"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=7"><img src="guides/clebsch-series/pages/page-7.png" width="80" alt="Go to Clebsch plate 6"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=8"><img src="guides/clebsch-series/pages/page-8.png" width="80" alt="Go to Clebsch plate 7"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=9"><img src="guides/clebsch-series/pages/page-9.png" width="80" alt="Go to Clebsch plate 8"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=10"><img src="guides/clebsch-series/pages/page-10.png" width="80" alt="Go to Clebsch plate 9"></a>
 </p>
 
 <details>
@@ -121,39 +123,39 @@ We use [**Ergodis**](#research-software-ergodis), our **exact solver and reasoni
 
 <a id="clebsch-plate-1" name="clebsch-plate-1"></a><a name="user-content-clebsch-plate-1"></a>[↑ Thumbnails](#user-content-clebsch-thumbnails)
 
-[![Plate 1. Reconstruction starts with the information that survives a change of representation.](visual_proof/clebsch-series/pages/page-2.png)](visual_proof/clebsch-series/guide.pdf)
+[![Plate 1. Reconstruction starts with the information that survives a change of representation.](guides/clebsch-series/pages/page-2.png)](https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=2)
 
 <a id="clebsch-plate-2" name="clebsch-plate-2"></a><a name="user-content-clebsch-plate-2"></a>[↑ Thumbnails](#user-content-clebsch-thumbnails)
 
-[![Plate 2. The sixty rotations permute six unoriented axes.](visual_proof/clebsch-series/pages/page-3.png)](visual_proof/clebsch-series/guide.pdf)
+[![Plate 2. The sixty rotations permute six unoriented axes.](guides/clebsch-series/pages/page-3.png)](https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=3)
 
 <a id="clebsch-plate-3" name="clebsch-plate-3"></a><a name="user-content-clebsch-plate-3"></a>[↑ Thumbnails](#user-content-clebsch-thumbnails)
 
-[![Plate 3. The missing syndromes and the supports of minimum words give two reconstruction problems.](visual_proof/clebsch-series/pages/page-4.png)](visual_proof/clebsch-series/guide.pdf)
+[![Plate 3. The missing syndromes and the supports of minimum words give two reconstruction problems.](guides/clebsch-series/pages/page-4.png)](https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=4)
 
 <a id="clebsch-plate-4" name="clebsch-plate-4"></a><a name="user-content-clebsch-plate-4"></a>[↑ Thumbnails](#user-content-clebsch-thumbnails)
 
-[![Plate 4. A triangle product survives a change of signs at the vertices.](visual_proof/clebsch-series/pages/page-5.png)](visual_proof/clebsch-series/guide.pdf)
+[![Plate 4. A triangle product survives a change of signs at the vertices.](guides/clebsch-series/pages/page-5.png)](https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=5)
 
 <a id="clebsch-plate-5" name="clebsch-plate-5"></a><a name="user-content-clebsch-plate-5"></a>[↑ Thumbnails](#user-content-clebsch-thumbnails)
 
-[![Plate 5. Four marked constructions give the same normalized cubic.](visual_proof/clebsch-series/pages/page-6.png)](visual_proof/clebsch-series/guide.pdf)
+[![Plate 5. Four marked constructions give the same normalized cubic.](guides/clebsch-series/pages/page-6.png)](https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=6)
 
 <a id="clebsch-plate-6" name="clebsch-plate-6"></a><a name="user-content-clebsch-plate-6"></a>[↑ Thumbnails](#user-content-clebsch-thumbnails)
 
-[![Plate 6. Real sections show how equations in the pencil change shape.](visual_proof/clebsch-series/pages/page-7.png)](visual_proof/clebsch-series/guide.pdf)
+[![Plate 6. Real sections show how equations in the pencil change shape.](guides/clebsch-series/pages/page-7.png)](https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=7)
 
 <a id="clebsch-plate-7" name="clebsch-plate-7"></a><a name="user-content-clebsch-plate-7"></a>[↑ Thumbnails](#user-content-clebsch-thumbnails)
 
-[![Plate 7. The cubic retains information about frames and skew-matrix presentations.](visual_proof/clebsch-series/pages/page-8.png)](visual_proof/clebsch-series/guide.pdf)
+[![Plate 7. The cubic retains information about frames and skew-matrix presentations.](guides/clebsch-series/pages/page-8.png)](https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=8)
 
 <a id="clebsch-plate-8" name="clebsch-plate-8"></a><a name="user-content-clebsch-plate-8"></a>[↑ Thumbnails](#user-content-clebsch-thumbnails)
 
-[![Plate 8. A reading map links to each of the six papers.](visual_proof/clebsch-series/pages/page-9.png)](visual_proof/clebsch-series/guide.pdf)
+[![Plate 8. A reading map links to each of the six papers.](guides/clebsch-series/pages/page-9.png)](https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=9)
 
 <a id="clebsch-plate-9" name="clebsch-plate-9"></a><a name="user-content-clebsch-plate-9"></a>[↑ Thumbnails](#user-content-clebsch-thumbnails)
 
-[![Plate 9. The coda arranges the six reconstructions around their shared geometry.](visual_proof/clebsch-series/pages/page-10.png)](visual_proof/clebsch-series/guide.pdf)
+[![Plate 9. The coda arranges the six reconstructions around their shared geometry.](guides/clebsch-series/pages/page-10.png)](https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=10)
 
 </details>
 
@@ -167,9 +169,9 @@ For another way in, follow a [random walk into a Feynman integral](#feynman-inte
 
 How far is it from a cubic threefold to a question about six readings from a bell curve? One trail takes us there by way of ten noisy oscillators.
 
-**[Download the linked atlas (PDF)](https://github.com/tavisrudd/math-papers-summary/raw/refs/heads/main/atlas/atlas.pdf)** and open it in a PDF reader. Under **Papers**, choose a region for a closer look or a numbered landmark for the paper itself. **Objects** traces nine journeys across the map. **Questions** lets you start with a puzzle.
+**[Open the linked atlas (PDF)](https://tavisrudd.github.io/math-papers-summary/atlas/atlas.pdf)**. Under **Papers**, choose a region for a closer look or a numbered landmark for the paper itself. **Objects** traces nine journeys across the map. **Questions** lets you start with a puzzle.
 
-[![Our map of mathematics. Dotted roads join numbered papers in nine regions. The windmill on its own island marks Ergodis.](atlas/map.png)](atlas/atlas.pdf)
+[![Our map of mathematics. Dotted roads join numbered papers in nine regions. The windmill on its own island marks Ergodis.](atlas/map.png)](https://tavisrudd.github.io/math-papers-summary/atlas/atlas.pdf)
 
 <details>
 <summary>See the connections between individual papers</summary>

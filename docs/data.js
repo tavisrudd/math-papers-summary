@@ -1,10 +1,16 @@
 // Generated from the atlas and the public catalogue.
 const atlas = {
  "home": "https://github.com/tavisrudd/math-papers-summary",
+ "keySprite": {
+  "height": 680,
+  "step": 68,
+  "offset": 13
+ },
  "fields": {
   "AG": {
    "label": "Algebraic geometry",
    "color": "#254C87",
+   "subtitle": "Cubics and Hodge theory",
    "members": [
     "cubic_stabilization_m1__irrationality_after_one_stabilization",
     "cubic_stabilization_irrationality",
@@ -28,6 +34,7 @@ const atlas = {
   "AR": {
    "label": "Arithmetic geometry",
    "color": "#865032",
+   "subtitle": "Elliptic curves and division fields",
    "members": [
     "sym5_fano_selmer",
     "sym5_fano_heights",
@@ -42,48 +49,86 @@ const atlas = {
     "sym5_griffiths_all_depth",
     "optimal_selmer_fields",
     "sym5_griffiths_certificates",
-    "projective_nine_signs"
+    "projective_nine_signs",
+    "frobenius_avoidance"
    ],
    "window": [
     558,
     14,
     460
    ],
-   "range": "12–23, 52–53"
+   "range": "12–23, 52–54"
   },
   "FI": {
    "label": "Mathematical physics",
    "color": "#395D83",
+   "subtitle": "Sunset integrals",
    "members": [
     "sunset_order",
     "sunset_monodromy__sunset_monodromy",
     "sunset_monodromy__sunset_congruence"
    ],
    "window": [
-    647,
+    678,
     534,
-    422
+    405
    ],
    "range": "24–26"
+  },
+  "RW": {
+   "label": "Random walks",
+   "color": "#3B6B52",
+   "subtitle": "Planar phasors and radial moments",
+   "members": [
+    "phasor_moments",
+    "phasor_recurrences",
+    "radial_moment_inversion"
+   ],
+   "window": [
+    575,
+    520,
+    355
+   ],
+   "range": "55–57"
+  },
+  "AS": {
+   "label": "Approximation & simulation",
+   "color": "#576432",
+   "subtitle": "Attention, minimax laws and privacy",
+   "members": [
+    "attention_subset_cost",
+    "ordered_reconstruction",
+    "private_multisampling"
+   ],
+   "window": [
+    0,
+    42,
+    315
+   ],
+   "range": "58–60"
   },
   "ST": {
    "label": "Statistics",
    "color": "#805C18",
+   "subtitle": "Sample skewness and K3 periods",
    "members": [
     "skewness_distribution",
     "skewness_k3",
-    "skewness_peaks"
+    "skewness_peaks",
+    "skewness_k3_five",
+    "weighted_sphere_moments"
    ],
    "window": [
     654,
     307,
     404
    ],
-   "range": "27–29"
+   "range": "27–29, 61–62"
   },
   "CL": {
    "label": "Algebraic combinatorics",
    "color": "#AD3D28",
+   "subtitle": "Clebsch and conference matrices",
    "members": [
     "clebsch_rigidity__clebsch_rigidity",
     "clebsch_rigidity__clebsch_rigidity_computational_companion",
@@ -105,6 +150,7 @@ const atlas = {
   "FG": {
    "label": "Finite geometry",
    "color": "#296769",
+   "subtitle": "Arcs, graphs, codes and recovery",
    "members": [
     "high_weight_grs_cosets",
     "arcs_complete_outside_conic",
@@ -115,33 +161,41 @@ const atlas = {
     "m0n_forgetful_rigidity",
     "q13_passant_code",
     "symplectic_graph_reconstruction",
-    "punctured_conic_reconstruction"
+    "punctured_conic_reconstruction",
+    "projective_block_recovery",
+    "balanced_trace_decoding"
    ],
    "window": [
     0,
-    233,
-    440
+    248,
+    445
    ],
-   "range": "39–48"
+   "range": "39–48, 63–64"
   },
   "QI": {
    "label": "Quantum information",
    "color": "#654F77",
+   "subtitle": "Gates, leakage and resilient repair",
    "members": [
     "ame_lu",
     "mds_css_transversal_groups",
-    "compositional_recovery"
+    "compositional_recovery",
+    "limited_independence_leakage",
+    "transversal_survival",
+    "surviving_block_loss",
+    "surviving_multiple_losses"
    ],
    "window": [
     226,
     511,
     423
    ],
-   "range": "49–51"
+   "range": "49–51, 65–68"
   },
   "E": {
    "label": "Optimization",
    "color": "#296769",
+   "subtitle": "Ergodis, our exact solver",
    "members": [
     "ERG"
    ],
@@ -247,7 +301,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/sym5-fano-selmer",
    "area": "AR",
    "n": "12",
-   "headline": "For 176c2, two Fano cycles form a 7-adic Selmer basis and the symmetric fifth L-function has a central double zero.",
+   "headline": "For 176c2, two Fano cycles form a 7-adic Selmer basis; the analytic order at s = 3 is zero or two, with two conditional on (P) or (D).",
    "subject": null
   },
   "sym5_fano_heights": {
@@ -255,7 +309,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/sym5-fano-heights",
    "area": "AR",
    "n": "13",
-   "headline": "For 176c2, the draft certifies that the normalized leading term agrees with 1/(2¹³ × 11³) to 44 digits.",
+   "headline": "Draft. For 176c2, interval arithmetic certifies that L″(Sym⁵E, 3)/(2ΩR) agrees with 1/(2¹³ × 11³) to 44 digits without assuming central vanishing.",
    "subject": null
   },
   "sym5_fano_family": {
@@ -384,7 +438,7 @@ const atlas = {
    "area": "ST",
    "n": "29",
    "headline": "Graph counts recover both peaks of moment-biased normal sample skewness near the transition, even the exponentially rare one.",
-   "subject": "Coding theory"
+   "subject": null
   },
   "clebsch_rigidity__clebsch_rigidity": {
    "title": "Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus",
@@ -392,7 +446,7 @@ const atlas = {
    "area": "CL",
    "n": "30",
    "headline": "The twelve points missed by all fifteen chords identify the Clebsch code up to rescaling and permutation.",
-   "subject": "Finite geometry"
+   "subject": "Coding theory"
   },
   "clebsch_rigidity__clebsch_rigidity_computational_companion": {
    "title": "Computational Strengthenings of Clebsch Syndrome Rigidity",
@@ -400,7 +454,7 @@ const atlas = {
    "area": "CL",
    "n": "31",
    "headline": "Only over the field of eleven elements can the chords of a six-arc leave exactly a conic uncovered.",
-   "subject": "Algebraic combinatorics"
+   "subject": "Finite geometry"
   },
   "clebsch_factorization": {
    "title": "Quadratic Trade Rigidity and Cubic Orientation in Conic Matching Quotients",
@@ -408,7 +462,7 @@ const atlas = {
    "area": "CL",
    "n": "32",
    "headline": "In two exceptional conic matching orbits, a cubic moment separates the sides after quadratic moments cancel.",
-   "subject": "Algebraic geometry"
+   "subject": "Algebraic combinatorics"
   },
   "clebsch_passages": {
    "title": "The Clebsch Cubic: Hitchin's Icosahedral Double Cover and Conference-Matrix Rigidity",
@@ -424,7 +478,7 @@ const atlas = {
    "area": "CL",
    "n": "34",
    "headline": "Together the two chordal cubics recover the six points of the icosahedral pencil, but neither does so alone.",
-   "subject": "Spectral theory"
+   "subject": "Algebraic geometry"
   },
   "conference_cut_spectra": {
    "title": "Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy",
@@ -432,7 +486,7 @@ const atlas = {
    "area": "CL",
    "n": "35",
    "headline": "Only symmetric conference matrices of orders two and six give the same exchange spectrum for every balanced cut.",
-   "subject": "Quantum coding"
+   "subject": "Spectral theory"
   },
   "clebsch_cubic_phase": {
    "title": "Strength-Two Trades and Transversal Cubic Gates: The Clebsch Cubic-Phase Codes and Their Magic",
@@ -440,7 +494,7 @@ const atlas = {
    "area": "CL",
    "n": "36",
    "headline": "No Clifford unitary can turn the ten-qudit Clebsch state over the field of eleven elements into a product state.",
-   "subject": "Stochastic dynamics"
+   "subject": "Quantum coding"
   },
   "conference_noise_metastability": {
    "title": "Noise Chooses Six States: Barrierless Switching of Ten Kuramoto Oscillators",
@@ -448,7 +502,7 @@ const atlas = {
    "area": "CL",
    "n": "37",
    "headline": "Weak noise concentrates the equilibrium law at six junctions even though all thirty connecting arcs have the same minimum energy.",
-   "subject": "Algebraic geometry"
+   "subject": "Stochastic dynamics"
   },
   "icosahedral_cubic_pencil": {
    "title": "Equivariant Pfaffian Presentations of the Icosahedral Cubic Pencil",
@@ -456,7 +510,7 @@ const atlas = {
    "area": "CL",
    "n": "38",
    "headline": "In characteristic zero, each smooth cubic in the pencil admits exactly three equivariant Pfaffian presentations.",
-   "subject": null
+   "subject": "Algebraic geometry"
   },
   "high_weight_grs_cosets": {
    "title": "High-Weight Cosets of Generalized and Extended Reed–Solomon Codes",
@@ -543,7 +597,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/ame-lu",
    "area": "QI",
    "n": "49",
-   "headline": "For even n > 2, each factor of a product unitary between n-party stabilizer AME states must be Clifford.",
+   "headline": "For even n > 2, product unitaries within distance 1/4 of another stabilizer AME state round to Cliffords, and continuous paths between distinct gates leak at least 1/4.",
    "subject": null
   },
   "mds_css_transversal_groups": {
@@ -576,6 +630,126 @@ const atlas = {
    "area": "AR",
    "n": "53",
    "headline": "A pair of factors can cost a sign infinitely often. Just three ratios of rational marks escape.",
+   "subject": null
+  },
+  "frobenius_avoidance": {
+   "title": "Forced Frobenius Ratios in Conjugate-Orthogonal Weil Representations",
+   "url": "https://github.com/tavisrudd/frobenius-avoidance",
+   "area": "AR",
+   "n": "54",
+   "headline": "A divisor test decides which residual Frobenius ratios can be excluded alongside any finite list of eigenvalues; one cycle supplies the obstruction.",
+   "subject": null
+  },
+  "phasor_moments": {
+   "title": "Fast Exact Moments and Gradients for Random Phasors",
+   "url": "https://github.com/tavisrudd/phasor-moments",
+   "area": "RW",
+   "n": "55",
+   "headline": "The first M squared-length moments and gradients of a planar random walk take nearly linear bit operations in (n + M)M, and n moments recover the squared step lengths.",
+   "subject": null
+  },
+  "phasor_recurrences": {
+   "title": "Minimum Recurrence Width for the Moments of a Planar Walk with Prescribed Step Lengths",
+   "url": "https://github.com/tavisrudd/phasor-recurrences",
+   "area": "RW",
+   "n": "56",
+   "headline": "Grouping equal step lengths, the choices of reversals leaving a positive signed sum give the exact minimum recurrence width, even when sums coincide.",
+   "subject": null
+  },
+  "radial_moment_inversion": {
+   "title": "Sharp Radial Moment Counts for Planar Random Walks with Unknown Gaussian Noise",
+   "url": "https://github.com/tavisrudd/radial-moment-inversion",
+   "area": "RW",
+   "n": "57",
+   "headline": "For two through seven planar steps plus unknown Gaussian noise, the first n + 3 squared-distance moments identify both step lengths and noise eigenvalues; one fewer leaves two fits.",
+   "subject": null
+  },
+  "attention_subset_cost": {
+   "title": "Sharp Support Bounds for Offline and Streaming Softmax Attention",
+   "url": "https://github.com/tavisrudd/attention-subset-cost",
+   "area": "AS",
+   "n": "58",
+   "headline": "Keeping original key–value pairs eligible in streaming softmax attention costs one extra block of moments over offline approximation, unless values are tied to keys.",
+   "subject": null
+  },
+  "ordered_reconstruction": {
+   "title": "Minimax Reconstruction of Ordered Families in Total Variation",
+   "url": "https://github.com/tavisrudd/ordered-reconstruction",
+   "area": "AS",
+   "n": "59",
+   "headline": "For an ordered unimodal family, an increasing path of settings certifies the minimax total-variation error, attained for binomial laws by a count partition.",
+   "subject": null
+  },
+  "private_multisampling": {
+   "title": "Private Simulation of Product Laws from a Known Law or an Observed Sample",
+   "url": "https://github.com/tavisrudd/private-multisampling",
+   "area": "AS",
+   "n": "60",
+   "headline": "Protecting a sample when simulating a product law forces a density bound before Gaussian smoothing, splitting optimal support from a ball into infinitely many radial shells.",
+   "subject": null
+  },
+  "skewness_k3_five": {
+   "title": "A K3 Period for Sample Skewness with Five Observations",
+   "url": "https://github.com/tavisrudd/skewness-k3-five",
+   "area": "ST",
+   "n": "61",
+   "headline": "For five normal observations, a ratio of Gamma products gives the exact density of unadjusted sample skewness at zero via a K3 period.",
+   "subject": null
+  },
+  "weighted_sphere_moments": {
+   "title": "Survival of Singularities in Weighted Sample Skewness",
+   "url": "https://github.com/tavisrudd/weighted-sphere-moments",
+   "area": "ST",
+   "n": "62",
+   "headline": "In weighted sample skewness, every critical value gives a density singularity even after leading cancellations, and the first n − 1 nonconstant even moments recover the weights.",
+   "subject": null
+  },
+  "projective_block_recovery": {
+   "title": "Two-Batch Recovery of Projective Line Records at the Unique Decoding Radius",
+   "url": "https://github.com/tavisrudd/projective-block-recovery",
+   "area": "FG",
+   "n": "63",
+   "headline": "Two randomized batches of order U probes recover a message from corrupted projective-line records at the unique decoding radius, whereas one list or deterministic adaptation needs order U².",
+   "subject": null
+  },
+  "balanced_trace_decoding": {
+   "title": "Robust Recovery of Sign Matrices from Balanced Fourth Traces",
+   "url": "https://github.com/tavisrudd/balanced-trace-decoding",
+   "area": "FG",
+   "n": "64",
+   "headline": "Seven perfect matchings build a quadratic list of half-size fourth-trace queries that recovers a sign matrix under a fixed fraction of arbitrary errors.",
+   "subject": null
+  },
+  "limited_independence_leakage": {
+   "title": "Sharp Product Bounds under Limited Independence and a Distance-Five Threshold for Quantum Codes",
+   "url": "https://github.com/tavisrudd/limited-independence-leakage",
+   "area": "QI",
+   "n": "65",
+   "headline": "Under k-wise independence in the unit disk, factorization error scales with floor(k/2) powers of total variance, triggering a simultaneous leakage barrier at quantum code distance five.",
+   "subject": null
+  },
+  "transversal_survival": {
+   "title": "Exponential Survival Bounds for Transversal Paths in Stabilizer LDPC Codes",
+   "url": "https://github.com/tavisrudd/transversal-survival",
+   "area": "QI",
+   "n": "66",
+   "headline": "For bounded-weight stabilizer LDPC codes, every continuous transversal path between distinct exact logical actions hits a common time of exponentially small survival for every input.",
+   "subject": null
+  },
+  "surviving_block_loss": {
+   "title": "Minimum-Cost Spanning Families Resilient to One Subspace Loss",
+   "url": "https://github.com/tavisrudd/surviving-block-loss",
+   "area": "QI",
+   "n": "67",
+   "headline": "A deterministic algorithm finds a cheapest spanning family of subspaces resilient to any single loss in linear time in the number of candidates after input reduction.",
+   "subject": null
+  },
+  "surviving_multiple_losses": {
+   "title": "Minimum-Cost Spanning Families under Multiple Subspace Failures",
+   "url": "https://github.com/tavisrudd/surviving-multiple-losses",
+   "area": "QI",
+   "n": "68",
+   "headline": "At fixed field size and bounded vulnerable dimension, a deterministic algorithm finds a cheapest spanning family surviving up to k simultaneous subspace failures.",
    "subject": null
   },
   "ERG": {
@@ -844,7 +1018,7 @@ const atlas = {
      "id": "sym5_fano_heights",
      "label": "Heights",
      "side": "above",
-     "text": "How large are those cycles? A draft compares their heights with the second derivative of the L-function. The normalized ratio agrees with 1/(2¹³ × 11³) to 44 digits. Why the factor 2¹³?",
+     "text": "How large are those cycles? Without assuming central vanishing, a draft compares their heights with the second central derivative of the L-function. The normalized ratio agrees with 1/(2¹³ × 11³) to 44 digits. Why the factor 2¹³?",
      "offset": [
       68,
       0
@@ -941,6 +1115,175 @@ const atlas = {
      697
     ]
    ]
+  },
+  {
+   "title": "K3 periods of skewness",
+   "intro": "Start with independent draws from a bell curve. At zero skewness, K3 surfaces fix the exact density height for five and six draws, and critical values persist even when precisions differ.",
+   "stops": [
+    {
+     "id": "skewness_k3_five",
+     "label": "Five draws",
+     "side": "above",
+     "text": "For five normal observations, marking two conjugate elliptic surfaces and bounding denominators fixes the scale of a K3 period. The density of unadjusted skewness at zero is an explicit quotient of Gamma products."
+    },
+    {
+     "id": "skewness_k3",
+     "label": "Six draws",
+     "side": "left",
+     "text": "With six observations, parametrizing the Segre cubic turns the zero-skewness density into another K3 period, giving the exact height of the sharp corner at zero, about 0.68910."
+    },
+    {
+     "id": "skewness_distribution",
+     "label": "Differential law",
+     "side": "below",
+     "text": "Working notes. Across sample sizes n > 2, the skewness density satisfies a linear homogeneous equation of order n − 2 whose singularities track the critical values on the centered unit sphere."
+    },
+    {
+     "id": "weighted_sphere_moments",
+     "label": "Unequal weights",
+     "side": "above",
+     "text": "Give the readings unequal known precisions. Every critical value still produces a singularity of the density even when leading contributions cancel, and the first n − 1 nonconstant even moments recover all weights."
+    }
+   ],
+   "window": [
+    635,
+    335,
+    430
+   ],
+   "legs": [
+    [
+     806,
+     430,
+     786,
+     430
+    ],
+    [
+     778,
+     472,
+     808,
+     486
+    ],
+    [
+     878,
+     486,
+     916,
+     470
+    ]
+   ]
+  },
+  {
+   "title": "Paths, leakage and survival",
+   "intro": "Try to turn one local quantum gate into another along a continuous product path. Rigidity, limited independence and bounded check weight force the state to leak out of the code.",
+   "stops": [
+    {
+     "id": "mds_css_transversal_groups",
+     "label": "Discrete gates",
+     "side": "left",
+     "text": "Start with discrete transversal gates on half-rate MDS–CSS codes over odd prime fields. The Schur square of the classical code fixes which logical operations separate local unitaries can realize."
+    },
+    {
+     "id": "ame_lu",
+     "label": "Rigidity gap",
+     "side": "below",
+     "offset": [
+      0,
+      36
+     ],
+     "text": "On stabilizer AME states, product unitaries within vector distance 1/4 round to Cliffords. For any AME encoder, every continuous product path between distinct code-preserving gates leaks at least 1/4 on average."
+    },
+    {
+     "id": "limited_independence_leakage",
+     "label": "Distance five",
+     "side": "right",
+     "text": "To control a product under k-wise independence, each extra power of total variance costs two independent coordinates. For quantum codes this sharp product bound triggers a simultaneous leakage barrier at distance five."
+    },
+    {
+     "id": "transversal_survival",
+     "label": "LDPC survival",
+     "side": "above",
+     "text": "On qubit stabilizer LDPC codes with bounded check weight and incidence, every continuous transversal path between distinct exact logical actions hits one common time where every input survives with exponentially small probability."
+    }
+   ],
+   "window": [
+    250,
+    520,
+    465
+   ],
+   "legs": [
+    [
+     444,
+     670,
+     476,
+     664
+    ],
+    [
+     522,
+     658,
+     536,
+     664
+    ],
+    [
+     536,
+     620,
+     492,
+     610
+    ]
+   ]
+  },
+  {
+   "title": "Cheapest resilient repair",
+   "intro": "Buying storage blocks that span a space is easy until blocks can fail. Follow the exact algorithms from single and multiple subspace losses into Ergodis’s compositional solver.",
+   "stops": [
+    {
+     "id": "surviving_block_loss",
+     "label": "One failure",
+     "side": "right",
+     "text": "Each purchase supplies a subspace of a finite vector space. After input reduction, a deterministic algorithm finds a cheapest spanning family resilient to any single loss in linear time in the number of candidates."
+    },
+    {
+     "id": "surviving_multiple_losses",
+     "label": "k failures",
+     "side": "below",
+     "text": "Allow up to k vulnerable purchases to fail simultaneously while safe purchases may have arbitrary dimension. At fixed field size and bounded vulnerable dimension, exact minimum-cost selection stays deterministic and linear in candidates."
+    },
+    {
+     "id": "compositional_recovery",
+     "label": "Composition laws",
+     "side": "above",
+     "text": "Across layers of a code, small tables indexed by helper counts and recoverable linear combinations retain every locally suboptimal choice that may be needed globally."
+    },
+    {
+     "id": "ERG",
+     "label": "Ergodis",
+     "side": "below",
+     "text": "Ergodis implements those composition laws to combine costs across layers and trace back an exact cheapest repair for the entire code."
+    }
+   ],
+   "window": [
+    45,
+    535,
+    445
+   ],
+   "legs": [
+    [
+     330,
+     686,
+     310,
+     686
+    ],
+    [
+     296,
+     646,
+     310,
+     632
+    ],
+    [
+     270,
+     636,
+     205,
+     678
+    ]
+   ]
   }
  ],
  "questions": [
@@ -1005,13 +1348,13 @@ const atlas = {
      "id": "sym5_fano_selmer",
      "label": "Two cycles",
      "side": "below",
-     "text": "For the elliptic curve 176c2, the symmetric fifth power L-function has a double zero at the centre. Look at the lines on two cubic threefolds. They supply two cycles on the fifth power of the curve, a basis for a rank-two 7-adic Selmer lattice."
+     "text": "For the elliptic curve 176c2, the lines on two cubic threefolds give two cycles on E⁵ forming a basis for the rank-two 7-adic Selmer lattice. Under either hypothesis set (P) or (D), the symmetric fifth L-function has a central double zero."
     },
     {
      "id": "sym5_fano_heights",
      "label": "First term",
      "side": "right",
-     "text": "Can we see the size of the first nonzero term too? A draft compares it with the heights of those same cycles. After normalization the ratio agrees with 1/(2¹³ × 11³) to 44 digits. The power of two remains unexplained."
+     "text": "Can we see the size of the second central derivative too? Without assuming central vanishing, a draft compares it with the heights of those cycles. After normalization the ratio agrees with 1/(2¹³ × 11³) to 44 digits. The power of two remains unexplained."
     }
    ]
   },
@@ -1238,6 +1581,102 @@ const atlas = {
      "text": "Now join the tables. Ergodis uses the paper’s composition laws to combine costs across layers of a code. Tracing back the choices that attain the minimum gives a cheapest repair of the whole code."
     }
    ]
+  },
+  {
+   "area": "RW",
+   "title": "Steps and noise",
+   "question": "Can the distance from the origin reveal both a planar walk’s step lengths and unknown Gaussian noise?",
+   "refs": [
+    "phasor_moments",
+    "radial_moment_inversion"
+   ],
+   "window": [
+    545,
+    530,
+    355
+   ],
+   "legs": [
+    [
+     682,
+     628,
+     668,
+     648
+    ],
+    [
+     692,
+     692,
+     728,
+     694
+    ]
+   ],
+   "stops": [
+    {
+     "id": "phasor_moments",
+     "label": "Exact moments",
+     "side": "above",
+     "text": "Without noise, the first n moments of squared length and the total length B determine the squared step lengths with multiplicity. A formal logarithm also computes the first M moments and their gradients in nearly linear time."
+    },
+    {
+     "id": "radial_moment_inversion",
+     "label": "Adding noise",
+     "side": "left",
+     "text": "Add centered Gaussian noise of unknown covariance. For two through seven steps, the first n + 3 moments of squared distance identify both the squared step lengths and the noise eigenvalues. One fewer moment leaves two regular fits on an open set."
+    },
+    {
+     "id": "phasor_recurrences",
+     "label": "Recurrence width",
+     "side": "right",
+     "text": "How compact is the recurrence satisfied by those moments? Group equal lengths and count reversal choices leaving a positive signed sum. That count gives the exact minimum polynomial recurrence width, even when distinct choices share a sum."
+    }
+   ]
+  },
+  {
+   "area": "AS",
+   "title": "One law for all",
+   "question": "Which single distribution best approximates an ordered family, and what changes under privacy or streaming?",
+   "refs": [
+    "ordered_reconstruction",
+    "private_multisampling"
+   ],
+   "window": [
+    0,
+    52,
+    265
+   ],
+   "legs": [
+    [
+     80,
+     172,
+     104,
+     174
+    ],
+    [
+     128,
+     160,
+     108,
+     136
+    ]
+   ],
+   "stops": [
+    {
+     "id": "ordered_reconstruction",
+     "label": "Zero privacy",
+     "side": "below",
+     "text": "For an ordered unimodal family on a finite space, an increasing path of settings certifies the minimax total-variation error. For binomial laws a count partition attains worst-case overlap growing like the square root of log m over m."
+    },
+    {
+     "id": "private_multisampling",
+     "label": "Private release",
+     "side": "right",
+     "text": "Now require a private simulation of a product law learned from an observed sample. A density bound acts before Gaussian sampling error smooths the release, turning the optimal local support from a single ball at ratio one into infinitely many radial shells."
+    },
+    {
+     "id": "attention_subset_cost",
+     "label": "Unknown ending",
+     "side": "above",
+     "text": "A related support gap appears in softmax attention. Keeping original key–value pairs eligible through an irreversible stream costs one extra block of moments over offline approximation, because a heavy final arrival can expose the normalizing sum."
+    }
+   ]
   }
  ],
  "links": {
@@ -1286,7 +1725,7 @@ const atlas = {
    ],
    [
     "cubic_stabilization_m1__cubic_framed_monodromy",
-    323,
+    342,
     135,
     49,
     30
@@ -1300,7 +1739,7 @@ const atlas = {
    ],
    [
     "cubic_gluing_resolvent",
-    478,
+    459,
     288,
     49,
     30
@@ -1321,7 +1760,7 @@ const atlas = {
    ],
    [
     "sym5_fano_selmer",
-    657,
+    676,
     233,
     49,
     30
@@ -1335,7 +1774,7 @@ const atlas = {
    ],
    [
     "sym5_fano_family",
-    594,
+    613,
     282,
     49,
     30
@@ -1356,21 +1795,21 @@ const atlas = {
    ],
    [
     "sym5_griffiths_exceptional",
-    881,
+    862,
     196,
     49,
     30
    ],
    [
     "sym5_griffiths_level3",
-    908,
+    927,
     234,
     49,
     30
    ],
    [
     "sym5_fano_second_fibre",
-    649,
+    668,
     104,
     49,
     30
@@ -1391,7 +1830,7 @@ const atlas = {
    ],
    [
     "sym5_griffiths_all_depth",
-    778,
+    797,
     306,
     49,
     30
@@ -1426,7 +1865,7 @@ const atlas = {
    ],
    [
     "skewness_distribution",
-    824,
+    805,
     471,
     49,
     30
@@ -1440,35 +1879,35 @@ const atlas = {
    ],
    [
     "skewness_peaks",
-    893,
+    874,
     458,
     49,
     30
    ],
    [
     "clebsch_rigidity__clebsch_rigidity",
-    315,
+    334,
     382,
     49,
     30
    ],
    [
     "clebsch_rigidity__clebsch_rigidity_computational_companion",
-    289,
+    308,
     463,
     49,
     30
    ],
    [
     "clebsch_factorization",
-    362,
+    381,
     495,
     49,
     30
    ],
    [
     "clebsch_passages",
-    451,
+    470,
     464,
     49,
     30
@@ -1496,21 +1935,21 @@ const atlas = {
    ],
    [
     "conference_noise_metastability",
-    636,
+    655,
     443,
     49,
     30
    ],
    [
     "icosahedral_cubic_pencil",
-    516,
+    535,
     334,
     49,
     30
    ],
    [
     "high_weight_grs_cosets",
-    196,
+    215,
     438,
     49,
     30
@@ -1524,7 +1963,7 @@ const atlas = {
    ],
    [
     "integral_secant_arcs",
-    162,
+    181,
     340,
     49,
     30
@@ -1538,7 +1977,7 @@ const atlas = {
    ],
    [
     "equivariant_robust_completion",
-    138,
+    119,
     378,
     49,
     30
@@ -1559,7 +1998,7 @@ const atlas = {
    ],
    [
     "q13_passant_code",
-    166,
+    147,
     530,
     49,
     30
@@ -1580,14 +2019,14 @@ const atlas = {
    ],
    [
     "ame_lu",
-    487,
+    468,
     632,
     49,
     30
    ],
    [
     "mds_css_transversal_groups",
-    372,
+    391,
     650,
     49,
     30
@@ -1601,7 +2040,7 @@ const atlas = {
    ],
    [
     "sym5_griffiths_certificates",
-    853,
+    834,
     256,
     49,
     30
@@ -1614,6 +2053,111 @@ const atlas = {
     30
    ],
    [
+    "frobenius_avoidance",
+    594,
+    206,
+    49,
+    30
+   ],
+   [
+    "phasor_moments",
+    693,
+    606,
+    49,
+    30
+   ],
+   [
+    "phasor_recurrences",
+    741,
+    660,
+    49,
+    30
+   ],
+   [
+    "radial_moment_inversion",
+    649,
+    656,
+    49,
+    30
+   ],
+   [
+    "attention_subset_cost",
+    65,
+    108,
+    49,
+    30
+   ],
+   [
+    "ordered_reconstruction",
+    24,
+    170,
+    49,
+    30
+   ],
+   [
+    "private_multisampling",
+    107,
+    180,
+    49,
+    30
+   ],
+   [
+    "skewness_k3_five",
+    809,
+    426,
+    49,
+    30
+   ],
+   [
+    "weighted_sphere_moments",
+    933,
+    430,
+    49,
+    30
+   ],
+   [
+    "projective_block_recovery",
+    96,
+    516,
+    49,
+    30
+   ],
+   [
+    "balanced_trace_decoding",
+    209,
+    550,
+    49,
+    30
+   ],
+   [
+    "limited_independence_leakage",
+    531,
+    646,
+    49,
+    30
+   ],
+   [
+    "transversal_survival",
+    418,
+    602,
+    49,
+    30
+   ],
+   [
+    "surviving_block_loss",
+    337,
+    662,
+    49,
+    30
+   ],
+   [
+    "surviving_multiple_losses",
+    268,
+    660,
+    49,
+    30
+   ],
+   [
     "ERG",
     135,
     696,
@@ -1622,10 +2166,10 @@ const atlas = {
    ],
    [
     "fieldAG",
-    240.8,
-    213,
-    246.4,
-    26
+    235.1,
+    212,
+    257.8,
+    27
    ],
    [
     "fieldAR",
@@ -1635,46 +2179,60 @@ const atlas = {
     26
    ],
    [
-    "fieldFG",
-    87.3,
-    473,
-    195.4,
-    26
+    "fieldFI",
+    777.5,
+    739.5,
+    225.1,
+    22.5
    ],
    [
-    "fieldCL",
-    337.8,
-    415,
-    306.5,
-    26
+    "fieldRW",
+    652.7,
+    702.5,
+    138.6,
+    21.5
    ],
    [
-    "fieldQI",
-    293.8,
-    689,
-    270.4,
-    26
+    "fieldAS",
+    26.3,
+    220.5,
+    125.4,
+    19.5
    ],
    [
     "fieldST",
-    801.8,
-    399,
+    804.8,
+    384,
     118.5,
     26
    ],
    [
-    "fieldFI",
-    727.7,
-    729,
-    268.6,
-    26
+    "fieldCL",
+    351.9,
+    417,
+    278.1,
+    24
+   ],
+   [
+    "fieldFG",
+    91.8,
+    474,
+    186.4,
+    25
+   ],
+   [
+    "fieldQI",
+    302.5,
+    707.5,
+    239.0,
+    23.5
    ],
    [
     "fieldE",
-    88.3,
-    746,
-    157.4,
-    26
+    91.9,
+    747,
+    150.1,
+    25
    ]
   ],
   "fieldAG": [
@@ -1722,7 +2280,7 @@ const atlas = {
    ],
    [
     "cubic_stabilization_m1__cubic_framed_monodromy",
-    323,
+    342,
     135,
     49,
     30
@@ -1736,7 +2294,7 @@ const atlas = {
    ],
    [
     "cubic_gluing_resolvent",
-    478,
+    459,
     288,
     49,
     30
@@ -1759,7 +2317,7 @@ const atlas = {
   "fieldAR": [
    [
     "sym5_fano_selmer",
-    657,
+    676,
     233,
     49,
     30
@@ -1773,7 +2331,7 @@ const atlas = {
    ],
    [
     "sym5_fano_family",
-    594,
+    613,
     282,
     49,
     30
@@ -1794,21 +2352,21 @@ const atlas = {
    ],
    [
     "sym5_griffiths_exceptional",
-    881,
+    862,
     196,
     49,
     30
    ],
    [
     "sym5_griffiths_level3",
-    908,
+    927,
     234,
     49,
     30
    ],
    [
     "sym5_fano_second_fibre",
-    649,
+    668,
     104,
     49,
     30
@@ -1829,7 +2387,7 @@ const atlas = {
    ],
    [
     "sym5_griffiths_all_depth",
-    778,
+    797,
     306,
     49,
     30
@@ -1843,7 +2401,7 @@ const atlas = {
    ],
    [
     "sym5_griffiths_certificates",
-    853,
+    834,
     256,
     49,
     30
@@ -1852,6 +2410,13 @@ const atlas = {
     "projective_nine_signs",
     942,
     186,
+    49,
+    30
+   ],
+   [
+    "frobenius_avoidance",
+    594,
+    206,
     49,
     30
    ]
@@ -1879,10 +2444,56 @@ const atlas = {
     30
    ]
   ],
+  "fieldRW": [
+   [
+    "phasor_moments",
+    693,
+    606,
+    49,
+    30
+   ],
+   [
+    "phasor_recurrences",
+    741,
+    660,
+    49,
+    30
+   ],
+   [
+    "radial_moment_inversion",
+    649,
+    656,
+    49,
+    30
+   ]
+  ],
+  "fieldAS": [
+   [
+    "attention_subset_cost",
+    65,
+    108,
+    49,
+    30
+   ],
+   [
+    "ordered_reconstruction",
+    24,
+    170,
+    49,
+    30
+   ],
+   [
+    "private_multisampling",
+    107,
+    180,
+    49,
+    30
+   ]
+  ],
   "fieldST": [
    [
     "skewness_distribution",
-    824,
+    805,
     471,
     49,
     30
@@ -1896,8 +2507,22 @@ const atlas = {
    ],
    [
     "skewness_peaks",
-    893,
+    874,
     458,
+    49,
+    30
+   ],
+   [
+    "skewness_k3_five",
+    809,
+    426,
+    49,
+    30
+   ],
+   [
+    "weighted_sphere_moments",
+    933,
+    430,
     49,
     30
    ]
@@ -1905,28 +2530,28 @@ const atlas = {
   "fieldCL": [
    [
     "clebsch_rigidity__clebsch_rigidity",
-    315,
+    334,
     382,
     49,
     30
    ],
    [
     "clebsch_rigidity__clebsch_rigidity_computational_companion",
-    289,
+    308,
     463,
     49,
     30
    ],
    [
     "clebsch_factorization",
-    362,
+    381,
     495,
     49,
     30
    ],
    [
     "clebsch_passages",
-    451,
+    470,
     464,
     49,
     30
@@ -1954,14 +2579,14 @@ const atlas = {
    ],
    [
     "conference_noise_metastability",
-    636,
+    655,
     443,
     49,
     30
    ],
    [
     "icosahedral_cubic_pencil",
-    516,
+    535,
     334,
     49,
     30
@@ -1970,7 +2595,7 @@ const atlas = {
   "fieldFG": [
    [
     "high_weight_grs_cosets",
-    196,
+    215,
     438,
     49,
     30
@@ -1984,7 +2609,7 @@ const atlas = {
    ],
    [
     "integral_secant_arcs",
-    162,
+    181,
     340,
     49,
     30
@@ -1998,7 +2623,7 @@ const atlas = {
    ],
    [
     "equivariant_robust_completion",
-    138,
+    119,
     378,
     49,
     30
@@ -2019,7 +2644,7 @@ const atlas = {
    ],
    [
     "q13_passant_code",
-    166,
+    147,
     530,
     49,
     30
@@ -2037,19 +2662,33 @@ const atlas = {
     436,
     49,
     30
+   ],
+   [
+    "projective_block_recovery",
+    96,
+    516,
+    49,
+    30
+   ],
+   [
+    "balanced_trace_decoding",
+    209,
+    550,
+    49,
+    30
    ]
   ],
   "fieldQI": [
    [
     "ame_lu",
-    487,
+    468,
     632,
     49,
     30
    ],
    [
     "mds_css_transversal_groups",
-    372,
+    391,
     650,
     49,
     30
@@ -2058,6 +2697,34 @@ const atlas = {
     "compositional_recovery",
     314,
     607,
+    49,
+    30
+   ],
+   [
+    "limited_independence_leakage",
+    531,
+    646,
+    49,
+    30
+   ],
+   [
+    "transversal_survival",
+    418,
+    602,
+    49,
+    30
+   ],
+   [
+    "surviving_block_loss",
+    337,
+    662,
+    49,
+    30
+   ],
+   [
+    "surviving_multiple_losses",
+    268,
+    660,
     49,
     30
    ]
@@ -2419,6 +3086,180 @@ const atlas = {
     57.9
    ]
   ],
+  "r6": [
+   [
+    "skewness_k3_five",
+    443.84,
+    233.64,
+    79.56,
+    79.41
+   ],
+   [
+    "skewness_k3_five",
+    355.58,
+    166.49,
+    256.07,
+    57.96
+   ],
+   [
+    "skewness_k3",
+    298.02,
+    236.2,
+    79.56,
+    79.41
+   ],
+   [
+    "skewness_k3",
+    58.07,
+    246.92,
+    233.81,
+    57.96
+   ],
+   [
+    "skewness_distribution",
+    482.21,
+    348.55,
+    79.56,
+    79.41
+   ],
+   [
+    "skewness_distribution",
+    350.98,
+    436.9,
+    341.51,
+    57.96
+   ],
+   [
+    "weighted_sphere_moments",
+    761.05,
+    243.86,
+    79.56,
+    79.41
+   ],
+   [
+    "weighted_sphere_moments",
+    620.35,
+    176.7,
+    360.95,
+    57.96
+   ]
+  ],
+  "r7": [
+   [
+    "mds_css_transversal_groups",
+    329.29,
+    305.08,
+    79.48,
+    79.34
+   ],
+   [
+    "mds_css_transversal_groups",
+    14.9,
+    315.7,
+    308.24,
+    57.85
+   ],
+   [
+    "ame_lu",
+    556.39,
+    262.58,
+    79.48,
+    79.34
+   ],
+   [
+    "ame_lu",
+    458.22,
+    405.91,
+    275.83,
+    57.85
+   ],
+   [
+    "limited_independence_leakage",
+    660.47,
+    295.63,
+    79.48,
+    79.34
+   ],
+   [
+    "limited_independence_leakage",
+    746.11,
+    306.26,
+    292.15,
+    57.85
+   ],
+   [
+    "transversal_survival",
+    438.11,
+    191.74,
+    79.48,
+    79.34
+   ],
+   [
+    "transversal_survival",
+    318.88,
+    124.68,
+    317.94,
+    57.85
+   ]
+  ],
+  "r8": [
+   [
+    "surviving_block_loss",
+    719.08,
+    313.12,
+    79.35,
+    79.2
+   ],
+   [
+    "surviving_block_loss",
+    804.61,
+    323.97,
+    263.51,
+    57.98
+   ],
+   [
+    "surviving_multiple_losses",
+    595.48,
+    308.18,
+    79.35,
+    79.2
+   ],
+   [
+    "surviving_multiple_losses",
+    519.84,
+    396.76,
+    231.12,
+    57.98
+   ],
+   [
+    "compositional_recovery",
+    662.22,
+    177.41,
+    79.35,
+    79.2
+   ],
+   [
+    "compositional_recovery",
+    513.42,
+    110.29,
+    377.46,
+    57.98
+   ],
+   [
+    "ERG",
+    219.75,
+    397.01,
+    79.35,
+    79.2
+   ],
+   [
+    "ERG",
+    159.69,
+    485.59,
+    199.73,
+    57.98
+   ]
+  ],
   "q0": [
    [
     "cubic_stabilization_m1__irrationality_after_one_stabilization",
@@ -2671,6 +3512,94 @@ const atlas = {
     602.07,
     199.74,
     57.85
+   ]
+  ],
+  "q8": [
+   [
+    "phasor_moments",
+    465.41,
+    244.96,
+    79.32,
+    79.18
+   ],
+   [
+    "phasor_moments",
+    337.13,
+    177.85,
+    335.89,
+    57.84
+   ],
+   [
+    "radial_moment_inversion",
+    329.07,
+    399.61,
+    79.32,
+    79.18
+   ],
+   [
+    "radial_moment_inversion",
+    26.96,
+    410.13,
+    295.92,
+    57.84
+   ],
+   [
+    "phasor_recurrences",
+    614.14,
+    411.98,
+    79.32,
+    79.18
+   ],
+   [
+    "phasor_recurrences",
+    699.66,
+    422.5,
+    379.27,
+    57.84
+   ]
+  ],
+  "q9": [
+   [
+    "ordered_reconstruction",
+    200.91,
+    515.44,
+    79.28,
+    79.14
+   ],
+   [
+    "ordered_reconstruction",
+    99.21,
+    604.11,
+    283.09,
+    58.01
+   ],
+   [
+    "private_multisampling",
+    466.57,
+    556.87,
+    79.28,
+    79.14
+   ],
+   [
+    "private_multisampling",
+    552.08,
+    567.65,
+    321.7,
+    58.01
+   ],
+   [
+    "attention_subset_cost",
+    292.23,
+    258.55,
+    79.28,
+    79.14
+   ],
+   [
+    "attention_subset_cost",
+    146.11,
+    191.42,
+    372.34,
+    58.01
    ]
   ]
  }

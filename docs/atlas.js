@@ -79,11 +79,13 @@ function targets(id) {
 }
 function directory() {
   notes.append(make('div','Map key','kicker'), make('h2','Where we’ve been'));
+  const sprite = atlas.keySprite || {height: 624, step: 78, offset: 21};
   keys.forEach((key,i) => {
     const {range,label,color} = fields[key];
     const id = fieldId(key), a = pair(link(id, '', 'field'), id);
     a.style.setProperty('--shade', color);
-    a.style.setProperty('--pos', -(21+78*i)+'px');
+    a.style.setProperty('--key-h', sprite.height + 'px');
+    a.style.setProperty('--pos', -(sprite.offset + sprite.step * i) + 'px');
     a.append(make('i'),make('span',range,'number'),make('span',label));
     if (key === 'CL') a.lastChild.append(make('small','Clebsch and conference matrices'));
     notes.append(a);
@@ -192,7 +194,6 @@ function resize(factor) {
   view.classList.toggle('fitted',zoom===1);
   view.scrollTo(x*sheet.offsetWidth-view.clientWidth/2,y*sheet.offsetHeight-view.clientHeight/2);
 }
-if (location.protocol === 'file:') el('pdf').href = '../atlas/atlas.pdf';
 el('plus').onclick = () => resize(zoom*1.6);
 el('minus').onclick = () => resize(zoom/1.6);
 el('fit').onclick = () => {

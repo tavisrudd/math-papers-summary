@@ -35,7 +35,7 @@ aside p,aside a { overflow-wrap:anywhere }
 .lede { font-size:1.16em; font-style:italic }
 .field,.paper,.jump { display:flex; align-items:center; gap:.7em; padding:.65em 0; border-top:1px solid var(--rule); font-weight:bold }
 .field { color:var(--shade); font-size:1.06em }
-.field i { width:34px; height:36px; background:url(art/key.png) 0 var(--pos)/34px 624px; flex:none }
+.field i { width:34px; height:36px; background:url(art/key.png) 0 var(--pos)/34px var(--key-h, 624px); flex:none }
 .number { color:inherit; font-weight:bold; min-width:1.6em }
 .field .number { min-width:3.2em }
 .paper { align-items:baseline; font-size:1rem }
