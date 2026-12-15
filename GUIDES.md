@@ -1,6 +1,6 @@
 # Visual guides
 
-*39 visual guides · 32 distinct papers linked · 75 preprints in the portfolio*
+*46 visual guides · 39 distinct papers linked · 75 preprints in the portfolio*
 
 [Back to the portfolio](README.md) · [Abstracts](ABSTRACTS.md) · [Common Threads](THREADS.md)
 
@@ -13,6 +13,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 
 ## Approximation and Simulation
 
+- [Which way does the pentagon bend?](https://github.com/tavisrudd/cycle-power-cusps/blob/main/visual_proof/guide.pdf) · [Paper](https://github.com/tavisrudd/cycle-power-cusps/blob/main/main.pdf) · 5 plates plus cover
 - [What must survive the last arrival?](https://github.com/tavisrudd/attention-subset-cost/blob/main/visual_proof/support.pdf) · [Paper](https://github.com/tavisrudd/attention-subset-cost/blob/main/main.pdf)
 - [What can one law cover?](https://github.com/tavisrudd/ordered-reconstruction/blob/main/visual_proof/ordered.pdf) · [Paper](https://github.com/tavisrudd/ordered-reconstruction/blob/main/main.pdf)
 - [Why does one ball break into shells?](https://github.com/tavisrudd/private-multisampling/blob/main/visual_proof/simulation.pdf) · [Paper](https://github.com/tavisrudd/private-multisampling/blob/main/main.pdf)
@@ -44,6 +45,9 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 
 ## Quantum information and linear recovery
 
+- [The bit a gate leaves alone](https://github.com/tavisrudd/local-circuit-traversal/blob/main/visual_proof/guide.pdf) · [Paper](https://github.com/tavisrudd/local-circuit-traversal/blob/main/main.pdf) · 5 plates plus cover
+- [How much of a code survives?](https://github.com/tavisrudd/transversal-survival/blob/main/visual_proof/guide.pdf) · [Paper](https://github.com/tavisrudd/transversal-survival/blob/main/transversal_survival.pdf) · 5 plates plus cover
+- [What does a peak limit cost?](https://github.com/tavisrudd/transversal-leakage-cost/blob/main/visual_proof/leakage.pdf) · [Paper](https://github.com/tavisrudd/transversal-leakage-cost/blob/main/main.pdf) · 6 plates plus cover
 - [How close is close enough?](https://github.com/tavisrudd/ame-lu/blob/main/visual_proof/guide.pdf) · [Paper](https://github.com/tavisrudd/ame-lu/blob/main/ame-lu.pdf)
 
 ## Cubics and algebraic cycles
@@ -60,6 +64,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 
 ## Arithmetic geometry
 
+- [How far do the towers overlap?](https://github.com/tavisrudd/paired-division-fields/blob/main/visual_proof/guide.pdf) · [Paper](https://github.com/tavisrudd/paired-division-fields/blob/main/main.pdf) · 4 plates plus cover
 - [Can two cycles fill the whole lattice?](https://github.com/tavisrudd/sym5-fano-selmer/blob/main/visual_proof/selmer_visual_proof.pdf) · [Paper](https://github.com/tavisrudd/sym5-fano-selmer/blob/main/sym5_fano_selmer.pdf) · 8 plates plus cover
 - [Where did the eighth sign go?](https://github.com/tavisrudd/projective-nine-signs/blob/main/visual_proof/signs-guide.pdf) · [Paper](https://github.com/tavisrudd/projective-nine-signs/blob/main/main.pdf) · 5 plates plus cover
 
@@ -68,3 +73,8 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [How a walk counts the order of a sunset period](https://github.com/tavisrudd/sunset-order/blob/main/visual_proof/sunset-guide.pdf) · [Working notes](https://github.com/tavisrudd/sunset-order/blob/main/sunset-order.pdf)
 - [What a vanishing sphere generates](https://github.com/tavisrudd/sunset-monodromy/blob/main/visual_proof/integral-guide.pdf) · [Working notes](https://github.com/tavisrudd/sunset-monodromy/blob/main/sunset-monodromy.pdf)
 - [Why the level is forty-eight](https://github.com/tavisrudd/sunset-monodromy/blob/main/visual_proof/level-guide.pdf) · [Working notes](https://github.com/tavisrudd/sunset-monodromy/blob/main/sunset-congruence.pdf)
+
+## Groups and braids
+
+- [Can one braid pass every test?](https://github.com/tavisrudd/strand-deletion-images/blob/main/visual_proof/guide.pdf) · [Paper](https://github.com/tavisrudd/strand-deletion-images/blob/main/strand_deletion_images.pdf) · 4 plates plus cover
+- [How much does a path cost?](https://github.com/tavisrudd/transvection-paths/blob/main/visual_proof/guide.pdf) · [Paper](https://github.com/tavisrudd/transvection-paths/blob/main/main.pdf) · 4 plates plus cover
