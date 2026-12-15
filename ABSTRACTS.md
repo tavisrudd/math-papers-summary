@@ -250,6 +250,16 @@ Reduces the level-three exceptional locus of the symmetric-fifth Griffiths probl
 
 ---
 
+### Intersections of Division Towers for Hyperelliptic Jacobians with Paired Branch Points
+
+[PDF](https://github.com/tavisrudd/paired-division-fields/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/paired-division-fields)
+
+Two curves of genus two can share four branch points and a common torsion field of degree eight. The elliptic curve on the shared points can have a four-division field of degree eight that meets it in degree four.
+
+> **Abstract.** Consider hyperelliptic curves whose branch points come in pairs with independently varying scales and fixed nonzero ratios different from $1$ and $-1$. Over the complex function field of the scales, we determine the intersection of the full two-power division fields of the Jacobians attached to any two or more distinct sets of pairs. The intersection is already attained at four-torsion. For fixed common pairs it is a fixed elementary abelian extension or one quadratic step above it. The parity of the ratio multiplicities selects the extension. Every choice indexed by a binary vector on the shared ratios occurs with enough additional pairs. The common field and the four-division field of the shared pairs can have the same degree with neither containing the other.
+
+---
+
 ### When Do Square Roots over Projective 9-Division Fields Retain Full Degree?
 
 [PDF](https://github.com/tavisrudd/projective-nine-signs/blob/main/main.pdf) · [Repository](https://github.com/tavisrudd/projective-nine-signs) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25144046-blue.svg)](https://doi.org/10.5281/zenodo.25144046) · First public deposit 2026-12-13 ([10.5281/zenodo.25144047](https://doi.org/10.5281/zenodo.25144047))
