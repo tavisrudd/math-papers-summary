@@ -173,6 +173,8 @@ For 176c2 two algebraic cycles account for the entire rank-two Selmer lattice at
 
 [PDF](https://tavisrudd.github.io/sym5-fano-heights/sym5_fano_heights.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-heights) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24852205-blue.svg)](https://doi.org/10.5281/zenodo.24852205) · First public deposit 2026-12-05 ([10.5281/zenodo.24852206](https://doi.org/10.5281/zenodo.24852206))
 
+[Visual guide](https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf)
+
 Draft. The heights of the two Fano cycles on `E⁵` for 176c2, computed independently of the L-value, and a computer-assisted comparison with the second central derivative that agrees with `1/(2¹³·11³)` to 44 digits.
 
 > **Abstract.** For the elliptic curve 176c2, we prove by interval arithmetic that the ratio q = L″(Sym⁵E,3)/(2ΩR) agrees with q₀ = 1/(2¹³·11³) to relative error below 5.08·10⁻⁴⁵. Here Ω is the primitive period and R the Beilinson–Bloch height determinant of two explicit Fano cycles on E⁵. We compute the heights independently of the L-value by local intersection and continuation of normal functions. The bound requires no central vanishing. The quadratic term is leading precisely when L(Sym⁵E,3) = 0. We read q₀ from the enclosure, which contains no other rational of denominator at most 10⁴⁴. The comparison cannot detect rational rescalings of the cycles or pairing. The Tamagawa factor c₁₁ = 1620/1331 accounts for 11³, while 2¹³ remains unexplained. If H¹_f(Q,V₅) has dimension two, the dual Selmer lattice at five has index five in the primal lattice. Assuming central vanishing and the stated arithmetic hypotheses, the leading-term formula at q = q₀ requires index and group order equalities at odd primes and a volume and index relation at two. Rationality and exact equality remain open.
@@ -244,6 +246,8 @@ Draft. For almost all elliptic curves E over Q (density one by naive height and 
 ### Infinite-Dimensional Symmetric-Fifth Griffiths Groups for All but Finitely Many Rational j-Invariants
 
 [PDF](https://tavisrudd.github.io/sym5-griffiths-exceptional/sym5_griffiths_exceptional.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-exceptional) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24942644-blue.svg)](https://doi.org/10.5281/zenodo.24942644) · First public deposit 2026-12-07 ([10.5281/zenodo.24942645](https://doi.org/10.5281/zenodo.24942645))
+
+[Visual guide](https://tavisrudd.github.io/sym5-griffiths-exceptional/visual_proof/guide.pdf)
 
 Draft. For all but finitely many rational j (not effective) and every elliptic curve with that j-invariant, the symmetric-fifth summand of the rational Griffiths group of E⁵ is infinite-dimensional; a mod-ℓ Abel–Jacobi torsor over X₀(3) with full affine monodromy, a Galois-image criterion, an affine monodromy gonality bound and a change of coefficient prime turn the certificate of the density paper into a cofinite statement.
 

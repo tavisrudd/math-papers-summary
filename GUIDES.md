@@ -1,6 +1,6 @@
 # Visual guides
 
-*50 visual guides · 42 distinct papers linked · 79 preprints in the portfolio*
+*52 visual guides · 44 distinct papers linked · 79 preprints in the portfolio*
 
 [Back to the portfolio](README.md) · [Abstracts](ABSTRACTS.md) · [Common Threads](THREADS.md)
 
@@ -67,12 +67,14 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [Where does this fit in the recent literature?](https://tavisrudd.github.io/cubic-stabilization-m1/visual_proof/stabilization/guide.pdf) · [Paper](https://tavisrudd.github.io/cubic-stabilization-m1/irrationality_after_one_stabilization.pdf)
 - [The Cubic at the Boundary](https://tavisrudd.github.io/cubic-theta-notes/visual_proof/cubic-guide.pdf) · [Working notes](https://tavisrudd.github.io/cubic-theta-notes/main.pdf)
 - [From one local class to almost every curve](https://tavisrudd.github.io/sym5-griffiths-density/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/sym5-griffiths-density/sym5_griffiths_density.pdf)
+- [How one loop lets us change primes](https://tavisrudd.github.io/sym5-griffiths-exceptional/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/sym5-griffiths-exceptional/sym5_griffiths_exceptional.pdf) · 6 plates plus cover
 
 ## Arithmetic geometry
 
 - [Can we choose the fields first?](https://tavisrudd.github.io/odd-symmetric-nonvanishing/visual_proof/odd_guide.pdf) · [Paper](https://tavisrudd.github.io/odd-symmetric-nonvanishing/odd_symmetric_nonvanishing.pdf) · 7 plates plus cover
 - [How far do the towers overlap?](https://tavisrudd.github.io/paired-division-fields/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/paired-division-fields/main.pdf) · 4 plates plus cover
 - [Can two cycles fill the whole lattice?](https://tavisrudd.github.io/sym5-fano-selmer/visual_proof/selmer_visual_proof.pdf) · [Paper](https://tavisrudd.github.io/sym5-fano-selmer/sym5_fano_selmer.pdf) · 8 plates plus cover
+- [Two Fano cycles and 44 digits of agreement](https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/sym5-fano-heights/sym5_fano_heights.pdf) · 6 plates plus cover
 - [Where did the eighth sign go?](https://tavisrudd.github.io/projective-nine-signs/visual_proof/signs-guide.pdf) · [Paper](https://tavisrudd.github.io/projective-nine-signs/main.pdf) · 5 plates plus cover
 
 ## Feynman integrals
