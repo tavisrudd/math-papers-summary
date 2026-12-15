@@ -39,6 +39,8 @@ Can one extra parameter make an irrational cubic threefold rational? Multiply by
 
 [PDF](https://tavisrudd.github.io/cubic-stabilization-irrationality/cubic_stabilization_irrationality.pdf) · [Repository](https://github.com/tavisrudd/cubic-stabilization-irrationality) · [Literature ledger (N1–N4)](https://github.com/tavisrudd/cubic-stabilization-irrationality/blob/main/LITERATURE.md) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21937490-blue.svg)](https://doi.org/10.5281/zenodo.21937490) · First public deposit 2026-08-14 ([10.5281/zenodo.21937491](https://doi.org/10.5281/zenodo.21937491))
 
+[Visual guide](https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf)
+
 Combined with the one-stabilization lower bound above, this paper shows that stabilization level two is sharp: an explicit three-parameter family of smooth cubic threefolds becomes rational after `× P²`, and a rational pencil yields infinitely many pairwise nonbirational irrational fourfolds `X_t × P¹` whose second stabilizations `X_t × P²` are all rational.
 
 > **Abstract.** We construct a three-parameter family of smooth cubic threefolds whose least rational stabilization has dimension two over every extension of their characteristic-zero ground field. The construction rests on a surface theorem: every stably rational smooth quartic del Pezzo surface becomes rational after multiplication by the affine plane. A saturated rank-three subtorus of the projective Cox model has rational quotient, and equivariant torsor splitting leaves a rational two-dimensional torus. The cubic lower bound is supplied by the one-stabilization irrationality theorem. In an explicit rational pencil, we decompose intermediate Jacobians up to geometric isogeny into five elliptic factors and compute their potential toric ranks. These ranks separate a positive-density set of squarefree integral parameters. Hodge conservation then gives infinitely many pairwise nonbirational irrational fourfolds, each rational after one further projective-line factor. The rationalization and arithmetic calculations are independent of the two companion obstruction theorems.
@@ -511,6 +513,8 @@ The probability of skewness within a small tolerance h of zero is asymptotic to 
 
 [Repository](https://github.com/tavisrudd/skewness-peaks) · [PDF](https://tavisrudd.github.io/skewness-peaks/main.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25141297-blue.svg)](https://doi.org/10.5281/zenodo.25141297) · First public deposit 2026-12-13 ([10.5281/zenodo.25141298](https://doi.org/10.5281/zenodo.25141298))
 
+[Visual guide](https://tavisrudd.github.io/skewness-peaks/visual_proof/guide.pdf)
+
 Imagine estimating a sum of 1 and a millionth. A calculation accurate to one part in a thousand could miss the smaller term entirely. Which normal samples contribute to a high moment of skewness? Counting large components in a random graph lets us measure the contribution that the total can hide.
 
 > **Abstract.** A high moment can be known to small relative error even if an entire peak of the contributing samples has been missed. Let $G$ be the skewness of a normal sample of size $n$. We prove that under bias by $G^{2m}$, the probabilities of the two peaks of $\sqrt n\,G^2$ each agree with an exact graph probability to exponentially small relative error. This holds in a fixed neighbourhood of the transition in $m/\sqrt n$, even when one peak is exponentially rare. We separate the peaks by applying a polynomial approximation to groups of terms held fixed across moment orders. Evaluating the graph probabilities by a saddle point gives relative error $O(m^{-1/2})$ on each side. We also obtain conditional Gaussian weak limits at both peaks.
@@ -804,6 +808,8 @@ To move between 000 and 111 using two-qubit gates, how much probability has to a
 ### Sharp Product Bounds under Limited Independence and a Distance-Five Threshold for Quantum Codes
 
 [PDF](https://tavisrudd.github.io/limited-independence-leakage/main.pdf) · [repo](https://github.com/tavisrudd/limited-independence-leakage) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25213743-blue.svg)](https://doi.org/10.5281/zenodo.25213743) · First public deposit 2026-12-14 ([10.5281/zenodo.25213744](https://doi.org/10.5281/zenodo.25213744))
+
+[Visual guide](https://tavisrudd.github.io/limited-independence-leakage/visual_proof/guide.pdf)
 
 Three-wise independence allows a product of many weak rotations to implement a logical Pauli while barely disturbing the code. A fourth order of independence changes the error from linear to quadratic and forces a common loss of survival.
 

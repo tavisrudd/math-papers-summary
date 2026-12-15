@@ -1,6 +1,6 @@
 # Visual guides
 
-*52 visual guides · 44 distinct papers linked · 79 preprints in the portfolio*
+*55 visual guides · 47 distinct papers linked · 79 preprints in the portfolio*
 
 [Back to the portfolio](README.md) · [Abstracts](ABSTRACTS.md) · [Common Threads](THREADS.md)
 
@@ -31,6 +31,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [What fixes the scale?](https://tavisrudd.github.io/skewness-k3-five/visual_proof/five.pdf) · [Paper](https://tavisrudd.github.io/skewness-k3-five/main.pdf)
 - [How often is skewness almost zero?](https://tavisrudd.github.io/skewness-k3/visual_proof/skewness_visual_proof.pdf) · [Paper](https://tavisrudd.github.io/skewness-k3/main.pdf)
 - [How does the density cross a critical value?](https://tavisrudd.github.io/skewness-distribution/visual_proof/distribution_visual_proof.pdf) · [Working notes](https://tavisrudd.github.io/skewness-distribution/main.pdf)
+- [How graphs recover a rare peak of sample skewness](https://tavisrudd.github.io/skewness-peaks/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/skewness-peaks/main.pdf) · 6 plates plus cover
 - [Can two singularities cancel?](https://tavisrudd.github.io/weighted-sphere-moments/visual_proof/survival.pdf) · [Paper](https://tavisrudd.github.io/weighted-sphere-moments/main.pdf)
 - [A flat energy landscape becomes a graph](https://tavisrudd.github.io/conference-noise-metastability/visual_proof/noise_visual_proof.pdf) · [Paper](https://tavisrudd.github.io/conference-noise-metastability/main.pdf)
 
@@ -54,6 +55,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [The bit a gate leaves alone](https://tavisrudd.github.io/local-circuit-traversal/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/local-circuit-traversal/main.pdf) · 5 plates plus cover
 - [How much of a code survives?](https://tavisrudd.github.io/transversal-survival/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/transversal-survival/transversal_survival.pdf) · 5 plates plus cover
 - [What does a peak limit cost?](https://tavisrudd.github.io/transversal-leakage-cost/visual_proof/leakage.pdf) · [Paper](https://tavisrudd.github.io/transversal-leakage-cost/main.pdf) · 6 plates plus cover
+- [Why distance five forces leakage](https://tavisrudd.github.io/limited-independence-leakage/visual_proof/guide.pdf) · [Working notes](https://tavisrudd.github.io/limited-independence-leakage/main.pdf) · 6 plates plus cover
 - [How close is close enough?](https://tavisrudd.github.io/ame-lu/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/ame-lu/ame-lu.pdf)
 
 ## Cubics and algebraic cycles
@@ -62,6 +64,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [The conic seen through six squares](https://tavisrudd.github.io/chordal-conference-reconstruction/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/chordal-conference-reconstruction/chordal_conference_reconstruction.pdf)
 - [Three presentations of one cubic](https://tavisrudd.github.io/icosahedral-cubic-pencil/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/icosahedral-cubic-pencil/icosahedral_cubic_pencil.pdf)
 - [The obstruction that survives an extra dimension](https://tavisrudd.github.io/cubic-stabilization-m1/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/cubic-stabilization-m1/irrationality_after_one_stabilization.pdf)
+- [Why two variables suffice](https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/cubic-stabilization-irrationality/cubic_stabilization_irrationality.pdf) · 7 plates plus cover
 - [Two proofs, one cubic threefold](https://tavisrudd.github.io/cubic-stabilization-m1/visual_proof/comparison/guide.pdf) · [Paper](https://tavisrudd.github.io/cubic-stabilization-m1/irrationality_after_one_stabilization.pdf)
 - [Two steps, many partners](https://tavisrudd.github.io/cubic-stabilization-m1/visual_proof/afterwards/guide.pdf) · [Paper](https://tavisrudd.github.io/cubic-stabilization-m1/irrationality_after_one_stabilization.pdf)
 - [Where does this fit in the recent literature?](https://tavisrudd.github.io/cubic-stabilization-m1/visual_proof/stabilization/guide.pdf) · [Paper](https://tavisrudd.github.io/cubic-stabilization-m1/irrationality_after_one_stabilization.pdf)
