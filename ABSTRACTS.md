@@ -254,9 +254,9 @@ Reduces the level-three exceptional locus of the symmetric-fifth Griffiths probl
 
 [PDF](https://github.com/tavisrudd/paired-division-fields/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/paired-division-fields) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25219847-blue.svg)](https://doi.org/10.5281/zenodo.25219847) · First public deposit 2026-12-15 ([10.5281/zenodo.25219848](https://doi.org/10.5281/zenodo.25219848))
 
-Two curves of genus two can share four branch points and a common torsion field of degree eight. The elliptic curve on the shared points can have a four-division field of degree eight that meets it in degree four.
+Knowing every pairwise intersection need not tell us which actions occur simultaneously. How much torsion detects the remaining constraints?
 
-> **Abstract.** Consider hyperelliptic curves whose branch points come in pairs with independently varying scales and fixed nonzero ratios different from $1$ and $-1$. Over the complex function field of the scales, we determine the intersection of the full two-power division fields of the Jacobians attached to any two or more distinct sets of pairs. The intersection is already attained at four-torsion. For fixed common pairs it is a fixed elementary abelian extension or one quadratic step above it. The parity of the ratio multiplicities selects the extension. Every choice indexed by a binary vector on the shared ratios occurs with enough additional pairs. The common field and the four-division field of the shared pairs can have the same degree with neither containing the other.
+> **Abstract.** For n ≥ 3 pairs of branch points we consider the hyperelliptic Jacobians obtained by retaining any two or more pairs. The scales vary independently over ℂ and the ratios within pairs are fixed and different from 0, 1, −1. We prove that the simultaneous two-adic image over the function field of the scales is determined by its reduction modulo $2^{n+1}$, and that this exponent is least. The last step contributes n − 1 independent relative quadratic characters to the intersection of the full tower with the compositum of all proper towers, and one more when n = 4. The common field of any two or more distinct towers is already attained at four-torsion. We describe it by radicals. At fixed torsion level $2^m$, the compositum requires at most m + 1 pairs at a time, and this bound too is sharp for m ≥ 2.
 
 ---
 
@@ -350,7 +350,7 @@ Part I computes the simultaneous local images. Part II explains why the five-edg
 
 A matrix can have many braid representatives. Passing several deletion tests with one representative is a stronger demand than passing each test separately. Which parts of the matrix see the difference?
 
-> **Abstract.** Which integral Burau matrices at $-1$ have a pure braid representative that becomes trivial upon deletion of any one of a prescribed set of strands? For at least five strands we determine the images, indices and least contained principal congruence levels. The first and last letters of meridian words control which classes lift. After dividing the matrix increment by its initial power of two, membership uses at most three bits per entry in suitable coordinates. We compute intersection indices using only requests of maximum size or one smaller. For sets of at least five strands a graph describes all feasible choices. With the size as input, existence is NP-complete and counting is $\#\mathrm P$-complete, even for pure braid words with commuting images. On four strands two or more deletion conditions give infinite index. We describe the images by their free group projections and integral lifts.
+> **Abstract.** Which integral Burau matrices at −1 admit a single pure braid that becomes trivial upon deletion of any one of several prescribed strands? For at least five strands we determine the images, their indices and least contained principal congruence levels. We prove that after dividing the matrix increment by the initial power of two, at most three bits per entry in suitable coordinates suffice for recognition. The endpoints of monomials in the meridian expansion govern these conditions. For five or more requested deletions a congruence test and a vertex cover condition describe all feasible label sets. When the size varies, existence is NP-complete and counting is #P-complete even for commuting images. Every matrix in the reduction has a shortest pure lift of length quadratic in the number of strands. On four strands two or more deletion conditions give infinite index. We determine the integral lifts from a free group quotient.
 
 ---
 
@@ -358,9 +358,9 @@ A matrix can have many braid representatives. Passing several deletion tests wit
 
 [PDF](https://github.com/tavisrudd/transvection-paths/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/transvection-paths) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25219893-blue.svg)](https://doi.org/10.5281/zenodo.25219893) · First public deposit 2026-12-15 ([10.5281/zenodo.25219894](https://doi.org/10.5281/zenodo.25219894))
 
-Two groups can have the same index and the same least congruence level while only one acts nontrivially modulo the square of the prime. Which information distinguishes them?
+How much of a group can we recover from its lattice? At two, even fixing the entire lattice and the path costs leaves room for different orders at arbitrarily many precisions.
 
-> **Abstract.** We determine the closed group generated by powers of symplectic transvections along a basis of a unimodular symplectic lattice over the $p$-adic integers when every exponent is divisible by $p$. Membership is equivalent to entrywise divisibility in tensor coordinates. The required valuations are shortest path costs, with the exponents charging the vertices and the pairings charging the edges. The costs determine openness, the least congruence level when open and the order of every finite reduction. For arbitrary lists of directions we give an integral parametrization, valid also at two. At odd primes a single lattice in the symplectic Lie algebra determines all the finite orders.
+> **Abstract.** We prove a membership test and an exact count at every finite precision for closed groups generated by powers of symplectic transvections over the p-adic integers. We assume that every exponent is divisible by p. For a basis of directions, shortest paths give the required divisibility of each tensor coefficient. For arbitrary lists, a single additive lattice gives the orders at odd primes. At two we compute the correction by binary linear algebra. Two lists can have the same lattice, path costs and directions modulo two yet give different group orders. As the rank varies, the difference of the binary logarithms of their orders can be any eventually constant integer sequence vanishing at the first two precisions.
 
 ---
 
@@ -397,6 +397,16 @@ A receiver observes power without phase. Five moments can put the weakest of thr
 ---
 
 ## Approximation and Simulation
+
+### Rational Cusps of Lovász Theta for Powers of Cycles
+
+[PDF](https://github.com/tavisrudd/cycle-power-cusps/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/cycle-power-cusps) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25221680-blue.svg)](https://doi.org/10.5281/zenodo.25221680) · First public deposit 2026-12-15 ([10.5281/zenodo.25221681](https://doi.org/10.5281/zenodo.25221681))
+
+The pentagon has ratio 5/2. Why does a small decrease in the ratio cost so much more than the same increase gains?
+
+> **Abstract.** Join two distinct vertices of a cycle of length $p$ when their cyclic distance is less than $b$. We prove that the Lovász number, as a function of $p/b$, has a vertical left tangent and a horizontal right tangent at every reduced rational $a/c>2$. The changes from the left and right have respective powers $1-2/a$ and $1+2/a$, with explicit positive magnitudes. The two powers come from the displacement of one progression of zeros in the exact formula for theta. On the circle with closed adjacency radius $c/a$, we determine the optimal finite sampling error. The best value eventually stays constant for exactly $a$ consecutive sample sizes at a time.
+
+---
 
 ### Sharp Support Bounds for Offline and Streaming Softmax Attention
 
@@ -738,9 +748,9 @@ Two codes can have matching shift checks and matching phase checks when each com
 
 [PDF](https://github.com/tavisrudd/transversal-leakage-cost/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/transversal-leakage-cost) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25219786-blue.svg)](https://doi.org/10.5281/zenodo.25219786) · First public deposit 2026-12-15 ([10.5281/zenodo.25219787](https://doi.org/10.5281/zenodo.25219787))
 
-Choose the input before choosing a random time to test the code. Even a gate with an exact endpoint can fail this test. How much can the choice of encoding help?
+A randomly timed test and a test at the worst instant reward different gate designs. How much does bounding the peak cost in mean leakage?
 
-> **Abstract.** A sum of fixed one-site Hamiltonians implements a logical Pauli $Z$ in unit time. How little probability can leave the code on average during the gate? We minimize the worst fixed-input mean over all encodings of distance at least $d$ and generators of half spectral width at most $L$. The minimum is $(\pi+o(1))d/L$ as both $d$ and $L/d$ tend to infinity. At fixed distance the leading constant is $\pi$ times the smallest pointwise norm of first derivative evaluation for polynomials of degree below $d$ on $[-1,1]$. We also give exact finite-budget costs for distances two and three. We realize every compatible pair of even and odd energy distributions by a qubit code and express the mean leakage through two collision probabilities. A weighted polynomial estimate gives the sharp constant even when the spectral budget grows more slowly than the square of the distance.
+> **Abstract.** A fixed sum of one-site Hamiltonians implements a logical Pauli $Z$ in unit time. How small can the mean leakage be under a bound on its peak? We optimize over codes of distance at least $d$ and generators of half spectral width at most $L$. As $d$ and $L/d$ tend to infinity, the minimum worst-input mean is asymptotic to $\pi d/L$. Achieving it forces a peak twice as large. Minimizing the peak instead makes both costs asymptotic to $\pi^2d/(2L)$. We prove that the full limiting tradeoff is a linear optimization problem for measures on a circle. Its boundary touches a smooth lower bound at every regular polygon and has a periodic fourth-order correction near the minimum peak. We also determine the second term of the minimum mean uniformly over the relative growth rates.
 
 ---
 
@@ -750,7 +760,7 @@ Choose the input before choosing a random time to test the code. Even a gate wit
 
 To move between 000 and 111 using two-qubit gates, how much probability has to appear on the other six strings?
 
-> **Abstract.** How little probability can a local circuit leave outside two subspaces while transferring a state from one to the other? Suppose the subspaces are orthogonal and each gate has zero matrix elements from the source to the target. We prove that the sum of the intermediate outside probabilities is at least the final probability in the target. For exact transfer in $m$ gates the peak is therefore at least $1/(m-1)$. Three-qubit gates attain this bound on four qubits for every $m\ge2$. Two-qubit gates attain the same order on the three-qubit example of Gharibian and Sikora. The proof bounds the increase in target probability at each gate by the outside probability immediately before it. Applied to the commuting Hamiltonian of Gosset, Mehta and Vidick, it improves the soundness bound from order $\beta^2/m^6$ to order $\beta/m^2$, where $\beta$ is the lower bound on the input energy.
+> **Abstract.** How little probability can a local circuit leave outside two orthogonal subspaces while transferring a state between them? When each gate has zero matrix elements from source to target, we prove that the sum of the intermediate outside probabilities is at least the final target probability. Two-qubit gates on three qubits attain the optimal peak $1/(m-1)$ for exact transfer in every length $m\ge2$. We also determine the sharp order of the peak energy guaranteed by the commuting Hamiltonian construction of Gosset, Mehta and Vidick. For a fixed lower bound on the sum of the two input layers, the order changes from $m^{-2}$ below one to $m^{-3/2}$ at one and $m^{-1}$ above one. The inverse-square regime requires input layers that do not commute. A signed probability tracks the transfer even when the two layers interfere.
 
 ---
 
@@ -768,9 +778,9 @@ Three-wise independence allows a product of many weak rotations to implement a l
 
 [PDF](https://github.com/tavisrudd/transversal-survival/blob/main/transversal_survival.pdf) · [repo](https://github.com/tavisrudd/transversal-survival) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25213164-blue.svg)](https://doi.org/10.5281/zenodo.25213164) · First public deposit 2026-12-14 ([10.5281/zenodo.25213165](https://doi.org/10.5281/zenodo.25213165))
 
-A logical string can grow around a torus while violating only two checks. A continuous product implementation can nevertheless lose almost the entire code at once. The distinction is between counting violations and asking whether the state passes every check.
+Two codes agree on how cheaply every logical Pauli can be generated. Can a single protected qubit survive exponentially better in one of them?
 
-> **Abstract.** How much of an encoded state can survive a change of logical action by transversal gates? For qubit stabilizer codes with bounded check weight and incidence, every continuous transversal path between distinct exact logical actions has a common time when every input has exponentially small survival in the code distance. The partition into bounded-size sites is fixed. If we observe only the ends of discrete updates, the controlling distance is the fewest extra sites needed to make an allowed update set an uncorrectable erasure. We prove matching exponential bounds for the best choice of endpoints, independently of the number of updates. For a prescribed logical Pauli, we track which targets can be generated at each distance. The bounds match in exponential scale when the distance needed to generate the target does not exceed the code distance. The proof separates the actions on logical observables by approximating products of rotated code projectors. For single-qubit products on cubical tori we determine exact optima for prescribed logical Paulis along continuous paths and for discrete updates satisfying an alignment condition.
+> **Abstract.** How much of a quantum code survives a transversal implementation of a logical gate? We prove that every continuous path of products on fixed bounded sites between distinct exact logical actions on a qubit stabilizer LDPC code has a common time of exponentially small survival in the code distance for all inputs. For a prescribed logical Pauli the distance needed to generate it can be much larger. We prove matching exponential bounds at this larger scale when survival is required on every input at every observed step, for arbitrary families of allowed updates. If each site is correctable, a positive fraction of the logical dimensions must be lost together. Yet a fixed encoded qubit can fare exponentially better, even on codes with the same distances for generating every logical Pauli. The proof compares products of rotated code projections that differ in one gate.
 
 ---
 
