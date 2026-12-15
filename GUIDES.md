@@ -1,6 +1,6 @@
 # Visual guides
 
-*46 visual guides · 39 distinct papers linked · 76 preprints in the portfolio*
+*47 visual guides · 40 distinct papers linked · 76 preprints in the portfolio*
 
 [Back to the portfolio](README.md) · [Abstracts](ABSTRACTS.md) · [Common Threads](THREADS.md)
 
@@ -40,6 +40,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [Can a graph remember a carry?](https://github.com/tavisrudd/symplectic-graph-reconstruction/blob/main/visual_proof/fano-proof.pdf) · [Working notes](https://github.com/tavisrudd/symplectic-graph-reconstruction/blob/main/main.pdf)
 - [How Much Must Cross the Cut?](https://github.com/tavisrudd/surviving-block-loss/blob/main/visual_proof/width.pdf) · [Paper](https://github.com/tavisrudd/surviving-block-loss/blob/main/main.pdf)
 - [What a repair must remember](https://github.com/tavisrudd/compositional-recovery/blob/main/visual_proof/guide.pdf) · [Paper](https://github.com/tavisrudd/compositional-recovery/blob/main/compositional_recovery.pdf)
+- [What can a repair reveal?](https://github.com/tavisrudd/repair-prices/blob/main/visual_proof/repair_guide.pdf) · [Paper](https://github.com/tavisrudd/repair-prices/blob/main/repair_prices.pdf)
 - [Which Lines Should We Read?](https://github.com/tavisrudd/projective-block-recovery/blob/main/visual_proof/access.pdf) · [Paper](https://github.com/tavisrudd/projective-block-recovery/blob/main/main.pdf)
 - [What can half the vertices tell us?](https://github.com/tavisrudd/balanced-trace-decoding/blob/main/visual_proof/matchings.pdf) · [Paper](https://github.com/tavisrudd/balanced-trace-decoding/blob/main/main.pdf)
 
