@@ -696,7 +696,7 @@ Choose half the vertices of a signed complete graph and read one bit from its fo
 
 ### Local-Unitary Equivalence and Canonical Forms for CSS Codes in Prime Dimension
 
-[PDF](https://github.com/tavisrudd/css-local-equivalence/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/css-local-equivalence)
+[PDF](https://github.com/tavisrudd/css-local-equivalence/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/css-local-equivalence) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25218211-blue.svg)](https://doi.org/10.5281/zenodo.25218211) · First public deposit 2026-12-15 ([10.5281/zenodo.25218212](https://doi.org/10.5281/zenodo.25218212))
 
 Two codes can have matching shift checks and matching phase checks when each comparison is made separately. A three-site example shows why the two changes of scale must be reciprocal on each site.
 
