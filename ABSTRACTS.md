@@ -704,6 +704,16 @@ Two codes can have matching shift checks and matching phase checks when each com
 
 ---
 
+### Sharp Mean Leakage Costs for Transversal Logical Gates
+
+[PDF](https://github.com/tavisrudd/transversal-leakage-cost/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/transversal-leakage-cost)
+
+Choose the input before choosing a random time to test the code. Even a gate with an exact endpoint can fail this test. How much can the choice of encoding help?
+
+> **Abstract.** A sum of fixed one-site Hamiltonians implements a logical Pauli $Z$ in unit time. How little probability can leave the code on average during the gate? We minimize the worst fixed-input mean over all encodings of distance at least $d$ and generators of half spectral width at most $L$. The minimum is $(\pi+o(1))d/L$ as both $d$ and $L/d$ tend to infinity. At fixed distance the leading constant is $\pi$ times the smallest pointwise norm of first derivative evaluation for polynomials of degree below $d$ on $[-1,1]$. We also give exact finite-budget costs for distances two and three. We realize every compatible pair of even and odd energy distributions by a qubit code and express the mean leakage through two collision probabilities. A weighted polynomial estimate gives the sharp constant even when the spectral budget grows more slowly than the square of the distance.
+
+---
+
 ### Sharp Traversal Bounds for Local Quantum Circuits
 
 [PDF](https://github.com/tavisrudd/local-circuit-traversal/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/local-circuit-traversal)
@@ -730,7 +740,7 @@ Three-wise independence allows a product of many weak rotations to implement a l
 
 A logical string can grow around a torus while violating only two checks. A continuous product implementation can nevertheless lose almost the entire code at once. The distinction is between counting violations and asking whether the state passes every check.
 
-> **Abstract.** Can a continuous transversal implementation keep some encoded input close to the code at each instant, even if the input may change? We prove that for qubit stabilizer codes with bounded check weight and incidence, every continuous transversal path between distinct exact logical actions has a common time when the survival probability of every input is exponentially small in the code distance. The partition into bounded-size sites is fixed. We approximate products of rotated code projectors to show that short physical identities still give nearly scalar products after compression. The exponential scale is optimal. For products of single-qubit gates we determine the exact optimum for each logical Pauli on cubical tori.
+> **Abstract.** How much of an encoded state can survive a change of logical action by transversal gates? For qubit stabilizer codes with bounded check weight and incidence, every continuous transversal path between distinct exact logical actions has a common time when every input has exponentially small survival in the code distance. The partition into bounded-size sites is fixed. If we observe only the ends of discrete updates, the controlling distance is the fewest extra sites needed to make an allowed update set an uncorrectable erasure. We prove matching exponential bounds for the best choice of endpoints, independently of the number of updates. For a prescribed logical Pauli, we track which targets can be generated at each distance. The bounds match in exponential scale when the distance needed to generate the target does not exceed the code distance. The proof separates the actions on logical observables by approximating products of rotated code projectors. For single-qubit products on cubical tori we determine exact optima for prescribed logical Paulis along continuous paths and for discrete updates satisfying an alignment condition.
 
 ---
 
