@@ -726,7 +726,7 @@ Two codes can have matching shift checks and matching phase checks when each com
 
 ### Sharp Mean Leakage Costs for Transversal Logical Gates
 
-[PDF](https://github.com/tavisrudd/transversal-leakage-cost/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/transversal-leakage-cost)
+[PDF](https://github.com/tavisrudd/transversal-leakage-cost/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/transversal-leakage-cost) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25219786-blue.svg)](https://doi.org/10.5281/zenodo.25219786) · First public deposit 2026-12-15 ([10.5281/zenodo.25219787](https://doi.org/10.5281/zenodo.25219787))
 
 Choose the input before choosing a random time to test the code. Even a gate with an exact endpoint can fail this test. How much can the choice of encoding help?
 
