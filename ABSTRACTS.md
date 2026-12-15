@@ -190,6 +190,16 @@ Dividing one primitive class by ℓ costs degree ℓ⁶. Dividing both normalize
 
 ---
 
+### Two Fano Classes Generate the Generic Symmetric Fifth-Power Cohomology
+
+[PDF](https://github.com/tavisrudd/sym5-fano-rigidity/blob/main/sym5_fano_rigidity.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-rigidity)
+
+Could a third class appear after extending the field of constants? A local calculation at five gives an upper bound that survives every finite extension.
+
+> **Abstract.** For each prime ℓ ≥ 7, two Fano surface cycles are known to give independent Selmer classes on all but finitely many rational fibres of an elliptic family over a double cover of X₀(3). We prove that after normalization they generate the entire first Galois cohomology of the twisted symmetric fifth Tate module over L(u), for every number field L and every prime ℓ ≥ 7. At five, two punctures coalesce. The cup product identifies the inertia invariants with parabolic cohomology on the special fibre, where two short counts determine the line of vectors with finite G_ℚ₅-orbit in the direct parabolic space. Its primitive norm generates (19) over ℤ[1/30]. We also prove simultaneous specialization for a growing set of coefficient primes. For 0 < α < 1/7, the full joint affine image occurs for density one of rational parameters of height at most H at all but boundedly many primes in [H^α, 2H^α] with omissions confined to 1 mod 5 and independent of the parameter.
+
+---
+
 ### Induced Galois Representations in the Symmetric-Fifth Griffiths Group of an Elliptic Curve
 
 [PDF](https://github.com/tavisrudd/sym5-griffiths-tower/blob/main/sym5_griffiths_tower.pdf) · [Repository](https://github.com/tavisrudd/sym5-griffiths-tower) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886193-blue.svg)](https://doi.org/10.5281/zenodo.24886193) · First public deposit 2026-12-06 ([10.5281/zenodo.24886194](https://doi.org/10.5281/zenodo.24886194))
