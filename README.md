@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Computational Tractability through Mathematical Structure
 
-*78 preprints including companions · 1 exact Rust solver*
+*79 preprints including companions · 1 exact Rust solver*
 
 [Intro](#intro) · [Discover](#discover) · [Explore](#explore) · [Investigate](#investigate) · [All visual guides](GUIDES.md) · [Ergodis](#research-software-ergodis)
 
@@ -373,6 +373,11 @@ flowchart LR
     phasor_moments -. squared displacement .-> radial_moment_inversion
   end
 
+  subgraph GRID["Grid Enumeration and Data Structures"]
+    direction TB
+    edit_robust_summaries["Grid sets with few predecessors<br/>Exact queries after edits"]
+  end
+
   subgraph ASIM["Approximation and Simulation"]
     direction TB
     cycle_power_cusps["Powers of cycles<br/>Two slopes and optimal sampling"]
@@ -481,6 +486,7 @@ flowchart LR
 [Arithmetic Geometry](#arithmetic-geometry-cycles-selmer-groups-and-l-functions) ·
 [Feynman Integrals and Monodromy](#feynman-integrals-and-monodromy) ·
 [Random Walks and Exact Moments](#random-walks-and-exact-moments) ·
+[Grid Enumeration and Data Structures](#grid-enumeration-and-data-structures) ·
 [Approximation and Simulation](#approximation-and-simulation) ·
 [Exact Sampling Distributions](#exact-sampling-distributions) ·
 [Clebsch & Conference Series](#the-clebsch-and-conference-matrix-series) ·
@@ -595,6 +601,16 @@ Take steps of prescribed positive lengths in independent uniform directions. How
 | **Fast Exact Moments and Gradients for Random Phasors** | The first M agreement probabilities for two batches of draws and the conditional mean counts at size M take $\widetilde{O}((n+M)M\log(2B))$ bit operations. The first n probabilities and B recover the squared lengths with multiplicity. | Independent draws from n categories with probabilities proportional to positive integer lengths of sum B. The inverse assumes exact data. | [PDF](https://tavisrudd.github.io/phasor-moments/main.pdf) · [repo](https://github.com/tavisrudd/phasor-moments) · [visual guide](https://tavisrudd.github.io/phasor-moments/visual_proof/agreement.pdf) · [DOI](https://doi.org/10.5281/zenodo.25156719) · [first release 2026-12-13](https://doi.org/10.5281/zenodo.25156720) · [abstract](ABSTRACTS.md#fast-exact-moments-and-gradients-for-random-phasors) |
 | **Minimum Recurrence Width for the Moments of a Planar Walk with Prescribed Step Lengths** | Group steps of equal length and count the choices of how many to reverse in each group that leave a positive signed sum. This count gives the minimum width. The minimum number of terms is one more. | Moments of squared displacement for any positive step lengths and independent uniform directions. Coefficients are polynomials in the moment index. | [PDF](https://tavisrudd.github.io/phasor-recurrences/main.pdf) · [repo](https://github.com/tavisrudd/phasor-recurrences) · [visual guide](https://tavisrudd.github.io/phasor-recurrences/visual_proof/phasor-width.pdf) · [DOI](https://doi.org/10.5281/zenodo.25156682) · [first release 2026-12-13](https://doi.org/10.5281/zenodo.25156683) · [abstract](ABSTRACTS.md#minimum-recurrence-width-for-the-moments-of-a-planar-walk-with-prescribed-step-lengths) |
 | **Sharp Radial Moment Counts for Planar Random Walks with Unknown Gaussian Noise** | The first n + 3 squared-distance moments identify the squared lengths and noise eigenvalues for two through seven steps. One fewer leaves two regular fits on an open set. | Independent uniform directions and independent centered Gaussian noise of unknown covariance. Zeros and repetitions allowed. | [PDF](https://tavisrudd.github.io/radial-moment-inversion/main.pdf) · [repo](https://github.com/tavisrudd/radial-moment-inversion) · [visual guide](https://tavisrudd.github.io/radial-moment-inversion/visual_proof/radial.pdf) · [DOI](https://doi.org/10.5281/zenodo.25167016) · [first release 2026-12-13](https://doi.org/10.5281/zenodo.25167017) · [abstract](ABSTRACTS.md#sharp-radial-moment-counts-for-planar-random-walks-with-unknown-gaussian-noise) |
+
+---
+
+## Grid Enumeration and Data Structures
+
+Which points can we forget if a query must still give the right answer after $k$ edits? Counting the possible sets of points that can affect an answer tells us how many bits a summary needs.
+
+| Paper | Main Result | Scope / Quantifier | Links |
+|---|---|---|---|
+| **Counting Grid Sets with Few Predecessors** | The natural logarithm of the number of grid sets in which each point lies above at most $k$ others is asymptotic to $\pi R\sqrt{k/3}$. | Componentwise order on an $R\times R$ grid as $k\to\infty$ with $k=o(R^2)$. | [PDF](https://tavisrudd.github.io/edit-robust-summaries/main.pdf) · [repo](https://github.com/tavisrudd/edit-robust-summaries) · [visual guide](https://tavisrudd.github.io/edit-robust-summaries/visual_proof/grid-guide.pdf) · [abstract](ABSTRACTS.md#counting-grid-sets-with-few-predecessors) |
 
 ---
 

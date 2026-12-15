@@ -10,6 +10,7 @@ quoted from the owning paper's ledger.
 - [Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions](#arithmetic-geometry-cycles-selmer-groups-and-l-functions)
 - [Feynman Integrals and Monodromy](#feynman-integrals-and-monodromy)
 - [Random Walks and Exact Moments](#random-walks-and-exact-moments)
+- [Grid Enumeration and Data Structures](#grid-enumeration-and-data-structures)
 - [Approximation and Simulation](#approximation-and-simulation)
 - [Exact Sampling Distributions](#exact-sampling-distributions)
 - [The Clebsch and Conference-Matrix Series](#the-clebsch-and-conference-matrix-series)
@@ -413,6 +414,18 @@ For positive step lengths, two different choices of how many steps to reverse in
 A receiver observes power without phase. Five moments can put the weakest of three paths on either side of a threshold. The sixth separates every pair of fits, but the error in estimating the parameters can still fall as slowly as the inverse twelfth root of the sample size.
 
 > **Abstract.** Can the distance from the origin determine both the steps of a random walk and the noise added to its endpoint? We consider Pearson's planar random walk with at most $n$ steps of fixed unknown lengths and independent uniform directions, perturbed by independent centered Gaussian noise of unknown covariance. For $2\le n\le 7$ the first $n+3$ moments of squared distance determine the squared lengths and covariance eigenvalues, including zeros and repetitions. One fewer moment leaves two regular solutions on an open set. On bounded boxes the inverse is uniformly Hölder with exponent $1/(n+3)$. The same count suffices for suitably chosen bounded Stieltjes readings. On boxes containing a relative neighborhood of zero the exponent is sharp and deterministic adaptive queries cannot reduce the count when each query chooses a positive Stieltjes setting or requests the next moment starting at order one. On these boxes the minimax expected parameter error from $N$ independent squared distances has order $N^{-1/(2(n+3))}$. For every $n\ge 2$ a univariate algorithm lists all candidates from $n+3$ moments. A prefix of $n+O(\log n)$ moments suffices for uniqueness.
+
+---
+
+## Grid Enumeration and Data Structures
+
+### Counting Grid Sets with Few Predecessors
+
+[PDF](https://tavisrudd.github.io/edit-robust-summaries/main.pdf) · [repo](https://github.com/tavisrudd/edit-robust-summaries) · [visual guide](https://tavisrudd.github.io/edit-robust-summaries/visual_proof/grid-guide.pdf)
+
+Mark two points on a grid, one southwest of the other. Every rectangle anchored at the lower left that contains the second point also contains the first. Erase the first point and the second can decide the answer.
+
+> **Abstract.** Call a subset of a grid $k$-thin if each member lies above at most $k$ others in the componentwise order. We prove that the number of $k$-thin subsets of an $R\times R$ grid is $\exp\bigl((1+o(1))\,\pi R\sqrt{k/3}\,\bigr)$ as $k\to\infty$ with $k=o(R^2)$, and give an explicit formula for $k=1$. The constant comes from a weighting of the vertices on the boundary path of the set, matched by a random band whose density decays with depth. The $k$-thin sets are the states that a summary of the grid must distinguish if it is to answer every dominance query after $k$ changes to the data. For scores $0,\dots,S$ on a grid of side $n$ in fixed dimension $d\ge2$, such a summary needs $\Theta\bigl(n^d\log(1+S(k+1)^{1/d}/n)\bigr)$ bits, uniformly in $n$, $S$ and $k<n^d$. In the plane the space is asymptotic to $(\pi/(\sqrt3\ln2))\,SR\sqrt k$ bits when $k\to\infty$ and $S\sqrt k/R\to0$.
 
 ---
 
