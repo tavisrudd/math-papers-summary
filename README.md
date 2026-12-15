@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Computational Tractability through Mathematical Structure
 
-*75 preprints including companions · 9 areas · 1 exact Rust solver*
+*76 preprints including companions · 9 areas · 1 exact Rust solver*
 
 [Intro](#intro) · [Discover](#discover) · [Explore](#explore) · [Investigate](#investigate) · [All visual guides](GUIDES.md) · [Ergodis](#research-software-ergodis)
 
@@ -340,6 +340,8 @@ flowchart LR
     surviving_block_loss --> surviving_multiple_losses
     surviving_block_loss -. shared costs .-> compositional_recovery
     compositional_recovery["Compositional Linear Recovery<br/>(labelled costs · confinement)"]
+    repair_prices["Repair Prices and Subspace Containment<br/>(scalar ambiguity · exact depth)"]
+    compositional_recovery --> repair_prices
     ERG["ergodis (Rust exact solver)"]
     limited_independence_leakage -. common survival question .-> transversal_survival
     ame_lu -. Pauli axes .-> css_local_equivalence
@@ -593,6 +595,7 @@ For independent draws from one normal distribution, a system of differential equ
 | **Minimum-Cost Spanning Families Resilient to One Subspace Loss** | Minimum-cost selection surviving any single block loss in $m\,2^{O(r\log(r+1))}$ operations after input reduction. | Rank $r$, $m$ blocks of bounded dimension, fixed finite field, nonnegative prices | [PDF](https://github.com/tavisrudd/surviving-block-loss/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/surviving-block-loss) · [visual guide](https://github.com/tavisrudd/surviving-block-loss/blob/main/visual_proof/width.pdf) · [Abstract](ABSTRACTS.md#minimum-cost-spanning-families-resilient-to-one-subspace-loss) · [DOI](https://doi.org/10.5281/zenodo.25171262) · [first release 2026-12-14](https://doi.org/10.5281/zenodo.25171263) |
 | **Minimum-Cost Spanning Families under Multiple Subspace Failures** | Minimum price to survive up to $k$ simultaneous failures in $m\,2^{O(kr\log(r+1))}$ operations after input reduction. | Fixed finite field, rank $r$, $m$ purchases, bounded vulnerable dimension, unrestricted safe dimension | [PDF](https://github.com/tavisrudd/surviving-multiple-losses/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/surviving-multiple-losses) · [Abstract](ABSTRACTS.md#minimum-cost-spanning-families-under-multiple-subspace-failures) · [DOI](https://doi.org/10.5281/zenodo.25171746) · [first release 2026-12-14](https://doi.org/10.5281/zenodo.25171747) |
 | **Exact Compositional Transfer of Bounded Linear Recovery** | Labelled costs compose with witnesses. Exact thresholds distinguish using outside helpers from needing them. Finite comparisons suffice at every recoverable rank. | Represented inner encoders, compatible outer codes, and any fixed nonzero helper-recoverable target space. | [PDF](https://github.com/tavisrudd/compositional-recovery/blob/main/compositional_recovery.pdf) · [repo](https://github.com/tavisrudd/compositional-recovery) · [ergodis](https://github.com/tavisrudd/ergodis) · [DOI](https://doi.org/10.5281/zenodo.22051903) · [first release 2026-08-22](https://doi.org/10.5281/zenodo.22051904) · [abstract](ABSTRACTS.md#exact-compositional-transfer-of-bounded-linear-recovery) |
+| **Repair Prices and Subspace Containment in Linear Codes** | Exact ambiguity of repair prices up to a common scalar and exact adaptive depth for subspace containment. | Spanning local helpers outside a proper target of dimension at least two for prices. Fixed spanning list for containment. | [PDF](https://github.com/tavisrudd/repair-prices/blob/main/repair_prices.pdf) · [repo](https://github.com/tavisrudd/repair-prices) · [abstract](ABSTRACTS.md#repair-prices-and-subspace-containment-in-linear-codes) |
 
 ---
 

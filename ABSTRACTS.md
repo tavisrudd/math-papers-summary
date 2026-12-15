@@ -835,3 +835,13 @@ Two copies of a vector cover a single failure. If both can disappear, the surviv
 When a repair uses outside helpers, try dropping them. If the remaining local helpers cannot supply a requested direction, a linear functional can certify what they miss. This gives a way to find the cheapest repair that really needs another block.
 
 > **Abstract.** We study which local recovery data suffice to compose bounded linear repairs through concatenated codes. We determine two exact thresholds. The first counts the fewest helpers in a recovery system that uses an external coefficient. The second counts the fewest in a repair that needs an external helper. For the second, a separating functional certifies that the local helpers alone miss a requested direction. Both calculations retain the functional supplied by each block. These labelled costs compose associatively and allow reconstruction of coefficient witnesses from local choices. For a single recoverable target coordinate, tests on two blocks determine both thresholds in every finite outer context. If every outer dual word touching the target block has weight greater than r+1, all minimal repairs with at most r helpers stay local, regardless of inner dual distance. The exact second threshold characterizes when reliability transfers for all availability laws and when fractional and integral support allocations transfer for all capacities.
+
+---
+
+### Repair Prices and Subspace Containment in Linear Codes
+
+[PDF](https://github.com/tavisrudd/repair-prices/blob/main/repair_prices.pdf) · [Repository](https://github.com/tavisrudd/repair-prices)
+
+Deleting one projective direction gives nine possible placements in a binary example. Even recording the full table of tagged spanning tests leaves eight placements indistinguishable.
+
+> **Abstract.** We prove two sharp bounds on the information retained by linear repair tables. First we vary the outer relations of a concatenated code and record the minimum number of helpers needed for a repair whose local part is insufficient. Suppose the target is a proper subspace of dimension at least two. Local helpers span it but none has a direction in it. We determine the maximum number of pairs consisting of a target and a set of column directions that give identical prices, up to a common field multiplier. In the second experiment we append one coordinate to each helper. For a known spanning list we determine the exact number of adaptive spanning tests needed to specify a target subspace, even with partial coordinate information. For a varying labelled list and a nonzero target the full second table determines the representation up to linear isomorphism. Over the binary field, eight inequivalent pairs in degree six agree on both tables.
