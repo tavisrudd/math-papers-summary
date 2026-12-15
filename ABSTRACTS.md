@@ -334,6 +334,16 @@ Part I computes the simultaneous local images. Part II explains why the five-edg
 
 ---
 
+### Symplectic Images of Strand-Deletion Subgroups of Braid Groups
+
+[PDF](https://github.com/tavisrudd/strand-deletion-images/blob/main/strand_deletion_images.pdf) · [repo](https://github.com/tavisrudd/strand-deletion-images)
+
+A matrix can have many braid representatives. Passing several deletion tests with one representative is a stronger demand than passing each test separately. Which parts of the matrix see the difference?
+
+> **Abstract.** Which integral Burau matrices at $-1$ have a pure braid representative that becomes trivial upon deletion of any one of a prescribed set of strands? For at least five strands we determine the images, indices and least contained principal congruence levels. The first and last letters of meridian words control which classes lift. After dividing the matrix increment by its initial power of two, membership uses at most three bits per entry in suitable coordinates. We compute intersection indices using only requests of maximum size or one smaller. For sets of at least five strands a graph describes all feasible choices. With the size as input, existence is NP-complete and counting is $\#\mathrm P$-complete, even for pure braid words with commuting images. On four strands two or more deletion conditions give infinite index. We describe the images by their free group projections and integral lifts.
+
+---
+
 ## Random Walks and Exact Moments
 
 ### Fast Exact Moments and Gradients for Random Phasors

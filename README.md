@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Computational Tractability through Mathematical Structure
 
-*71 preprints including companions · 9 areas · 1 exact Rust solver*
+*72 preprints including companions · 9 areas · 1 exact Rust solver*
 
 [Intro](#intro) · [Discover](#discover) · [Explore](#explore) · [Investigate](#investigate) · [All visual guides](GUIDES.md) · [Ergodis](#research-software-ergodis)
 
@@ -239,7 +239,9 @@ flowchart LR
     sunset_order["Sunset Picard–Fuchs order<br/>Positive mass multiplicities"]
     sunset_monodromy__sunset_monodromy["Integral sunset monodromy<br/>Closed periods · n ≥ 3"]
     sunset_monodromy__sunset_congruence["Congruence images · odd n ≥ 3<br/>Distinct subset sums · level 48 at n = 5"]
+    strand_deletion_images["Strand deletion in braid groups<br/>Common representatives · selection"]
     sunset_order -. same pencil .-> sunset_monodromy__sunset_monodromy
+    sunset_monodromy__sunset_congruence -. symplectic image tests .-> strand_deletion_images
     sunset_monodromy__sunset_monodromy --> sunset_monodromy__sunset_congruence
   end
 
@@ -444,11 +446,14 @@ The [25 August 2026 deposit](https://doi.org/10.5281/zenodo.22088961) contains t
 
 How many derivatives does a sunset integral require? The first paper answers this for fixed positive masses. The next two ask what happens to the closed periods when the momentum travels around a loop, down to a test modulo 48 for five edges with distinct subset sums.
 
+The fourth paper asks a related question for braid monodromy. Can a single braid realize a given matrix and come undone whichever designated strand we remove? On five strands, adding the last deletion test keeps the same congruence level but leaves only one coset in 32.
+
 | Paper | Main Result | Scope / Quantifier | Links |
 |---|---|---|---|
 | **The Picard–Fuchs Order of the Two-Dimensional Sunset Pencil** | We prove the conjectured closed order d for distinct positive masses and determine it for all multiplicities. The uncut integral has homogeneous order d + 1 and order d with polynomial forcing. Nonlinear polynomial equations over the closed period field still require order d. | **Working notes.** Closed periods and the uncut integral in two dimensions, n ≥ 2 edges with unit propagator powers. | [PDF](https://github.com/tavisrudd/sunset-order/blob/main/sunset-order.pdf) · [repo](https://github.com/tavisrudd/sunset-order) · [visual companion](https://github.com/tavisrudd/sunset-order/blob/main/visual_proof/sunset-guide.pdf) · [DOI](https://doi.org/10.5281/zenodo.25128649) · [first release 2026-12-12](https://doi.org/10.5281/zenodo.25128650) · [abstract](ABSTRACTS.md#the-picardfuchs-order-of-the-two-dimensional-sunset-pencil) |
 | **Integral Monodromy of the Two-Dimensional Sunset Pencil** | Momentum loops generate a group of finite index under explicit separation conditions. The complex Zariski closure is the full symplectic or orthogonal group for every positive mass list. | **Working notes.** Closed periods, n ≥ 3. The finite-index hypotheses allow some repeated masses and threshold collisions. | [PDF](https://github.com/tavisrudd/sunset-monodromy/blob/main/sunset-monodromy.pdf) · [repo](https://github.com/tavisrudd/sunset-monodromy) · [visual companion](https://github.com/tavisrudd/sunset-monodromy/blob/main/visual_proof/integral-guide.pdf) · [DOI](https://doi.org/10.5281/zenodo.25133022) · [first release 2026-12-12](https://doi.org/10.5281/zenodo.25133023) · [abstract](ABSTRACTS.md#integral-monodromy-of-the-two-dimensional-sunset-pencil) |
 | **Congruence Images of the Fixed-Mass Sunset Group** | A finite test decides which integral symplectic transformations arise from momentum loops. For five edges the least modulus is 48. | **Working notes.** Companion. Odd n ≥ 3 and positive masses with distinct subset sums. | [PDF](https://github.com/tavisrudd/sunset-monodromy/blob/main/sunset-congruence.pdf) · [repo](https://github.com/tavisrudd/sunset-monodromy) · [visual companion](https://github.com/tavisrudd/sunset-monodromy/blob/main/visual_proof/level-guide.pdf) · [DOI](https://doi.org/10.5281/zenodo.25133022) · [first release 2026-12-12](https://doi.org/10.5281/zenodo.25133023) · [abstract](ABSTRACTS.md#congruence-images-of-the-fixed-mass-sunset-group) |
+| **Symplectic Images of Strand-Deletion Subgroups of Braid Groups** | Exact images, intersection indices and a three-bit membership test. Choosing the labels is NP-complete when the size is part of the input. | Integral Burau representation at −1 on at least five strands. Separate classification on four strands. | [PDF](https://github.com/tavisrudd/strand-deletion-images/blob/main/strand_deletion_images.pdf) · [repo](https://github.com/tavisrudd/strand-deletion-images) · [abstract](ABSTRACTS.md#symplectic-images-of-strand-deletion-subgroups-of-braid-groups) |
 
 ---
 
