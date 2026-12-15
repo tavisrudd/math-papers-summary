@@ -192,7 +192,7 @@ Dividing one primitive class by ℓ costs degree ℓ⁶. Dividing both normalize
 
 ### Two Fano Classes Generate the Generic Symmetric Fifth-Power Cohomology
 
-[PDF](https://github.com/tavisrudd/sym5-fano-rigidity/blob/main/sym5_fano_rigidity.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-rigidity)
+[PDF](https://github.com/tavisrudd/sym5-fano-rigidity/blob/main/sym5_fano_rigidity.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25248139-blue.svg)](https://doi.org/10.5281/zenodo.25248139) · First public deposit 2026-12-15 ([10.5281/zenodo.25248140](https://doi.org/10.5281/zenodo.25248140))
 
 Could a third class appear after extending the field of constants? A local calculation at five gives an upper bound that survives every finite extension.
 
