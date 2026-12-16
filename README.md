@@ -377,7 +377,7 @@ For another way in, follow a [random walk into a Feynman integral](#feynman-inte
 
 How far is it from a cubic threefold to a question about six readings from a bell curve? One trail takes us there by way of ten noisy oscillators.
 
-**[Open the linked atlas (PDF)](https://tavisrudd.github.io/math-papers-summary/atlas/atlas.pdf)**. Under **Papers**, choose a region for a closer look or a numbered landmark for the paper itself. **Objects** traces nine journeys across the map. **Questions** lets you start with a puzzle.
+**[Open the linked atlas (PDF)](https://tavisrudd.github.io/math-papers-summary/atlas/atlas.pdf)**. Under **Papers**, choose a region for a closer look or a numbered landmark for the paper itself. **Objects** traces thirteen journeys across the map. **Questions** lets you start with a puzzle.
 
 [![Our map of mathematics. Dotted roads join numbered papers across regions. The windmill on its own island marks Ergodis.](atlas/map.png)](https://tavisrudd.github.io/math-papers-summary/atlas/atlas.pdf)
 

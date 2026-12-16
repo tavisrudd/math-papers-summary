@@ -2,8 +2,8 @@
 const atlas = {
  "home": "https://github.com/tavisrudd/math-papers-summary",
  "keySprite": {
-  "height": 680,
-  "step": 68,
+  "height": 671,
+  "step": 61,
   "offset": 13
  },
  "fields": {
@@ -50,14 +50,17 @@ const atlas = {
     "optimal_selmer_fields",
     "sym5_griffiths_certificates",
     "projective_nine_signs",
-    "frobenius_avoidance"
+    "frobenius_avoidance",
+    "odd_symmetric_nonvanishing",
+    "sym5_fano_rigidity",
+    "paired_division_fields"
    ],
    "window": [
     558,
     14,
     460
    ],
-   "range": "12–23, 52–54"
+   "range": "12–23, 52–54, 69–71"
   },
   "FI": {
    "label": "Mathematical physics",
@@ -66,14 +69,16 @@ const atlas = {
    "members": [
     "sunset_order",
     "sunset_monodromy__sunset_monodromy",
-    "sunset_monodromy__sunset_congruence"
+    "sunset_monodromy__sunset_congruence",
+    "strand_deletion_images",
+    "transvection_paths"
    ],
    "window": [
     678,
     534,
     405
    ],
-   "range": "24–26"
+   "range": "24–26, 72–73"
   },
   "RW": {
    "label": "Random walks",
@@ -91,6 +96,21 @@ const atlas = {
    ],
    "range": "55–57"
   },
+  "GR": {
+   "label": "Grid data structures",
+   "color": "#7A3548",
+   "subtitle": "Thin grid sets and adaptive lists",
+   "members": [
+    "edit_robust_summaries",
+    "ordered_allocation_tests"
+   ],
+   "window": [
+    760,
+    0,
+    340
+   ],
+   "range": "74–75"
+  },
   "AS": {
    "label": "Approximation & simulation",
    "color": "#576432",
@@ -98,14 +118,15 @@ const atlas = {
    "members": [
     "attention_subset_cost",
     "ordered_reconstruction",
-    "private_multisampling"
+    "private_multisampling",
+    "cycle_power_cusps"
    ],
    "window": [
     0,
     42,
     315
    ],
-   "range": "58–60"
+   "range": "58–60, 76"
   },
   "ST": {
    "label": "Statistics",
@@ -183,14 +204,20 @@ const atlas = {
     "limited_independence_leakage",
     "transversal_survival",
     "surviving_block_loss",
-    "surviving_multiple_losses"
+    "surviving_multiple_losses",
+    "css_local_equivalence",
+    "transversal_leakage_cost",
+    "local_circuit_traversal",
+    "repair_prices",
+    "channel_information_profiles",
+    "ame_verification"
    ],
    "window": [
     226,
     511,
     423
    ],
-   "range": "49–51, 65–68"
+   "range": "49–51, 65–68, 77–82"
   },
   "E": {
    "label": "Optimization",
@@ -301,7 +328,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/sym5-fano-selmer",
    "area": "AR",
    "n": "12",
-   "headline": "For 176c2, two Fano cycles form a 7-adic Selmer basis; the analytic order at s = 3 is zero or two, with two conditional on (P) or (D).",
+   "headline": "For 176c2, both the central vanishing order of L(Sym⁵ E, s) and the 7-adic Bloch–Kato Selmer dimension are two; two Fano cycles form an integral Selmer basis.",
    "subject": null
   },
   "sym5_fano_heights": {
@@ -317,7 +344,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/sym5-fano-family",
    "area": "AR",
    "n": "14",
-   "headline": "For a density-one set of rational parameters ordered by height, the 7-adic Selmer rank is at least two.",
+   "headline": "For every prime ℓ at least 7, two Fano cycles give independent Sym⁵ Selmer classes at all but finitely many rational parameters u, and a positive proportion on X₀(3) have root number +1 and central order at least two.",
    "subject": null
   },
   "sym5_griffiths_tower": {
@@ -509,7 +536,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/icosahedral-cubic-pencil",
    "area": "CL",
    "n": "38",
-   "headline": "In characteristic zero, each smooth cubic in the pencil admits exactly three equivariant Pfaffian presentations.",
+   "headline": "In characteristic zero, each smooth cubic in the pencil has three equivariant Pfaffian presentations, and one prime separates any finite list of rational parameters by point count.",
    "subject": "Algebraic geometry"
   },
   "high_weight_grs_cosets": {
@@ -613,7 +640,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/compositional-recovery",
    "area": "QI",
    "n": "51",
-   "headline": "Small tables of helper counts and recoverable linear combinations suffice to find a cheapest repair across blocks.",
+   "headline": "Two exact labelled-cost thresholds—for external coefficients and external helpers—compose associatively across concatenated code blocks and decide when reliability and allocations transfer.",
    "subject": null
   },
   "sym5_griffiths_certificates": {
@@ -733,7 +760,7 @@ const atlas = {
    "url": "https://github.com/tavisrudd/transversal-survival",
    "area": "QI",
    "n": "66",
-   "headline": "For bounded-weight stabilizer LDPC codes, every continuous transversal path between distinct exact logical actions hits a common time of exponentially small survival for every input.",
+   "headline": "On bounded-weight stabilizer LDPC codes, every continuous transversal path between distinct exact logical actions hits a common time of exponentially small survival, with matching bounds at the prescribed-Pauli scale.",
    "subject": null
   },
   "surviving_block_loss": {
@@ -750,6 +777,118 @@ const atlas = {
    "area": "QI",
    "n": "68",
    "headline": "At fixed field size and bounded vulnerable dimension, a deterministic algorithm finds a cheapest spanning family surviving up to k simultaneous subspace failures.",
+   "subject": null
+  },
+  "odd_symmetric_nonvanishing": {
+   "title": "Universal Continuation of Nonvanishing for Odd Symmetric Power L-Functions",
+   "url": "https://github.com/tavisrudd/odd-symmetric-nonvanishing",
+   "area": "AR",
+   "n": "69",
+   "headline": "One sequence of cyclic fields preserves central nonvanishing for all odd symmetric powers of a fixed finite family of non-CM elliptic curves, after discarding finitely many initial fields per twist.",
+   "subject": null
+  },
+  "sym5_fano_rigidity": {
+   "title": "Two Fano Classes Generate the Generic Symmetric Fifth-Power Cohomology",
+   "url": "https://github.com/tavisrudd/sym5-fano-rigidity",
+   "area": "AR",
+   "n": "70",
+   "headline": "For every number field L and prime ℓ at least 7, two normalized Fano classes generate the entire first Galois cohomology of the twisted Sym⁵ Tate module over L(u), with primitive norm ideal (19).",
+   "subject": null
+  },
+  "paired_division_fields": {
+   "title": "Intersections of Division Towers for Hyperelliptic Jacobians with Paired Branch Points",
+   "url": "https://github.com/tavisrudd/paired-division-fields",
+   "area": "AR",
+   "n": "71",
+   "headline": "For n > 2 pairs of varying branch points, the simultaneous 2-adic division image of hyperelliptic Jacobians is fixed modulo 2ⁿ⁺¹, and at 2-power torsion level m at most m + 1 pairs at a time suffice.",
+   "subject": null
+  },
+  "strand_deletion_images": {
+   "title": "Symplectic Images of Strand-Deletion Subgroups of Braid Groups",
+   "url": "https://github.com/tavisrudd/strand-deletion-images",
+   "area": "FI",
+   "n": "72",
+   "headline": "For five or more strands, at most three bits per normalized matrix entry recognize symplectic images of pure braids killed by deleting prescribed strands; choosing the labels is NP-complete.",
+   "subject": null
+  },
+  "transvection_paths": {
+   "title": "Closed Groups Generated by Powers of Symplectic Transvections",
+   "url": "https://github.com/tavisrudd/transvection-paths",
+   "area": "FI",
+   "n": "73",
+   "headline": "Shortest paths decide membership in p-adic groups generated by p-th-multiple powers of a basis of symplectic transvections, while binary linear algebra gives the exact order correction at 2.",
+   "subject": null
+  },
+  "edit_robust_summaries": {
+   "title": "Counting Grid Sets with Few Predecessors",
+   "url": "https://github.com/tavisrudd/edit-robust-summaries",
+   "area": "GR",
+   "n": "74",
+   "headline": "The logarithm of the number of k-thin subsets of an R × R grid is asymptotic to πR times the square root of k/3, pinning down the exact space needed for dominance summaries after k edits.",
+   "subject": null
+  },
+  "ordered_allocation_tests": {
+   "title": "When Adaptation Saves Lists in Two-Resource Allocation",
+   "url": "https://github.com/tavisrudd/ordered-allocation-tests",
+   "area": "GR",
+   "n": "75",
+   "headline": "To learn an unknown monotone completion table by appending menus and reading only optimal total rewards, four adaptive lists suffice on an n² × n² grid where fixed designs need at least n/4.",
+   "subject": null
+  },
+  "cycle_power_cusps": {
+   "title": "Rational Cusps of Lovász Theta for Powers of Cycles",
+   "url": "https://github.com/tavisrudd/cycle-power-cusps",
+   "area": "AS",
+   "n": "76",
+   "headline": "As a function of p/b, the Lovász theta number of a cycle power has left and right cusp powers 1 − 2/a and 1 + 2/a at every reduced rational a/c > 2, and optimal circle sampling improves every a points.",
+   "subject": null
+  },
+  "css_local_equivalence": {
+   "title": "Local-Unitary Equivalence and Canonical Forms for CSS Codes in Prime Dimension",
+   "url": "https://github.com/tavisrudd/css-local-equivalence",
+   "area": "QI",
+   "n": "77",
+   "headline": "For prime-dimension CSS codes on labelled sites, every local-unitary equivalence reduces to a local Clifford equivalence of reciprocal scalings and block exchanges, decidable in cubic field operations.",
+   "subject": null
+  },
+  "transversal_leakage_cost": {
+   "title": "Sharp Mean Leakage Costs for Transversal Logical Gates",
+   "url": "https://github.com/tavisrudd/transversal-leakage-cost",
+   "area": "QI",
+   "n": "78",
+   "headline": "Under a fixed sum of one-site Hamiltonians, minimum worst-input mean leakage scales as πd/L (forcing twice that peak), while minimizing peak leakage makes both scale as π²d/(2L).",
+   "subject": null
+  },
+  "local_circuit_traversal": {
+   "title": "Sharp Traversal Bounds for Local Quantum Circuits",
+   "url": "https://github.com/tavisrudd/local-circuit-traversal",
+   "area": "QI",
+   "n": "79",
+   "headline": "When each local gate has zero source-to-target amplitude, intermediate outside probabilities sum to at least the final target probability; two-qubit gates on three qubits attain peak 1/(m − 1) in m gates.",
+   "subject": null
+  },
+  "repair_prices": {
+   "title": "Repair Prices and Subspace Containment in Linear Codes",
+   "url": "https://github.com/tavisrudd/repair-prices",
+   "area": "QI",
+   "n": "80",
+   "headline": "Classifies all implications among nine observations of a linear repair port, bounds operational price ambiguity, and finds eight inequivalent binary designs matching on all prices and tag assignments.",
+   "subject": null
+  },
+  "channel_information_profiles": {
+   "title": "Which Information Profiles Can Finite Channels Realize?",
+   "url": "https://github.com/tavisrudd/channel-information-profiles",
+   "area": "QI",
+   "n": "81",
+   "headline": "The less noisy order cuts out the closure of simultaneously realizable mutual-information fractions across finite channels, and two ordered channels tying at one interior fraction tie at every interior fraction.",
+   "subject": null
+  },
+  "ame_verification": {
+   "title": "Two Allocations Suffice for Verifying Absolutely Maximally Entangled States Under a Total Site Budget",
+   "url": "https://github.com/tavisrudd/ame-verification",
+   "area": "QI",
+   "n": "82",
+   "headline": "Under any total site budget across registers of an even-site AME state, at most two allocations suffice for optimal detection against entangled sources, while a single allocation can fall short.",
    "subject": null
   },
   "ERG": {
@@ -1012,7 +1151,7 @@ const atlas = {
      "id": "sym5_fano_selmer",
      "label": "Two cycles",
      "side": "left",
-     "text": "Pick two cubics whose intermediate Jacobians are isogenous to the fifth power of 176c2. Their families of lines give two cycles there, a basis for the 7-adic symmetric-fifth Selmer lattice."
+     "text": "Pick two cubics whose intermediate Jacobians are isogenous to the fifth power of 176c2. Their families of lines give an integral 7-adic Selmer basis, and one cycle at 29 forces a central double zero of the symmetric fifth L-function."
     },
     {
      "id": "sym5_fano_heights",
@@ -1284,6 +1423,178 @@ const atlas = {
      678
     ]
    ]
+  },
+  {
+   "title": "Symplectic tests at finite precision",
+   "intro": "When does a matrix lie in a group generated by symplectic transvections? Follow finite-precision membership tests from sunset monodromy to braids and p-adic transvection powers.",
+   "stops": [
+    {
+     "id": "sunset_monodromy__sunset_congruence",
+     "label": "Level 48",
+     "side": "left",
+     "text": "Working notes. For five positive masses with distinct subset sums, reducing modulo 48 decides membership in the integral sunset monodromy group."
+    },
+    {
+     "id": "strand_deletion_images",
+     "label": "Three bits",
+     "side": "below",
+     "text": "Ask which integral Burau matrices lift to one pure braid killed by deleting prescribed strands. For five or more strands, three bits per normalized entry decide membership, while choosing the labels is NP-complete."
+    },
+    {
+     "id": "transvection_paths",
+     "label": "Shortest paths",
+     "side": "above",
+     "text": "Over the p-adic integers, take closed groups generated by p-th-multiple powers of symplectic transvections. Shortest paths decide membership for a basis, and binary linear algebra gives the exact order correction at 2."
+    }
+   ],
+   "window": [
+    740,
+    560,
+    360
+   ],
+   "legs": [
+    [
+     954,
+     724,
+     978,
+     724
+    ],
+    [
+     1014,
+     694,
+     1006,
+     676
+    ]
+   ]
+  },
+  {
+   "title": "Fano cycles across a family",
+   "intro": "Two Fano surface cycles begin on one curve of conductor 176. Follow them across all but finitely many rational fibres of an elliptic family and up to the generic Galois cohomology.",
+   "stops": [
+    {
+     "id": "sym5_fano_selmer",
+     "label": "One curve",
+     "side": "above",
+     "text": "On 176c2, two Fano cycles form an integral 7-adic Selmer basis, and one of them at 29 forces the symmetric fifth L-function to vanish to order two at the centre."
+    },
+    {
+     "id": "sym5_fano_family",
+     "label": "All fibres",
+     "side": "left",
+     "text": "Vary the parameter over a double cover of X₀(3). For every prime ℓ at least 7, the same two cycles stay independent in the Selmer group at all but finitely many rational parameters, and a positive proportion on X₀(3) have central order at least two."
+    },
+    {
+     "id": "sym5_fano_rigidity",
+     "label": "Generic basis",
+     "side": "right",
+     "text": "Pass to the function field L(u). After normalization, the two Fano classes generate the entire first Galois cohomology of the twisted Sym⁵ Tate module for every number field L and prime ℓ at least 7."
+    }
+   ],
+   "window": [
+    520,
+    140,
+    310
+   ],
+   "legs": [
+    [
+     658,
+     250,
+     636,
+     268
+    ],
+    [
+     650,
+     320,
+     676,
+     318
+    ]
+   ]
+  },
+  {
+   "title": "Sharp leakage and circuit transfer",
+   "intro": "Once continuous local evolution is forced to leave the code, how small can its mean and peak outside probability be? Follow the sharp bounds from k-wise independence to local quantum circuits.",
+   "stops": [
+    {
+     "id": "limited_independence_leakage",
+     "label": "Distance five",
+     "side": "above",
+     "text": "Under k-wise independence in the unit disk, factorization error costs two coordinates per power of variance, triggering a simultaneous leakage barrier at code distance five."
+    },
+    {
+     "id": "transversal_leakage_cost",
+     "label": "Mean vs peak",
+     "side": "below",
+     "text": "Under fixed one-site Hamiltonians implementing a logical Z, a circle optimization fixes the limiting tradeoff: minimum mean leakage scales as πd/L with twice that peak, while minimizing peak makes both π²d/(2L)."
+    },
+    {
+     "id": "local_circuit_traversal",
+     "label": "Local circuits",
+     "side": "above",
+     "text": "Move to discrete local gates with zero source-to-target amplitude. Intermediate outside probabilities sum to at least the final target probability, and two-qubit gates on three qubits attain peak 1/(m − 1) in m gates."
+    }
+   ],
+   "window": [
+    275,
+    515,
+    410
+   ],
+   "legs": [
+    [
+     556,
+     686,
+     550,
+     704
+    ],
+    [
+     472,
+     706,
+     424,
+     650
+    ]
+   ]
+  },
+  {
+   "title": "Repair ports to channel profiles",
+   "intro": "What can local recovery tables and repair prices determine about a linear system—and how does subspace containment carry over to mutual information across finite channels?",
+   "stops": [
+    {
+     "id": "compositional_recovery",
+     "label": "Two thresholds",
+     "side": "above",
+     "text": "Across concatenated code blocks, two exact labelled-cost thresholds—for external coefficients and external helpers—compose associatively and decide when reliability and allocations transfer."
+    },
+    {
+     "id": "repair_prices",
+     "label": "Repair ports",
+     "side": "right",
+     "text": "Classify every implication among nine observations of a linear repair port. Even with coefficients and prices, a cutoff one below the ambient dimension can miss a minimal repair, and eight binary designs match on all prices and tags."
+    },
+    {
+     "id": "channel_information_profiles",
+     "label": "Channel profiles",
+     "side": "right",
+     "text": "Ask which fractions of mutual information a single input law can realize simultaneously across finite channels. The less noisy order cuts out the closure, and two ordered channels tying at one interior fraction tie at every interior fraction."
+    }
+   ],
+   "window": [
+    225,
+    540,
+    355
+   ],
+   "legs": [
+    [
+     348,
+     616,
+     360,
+     622
+    ],
+    [
+     374,
+     672,
+     392,
+     694
+    ]
+   ]
   }
  ],
  "questions": [
@@ -1348,7 +1659,7 @@ const atlas = {
      "id": "sym5_fano_selmer",
      "label": "Two cycles",
      "side": "below",
-     "text": "For the elliptic curve 176c2, the lines on two cubic threefolds give two cycles on E⁵ forming a basis for the rank-two 7-adic Selmer lattice. Under either hypothesis set (P) or (D), the symmetric fifth L-function has a central double zero."
+     "text": "For the elliptic curve 176c2, the lines on two cubic threefolds give two cycles on E⁵ forming an integral 7-adic Selmer basis, and one of them at 29 forces the symmetric fifth L-function to vanish to order two at the centre."
     },
     {
      "id": "sym5_fano_heights",
@@ -1677,6 +1988,42 @@ const atlas = {
      "text": "A related support gap appears in softmax attention. Keeping original key–value pairs eligible through an irreversible stream costs one extra block of moments over offline approximation, because a heavy final arrival can expose the normalizing sum."
     }
    ]
+  },
+  {
+   "area": "GR",
+   "title": "Few predecessors, few lists",
+   "question": "How many grid states survive edits, and when does adaptation save lists?",
+   "refs": [
+    "edit_robust_summaries",
+    "ordered_allocation_tests"
+   ],
+   "window": [
+    840,
+    0,
+    260
+   ],
+   "legs": [
+    [
+     1026,
+     62,
+     1044,
+     78
+    ]
+   ],
+   "stops": [
+    {
+     "id": "edit_robust_summaries",
+     "label": "k-thin sets",
+     "side": "left",
+     "text": "Call a subset of an R × R grid k-thin if each member lies above at most k others. Weighting boundary paths shows the logarithm of their count grows like πR times the square root of k/3, fixing the exact bit cost of dominance summaries after k edits."
+    },
+    {
+     "id": "ordered_allocation_tests",
+     "label": "Adaptive lists",
+     "side": "below",
+     "text": "On an unknown monotone two-resource completion table, append menus and read only the optimal total reward. Each failed comparison in a staircase search rules out a region of loads, so four adaptive lists suffice where fixed designs need at least n/4."
+    }
+   ]
   }
  ],
  "links": {
@@ -1760,7 +2107,7 @@ const atlas = {
    ],
    [
     "sym5_fano_selmer",
-    676,
+    657,
     233,
     49,
     30
@@ -1774,7 +2121,7 @@ const atlas = {
    ],
    [
     "sym5_fano_family",
-    613,
+    594,
     282,
     49,
     30
@@ -1816,7 +2163,7 @@ const atlas = {
    ],
    [
     "sym3_bst_comparison",
-    748,
+    729,
     86,
     49,
     30
@@ -1858,7 +2205,7 @@ const atlas = {
    ],
    [
     "sunset_monodromy__sunset_congruence",
-    917,
+    898,
     682,
     49,
     30
@@ -2033,7 +2380,7 @@ const atlas = {
    ],
    [
     "compositional_recovery",
-    314,
+    295,
     607,
     49,
     30
@@ -2082,7 +2429,7 @@ const atlas = {
    ],
    [
     "attention_subset_cost",
-    65,
+    46,
     108,
     49,
     30
@@ -2145,7 +2492,7 @@ const atlas = {
    ],
    [
     "surviving_block_loss",
-    337,
+    318,
     662,
     49,
     30
@@ -2154,6 +2501,104 @@ const atlas = {
     "surviving_multiple_losses",
     268,
     660,
+    49,
+    30
+   ],
+   [
+    "odd_symmetric_nonvanishing",
+    705,
+    310,
+    49,
+    30
+   ],
+   [
+    "sym5_fano_rigidity",
+    662,
+    276,
+    49,
+    30
+   ],
+   [
+    "paired_division_fields",
+    770,
+    126,
+    49,
+    30
+   ],
+   [
+    "strand_deletion_images",
+    962,
+    696,
+    49,
+    30
+   ],
+   [
+    "transvection_paths",
+    951,
+    647,
+    49,
+    30
+   ],
+   [
+    "edit_robust_summaries",
+    964,
+    50,
+    49,
+    30
+   ],
+   [
+    "ordered_allocation_tests",
+    1020,
+    86,
+    49,
+    30
+   ],
+   [
+    "cycle_power_cusps",
+    98,
+    118,
+    49,
+    30
+   ],
+   [
+    "css_local_equivalence",
+    449,
+    662,
+    49,
+    30
+   ],
+   [
+    "transversal_leakage_cost",
+    480,
+    692,
+    49,
+    30
+   ],
+   [
+    "local_circuit_traversal",
+    362,
+    584,
+    49,
+    30
+   ],
+   [
+    "repair_prices",
+    367,
+    618,
+    49,
+    30
+   ],
+   [
+    "channel_information_profiles",
+    372,
+    694,
+    49,
+    30
+   ],
+   [
+    "ame_verification",
+    532,
+    680,
     49,
     30
    ],
@@ -2193,6 +2638,13 @@ const atlas = {
     21.5
    ],
    [
+    "fieldGR",
+    964.8,
+    127.0,
+    114.4,
+    17.0
+   ],
+   [
     "fieldAS",
     26.3,
     220.5,
@@ -2222,10 +2674,10 @@ const atlas = {
    ],
    [
     "fieldQI",
-    302.5,
-    707.5,
-    239.0,
-    23.5
+    305.7,
+    725.0,
+    232.7,
+    23.0
    ],
    [
     "fieldE",
@@ -2317,7 +2769,7 @@ const atlas = {
   "fieldAR": [
    [
     "sym5_fano_selmer",
-    676,
+    657,
     233,
     49,
     30
@@ -2331,7 +2783,7 @@ const atlas = {
    ],
    [
     "sym5_fano_family",
-    613,
+    594,
     282,
     49,
     30
@@ -2373,7 +2825,7 @@ const atlas = {
    ],
    [
     "sym3_bst_comparison",
-    748,
+    729,
     86,
     49,
     30
@@ -2419,6 +2871,27 @@ const atlas = {
     206,
     49,
     30
+   ],
+   [
+    "odd_symmetric_nonvanishing",
+    705,
+    310,
+    49,
+    30
+   ],
+   [
+    "sym5_fano_rigidity",
+    662,
+    276,
+    49,
+    30
+   ],
+   [
+    "paired_division_fields",
+    770,
+    126,
+    49,
+    30
    ]
   ],
   "fieldFI": [
@@ -2438,8 +2911,22 @@ const atlas = {
    ],
    [
     "sunset_monodromy__sunset_congruence",
-    917,
+    898,
     682,
+    49,
+    30
+   ],
+   [
+    "strand_deletion_images",
+    962,
+    696,
+    49,
+    30
+   ],
+   [
+    "transvection_paths",
+    951,
+    647,
     49,
     30
    ]
@@ -2467,10 +2954,26 @@ const atlas = {
     30
    ]
   ],
+  "fieldGR": [
+   [
+    "edit_robust_summaries",
+    964,
+    50,
+    49,
+    30
+   ],
+   [
+    "ordered_allocation_tests",
+    1020,
+    86,
+    49,
+    30
+   ]
+  ],
   "fieldAS": [
    [
     "attention_subset_cost",
-    65,
+    46,
     108,
     49,
     30
@@ -2486,6 +2989,13 @@ const atlas = {
     "private_multisampling",
     107,
     180,
+    49,
+    30
+   ],
+   [
+    "cycle_power_cusps",
+    98,
+    118,
     49,
     30
    ]
@@ -2695,7 +3205,7 @@ const atlas = {
    ],
    [
     "compositional_recovery",
-    314,
+    295,
     607,
     49,
     30
@@ -2716,7 +3226,7 @@ const atlas = {
    ],
    [
     "surviving_block_loss",
-    337,
+    318,
     662,
     49,
     30
@@ -2725,6 +3235,48 @@ const atlas = {
     "surviving_multiple_losses",
     268,
     660,
+    49,
+    30
+   ],
+   [
+    "css_local_equivalence",
+    449,
+    662,
+    49,
+    30
+   ],
+   [
+    "transversal_leakage_cost",
+    480,
+    692,
+    49,
+    30
+   ],
+   [
+    "local_circuit_traversal",
+    362,
+    584,
+    49,
+    30
+   ],
+   [
+    "repair_prices",
+    367,
+    618,
+    49,
+    30
+   ],
+   [
+    "channel_information_profiles",
+    372,
+    694,
+    49,
+    30
+   ],
+   [
+    "ame_verification",
+    532,
+    680,
     49,
     30
    ]
@@ -3260,6 +3812,182 @@ const atlas = {
     57.98
    ]
   ],
+  "r9": [
+   [
+    "sunset_monodromy__sunset_congruence",
+    546.94,
+    381.25,
+    79.44,
+    79.3
+   ],
+   [
+    "sunset_monodromy__sunset_congruence",
+    332.14,
+    391.92,
+    208.69,
+    57.95
+   ],
+   [
+    "strand_deletion_images",
+    742.5,
+    423.95,
+    79.44,
+    79.3
+   ],
+   [
+    "strand_deletion_images",
+    660.92,
+    512.4,
+    242.61,
+    57.95
+   ],
+   [
+    "transvection_paths",
+    708.89,
+    274.5,
+    79.44,
+    79.3
+   ],
+   [
+    "transvection_paths",
+    591.25,
+    207.4,
+    314.72,
+    57.95
+   ]
+  ],
+  "r10": [
+   [
+    "sym5_fano_selmer",
+    567.03,
+    346.4,
+    79.48,
+    79.34
+   ],
+   [
+    "sym5_fano_selmer",
+    484.35,
+    279.46,
+    244.84,
+    58.09
+   ],
+   [
+    "sym5_fano_family",
+    343.48,
+    519.96,
+    79.48,
+    79.34
+   ],
+   [
+    "sym5_fano_family",
+    110.35,
+    530.58,
+    227.1,
+    58.09
+   ],
+   [
+    "sym5_fano_rigidity",
+    584.77,
+    498.7,
+    79.48,
+    79.34
+   ],
+   [
+    "sym5_fano_rigidity",
+    670.29,
+    509.33,
+    298.42,
+    58.09
+   ]
+  ],
+  "r11": [
+   [
+    "limited_independence_leakage",
+    687.37,
+    354.04,
+    79.41,
+    79.27
+   ],
+   [
+    "limited_independence_leakage",
+    581.12,
+    286.82,
+    292.17,
+    57.85
+   ],
+   [
+    "transversal_leakage_cost",
+    601.51,
+    477.23,
+    79.41,
+    79.27
+   ],
+   [
+    "transversal_leakage_cost",
+    489.37,
+    565.6,
+    303.71,
+    57.85
+   ],
+   [
+    "local_circuit_traversal",
+    284.93,
+    188.0,
+    79.41,
+    79.27
+   ],
+   [
+    "local_circuit_traversal",
+    174.12,
+    120.78,
+    301.29,
+    57.85
+   ]
+  ],
+  "r12": [
+   [
+    "compositional_recovery",
+    282.59,
+    217.13,
+    79.32,
+    79.18
+   ],
+   [
+    "compositional_recovery",
+    154.31,
+    150.01,
+    335.89,
+    57.84
+   ],
+   [
+    "repair_prices",
+    446.82,
+    251.15,
+    79.32,
+    79.18
+   ],
+   [
+    "repair_prices",
+    532.34,
+    261.66,
+    281.04,
+    57.84
+   ],
+   [
+    "channel_information_profiles",
+    521.18,
+    486.21,
+    79.32,
+    79.18
+   ],
+   [
+    "channel_information_profiles",
+    606.7,
+    496.73,
+    355.1,
+    57.84
+   ]
+  ],
   "q0": [
    [
     "cubic_stabilization_m1__irrationality_after_one_stabilization",
@@ -3600,6 +4328,36 @@ const atlas = {
     191.42,
     372.34,
     58.01
+   ]
+  ],
+  "q10": [
+   [
+    "edit_robust_summaries",
+    628.69,
+    239.03,
+    79.54,
+    79.39
+   ],
+   [
+    "edit_robust_summaries",
+    372.73,
+    249.58,
+    250.04,
+    57.86
+   ],
+   [
+    "ordered_allocation_tests",
+    865.62,
+    391.06,
+    79.54,
+    79.39
+   ],
+   [
+    "ordered_allocation_tests",
+    753.92,
+    479.74,
+    302.92,
+    57.86
    ]
   ]
  }

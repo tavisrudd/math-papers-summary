@@ -8,10 +8,27 @@
 <link rel="stylesheet" href="atlas.css">
 <script defer src="data.js"></script>
 <script defer src="atlas.js"></script>
+<!-- Portfolio style -->
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+body {font-size:21px;line-height:1.42;background:#f2eee3}
+.imprint,.kicker,footer,.number,.label,.related .kicker,.field .number {font-size:16px}
+#sheet {background:white}
+small {font-size:17px}
+.brand {
+  display:inline-grid;text-align:center;white-space:nowrap;color:var(--ink);
+  font:400 clamp(21px,1.8vw,27px)/1 'STIX Two Text',Georgia,serif;
+  text-transform:none;letter-spacing:-.025em;
+}
+.brand span {padding:0 .25em .14em;border-bottom:1.5px solid var(--rust)}
+.brand em {padding:.16em .25em 0;font-style:normal;color:color-mix(in srgb,var(--ink) 65%,var(--blue))}
+.brand:hover {text-decoration:none}
+.brand:hover span {box-shadow:inset 0 -1px var(--rust)}
+</style><!-- End portfolio style -->
 </head>
 <body>
 <header>
-  <div class="imprint"><a href="https://github.com/tavisrudd/math-papers-summary">Tavis Rudd</a>　/　A field guide to the papers</div>
+  <div class="imprint"><a class="brand" aria-label="Hard Problems over Hidden Structure" href="../"><span>Hard Problems</span><em>Hidden Structure</em></a>　<a href="../visual-guides/">Visual Guides</a></div>
   <h1>Our map of mathematics</h1>
   <nav aria-label="Map views"><a href="#papers">Papers</a><a href="#r0">Objects</a><a href="#q0">Questions</a></nav>
 </header>
@@ -34,8 +51,8 @@
   <aside aria-label="Field notes" id="notes"><noscript>For an offline edition with linked landmarks, open the PDF below.</noscript></aside>
 </main>
 <footer>
-  <a href="https://github.com/tavisrudd/math-papers-summary">Research portfolio ↗</a>
-  <a href="https://github.com/tavisrudd/math-papers-summary/blob/main/ABSTRACTS.md">Paper catalogue ↗</a>
+  <a href="../">Research portfolio ↗</a>
+  <a href="../investigate/">Paper catalogue ↗</a>
   <a id="pdf" href="../atlas/atlas.pdf">Open the atlas (PDF) ↗</a>
 </footer>
 </body>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ergodis · Tavis Rudd</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="assets/package/dist/katex.min.css">
+<script defer src="assets/package/dist/katex.min.js"></script>
+<script defer src="assets/package/dist/contrib/auto-render.min.js"></script>
+<script src="site.js"></script></head>
+<body><header><div class="bar"><a class="brand" aria-label="Hard Problems over Hidden Structure" href="./"><span>Hard Problems</span><em>Hidden Structure</em></a>
+<nav><a  href="discover/">Discover</a><a  href="explore/">Explore</a><a  href="visual-guides/">Visual Guides</a><a  href="investigate/">Investigate</a><a aria-current="page" href="ergodis/">Ergodis</a><a href="docs/">Atlas ↗</a></nav>
+<button id="theme" aria-label="Switch colour theme">Carbon</button></div></header>
+<main><div class="eyebrow">Research software</div>
+<h1>Ergodis</h1><div class="solver">
+<aside><p><a href="https://github.com/tavisrudd/ergodis"><strong>Ergodis</strong></a> is an <strong>exact solver and reasoning engine</strong> written in Rust. Much of its speed comes from finding a smaller mathematical problem with the same answer.</p>
+<dl><dt>4,000</dt><dd>Scheduling requests</dd>
+<dt>2.16 ms</dt><dd>Time to solve the reduced problem</dd></dl>
+<a href="https://tavisrudd.github.io/ergodis/">Try Ergodis in the browser ↗</a></aside>
+<article><p>Take <a href="https://github.com/tavisrudd/ergodis/blob/main/BENCHMARKS.md#negative-control-tier">a schedule with 4,000 requests</a>. An early run examined 172 million transitions in 1.29 seconds. Look closely at the requests, though, and there are only <strong>six kinds</strong>. Swap two of the same kind and nothing changes. So we taught Ergodis to decide how many of each kind to accept. A later run found the same optimum of 300 requests in <strong>2.16 milliseconds</strong>.</p>
+<p><strong>The mathematics and the software improve each other.</strong> Ergodis helps us find patterns and the exceptions that tell us where a conjecture needs work. The resulting theorems go straight back into its algorithms. Ergodis began with <a href="../compositional-recovery/compositional_recovery.pdf"><em>Exact Compositional Transfer of Bounded Linear Recovery</em></a>. Its recovery algorithm uses the paper’s composition laws to combine tables of costs across layers of a code and reconstruct the cheapest repair.</p>
+<p><a href="https://github.com/tavisrudd/ergodis/blob/main/DESIGN.md"><strong>Evolve</strong></a> lets Ergodis look for shortcuts during a computation. An independent checker must establish that a shortcut preserves the answer before the solver can use it to rule out cases. A counterexample gives the search a new clue.</p>
+<p>Applications range from recovering GPU checkpoints to computing the minimum distance of a quantum code. Ergodis handles discrete optimization, recursive queries (positive Datalog), structured SAT and SMT-LIB problems in <code>QF_UFLIA</code>. It can run alone or simplify a problem and pass the remainder to a general-purpose solver. The <code>ergodis-verify</code> crate checks certificates independently, without running the solver.</p>
+<p>On <a href="https://tavisrudd.github.io/ergodis/demos/benchmarks">four application benchmarks</a> for scheduling, cloud repair, sparse codes and checkpoint recovery, Ergodis ran <strong>127 to 2,439 times faster</strong> than the leading solver shown for each workload. Across the 580 <a href="https://github.com/tavisrudd/ergodis/blob/main/BENCHMARKS.md#smt-lib-qf_uflia-against-z3">SMT-LIB 2025 problems</a> in <code>QF_UFLIA</code> that both solvers decided, Ergodis was <strong>5.41 times faster</strong> than Z3 with proofs enabled, by geometric mean.</p>
+<p><a href="https://tavisrudd.github.io/ergodis/">Try Ergodis in the browser</a> ·
+<a href="https://tavisrudd.github.io/ergodis/demos/benchmarks">Compare solver timings</a> ·
+<a href="https://github.com/tavisrudd/ergodis/blob/main/BENCHMARKS.md">Benchmark methods and replay instructions</a> ·
+<a href="https://github.com/tavisrudd/ergodis">Source, installation and CLI guide</a></p>
+<p><strong>Which parts of mathematical discovery could a solver learn to do for itself?</strong></p>
+<ul>
+<li>Which structural properties predict the existence of cheap witnesses?</li>
+<li>Can the discovery of useful invariants itself be automated?</li>
+<li>How can independently discovered reductions be composed?</li>
+<li>When does the cost of discovering a reduction justify its reuse?</li>
+<li>Can failed reductions reveal precisely what information a solver must retain?</li>
+</ul></article></div></main>
+<footer><a href="./">Tavis Rudd · Mathematics</a>
+<a href="https://github.com/tavisrudd/math-papers-summary">GitHub ↗</a></footer></body></html>

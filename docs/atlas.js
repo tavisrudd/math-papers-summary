@@ -86,8 +86,10 @@ function directory() {
     a.style.setProperty('--shade', color);
     a.style.setProperty('--key-h', sprite.height + 'px');
     a.style.setProperty('--pos', -(sprite.offset + sprite.step * i) + 'px');
-    a.append(make('i'),make('span',range,'number'),make('span',label));
-    if (key === 'CL') a.lastChild.append(make('small','Clebsch and conference matrices'));
+    const meta = make('span', '', 'meta');
+    meta.append(make('span', label), make('span', range, 'number'));
+    if (key === 'CL') meta.append(make('small', 'Clebsch and conference matrices'));
+    a.append(make('i'), meta);
     notes.append(a);
   });
   notes.append(make('p','Dotted paths join neighbours. For a longer walk, follow the ten ways of splitting six labels into two triples from algebraic geometry into statistics.'),
