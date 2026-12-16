@@ -435,7 +435,7 @@ Mark two points on a grid, one southwest of the other. Every rectangle anchored 
 
 ### When Adaptation Saves Lists in Two-Resource Allocation
 
-[PDF](https://tavisrudd.github.io/ordered-allocation-tests/main.pdf) · [repo](https://github.com/tavisrudd/ordered-allocation-tests) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25262602-blue.svg)](https://doi.org/10.5281/zenodo.25262602) · Originally published 2026-12-16 ([10.5281/zenodo.25262603](https://doi.org/10.5281/zenodo.25262603))
+[PDF](https://tavisrudd.github.io/ordered-allocation-tests/main.pdf) · [repo](https://github.com/tavisrudd/ordered-allocation-tests) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25262602-blue.svg)](https://doi.org/10.5281/zenodo.25262602) · First public deposit 2026-12-16 ([10.5281/zenodo.25262603](https://doi.org/10.5281/zenodo.25262603)) · [visual guide](https://tavisrudd.github.io/ordered-allocation-tests/visual_proof/walk.pdf)
 
 An offer stays on the list even after it fails. How can we use that failure to decide which offer to make next?
 

@@ -1,6 +1,6 @@
 # Visual guides
 
-*55 visual guides · 47 distinct papers linked · 80 preprints in the portfolio*
+*56 visual guides · 48 distinct papers linked · 80 preprints in the portfolio*
 
 [Back to the portfolio](README.md) · [Abstracts](ABSTRACTS.md) · [Common Threads](THREADS.md)
 
@@ -15,6 +15,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 ## Grid Enumeration and Data Structures
 
 - [How much can a grid hide?](https://tavisrudd.github.io/edit-robust-summaries/visual_proof/grid-guide.pdf) · [Paper](https://tavisrudd.github.io/edit-robust-summaries/main.pdf) · 8 plates plus cover
+- [How can one more job leave more room?](https://tavisrudd.github.io/ordered-allocation-tests/visual_proof/walk.pdf) · [Paper](https://tavisrudd.github.io/ordered-allocation-tests/main.pdf) · 3 plates plus cover
 
 ## Approximation and Simulation
 
