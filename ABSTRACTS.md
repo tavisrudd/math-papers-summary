@@ -907,7 +907,7 @@ Two blocks share one bit. Which observers can recover it, which learn nothing an
 
 ### Two Allocations Suffice for Verifying Absolutely Maximally Entangled States Under a Total Site Budget
 
-[PDF](https://tavisrudd.github.io/ame-verification/main.pdf) · [Repository](https://github.com/tavisrudd/ame-verification)
+[PDF](https://tavisrudd.github.io/ame-verification/main.pdf) · [Repository](https://github.com/tavisrudd/ame-verification) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25306415-blue.svg)](https://doi.org/10.5281/zenodo.25306415) · First public deposit 2026-12-16 ([10.5281/zenodo.25306416](https://doi.org/10.5281/zenodo.25306416))
 
 Two errors favor spreading the tests across three registers. Three errors favor testing two registers in full. Which assumptions about the error count force the verifier to mix these choices?
 
