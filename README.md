@@ -279,25 +279,26 @@ The guide presents a double zero as a prediction. The [revised proof for 176c2](
 
 ### The Clebsch series
 
-[**Clebsch: Rigidity from Sparse Shadows**](https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf) takes a closer look at the six Clebsch papers. Start with the points missed by fifteen lines. How much of the original configuration do those absences determine?
+[**Clebsch: Rigidity from Sparse Shadows**](https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf) takes a closer look at the six Clebsch papers. Start with the points missed by fifteen lines. How much of the original configuration do those absences determine? The last reconstruction identifies a cubic from one point count at a prime chosen for a finite list of candidates.
 
 [![Cover. Rigidity from Sparse Shadows introduces the six Clebsch papers.](guides/clebsch-series/pages/page-1.png)](https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf)
 
 <p>
 <a id="clebsch-thumbnails" name="clebsch-thumbnails"></a><a name="user-content-clebsch-thumbnails"></a>
-<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=2"><img src="guides/clebsch-series/pages/page-2.png" width="80" alt="Go to Clebsch plate 1"></a>
-<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=3"><img src="guides/clebsch-series/pages/page-3.png" width="80" alt="Go to Clebsch plate 2"></a>
-<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=4"><img src="guides/clebsch-series/pages/page-4.png" width="80" alt="Go to Clebsch plate 3"></a>
-<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=5"><img src="guides/clebsch-series/pages/page-5.png" width="80" alt="Go to Clebsch plate 4"></a>
-<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=6"><img src="guides/clebsch-series/pages/page-6.png" width="80" alt="Go to Clebsch plate 5"></a>
-<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=7"><img src="guides/clebsch-series/pages/page-7.png" width="80" alt="Go to Clebsch plate 6"></a>
-<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=8"><img src="guides/clebsch-series/pages/page-8.png" width="80" alt="Go to Clebsch plate 7"></a>
-<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=9"><img src="guides/clebsch-series/pages/page-9.png" width="80" alt="Go to Clebsch plate 8"></a>
-<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=10"><img src="guides/clebsch-series/pages/page-10.png" width="80" alt="Go to Clebsch plate 9"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=2"><img src="guides/clebsch-series/pages/page-2.png" width="77" alt="Go to Clebsch plate 1"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=3"><img src="guides/clebsch-series/pages/page-3.png" width="77" alt="Go to Clebsch plate 2"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=4"><img src="guides/clebsch-series/pages/page-4.png" width="77" alt="Go to Clebsch plate 3"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=5"><img src="guides/clebsch-series/pages/page-5.png" width="77" alt="Go to Clebsch plate 4"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=6"><img src="guides/clebsch-series/pages/page-6.png" width="77" alt="Go to Clebsch plate 5"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=7"><img src="guides/clebsch-series/pages/page-7.png" width="77" alt="Go to Clebsch plate 6"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=8"><img src="guides/clebsch-series/pages/page-8.png" width="77" alt="Go to Clebsch plate 7"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=9"><img src="guides/clebsch-series/pages/page-9.png" width="77" alt="Go to Clebsch plate 8"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=10"><img src="guides/clebsch-series/pages/page-10.png" width="77" alt="Go to Clebsch plate 9"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=11"><img src="guides/clebsch-series/pages/page-11.png" width="77" alt="Go to Clebsch plate 10"></a>
 </p>
 
 <details>
-<summary><strong>Show or hide all 9 plates</strong></summary>
+<summary><strong>Show or hide all 10 plates</strong></summary>
 
 <a id="clebsch-plate-1" name="clebsch-plate-1"></a><a name="user-content-clebsch-plate-1"></a>[↑ Thumbnails](#user-content-clebsch-thumbnails)
 
@@ -329,11 +330,15 @@ The guide presents a double zero as a prediction. The [revised proof for 176c2](
 
 <a id="clebsch-plate-8" name="clebsch-plate-8"></a><a name="user-content-clebsch-plate-8"></a>[↑ Thumbnails](#user-content-clebsch-thumbnails)
 
-[![Plate 8. A reading map links to each of the six papers.](guides/clebsch-series/pages/page-9.png)](https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=9)
+[![Plate 8. Folding the counts at 5220 over the field of 17 elements merges the Fricke partners 729 and 1 while 9 remains distinct.](guides/clebsch-series/pages/page-9.png)](https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=9)
 
 <a id="clebsch-plate-9" name="clebsch-plate-9"></a><a name="user-content-clebsch-plate-9"></a>[↑ Thumbnails](#user-content-clebsch-thumbnails)
 
-[![Plate 9. The coda arranges the six reconstructions around their shared geometry.](guides/clebsch-series/pages/page-10.png)](https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=10)
+[![Plate 9. A reading map links to each of the six papers.](guides/clebsch-series/pages/page-10.png)](https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=10)
+
+<a id="clebsch-plate-10" name="clebsch-plate-10"></a><a name="user-content-clebsch-plate-10"></a>[↑ Thumbnails](#user-content-clebsch-thumbnails)
+
+[![Plate 10. The coda arranges the six reconstructions around their shared geometry.](guides/clebsch-series/pages/page-11.png)](https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf#page=11)
 
 </details>
 
