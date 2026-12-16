@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Computational Tractability through Mathematical Structure
 
-*81 preprints including companions · 1 exact Rust solver*
+*82 preprints including companions · 1 exact Rust solver*
 
 [Intro](#intro) · [Discover](#discover) · [Explore](#explore) · [Investigate](#investigate) · [All visual guides](GUIDES.md) · [Ergodis](#research-software-ergodis)
 
@@ -528,6 +528,8 @@ flowchart LR
     limited_independence_leakage["Sharp product bounds<br/>Distance-five threshold"]
     transversal_survival["Transversal paths<br/>Prescribed targets and lost dimensions"]
     ame_lu["Stabilizer AME LU Rigidity<br/>(uniform gap + path leakage)"]
+    ame_verification["Verifying AME states<br/>Two allocations under a site budget"]
+    ame_lu -. marginal tests .-> ame_verification
     mds_css_transversal_groups["MDS–CSS Transversal Groups<br/>(GL_d / Sp_2d / GU_2d)"]
     surviving_block_loss["Surviving one block loss<br/>Minimum-cost spanning families"]
     surviving_multiple_losses["Simultaneous subspace failures<br/>One evaluation per certificate"]
@@ -807,6 +809,7 @@ For independent draws from one normal distribution, a system of differential equ
 | **Exact Compositional Transfer of Bounded Linear Recovery** | Labelled costs compose with witnesses. Exact thresholds distinguish using outside helpers from needing them. Finite comparisons suffice at every recoverable rank. | Represented inner encoders, compatible outer codes, and any fixed nonzero helper-recoverable target space. | [PDF](https://tavisrudd.github.io/compositional-recovery/compositional_recovery.pdf) · [repo](https://github.com/tavisrudd/compositional-recovery) · [ergodis](https://github.com/tavisrudd/ergodis) · [DOI](https://doi.org/10.5281/zenodo.22051903) · [first release 2026-08-22](https://doi.org/10.5281/zenodo.22051904) · [abstract](ABSTRACTS.md#exact-compositional-transfer-of-bounded-linear-recovery) |
 | **Repair Prices and Subspace Containment in Linear Codes** | Which combinations of nine repair observations determine the others, with sharp bounds for the repair radius, price ambiguity and adaptive containment. | Finite fields, fixed labels and radius, varying dimension. Visible labels and small fields give extra implications. | [PDF](https://tavisrudd.github.io/repair-prices/repair_prices.pdf) · [repo](https://github.com/tavisrudd/repair-prices) · [DOI](https://doi.org/10.5281/zenodo.25245966) · [first release 2026-12-15](https://doi.org/10.5281/zenodo.25245967) · [abstract](ABSTRACTS.md#repair-prices-and-subspace-containment-in-linear-codes) |
 | **Which Information Profiles Can Finite Channels Realize?** | The less noisy order determines the closure. Two ordered channels that tie at one interior fraction can tie at every interior fraction. | Finite memoryless observations. A four-letter example needs exponentially long blocks in the table description length. | [PDF](https://tavisrudd.github.io/channel-information-profiles/main.pdf) · [repo](https://github.com/tavisrudd/channel-information-profiles) · [DOI](https://doi.org/10.5281/zenodo.25303120) · [first release 2026-12-16](https://doi.org/10.5281/zenodo.25303121) · [abstract](ABSTRACTS.md#which-information-profiles-can-finite-channels-realize) |
+| **Two Allocations Suffice for Verifying Absolutely Maximally Entangled States Under a Total Site Budget** | Two allocations of the site budget suffice to match the best joint measurement. Sometimes no single allocation suffices. | Pure even-site AME target, correlated registers, compact convex constraint on the error-count law. | [PDF](https://tavisrudd.github.io/ame-verification/main.pdf) · [repo](https://github.com/tavisrudd/ame-verification) · [abstract](ABSTRACTS.md#two-allocations-suffice-for-verifying-absolutely-maximally-entangled-states-under-a-total-site-budget) |
 
 ---
 
