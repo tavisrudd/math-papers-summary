@@ -1,6 +1,6 @@
 # Visual guides
 
-*56 visual guides · 48 distinct papers linked · 81 preprints in the portfolio*
+*57 visual guides · 49 distinct papers linked · 81 preprints in the portfolio*
 
 [Back to the portfolio](README.md) · [Abstracts](ABSTRACTS.md) · [Common Threads](THREADS.md)
 
@@ -52,6 +52,8 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [What can half the vertices tell us?](https://tavisrudd.github.io/balanced-trace-decoding/visual_proof/matchings.pdf) · [Paper](https://tavisrudd.github.io/balanced-trace-decoding/main.pdf)
 
 ## Quantum information and linear recovery
+
+- [How much of a shared bit survives?](https://tavisrudd.github.io/channel-information-profiles/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/channel-information-profiles/main.pdf)
 
 - [The bit a gate leaves alone](https://tavisrudd.github.io/local-circuit-traversal/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/local-circuit-traversal/main.pdf) · 5 plates plus cover
 - [How much of a code survives?](https://tavisrudd.github.io/transversal-survival/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/transversal-survival/transversal_survival.pdf) · 5 plates plus cover
