@@ -899,7 +899,7 @@ Can the minimal repair sets tell us whether two columns are parallel? If every l
 
 ### Which Information Profiles Can Finite Channels Realize?
 
-[PDF](https://tavisrudd.github.io/channel-information-profiles/main.pdf) · [Repository](https://github.com/tavisrudd/channel-information-profiles)
+[PDF](https://tavisrudd.github.io/channel-information-profiles/main.pdf) · [Repository](https://github.com/tavisrudd/channel-information-profiles) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25303120-blue.svg)](https://doi.org/10.5281/zenodo.25303120) · First public deposit 2026-12-16 ([10.5281/zenodo.25303121](https://doi.org/10.5281/zenodo.25303121))
 
 Two blocks share one bit. Which observers can recover it, which learn nothing and which can retain a prescribed fraction of the dependence? Even four input letters can force a long wait for an exact answer.
 
