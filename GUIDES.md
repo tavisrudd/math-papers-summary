@@ -1,6 +1,6 @@
 # Visual guides
 
-*57 visual guides · 49 distinct papers linked · 81 preprints in the portfolio*
+*58 visual guides · 49 distinct papers linked · 81 preprints in the portfolio*
 
 [Back to the portfolio](README.md) · [Abstracts](ABSTRACTS.md) · [Common Threads](THREADS.md)
 
@@ -8,6 +8,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 
 ## Across the papers
 
+- [Infinitely many block lengths. Three sums.](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf) · From a finite test for noisy channels to repair, skewness and quantum codes · [Browse the plates](guides/information-at-the-cut/)
 - [One arithmetic, many languages?](https://tavisrudd.github.io/math-papers-summary/guides/one-arithmetic-many-languages/guide.pdf) · A response to Steven Strogatz on primes, geometry and zeros · [Browse the plates](guides/one-arithmetic-many-languages/)
 - [The Hidden Structure of Hard Problems](https://tavisrudd.github.io/math-papers-summary/guides/research-programme/guide.pdf) · From six measurements to the design of an exact solver
 - [Clebsch: Rigidity from Sparse Shadows](https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf) · Six papers that begin with the points missed by fifteen lines
