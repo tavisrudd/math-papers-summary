@@ -8,7 +8,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 
 ## Across the papers
 
-- [We extend the test for coordinate projections to noisy receivers](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf) · The up-set test for weighted output entropies · [Channel preprint](https://tavisrudd.github.io/channel-information-profiles/main.pdf) · [Browse the plates](guides/information-at-the-cut/)
+- [The up-set test for noisy channels](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf) · When can splitting a block lower a weighted sum of output entropies? · [Channel preprint](https://tavisrudd.github.io/channel-information-profiles/main.pdf) · [Browse the plates](guides/information-at-the-cut/)
 - [One arithmetic, many languages?](https://tavisrudd.github.io/math-papers-summary/guides/one-arithmetic-many-languages/guide.pdf) · A response to Steven Strogatz on primes, geometry and zeros · [Browse the plates](guides/one-arithmetic-many-languages/)
 - [The Hidden Structure of Hard Problems](https://tavisrudd.github.io/math-papers-summary/guides/research-programme/guide.pdf) · From six measurements to the design of an exact solver
 - [Clebsch: Rigidity from Sparse Shadows](https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf) · Six papers that begin with the points missed by fifteen lines

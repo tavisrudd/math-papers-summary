@@ -16,10 +16,6 @@ We use [**Ergodis**](#research-software-ergodis), our **exact solver and reasoni
 
 <a name="visual-guides"></a>
 
-**[We extend the test for coordinate projections to noisy receivers](#we-extend-the-test-for-coordinate-projections-to-noisy-receivers)** · [PDF](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf)
-
-**[One arithmetic, many languages?](#one-arithmetic-many-languages)** · A visual response to Steven Strogatz · [PDF](https://tavisrudd.github.io/math-papers-summary/guides/one-arithmetic-many-languages/guide.pdf)
-
 [Browse all visual guides](GUIDES.md) · [See the portfolio map](#portfolio-map)
 
 [![Cover. Ten ways to divide six readings into two triples surround a sketch of the skewness density. The same ten splits give the nodes of the Segre cubic.](guides/research-programme/pages/page-1.png)](https://tavisrudd.github.io/math-papers-summary/guides/research-programme/guide.pdf)
@@ -103,7 +99,9 @@ We use [**Ergodis**](#research-software-ergodis), our **exact solver and reasoni
 
 <a id="infinitely-many-block-lengths-three-sums"></a>
 
-### We extend the test for coordinate projections to noisy receivers
+<a id="we-extend-the-test-for-coordinate-projections-to-noisy-receivers"></a>
+
+### The up-set test for noisy channels
 
 Can making two blocks independent lower a weighted sum of output entropies? Our [channel preprint](https://github.com/tavisrudd/channel-information-profiles) extends the [up-set test for single-letter optimality](https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md#L13-L83) to noisy receivers. Once we know the receiver order, one minimum cut tests every block length.
 

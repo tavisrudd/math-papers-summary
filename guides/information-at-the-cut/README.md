@@ -1,4 +1,6 @@
-# We extend the test for coordinate projections to noisy receivers
+<a id="we-extend-the-test-for-coordinate-projections-to-noisy-receivers"></a>
+
+# The up-set test for noisy channels
 
 [Open the PDF](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf) · [Our preprints](../../README.md) · [Common threads](../../THREADS.md)
 
