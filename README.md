@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Computational Tractability through Mathematical Structure
 
-*79 preprints including companions · 1 exact Rust solver*
+*80 preprints including companions · 1 exact Rust solver*
 
 [Intro](#intro) · [Discover](#discover) · [Explore](#explore) · [Investigate](#investigate) · [All visual guides](GUIDES.md) · [Ergodis](#research-software-ergodis)
 
@@ -376,6 +376,7 @@ flowchart LR
   subgraph GRID["Grid Enumeration and Data Structures"]
     direction TB
     edit_robust_summaries["Grid sets with few predecessors<br/>Exact queries after edits"]
+    ordered_allocation_tests["Two-resource allocation<br/>Adaptive and fixed lists"]
   end
 
   subgraph ASIM["Approximation and Simulation"]
@@ -606,11 +607,12 @@ Take steps of prescribed positive lengths in independent uniform directions. How
 
 ## Grid Enumeration and Data Structures
 
-Which points can we forget if a query must still give the right answer after $k$ edits? Counting the possible sets of points that can affect an answer tells us how many bits a summary needs.
+Which points can we forget if a query must still give the right answer after $k$ edits? Counting the possible sets of points that can affect an answer tells us how many bits a summary needs. A second question asks how many lists of competing jobs reveal a hidden grid of feasible budgets.
 
 | Paper | Main Result | Scope / Quantifier | Links |
 |---|---|---|---|
 | **Counting Grid Sets with Few Predecessors** | The natural logarithm of the number of grid sets in which each point lies above at most $k$ others is asymptotic to $\pi R\sqrt{k/3}$. | Componentwise order on an $R\times R$ grid as $k\to\infty$ with $k=o(R^2)$. | [PDF](https://tavisrudd.github.io/edit-robust-summaries/main.pdf) · [repo](https://github.com/tavisrudd/edit-robust-summaries) · [DOI](https://doi.org/10.5281/zenodo.25258225) · [first release 2026-12-15](https://doi.org/10.5281/zenodo.25258226) · [visual guide](https://tavisrudd.github.io/edit-robust-summaries/visual_proof/grid-guide.pdf) · [abstract](ABSTRACTS.md#counting-grid-sets-with-few-predecessors) |
+| **When Adaptation Saves Lists in Two-Resource Allocation** | Four adaptive lists suffice where fixed designs need at least $n/4$. | Two capacities of $n^2$ each, integer $n\ge 2$, rewards $1+j/n$ for integers $j\ge 0$, and exact optimal values after each append. | [PDF](https://tavisrudd.github.io/ordered-allocation-tests/main.pdf) · [repo](https://github.com/tavisrudd/ordered-allocation-tests) · [abstract](ABSTRACTS.md#when-adaptation-saves-lists-in-two-resource-allocation) |
 
 ---
 

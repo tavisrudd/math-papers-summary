@@ -433,6 +433,14 @@ Mark two points on a grid, one southwest of the other. Every rectangle anchored 
 
 > **Abstract.** Call a subset of a grid $k$-thin if each member lies above at most $k$ others in the componentwise order. We prove that the number of $k$-thin subsets of an $R\times R$ grid is $\exp\bigl((1+o(1))\,\pi R\sqrt{k/3}\,\bigr)$ as $k\to\infty$ with $k=o(R^2)$, and give an explicit formula for $k=1$. The constant comes from a weighting of the vertices on the boundary path of the set, matched by a random band whose density decays with depth. The $k$-thin sets are the states that a summary of the grid must distinguish if it is to answer every dominance query after $k$ changes to the data. For scores $0,\dots,S$ on a grid of side $n$ in fixed dimension $d\ge2$, such a summary needs $\Theta\bigl(n^d\log(1+S(k+1)^{1/d}/n)\bigr)$ bits, uniformly in $n$, $S$ and $k<n^d$. In the plane the space is asymptotic to $(\pi/(\sqrt3\ln2))\,SR\sqrt k$ bits when $k\to\infty$ and $S\sqrt k/R\to0$.
 
+### When Adaptation Saves Lists in Two-Resource Allocation
+
+[PDF](https://tavisrudd.github.io/ordered-allocation-tests/main.pdf) · [repo](https://github.com/tavisrudd/ordered-allocation-tests)
+
+An offer stays on the list even after it fails. How can we use that failure to decide which offer to make next?
+
+> **Abstract.** An unknown monotone binary table tells whether the resources left after selecting jobs suffice to finish a task. We append immutable menus to lists and observe only the optimal total reward after each append, including one unit for finishing. How many fresh lists are needed to identify the table? Let $s$ be the smaller of the two capacities and let rewards range over $1+j/q$ for a given positive integer $q$ and all integers $j\ge0$. We prove that deterministic adaptive strategies need $s/(q(q+1))+O(1)$ lists in the worst case. Fixed designs need $\Theta(1+s/q)$ lists. On a square of capacity $n^2$ per resource with $q=n$, four adaptive lists suffice while every fixed design needs at least $n/4$. Each failed comparison in a staircase search rules out a region of loads, limiting the effect of old offers on later readings.
+
 ---
 
 ## Approximation and Simulation
