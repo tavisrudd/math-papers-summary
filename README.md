@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Computational Tractability through Mathematical Structure
 
-*80 preprints including companions · 1 exact Rust solver*
+*81 preprints including companions · 1 exact Rust solver*
 
 [Intro](#intro) · [Discover](#discover) · [Explore](#explore) · [Investigate](#investigate) · [All visual guides](GUIDES.md) · [Ergodis](#research-software-ergodis)
 
@@ -465,6 +465,8 @@ flowchart LR
     compositional_recovery["Compositional Linear Recovery<br/>(labelled costs · confinement)"]
     repair_prices["Repair Prices and Subspace Containment<br/>(repair ports · reconstruction)"]
     compositional_recovery --> repair_prices
+    channel_information_profiles["Information Profiles of Finite Channels<br/>(order · exact realization)"]
+    repair_prices -. subspace containment .-> channel_information_profiles
     ERG["ergodis (Rust exact solver)"]
     limited_independence_leakage -. common survival question .-> transversal_survival
     ame_lu -. Pauli axes .-> css_local_equivalence
@@ -733,6 +735,7 @@ For independent draws from one normal distribution, a system of differential equ
 | **Minimum-Cost Spanning Families under Multiple Subspace Failures** | Minimum price to survive up to $k$ simultaneous failures in $m\,2^{O(kr\log(r+1))}$ operations after input reduction. | Fixed finite field, rank $r$, $m$ purchases, bounded vulnerable dimension, unrestricted safe dimension | [PDF](https://tavisrudd.github.io/surviving-multiple-losses/main.pdf) · [repo](https://github.com/tavisrudd/surviving-multiple-losses) · [Abstract](ABSTRACTS.md#minimum-cost-spanning-families-under-multiple-subspace-failures) · [DOI](https://doi.org/10.5281/zenodo.25171746) · [first release 2026-12-14](https://doi.org/10.5281/zenodo.25171747) |
 | **Exact Compositional Transfer of Bounded Linear Recovery** | Labelled costs compose with witnesses. Exact thresholds distinguish using outside helpers from needing them. Finite comparisons suffice at every recoverable rank. | Represented inner encoders, compatible outer codes, and any fixed nonzero helper-recoverable target space. | [PDF](https://tavisrudd.github.io/compositional-recovery/compositional_recovery.pdf) · [repo](https://github.com/tavisrudd/compositional-recovery) · [ergodis](https://github.com/tavisrudd/ergodis) · [DOI](https://doi.org/10.5281/zenodo.22051903) · [first release 2026-08-22](https://doi.org/10.5281/zenodo.22051904) · [abstract](ABSTRACTS.md#exact-compositional-transfer-of-bounded-linear-recovery) |
 | **Repair Prices and Subspace Containment in Linear Codes** | Which combinations of nine repair observations determine the others, with sharp bounds for the repair radius, price ambiguity and adaptive containment. | Finite fields, fixed labels and radius, varying dimension. Visible labels and small fields give extra implications. | [PDF](https://tavisrudd.github.io/repair-prices/repair_prices.pdf) · [repo](https://github.com/tavisrudd/repair-prices) · [DOI](https://doi.org/10.5281/zenodo.25245966) · [first release 2026-12-15](https://doi.org/10.5281/zenodo.25245967) · [abstract](ABSTRACTS.md#repair-prices-and-subspace-containment-in-linear-codes) |
+| **Which Information Profiles Can Finite Channels Realize?** | The less noisy order gives the closure of simultaneous information fractions. Exact zeros and ones impose additional tests. | Finite memoryless observations. A four-letter example needs exponentially long blocks in the table description length. | [PDF](https://tavisrudd.github.io/channel-information-profiles/main.pdf) · [repo](https://github.com/tavisrudd/channel-information-profiles) · [abstract](ABSTRACTS.md#which-information-profiles-can-finite-channels-realize) |
 
 ---
 
