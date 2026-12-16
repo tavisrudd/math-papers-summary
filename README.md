@@ -16,7 +16,7 @@ We use [**Ergodis**](#research-software-ergodis), our **exact solver and reasoni
 
 <a name="visual-guides"></a>
 
-**[Infinitely many block lengths. Three sums.](#infinitely-many-block-lengths-three-sums)** · A response to the multi-user capacity announcement · [PDF](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf)
+**[We extend the test for coordinate projections to noisy receivers](#we-extend-the-test-for-coordinate-projections-to-noisy-receivers)** · [PDF](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf)
 
 **[One arithmetic, many languages?](#one-arithmetic-many-languages)** · A visual response to Steven Strogatz · [PDF](https://tavisrudd.github.io/math-papers-summary/guides/one-arithmetic-many-languages/guide.pdf)
 
@@ -101,67 +101,94 @@ We use [**Ergodis**](#research-software-ergodis), our **exact solver and reasoni
 
 *How far can one calculation at the prime 23 take us?* A local calculation starts a construction of infinitely many independent classes of cycles on the fifth power of an elliptic curve. The argument reaches almost every elliptic curve over the rationals.
 
-### Infinitely many block lengths. Three sums.
+<a id="infinitely-many-block-lengths-three-sums"></a>
 
-Can cutting a message in two and making the halves independent ever lower its score? For the two noisy receivers on the cover, **1, 2 and 0 settle the question for every block length**. The gain per shared bit can approach zero but can never be negative.
+### We extend the test for coordinate projections to noisy receivers
 
-Dimitris Papailiopoulos [announced limits on computing multi-user capacities](https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/paper/paper.tex#L76-L89). The same project gives a [finite test for coordinate projections](https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md#L13-L83). Our [channel paper](https://github.com/tavisrudd/channel-information-profiles) takes that second question to noisy receivers. The cut test compares entropy scores. It does not compute capacity.
+Can making two blocks independent lower a weighted sum of output entropies? Our [channel preprint](https://github.com/tavisrudd/channel-information-profiles) extends the [up-set test for single-letter optimality](https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md#L13-L83) to noisy receivers. Once we know the receiver order, one minimum cut tests every block length.
 
-[**Open the visual guide**](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf) · [Five routes through the papers](guides/information-at-the-cut/#five-ways-into-the-papers)
+The original projection test is a separate positive result in the project Dimitris Papailiopoulos announced. Our extension does not address the [uncomputability of channel capacity](https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/paper/paper.tex#L76-L89).
 
-[![Cover. The three allowed rows of filled dots have weights 1, 2 and 0. None is negative.](guides/information-at-the-cut/pages/page-1.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf)
+[**Open the visual guide**](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf) · [Three parts](guides/information-at-the-cut/#three-parts) · [Go to the algorithm](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=14)
+
+[![Cover. A projection reads the middle bit exactly. A noisy receiver flips it with probability one quarter.](guides/information-at-the-cut/pages/page-1.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf)
 
 <p>
 <a id="information-thumbnails" name="information-thumbnails"></a><a name="user-content-information-thumbnails"></a>
-<a href="https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=2"><img src="guides/information-at-the-cut/pages/page-2.png" width="80" alt="Go to information plate 1"></a>
-<a href="https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=3"><img src="guides/information-at-the-cut/pages/page-3.png" width="80" alt="Go to information plate 2"></a>
-<a href="https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=4"><img src="guides/information-at-the-cut/pages/page-4.png" width="80" alt="Go to information plate 3"></a>
-<a href="https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=5"><img src="guides/information-at-the-cut/pages/page-5.png" width="80" alt="Go to information plate 4"></a>
-<a href="https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=6"><img src="guides/information-at-the-cut/pages/page-6.png" width="80" alt="Go to information plate 5"></a>
-<a href="https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=7"><img src="guides/information-at-the-cut/pages/page-7.png" width="80" alt="Go to information plate 6"></a>
-<a href="https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=8"><img src="guides/information-at-the-cut/pages/page-8.png" width="80" alt="Go to information plate 7"></a>
-<a href="https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=9"><img src="guides/information-at-the-cut/pages/page-9.png" width="80" alt="Go to information plate 8"></a>
-<a href="https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=10"><img src="guides/information-at-the-cut/pages/page-10.png" width="80" alt="Go to information plate 9"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=2"><img src="guides/information-at-the-cut/pages/page-2.png" width="55" alt="Go to Information plate 1"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=3"><img src="guides/information-at-the-cut/pages/page-3.png" width="55" alt="Go to Information plate 2"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=4"><img src="guides/information-at-the-cut/pages/page-4.png" width="55" alt="Go to Information plate 3"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=5"><img src="guides/information-at-the-cut/pages/page-5.png" width="55" alt="Go to Information plate 4"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=6"><img src="guides/information-at-the-cut/pages/page-6.png" width="55" alt="Go to Information plate 5"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=7"><img src="guides/information-at-the-cut/pages/page-7.png" width="55" alt="Go to Information plate 6"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=8"><img src="guides/information-at-the-cut/pages/page-8.png" width="55" alt="Go to Information plate 7"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=9"><img src="guides/information-at-the-cut/pages/page-9.png" width="55" alt="Go to Information plate 8"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=10"><img src="guides/information-at-the-cut/pages/page-10.png" width="55" alt="Go to Information plate 9"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=11"><img src="guides/information-at-the-cut/pages/page-11.png" width="55" alt="Go to Information plate 10"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=12"><img src="guides/information-at-the-cut/pages/page-12.png" width="55" alt="Go to Information plate 11"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=13"><img src="guides/information-at-the-cut/pages/page-13.png" width="55" alt="Go to Information plate 12"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=14"><img src="guides/information-at-the-cut/pages/page-14.png" width="55" alt="Go to Information plate 13"></a>
+<a href="https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=15"><img src="guides/information-at-the-cut/pages/page-15.png" width="55" alt="Go to Information plate 14"></a>
 </p>
 
 <details>
-<summary><strong>Show or hide all 9 plates</strong></summary>
+<summary><strong>Show or hide all 14 plates</strong></summary>
 
 <a id="information-plate-1" name="information-plate-1"></a><a name="user-content-information-plate-1"></a>[↑ Thumbnails](#user-content-information-thumbnails)
 
-[![Plate 1. Growing channel tables and a cut between two blocks illustrate the two different guarantees.](guides/information-at-the-cut/pages/page-2.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=2)
+[![Plate 1. The direct connection. The projection test decides when splitting a block can lower the score. The extension allows noisy receivers.](guides/information-at-the-cut/pages/page-2.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=2)
 
 <a id="information-plate-2" name="information-plate-2"></a><a name="user-content-information-plate-2"></a>[↑ Thumbnails](#user-content-information-thumbnails)
 
-[![Plate 2. The entropy gain equals the shared information removed. In the projection diagram, selecting one coordinate forces the pair.](guides/information-at-the-cut/pages/page-3.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=3)
+[![Plate 2. The capacity question ranges over tables of increasing size. The entropy test replaces a joint input law by the product of its block marginals.](guides/information-at-the-cut/pages/page-3.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=3)
 
 <a id="information-plate-3" name="information-plate-3"></a><a name="user-content-information-plate-3"></a>[↑ Thumbnails](#user-content-information-thumbnails)
 
-[![Plate 3. The three corners of the ordered triangle bound the gain. Two triangles with the same closure can disagree along the diagonal.](guides/information-at-the-cut/pages/page-4.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=4)
+[![Plate 3. The increase in output entropy equals the mutual information across the split. Selecting a coordinate forces every projection that contains it.](guides/information-at-the-cut/pages/page-4.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=4)
 
 <a id="information-plate-4" name="information-plate-4"></a><a name="user-content-information-plate-4"></a>[↑ Thumbnails](#user-content-information-thumbnails)
 
-[![Plate 4. Two ways to make one column give a parity check. Four mutually confusable words force a second bit after one receiver loses side information.](guides/information-at-the-cut/pages/page-5.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=5)
+[![Plate 4. The triangle has corner gains 1, 2 and 0. Each intended receiver can decode a row of shares while each excluded receiver misses a column.](guides/information-at-the-cut/pages/page-5.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=5)
 
 <a id="information-plate-5" name="information-plate-5"></a><a name="user-content-information-plate-5"></a>[↑ Thumbnails](#user-content-information-thumbnails)
 
-[![Plate 5. Two local columns span the target. Removing one raises the minimum repair cost from five to six.](guides/information-at-the-cut/pages/page-6.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=6)
+[![Plate 5. Optional related preprints. Partial information in index coding, sign detection and quantum verification.](guides/information-at-the-cut/pages/page-6.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=6)
 
 <a id="information-plate-6" name="information-plate-6"></a><a name="user-content-information-plate-6"></a>[↑ Thumbnails](#user-content-information-thumbnails)
 
-[![Plate 6. The most probable sign pair differs from the coordinate majorities. Projecting fresh Gaussian columns onto the residual gives a normal sample under a correct guess.](guides/information-at-the-cut/pages/page-7.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=7)
+[![Plate 6. The XOR of three bits serves three receivers. Losing one known bit raises the minimum broadcast length from one bit to two.](guides/information-at-the-cut/pages/page-7.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=7)
 
 <a id="information-plate-7" name="information-plate-7"></a><a name="user-content-information-plate-7"></a>[↑ Thumbnails](#user-content-information-thumbnails)
 
-[![Plate 7. The ten ways to divide six readings into two equal groups give twenty stationary directions. The shaded area near zero depends on the density height.](guides/information-at-the-cut/pages/page-8.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=8)
+[![Plate 7. Two local helpers recover the target for five units. Without either one, the outside helper costs six.](guides/information-at-the-cut/pages/page-8.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=8)
 
 <a id="information-plate-8" name="information-plate-8"></a><a name="user-content-information-plate-8"></a>[↑ Thumbnails](#user-content-information-thumbnails)
 
-[![Plate 8. Overlapping reductions constrain local gates. A linear system decides whether a gate can exchange the two axes.](guides/information-at-the-cut/pages/page-9.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=9)
+[![Plate 8. Centering removes the shift shared by all the Gaussian projections when every guessed sign is reversed.](guides/information-at-the-cut/pages/page-9.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=9)
 
 <a id="information-plate-9" name="information-plate-9"></a><a name="user-content-information-plate-9"></a>[↑ Thumbnails](#user-content-information-thumbnails)
 
-[![Plate 9. Two masses of at least three quarters to the power n first fit at length three. Longer witnesses are needed as the noise decreases.](guides/information-at-the-cut/pages/page-10.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=10)
+[![Plate 9. Ten opposite pairs of stationary directions locate the critical value at zero for the skewness of six normal readings.](guides/information-at-the-cut/pages/page-10.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=10)
+
+<a id="information-plate-10" name="information-plate-10"></a><a name="user-content-information-plate-10"></a>[↑ Thumbnails](#user-content-information-thumbnails)
+
+[![Plate 10. The nullity of a linear system determines whether fixed-site transversal gates can exchange the logical Pauli axes.](guides/information-at-the-cut/pages/page-11.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=11)
+
+<a id="information-plate-11" name="information-plate-11"></a><a name="user-content-information-plate-11"></a>[↑ Thumbnails](#user-content-information-thumbnails)
+
+[![Plate 11. With nine available sites, mixing two full inspections and three partial inspections equalizes the two worst-case miss probabilities.](guides/information-at-the-cut/pages/page-12.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=12)
+
+<a id="information-plate-12" name="information-plate-12"></a><a name="user-content-information-plate-12"></a>[↑ Thumbnails](#user-content-information-thumbnails)
+
+[![Plate 12. Back to channels. Testing every split by a minimum cut and asking how many channel uses perfect privacy requires.](guides/information-at-the-cut/pages/page-13.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=13)
+
+<a id="information-plate-13" name="information-plate-13"></a><a name="user-content-information-plate-13"></a>[↑ Thumbnails](#user-content-information-thumbnails)
+
+[![Plate 13. The minimum cut selects an upper set. If no split loses score, splitting off one letter at a time proves that independent repetition is optimal.](guides/information-at-the-cut/pages/page-14.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=14)
+
+<a id="information-plate-14" name="information-plate-14"></a><a name="user-content-information-plate-14"></a>[↑ Thumbnails](#user-content-information-thumbnails)
+
+[![Plate 14. For flip probability one quarter the two required masses first fit at length three. Exact privacy can require exponentially many channel uses.](guides/information-at-the-cut/pages/page-15.png)](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf#page=15)
 
 </details>
 
