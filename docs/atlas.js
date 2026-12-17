@@ -2,6 +2,7 @@
 const {papers, fields, routes, questions, links} = atlas;
 const el = id => document.getElementById(id);
 const view = el('viewport'), sheet = el('sheet'), notes = el('notes'), tip = el('tip');
+const paperRoutes = JSON.parse(el('paper-routes').textContent);
 const tabs = document.querySelectorAll('nav a');
 const keys = Object.keys(fields);
 const fieldId = area => 'field' + area;
@@ -20,7 +21,7 @@ function make(tag, text, cls) {
 }
 function link(id, text, cls) {
   const a = make('a', text, cls);
-  a.href = papers[id]?.url ?? '#' + id;
+  a.href = paperRoutes[id] ?? '#' + id;
   a.dataset.id = id;
   return a;
 }
@@ -37,7 +38,6 @@ function paper(id) {
   const p = papers[id], a = pair(link(id, '', 'paper'), id);
   a.append(make('span', p.n, 'number'), make('span', p.title));
   a.lastChild.append(make('span',p.headline,'result'));
-  a.title = p.title + ' · GitHub';
   return a;
 }
 function hide() { tip.hidden = true; }
@@ -99,13 +99,15 @@ function region(key) {
   const {members,label} = fields[key];
   const q = questionId(key), question = questions[+q.slice(1)];
   notes.append(link('papers','‹ All regions','kicker'), make('h2',label));
-  const group = make('select');
-  group.setAttribute('aria-label','Choose another region');
-  for (const area of keys) group.add(new Option(fields[area].label,fieldId(area)));
+  const group = el('region') || make('select');
+  if (!group.isConnected) {
+    group.setAttribute('aria-label','Choose another region');
+    for (const area of keys) group.add(new Option(fields[area].label,fieldId(area)));
+    group.id = 'region';
+    group.onchange = () => { location.hash = group.value; };
+    el('tools').replaceChild(group,el('help'));
+  }
   group.value = fieldId(key);
-  group.id = 'region';
-  group.onchange = () => { location.hash = group.value; };
-  el('tools').replaceChild(group,el('help'));
   const refs = question.refs.map(id => papers[id].n).join(' & ');
   for (const k of members) {
     notes.append(paper(k));
@@ -119,13 +121,16 @@ function region(key) {
 function journey(prefix, i) {
   const items = prefix === 'q' ? questions : routes;
   const {area, question, intro, stops} = items[i];
-  const select = make('select');
-  select.setAttribute('aria-label', question ? 'Choose a question' : 'Follow an object or idea');
-  select.id = 'choose';
-  items.forEach(({title},j) => select.add(new Option(String(j+1).padStart(2,'0')+' / '+title,prefix+j)));
+  const select = el('choose') || make('select');
+  if (!select.isConnected) {
+    select.dataset.prefix = prefix;
+    select.setAttribute('aria-label', question ? 'Choose a question' : 'Follow an object or idea');
+    select.id = 'choose';
+    items.forEach(({title},j) => select.add(new Option(String(j+1).padStart(2,'0')+' / '+title,prefix+j)));
+    select.onchange = () => { location.hash = select.value; };
+    el('help').replaceWith(select);
+  }
   select.selectedIndex = i;
-  select.onchange = () => { location.hash = select.value; };
-  el('help').replaceWith(select);
   notes.append(make(question ? 'h2' : 'p', question || intro, question ? '' : 'lede'));
   const list = make('ol');
   stops.forEach(({id, label, text}, j) => {
@@ -135,7 +140,6 @@ function journey(prefix, i) {
     heading.append(make('span', letter, 'letter'), make('span', label),
       link(fieldId(p.area), p.subject || fields[p.area].label, 'subject'));
     const source = link(id, p.title, 'source');
-    source.title = 'Visit the GitHub repository';
     const detail = make('details');
     const summary = make('summary', (id === 'ERG' ? 'Software' : 'Paper '+p.n) + ' · headline');
     detail.append(summary, make('p', p.headline, 'result'));
@@ -153,11 +157,15 @@ function render() {
   const hash = location.hash.slice(1);
   const id = Object.hasOwn(links,hash) ? hash : 'papers';
   const mode = id[0] === 'q' ? 2 : id[0] === 'r' ? 1 : 0;
-  const fromSelect = document.activeElement?.id;
+  if (el('paper-dialog').open) el('paper-dialog').close();
   const fromNotes = notes.contains(document.activeElement);
   const regional = id.startsWith('field');
   const control = el('region') || el('choose');
-  if (control) {
+  // Preserve the native picker when selecting a different entry in the
+  // same list. Refocusing a newly created select can reopen mobile pickers.
+  const reuse = control && (regional ? control.id === 'region' :
+    mode && control.dataset.prefix === id[0]);
+  if (control && !reuse) {
     const label = make('span');
     label.id = 'help';
     control.replaceWith(label);
@@ -166,18 +174,17 @@ function render() {
   document.querySelector('main').classList.toggle('journey', !!mode);
   tabs.forEach((a,i) => i === mode ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
   document.title = (id === 'papers' ? '' : title(id)+' · ') + 'Our map of mathematics · Tavis Rudd';
-  el('help').textContent = 'Choose a region. Numbered towns link to GitHub.';
+  if (!reuse) el('help').textContent = 'Choose a region or a numbered town for details.';
   el('hint').hidden = !mode;
   targets(id);
   notes.replaceChildren();
   if (id === 'papers') directory();
   else if (!mode) region(id.slice(5));
   else journey(id[0],+id.slice(1));
-  if (['choose','region'].includes(fromSelect)) el(fromSelect)?.focus({preventScroll:true});
-  if (fromNotes) document.querySelector('#tools select, #viewport')?.focus({preventScroll:true});
+  if (fromNotes) view.focus({preventScroll:true});
   if (regional) frameRegion(fields[id.slice(5)].window);
   else resize(1);
-  if (window.scrollY > 100) window.scrollTo(0,0);
+  if (!reuse && window.scrollY > 100) window.scrollTo(0,0);
 }
 let zoom = 1;
 function frameRegion([x,y,span]) {
@@ -208,3 +215,79 @@ window.addEventListener('scroll',hide,true);
 window.addEventListener('keydown',e => { if (e.key === 'Escape') hide(); });
 view.classList.add('fitted');
 render();
+
+// Keep real anchors for touch navigation, open-in-new-tab and no-dialog browsers.
+const popup = el('paper-dialog');
+const desktop = matchMedia('(min-width: 1001px) and (hover: hover) and (pointer: fine)');
+el('dismiss').onclick = () => popup.close();
+popup.addEventListener('click', e => {
+  if (e.target !== popup) return;
+  const b = popup.getBoundingClientRect();
+  if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)
+    popup.close();
+});
+popup.addEventListener('close', () => {
+  hide();
+});
+desktop.addEventListener('change', () => { if (popup.open) popup.close(); });
+
+function action(label, url) {
+  const a = make('a',label);
+  a.href = url;
+  return a;
+}
+
+async function paperDetails(id, url) {
+  const p = papers[id];
+  const actions = el('paper-actions'), extra = el('paper-extra');
+  const full = action('Paper overview →',url);
+  const repo = action('Repository ↗',p.url);
+  el('paper-field').textContent = p.n + ' · ' + fields[p.area].label;
+  el('paper-title').textContent = p.title;
+  el('paper-result').textContent = p.headline;
+  actions.replaceChildren(full,repo);
+  extra.replaceChildren();
+  hide();
+  popup.showModal();
+  popup.scrollTop = 0;
+
+  // Read the paper's generated page so companion papers sharing a repository
+  // still get their own abstract, PDF and visual guide.
+  try {
+    const response = await fetch(url);
+    if (!response.ok) return;
+    const source = make('template');
+    source.innerHTML = await response.text();
+    if (!popup.open || actions.firstElementChild !== full) return;
+    const article = source.content.querySelector('article.reading');
+    if (!article) return;
+    const base = new URL(source.content.querySelector('base').getAttribute('href'),response.url);
+    const resolve = a => new URL(a.getAttribute('href'),base).href;
+    const pdf = article.querySelector('a[href$=".pdf"]');
+    const guide = article.querySelector('.guide h2 a');
+    const doi = article.querySelector('a[href^="https://doi.org/"]');
+    if (pdf) repo.before(action('PDF ↗',resolve(pdf)));
+    if (guide) repo.before(action('Visual guide ↗',resolve(guide)));
+    if (doi) actions.append(action('DOI ↗',resolve(doi)));
+    const abstract = article.querySelector('blockquote');
+    if (abstract) {
+      const details = make('details');
+      for (const a of abstract.querySelectorAll('a[href]')) a.href = resolve(a);
+      details.append(make('summary','Read abstract'),abstract);
+      extra.append(details);
+      window.renderMathInElement?.(abstract,{throwOnError:false});
+    }
+  } catch {
+    // The headline and direct navigation remain usable if the page is offline.
+  }
+}
+
+document.querySelector('main').addEventListener('click', e => {
+  const a = e.target.closest('a[data-id]');
+  if (!a || !desktop.matches || typeof popup.showModal !== 'function' ||
+      e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const id = a.dataset.id;
+  if (!papers[id] || id === 'ERG') return;
+  e.preventDefault();
+  paperDetails(id,a.href);
+});

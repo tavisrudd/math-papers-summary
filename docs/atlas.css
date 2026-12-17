@@ -83,7 +83,7 @@ small { display:block; margin-top:.18em; color:#514f45; font:italic .91rem/1.25 
 .subject { font:italic 1rem/1.2 "STIX Two Text",Georgia,serif }
 .stop p { margin:.3em 0 .55em; line-height:1.37 }
 .source { display:block; font-size:1rem; font-weight:bold }
-.source::after { content:" ↗" }
+.source::after { content:" →" }
 .stop summary { cursor:pointer; width:fit-content; padding:.45em 0; color:var(--blue); font:14px/1.35 var(--mono) }
 .stop summary:focus-visible { outline:2px solid var(--rust) }
 .stop .result { margin:0; color:#514f45 }
@@ -97,3 +97,22 @@ small { display:block; margin-top:.18em; color:#514f45; font:italic .91rem/1.25 
 @media (max-width:380px) {
   .journey #tools select { flex-basis:100% }
 }
+
+#paper-dialog {
+  width:min(740px,90vw);max-height:85vh;overscroll-behavior:contain;
+  padding:28px 36px 34px;color:var(--ink);background:#f2eee3;
+  border:1px solid var(--ink);border-top:4px solid var(--blue);
+  font-size:21px;line-height:1.42;overflow-wrap:anywhere;
+}
+#paper-dialog::backdrop {background:rgb(25 24 19 / 42%)}
+body:has(#paper-dialog[open]) {overflow:hidden}
+.dialog-bar,#paper-actions {display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px}
+.dialog-bar {justify-content:space-between}
+#dismiss {width:auto;height:auto;padding:.45em .7em;background:transparent}
+#dismiss:hover {background:var(--blue)}
+#paper-title {font-size:clamp(29px,3vw,40px);margin:.55em 0 .4em}
+#paper-actions {margin-top:1em;padding-top:.8em;border-top:1px solid #28282033;font-size:19px}
+#paper-actions a:first-child {font-weight:600}
+#paper-extra summary {color:var(--blue);cursor:pointer;margin-top:.9em}
+#paper-extra blockquote {margin:.65em 0 0;font-size:19px}
+#paper-extra .katex {font-size:1em}
