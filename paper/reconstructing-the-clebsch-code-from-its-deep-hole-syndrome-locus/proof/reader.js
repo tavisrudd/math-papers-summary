@@ -1,0 +1,582 @@
+'use strict';
+function createGuide($,element,jump,root){
+  const model=$('model'),choices=$('choices'),caption=$('caption');
+  const lessons={
+    holes:[2,'Which directions require three errors?','Projective plane',
+      'Each open square is a column of the parity-check matrix. Join the six columns in pairs. Each chord covers twelve directions, including its endpoints. Add the chords and watch which points remain.',
+      'After all fifteen chords, the twelve rings left over satisfy XZ = Y². For this example they form a conic. The rigidity theorem goes further. If the missed points of any six-arc over 𝔽₁₁ lie on a conic, the arc is a Clebsch hexagon up to projectivity.',
+      'prop:decoding-oracle'],
+    decode:[1,'How many nearest words are there?','Syndrome direction',
+      'A syndrome is the vector left by the parity check. Choose a dot, use the arrow keys or try the examples below. Each error vector shown produces the chosen syndrome. Subtract it from a received word with that syndrome to obtain a nearest codeword.',
+      'A square needs one column. Every other covered point needs two, with a choice of one pair per chord through it. At a ring no pair works. Every triple is a basis, so all twenty triples give different nearest corrections.',
+      'def:hexagon'],
+    triples:[3,'Where do three chords meet?','Pairings of six',
+      'A point outside the hexagon cannot be on two chords sharing a vertex. Three chords through one point therefore pair up all six vertices. Step through the fifteen pairings.',
+      'Ten pairings give a common point. These ten Brianchon points define the Clebsch hexagon among six-arcs. In the chord-defect identity each contributes one, leaving 22 − 10 = 12 uncovered directions over 𝔽₁₁.',
+      'thm:conference-two-graphs'],
+    signs:[9,'Which signs survive switching?','Conference matrix',
+      'Choose a triple of positions. Its three highlighted entries multiply to the sign of its support. Switch any position to negate its row and column. Either zero or two highlighted factors change.',
+      'The twenty triples split into two classes of ten. Complementary triples have opposite signs. Negating the whole matrix exchanges the classes, so the decoder determines the partition without choosing a positive class.',
+      'thm:rigidity']
+  };
+  // Columns in manuscript order. Normalize each direction at its first nonzero entry.
+  const A=[[1,10,0],[1,9,1],[1,4,7],[1,8,5],[0,1,4],[1,1,7]];
+  const seq=n=>Array.from({length:n},(_,i)=>i),ids=seq(6);
+  const points=seq(133).map(i=>i<121?[1,i%11,Math.floor(i/11)]:i<132?[0,1,i-121]:[0,0,1]);
+  const mod=x=>(x%11+11)%11;
+  const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x].map(mod);
+  const dot=(a,b)=>mod(a.reduce((v,x,i)=>v+x*b[i],0));
+  const det=(a,b,c)=>dot(a,cross(b,c));
+  const extend=t=>ids.filter(i=>i>t[t.length-1]).map(i=>[...t,i]);
+  const pairs=ids.flatMap(i=>extend([i])),triples=pairs.flatMap(extend);
+  const lines=pairs.map(([a,b])=>cross(A[a],A[b]));
+  const incidence=points.map(p=>seq(15).filter(i=>!dot(lines[i],p)));
+  const matchings=pairs.flatMap(([a,b],i)=>a?[]:pairs.flatMap(([c,d],j)=>{
+    if(j<=i||!c||b===c||b===d)return [];
+    const k=pairs.findIndex(edge=>edge.every(v=>![a,b,c,d].includes(v)));
+    return k>j?[[i,j,k]]:[];
+  }));
+  const B=['0+++++','+0++--','++0-+-','++-0-+','+-+-0+','+--++0'];
+  const initial=()=>({count:15,index:0,leader:0,pairing:1,triple:0,mask:0,global:1});
+  let state,scene,identify;
+  function symbol(label,form,scope){
+    const el=element('span',label);identify?.(el,form,scope);return el;
+  }
+  function row(cls='r-result'){
+    const div=element('div','',cls);model.append(div);return div;
+  }
+  function button(box,name,fn,on){
+    const b=element('button',name);
+    if(on!==undefined)b.setAttribute('aria-pressed',on);
+    b.onclick=()=>{
+      const focus=b.matches(':focus-visible');
+      const buttons=()=>[...$('reader').querySelectorAll('#model button,#choices button')];
+      const i=buttons().indexOf(b);fn();draw();
+      if(focus)buttons()[i]?.focus({preventScroll:true});
+    };
+    box.append(b);return b;
+  }
+  function step(name,fn){button(choices,name,fn)}
+  function canvas(title,plane=false){
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox',plane?'0 0 312 286':'0 0 306 258');
+    svg.setAttribute('role','img');svg.setAttribute('aria-label',title);
+    if(plane)svg.classList.add('plane');
+    if(scene==='decode'){
+      svg.classList.add('selectable');
+      svg.setAttribute('tabindex','0');
+      svg.setAttribute('role','slider');
+      svg.setAttribute('aria-label','Syndrome direction');
+      svg.setAttribute('aria-valuemin','0');
+      svg.setAttribute('aria-valuemax','132');
+      svg.setAttribute('aria-valuenow',state.index);
+      svg.setAttribute('aria-valuetext',points[state.index].join(' : '));
+      svg.onkeydown=e=>{
+        const shift={ArrowRight:1,ArrowLeft:-1,ArrowUp:1,ArrowDown:-1,
+                     Home:-state.index,End:132-state.index}[e.key];
+        if(shift===undefined)return;
+        e.preventDefault();
+        state.index=Math.max(0,Math.min(132,state.index+shift));state.leader=0;
+        draw();model.querySelector('svg').focus({preventScroll:true});
+      };
+    }
+    model.append(svg);
+    return (tag,props,label='')=>{
+      const el=document.createElementNS(svg.namespaceURI,tag);
+      Object.entries(props).forEach(([key,v])=>el.setAttribute(key,v));
+      el.textContent=label;svg.append(el);return el;
+    };
+  }
+  const blue='var(--blue)',red='var(--rust)',ink='var(--ink)';
+  function plane(){
+    const decoding=scene==='decode', count=decoding?15:state.count;
+    const mark=canvas('121 affine directions and 12 at infinity. Rings mark directions outside the chord cover.',true);
+    const missing=incidence.filter(arr=>!arr.some(i=>i<count)).length;
+    mark('text',{x:141,y:14},'X = 1');
+    mark('text',{x:296,y:14},'X = 0');
+    mark('path',{d:'M278 22V284',stroke:'var(--rule)'});
+    points.forEach((p,i)=>{
+      const x=i<121?21+i%11*24:296,y=i<121?32+Math.floor(i/11)*24:30+(i-121)*22;
+      const hits=incidence[i],vertex=hits.length===5,covered=hits.some(j=>j<count);
+      const last=!decoding&&hits.includes(count-1);
+      if(vertex)mark('rect',{x:x-6,y:y-6,width:12,height:12,fill:'none',stroke:blue,'stroke-width':2});
+      if(!vertex||last)mark('circle',{cx:x,cy:y,r:last?4:covered?2.6:5,
+        fill:last?blue:covered?'var(--muted)':'none',stroke:covered?'none':red,'stroke-width':1.8});
+      if(decoding&&i===state.index)mark('circle',{cx:x,cy:y,r:10,stroke:ink,fill:'none','stroke-width':1.5});
+      const hit=mark('rect',{x:x-11,y:y-11,width:22,height:22,fill:'transparent','data-point':i});
+      const tip=document.createElementNS(hit.namespaceURI,'title');
+      tip.textContent='['+p.join(' : ')+']';hit.append(tip);
+      if(decoding)hit.onclick=()=>{state.index=i;state.leader=0;draw()};
+    });
+    if(decoding){decoder();return}
+    row().append(count+(count===1?' chord · ':' chords · ')+missing+' missed directions');
+    if(count===15)row().append('|',symbol('U(A)','\\cU(A)','paper-start'),'| = 12');
+    for(const n of [1,5,10,15])button(choices,String(n),()=>state.count=n,n===count);
+    step('Next chord',()=>state.count=count%15+1);
+    caption.textContent='The latest chord joins columns '+pairs[count-1].join(' and ')+'. Its points are blue. The grid lists [1 : Y : Z] with Z increasing downwards. The right strip lists [0 : 1 : Z] and [0 : 0 : 1]. Finite lines can wrap across rows.';
+  }
+  function decoder(){
+    const i=state.index,s=points[i],hits=incidence[i];
+    const choicesOfSupport=hits.length===5?[[A.findIndex(v=>v.every((a,k)=>a===s[k]))]]:
+      hits.length?hits.map(j=>pairs[j]):triples;
+    const support=choicesOfSupport[state.leader];
+    // Extend a support to a basis. Cramer's rule gives zero on the added columns.
+    const basis=[...support,...ids.filter(k=>!support.includes(k))].slice(0,3);
+    const columns=basis.map(k=>A[k]);
+    const inv=seq(11).find(x=>mod(x*det(...columns))===1);
+    const e=ids.map(k=>basis.includes(k)?mod(inv*det(...basis.map(j=>j===k?s:A[j]))):0);
+    row().append(symbol('s','s','sec:intro'),' = ('+s.join(', ')+') · ',symbol('w(s)','w(s)','sec:intro'),' = '+support.length);
+    row('coordinate').textContent='e = ('+e.join(', ')+')';
+    const n=choicesOfSupport.length;
+    row().textContent='Nearest error '+(state.leader+1)+' of '+n;
+    for(const [size,label] of [[5,'Vertex'],[1,'One chord'],[2,'Two'],[3,'Three'],[0,'Deep hole']]){
+      button(choices,label,()=>{
+        do state.index=(state.index+1)%133;while(incidence[state.index].length!==size);
+        state.leader=0;
+      },size===hits.length);
+    }
+    if(n>1)step('Next error',()=>state.leader=(state.leader+1)%n);
+    caption.textContent='The nonzero entries select column'+(support.length===1?' ':'s ')+support.join(', ')+'. Their weighted sum equals s modulo 11. The strip on the right contains the twelve directions with X = 0.';
+  }
+  function triplesView(){
+    const k=state.pairing,edges=matchings[k];
+    const mark=canvas('Six coordinates arranged schematically in a circle. The finite-plane intersection test appears below.');
+    const xy=ids.map(i=>[153+102*Math.sin(Math.PI*i/3),129-102*Math.cos(Math.PI*i/3)]);
+    edges.forEach((j,h)=>{
+      const [a,b]=pairs[j], [x1,y1]=xy[a],[x2,y2]=xy[b];
+      mark('line',{x1,x2,y1,y2,stroke:[blue,red,ink][h],'stroke-dasharray':['none','9 5','3 4'][h],'stroke-width':3});
+    });
+    xy.forEach(([x,y],i)=>{
+      mark('circle',{cx:x,cy:y,r:16,fill:'var(--paper)',stroke:blue});
+      mark('text',{x,y:y+6},i);
+    });
+    const [a,b,c]=edges.map(j=>lines[j]);
+    const p=points.find(v=>!dot(v,a)&&!dot(v,b));
+    const test=dot(c,p);
+    row().textContent=edges.map(j=>pairs[j].join('')).join('  ·  ');
+    row().textContent='First two meet at ['+p.join(' : ')+']';
+    row('coordinate').textContent='Third line at this point = '+test;
+    row().append('Pairing '+(k+1)+' / 15 · ',test?'three intersections':'one triple point');
+    step('Previous',()=>state.pairing=(k+14)%15);
+    step('Next pairing',()=>state.pairing=(k+1)%15);
+    caption.textContent='The circle shows the pairing only. The first two lines are solid and dashed. Evaluate the third line modulo 11 using the cross product of its columns. Zero means all three meet. Across the fifteen pairings, ten give zero.';
+  }
+  function signs(){
+    const t=triples[state.triple],other=ids.filter(i=>!t.includes(i));
+    const sign=(i,j)=>i===j?0:(B[i][j]==='+'?1:-1)*state.global*
+      ((state.mask>>i&1)===(state.mask>>j&1)?1:-1);
+    const pm=x=>x>0?'+':x<0?'−':'0';
+    const grid=row('matrix');
+    for(const i of ids)for(const j of ids){
+      const active=t.includes(i)&&t[(t.indexOf(i)+1)%3]===j;
+      grid.append(element('span',pm(sign(i,j)),active?'selected':''));
+    }
+    const switches=row('r-switch');
+    for(const i of ids)button(switches,i+'',()=>state.mask^=1<<i,Boolean(state.mask>>i&1));
+    for(const [a,b,c] of [t,other]){
+      const factors=[sign(a,b),sign(b,c),sign(c,a)];
+      row().append(symbol('c','c_{ijk}','paper-start'),element('sub',''+a+b+c),
+        ' = '+factors.map(v=>'('+pm(v)+'1)').join(' ')+' = '+pm(factors.reduce((x,y)=>x*y))+'1');
+    }
+    step('Next triple',()=>state.triple=(state.triple+1)%20);
+    step('Negate matrix',()=>state.global*=-1);
+    caption.replaceChildren('The six buttons switch positions 0 through 5 in ',symbol('B','B','paper-start'),
+      '. The second product uses the complementary triple. The starting matrix is the paper’s displayed representative.');
+  }
+  function draw(){
+    if(!scene)return;
+    model.replaceChildren();choices.replaceChildren();
+    ({holes:plane,decode:plane,triples:triplesView,signs})[scene]();
+    step('Reset',()=>state=initial());
+  }
+  function show(key,claim,node){
+    scene=profile.visuals[key];state=initial();
+    $('number').textContent=node.number;
+    $('page').href=pdf(node.page);$('page').textContent='Paper · p. '+node.page+' ↗';
+    $('seeLean').hidden=!claim;
+    if(claim){
+      $('seeLean').href=url('lean/'+key);
+      $('seeLean').textContent='Lean · '+claim.coverage.replaceAll('_',' ')+' ↓';
+    }
+    for(const a of root.querySelectorAll('.chapters a:not(#indexLink)')){
+      if(scene&&profile.visuals[a.hash.slice(1)]===scene)a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    }
+    $('plate').hidden=!scene;
+    model.closest('figure').hidden=!scene;
+    if(!scene){
+      $('guideTitle').textContent=node.title;
+      $('text').replaceChildren(element('h3',node.title),element('p',claim.scope));
+      return;
+    }
+    const [plate,title,heading,intro,lesson,next]=lessons[scene];
+    $('guideTitle').textContent=title;$('figtitle').textContent=heading;$('kind').textContent='exact example';
+    $('plate').href=doc+'visual_proof/guide.pdf#page='+(plate+1);
+    $('plate').textContent='Visual guide · plate '+plate+' ↗';
+    $('text').replaceChildren(element('h3',title),element('p',intro),element('p',lesson),
+      jump(next,lessons[profile.visuals[next]][1]+' →'));
+    draw();
+  }
+  return {show,identify(fn){identify=fn},save:()=>({...state}),restore(s){state={...s};draw()}};
+}
+'use strict';
+const $ = id => document.getElementById(id);
+const {claims,nodes,profile} = JSON.parse($('sources').textContent);
+// A paper can illustrate more results than its formal companion covers.
+const hasVisual = id => Object.hasOwn(profile?.visuals ?? claims,id);
+const hasGuide = id => Object.hasOwn(claims,id) || hasVisual(id);
+const defaultPane = id => hasVisual(id)?'visual':claims[id]?'lean':'links';
+const chapterFor = id => profile ? id : id.slice(4);
+const keyFor = chapter => profile ? chapter : 'thm:'+chapter;
+const firstKey = profile?.start || 'thm:graph';
+const doc = profile?.directory || '../conference-noise-metastability/';
+const pdf = page => doc+(profile?.pdf||'main.pdf')+'#page='+page;
+const url = hash => location.pathname+'#'+hash;
+const entries = Object.keys(nodes);
+// Each companion owns its controls and selection, sharing immutable paper data.
+const paneTemplate = document.getElementById('companion')?.cloneNode(true);
+function createReader(root){
+const $ = id => root.getElementById(id);
+const paperLink = !paneTemplate && root.querySelector('.trail span a');
+const passage = key => paperLink.getAttribute('href').split('#')[0]+'#'+key;
+const fmt = n => String(n).replace('-', '−');
+const names = ['r₁','r₂','r₃','−c₁','−c₂','−c₃'];
+const steps = {
+  graph: [
+    ['Find the floor','Nine clocks sit on a grid. Neighbours in a common row or column attract, the rest repel. The tenth attracts all nine. Their signed matrix satisfies \\(C^2=9I\\). A vector of ten unit phases has squared length 10, so \\(E=-z^*Cz/2\\) is at least −15. Equality means \\(Cz=3z\\).','phaseEnergy_eq_neg_fifteen_iff'],
+    ['Stay on the floor','Reverse one row (rᵢ) or column (cⱼ). Flipping every sign gives the same state up to rotation, so we use −cⱼ for columns. Any two such sign vectors \\(s_a,s_b\\) lie in the +3 eigenspace. Combine them a quarter turn apart.','phaseEnergy_quadratureCircle'],
+    ['Account for every path','The converse uses the grid. Every +3 eigenvector has cell entries of the form \\(a_i+b_j\\). If both lists vary, their differences are perpendicular. The four possible sums form a rectangle on the unit circle, giving a row sign and a column sign. If only one list varies, two of its three values are opposite after fixing the apex.','groundState_onCircle'],
+    ['Count the arcs','Any five sign vectors are independent. Two distinct pair spans can therefore meet away from zero only on a shared sign line. Each of the 15 circles splits at its two binary states. That leaves 30 open arcs.','groundStateLocus_decomposition']
+  ],
+  bridge: [
+    ['Split the ten clocks','Write rᵢ for a reversed row and −cⱼ for a reversed column with every sign flipped. The two oriented signs agree at four clocks and disagree at six. Reverse the negative entries of the first sign. The two groups now rotate in opposite directions, with relative angle \\(2τ\\).','agreementSet_card'],
+    ['Square the coupling','Only the cross terms between groups acquire the factor \\(c=\\cos(2τ)\\). The diagonal and off-diagonal parts anticommute, so the mixed terms vanish when we square the switched coupling. With \\(G\\) the square of its unscaled off-diagonal part,','switchedCoupling_cos_two_mul_sq'],
+    ['Read off the rates','The paper reduces three coupled pairs of directions to two-dimensional blocks. The normal rates are \\(3±\\sqrt{1+8\\cos^2(2τ)}\\), three of each, and 6 twice. Common rotation and motion along the arc account for the other two directions.','Halmos:two-subspaces'],
+    ['Approach a junction','At the midpoint the three slow rates are 2. At either end they fall to zero. The arc alone no longer describes the soft directions. The next step is to measure the quartic energy near the junction.','lem:comparison']
+  ]
+};
+let a=0, b=1, side=1, next=0, chapter, claim, selection;
+const angles = Array.from({length:6},(_,i)=>Math.PI*i/3-Math.PI/2);
+const points = angles.map(t=>[148+109*Math.cos(t),150+109*Math.sin(t)]);
+function arc(i,j,s) {
+  const [x,y]=points[i], [u,v]=points[j], scale=s*24/Math.hypot(u-x,v-y);
+  const h=(x+u)/2-(v-y)*scale, k=(y+v)/2+(u-x)*scale;
+  return {path:'M'+x+' '+y+' Q'+h+' '+k+' '+u+' '+v,
+    at:t=>[(1-t)**2*x+2*t*(1-t)*h+t*t*u,(1-t)**2*y+2*t*(1-t)*k+t*t*v]};
+}
+function sign(i,j) {
+  const reverse = j>0 && (i<3 ? Math.floor((j-1)/3)===i : (j-1)%3===i-3);
+  return (reverse?-1:1)*(i<3?1:-1);
+}
+let afterDraw;
+function draw() {
+  const bridge=chapter==='bridge', deg=+$('travel').value, t=deg/180, tau=side*t*Math.PI/2;
+  let svg='';
+  if(!bridge){
+    for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)for(const s of [1,-1])
+      svg+='<path class="edge" d="'+arc(i,j,s).path+'"/>';
+    for(const s of [-side,side]) svg+='<path class="chosen '+(s===side?'active':'')+'" d="'+arc(a,b,s).path+'"/>';
+    const [x,y]=arc(a,b,side).at(t);
+    points.forEach(([u,v],i)=>{
+      const tx=148+136*Math.cos(angles[i]),ty=150+136*Math.sin(angles[i])+7+(i===5?-7:i===4?7:0);
+      svg+='<circle cx="'+u+'" cy="'+v+'" r="9" fill="var(--blue)"/><text x="'+tx+'" y="'+ty+'">'+names[i]+'</text>';
+    });
+    svg+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="var(--rust)" stroke="var(--paper)" stroke-width="2"/>';
+  }else{
+    const gap=Math.sqrt(1+8*Math.cos(2*tau)**2);
+    [3-gap,3+gap,6].forEach((v,i)=>{
+      const y=29+94*i;
+      svg+='<text x="12" y="'+y+'" style="text-anchor:start">'+['λ− × 3','λ+ × 3','6 × 2'][i]+'</text><text x="251" y="'+y+'">'+v.toFixed(2)+'</text>';
+      for(let j=0;j<(i===2?2:3);j++)svg+='<path d="M12 '+(y+17+j*15)+'h260" stroke="var(--rule)" stroke-width="8"/><path d="M12 '+(y+17+j*15)+'h'+260*v/6+'" stroke="var(--'+(i?'blue':'rust')+')" stroke-width="8"/>';
+    });
+  }
+  // Nine cells and the apex. Display z itself, without removing a common rotation.
+  for(let j=0;j<10;j++){
+    const x=j?372+(j-1)%3*86:458, y=j?115+Math.floor((j-1)/3)*78:37;
+    const p=sign(a,j),q=sign(b,j),color=p===q?'blue':'rust';
+    const turn=Math.atan2(q*Math.sin(tau),p*Math.cos(tau))*180/Math.PI;
+    svg+='<g transform="translate('+x+' '+y+')"><circle r="32" class="dial"/><path d="M0 -32v5M0 32v-5M32 0h-5M-32 0h5" stroke="var(--muted)"/><g transform="rotate('+turn+')" fill="var(--'+color+')"><path d="M-2 0V-16H-6L0-26L6-16H2V0Z"/><circle r="4"/></g></g>';
+  }
+  $('scene').innerHTML=svg;
+  $('scene').setAttribute('aria-label',(bridge?'Eight restoring rates':'A schematic of the doubled complete graph')+' and ten phases from '+names[a]+' to '+names[b]);
+  $('pair').textContent=names[a]+' → '+names[b]+'   ·   τ = '+fmt(side*deg/2)+'°';
+  $('energy').textContent='E = −15';
+  $('start').textContent=names[a]; $('end').textContent=names[b];
+  $('travel').setAttribute('aria-valuetext',fmt(side*deg/2)+' degrees');
+  $('caption').innerHTML=bridge ? (t===0||t===1?'At the junction, three rates reach zero. These bars show the limits from the open arc.':'The eight bars share a scale from 0 to 6. Move toward either end to see the three slow rates fall together.') :
+    'Choose two vertices in turn. The <b>four blue hands</b> agree in the two sign vectors. The <strong>six red hands</strong> disagree and turn the other way. Crossings in the drawing are not junctions.';
+  afterDraw?.(bridge);
+}
+function choose(i) {
+  if(!next){
+    if(i===b)b=a;
+    a=i;
+    next=1;
+  }else if(i!==a){b=i;next=0}
+  $('figtitle').textContent=next?'Choose the second state':'The graph & the ten phases';
+  draw();
+}
+const visual=profile && createGuide($,element,jump,root);
+const selectors=document.createElement('div');
+selectors.className='vertices';
+if(!visual){
+$('scene').after(selectors);
+points.forEach(([x,y],i)=>{
+  const btn=document.createElement('button');
+  btn.style.left=x/6+'%';btn.style.top=y/3.1+'%';
+  btn.setAttribute('aria-label','Select vertex '+names[i]);
+  btn.onclick=()=>choose(i);
+  selectors.append(btn);
+});
+$('travel').oninput=draw;
+$('middle').onclick=()=>{$('travel').value=90;draw()};
+$('flip').onclick=()=>{side*=-1;draw()};
+$('reset').onclick=()=>{a=0;b=1;side=1;next=0;if(chapter==='graph')$('figtitle').textContent='The graph & the ten phases';$('travel').value=64;draw()};
+
+}
+function element(tag,text,cls){
+  const el=document.createElement(tag);
+  el.textContent=text;
+  if(cls)el.className=cls;
+  return el;
+}
+function jump(hash,text){
+  const a=element('a',text);
+  a.href=url(hash);
+  return a;
+}
+function list(id,items,current,make){
+  const box=$(id);
+  box.replaceChildren();
+  for(const key of items){
+    const link=make(key);
+    if(key===current)link.setAttribute('aria-current','true');
+    box.append(link);
+  }
+  if(!items.length)box.textContent='No matches.';
+  const active=box.querySelector('[aria-current]');
+  if(active)box.scrollTop=Math.max(0,active.offsetTop-box.clientHeight/3);
+}
+const chaptersByName=new Map(Object.entries(claims).flatMap(([id,c])=>
+  c.declarations.map(d=>[d.name,chapterFor(id)])));
+function sourceText(tokens){
+  return tokens.map(t=>typeof t==='string'?t:t[1]).join('');
+}
+function renderLean(box,tokens){
+  // Highlight lexical references without treating them as proof dependencies.
+  box.replaceChildren(...tokens.map(token=>{
+    if(typeof token==='string')return token;
+    const [kind,text]=token;
+    if(kind==='reference')return jump('lean/'+chaptersByName.get(text)+'/'+text,text);
+    return element('span',text,'lean-'+kind);
+  }));
+}
+const toggleIndex=$('toggleIndex');
+function setIndex(open){
+  toggleIndex.setAttribute('aria-expanded',String(open));
+  toggleIndex.textContent=open?'‹ Hide list':'Show declarations ›';
+  $('formal').classList.toggle('wide-code',!open);
+  if(open)terms();
+}
+toggleIndex.onclick=()=>setIndex(toggleIndex.getAttribute('aria-expanded')!=='true');
+function terms(){
+  const q=$('term').value.trim().toLowerCase();
+  list('declarations',claim.declarations.filter(d=>sourceText(d.signature).toLowerCase().includes(q)||d.name.toLowerCase().includes(q)),selection,
+       d=>{
+         const link=jump('lean/'+chapter+'/'+d.name,'');
+         for(const part of d.name.split(/(?<=_)/))link.append(part,document.createElement('wbr'));
+         return link;
+       });
+}
+function declaration(name){
+  selection=claim.declarations.find(d=>d.name===name)||claim.declarations[0];
+  $('source').href=selection.url;
+  $('backStep').href=url(chapter);
+  renderLean($('proofCode'),selection.proof);
+  renderLean(root.querySelector('#signature code'),selection.signature);
+  const step=steps[chapter]?.find(s=>s[2]===selection.name);
+  $('focusNote').textContent=step?'In the argument · '+step[0]:nodes[keyFor(chapter)].number+' · '+nodes[keyFor(chapter)].title;
+  terms();
+}
+let picked;
+function index(){
+  const q=$('query').value.trim().toLowerCase();
+  list('nodes',entries.filter(k=>[k,nodes[k].number,nodes[k].title,nodes[k].detail].join(' ').toLowerCase().includes(q)),picked,
+       k=>jump('node/'+k,nodes[k].number+' · '+nodes[k].title));
+}
+function sourceNotes(node){
+  if(!node.conventions?.length)return document.createDocumentFragment();
+  const notes=element('details','','source-notes');
+  notes.append(element('summary','How the hypotheses match'));
+  for(const check of node.conventions){
+    notes.append(element('small',check.aspect),element('p',check.requirement),element('p',check.matched));
+  }
+  return notes;
+}
+function inspect(key){
+  if(!Object.hasOwn(nodes,key))return;
+  picked=key;
+  const node=nodes[key], box=$('map');
+  const heading=element('div','','result-meta');
+  heading.append(element('small',node.number));
+  if(node.page){
+    const status=node.statusText||(node.coverage==='absent'?'No Lean coverage':'Lean · '+node.coverage.replaceAll('_',' '));
+    heading.append(element('span',status,'coverage'));
+  }
+  box.replaceChildren(heading,element('h3',node.title));
+  if(node.detail)box.append(element('p',node.detail));
+  if(node.citation){
+    box.append(element('p',node.citation,'citation'));
+    for(const href of node.urls){
+      const ref=element('a',href.includes('doi.org')?'DOI ↗':'arXiv ↗');
+      ref.href=href;box.append(ref);
+    }
+    box.append(sourceNotes(node));
+    window.renderMathInElement?.(box,{throwOnError:false});
+  }
+  if(node.page){
+    const links=element('div','','result-actions');
+    if(hasGuide(key)){
+      if(claims[key]&&claims[key].scope!==node.detail)box.append(element('p',claims[key].scope,'result-scope'));
+      const explore=jump(chapterFor(key),'Explore proof →');
+      explore.dataset.explore=key;
+      links.append(explore);
+    }
+    if(paperLink){
+      const read=element('a','Read in context →','passage');
+      read.href=passage(key);
+      links.append(read);
+    }
+    const page=element('a','PDF · p. '+node.page+' ↗');
+    page.href=pdf(node.page);page.target='_blank';page.rel='noopener';
+    links.append(page);
+    box.append(links);
+  }
+  const leadsTo=type=>entries.filter(k=>nodes[k][type].includes(key));
+  for(const [title,keys] of [['Uses in the proof',node.uses],['Sources & evidence',node.sources],
+      ['Used in proofs',leadsTo('uses')],['Cited by',leadsTo('sources')],['Context for this statement',node.context],
+      ['Provides context for',leadsTo('context')]]){
+    if(!keys.length)continue;
+    box.append(element('small',title));
+    for(const k of keys)box.append(jump('node/'+k,nodes[k].number+' · '+nodes[k].title));
+  }
+  index();
+}
+function show(which,renderMath=box=>window.renderMathInElement?.(box,{throwOnError:false})){
+  chapter=which;
+  const key=keyFor(which), node=nodes[key], bridge=which==='bridge';
+  if(paperLink)paperLink.setAttribute('href',passage(key));
+  claim=claims[key];
+  $('formal').hidden=!claim;
+  if(!claim){
+    selection=undefined;
+    $('return').href=url(chapter);
+    $('indexLink').href=url('node/'+key);
+    visual.show(key,null,node,renderMath);
+    $('query').value='';
+    inspect(key);
+    return;
+  }
+  $('number').textContent=node.number;
+  $('page').href=pdf(node.page);$('page').textContent='Paper · p. '+node.page+' ↗';
+  $('page').target='_blank';
+  $('status').textContent=node.number+' · '+claim.coverage;
+  $('scope').textContent=claim.scope;
+  const record=$('record').querySelector('div');
+  record.replaceChildren();
+  for(const [heading,text] of Object.entries(claim.record)){
+    const paragraph=element('p','');
+    for(const part of text){
+      if(typeof part==='string'){paragraph.append(part);continue}
+      const [kind,value]=part;
+      if(kind==='math')paragraph.append('\\('+value+'\\)');
+      else{
+        const snippet=element('code','');
+        renderLean(snippet,value);
+        paragraph.append(snippet);
+      }
+    }
+    record.append(element('small',heading),paragraph);
+  }
+  renderMath(record);
+  $('return').href=url(chapter);
+  $('indexLink').href=url('node/'+key);
+  if(visual)visual.show(key,claim,node,renderMath);
+  else{
+    for(const a of root.querySelectorAll('[data-step]')){
+      const active=a.dataset.step===which;
+      $('title-'+a.dataset.step).hidden=!active;
+      if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    }
+    selectors.hidden=bridge;
+    $('figtitle').textContent=bridge?'Normal rates & phases':'The graph & the ten phases';
+    $('plate').href=doc+'visual_proof/noise_visual_proof.pdf#page='+(bridge?3:2);
+    $('plate').textContent='Visual guide · plate '+(bridge?'2':'1')+' ↗';
+    $('seeLean').href=url('lean/'+chapter);
+    $('seeLean').textContent=bridge?'Lean fragment ↓':'Lean proof ↓';
+    $('text').replaceChildren();
+    steps[chapter].forEach(([title,body,ref],i)=>{
+      const block=element('details','');
+      block.open=i===1;
+      block.append(element('summary','0'+(i+1)+'   '+title),element('p',body));
+      if(i===1)block.append(element('div',bridge?'\\[W^2=9I-\\sin^2(2τ)G\\]':'\\[z=s_a\\cos τ+i\\,s_b\\sin τ\\]'),
+        element('p',bridge?'This squared identity is where the Lean fragment ends.':'Each clock has squared length cos² τ + sin² τ = 1. The combination stays in the +3 eigenspace, so it stays at the minimum.'));
+      block.append(Object.hasOwn(nodes,ref)?jump('node/'+ref,nodes[ref].title+' ↓'):jump('lean/'+chapter+'/'+ref,'See this step in Lean ↓'));
+      $('text').append(block);
+    });
+    renderMath($('text'));
+    draw();
+  }
+  $('query').value=$('term').value='';
+  declaration();inspect(key);
+}
+function route(){
+  const [type,key,name]=location.hash.slice(1).split('/');
+  const which=type==='lean'?key:type;
+  if(hasGuide(keyFor(which))){
+    if(which!==chapter)show(which);
+  }else if(!chapter)show(chapterFor(hasGuide(key)?key:firstKey));
+  let scroll;
+  if(type==='lean'&&claim&&key===chapter){
+    $('term').value='';
+    declaration(name);scroll='formal';
+    const i=steps[chapter]?.findIndex(step=>step[2]===name);
+    if(i>=0) $('text').children[i].open=true;
+  }else if(type==='node'){
+    $('query').value='';
+    inspect(key);scroll='connections';
+  }else if(hasGuide(keyFor(type)))scroll='reader';
+  if(scroll){
+    const target = matchMedia('(max-width:940px)').matches && name ? 'signature' : scroll;
+    $(target).scrollIntoView({block:'start'});
+    if(target==='signature' || target==='connections' || target==='formal'){
+      $(target).tabIndex=-1;
+      $(target).focus({preventScroll:true});
+    }
+  }
+}
+$('query').oninput=index;
+$('term').oninput=terms;
+if(!paneTemplate){
+  window.addEventListener('hashchange',route);
+  $('reader').addEventListener('click',e=>{
+    const link=e.target.closest('a');
+    if(link?.href===location.href){e.preventDefault();route()}
+  });
+  route();
+}
+
+return {element,jump,terms,index,show,inspect,declaration,sourceNotes,
+  onDraw(callback){afterDraw=callback},
+  identifyGuide(fn){visual?.identify(fn)},
+  visualState(){return visual?visual.save():{a,b,side,next,angle:$('travel').value}},
+  restoreVisual(state){
+    if(visual)return visual.restore(state);
+    ({a,b,side,next}=state);
+    $('travel').value=state.angle;
+    if(chapter==='graph')$('figtitle').textContent=next?'Choose the second state':'The graph & the ten phases';
+    draw();
+  },
+  get chapter(){return chapter},get picked(){return picked},get selection(){return selection}};
+}
+const primaryReader=createReader(document);

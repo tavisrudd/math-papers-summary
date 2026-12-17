@@ -1,0 +1,26 @@
+.book #guideTitle,body:not(.book) .rigidity-guide #text h3{display:none}
+.rigidity-guide #text h3{margin:.6em 0}
+.rigidity-guide #text p{margin:.65em 0}
+.rigidity-guide #model{margin:.8em 0;text-align:center}
+.rigidity-guide #model svg{display:block;width:100%;max-width:23em;margin:auto}
+.rigidity-guide #model svg text{text-anchor:middle;fill:var(--ink);font:17px 'STIX Two Text',Georgia,serif}
+.rigidity-guide #choices,.rigidity-guide .r-switch{display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:center;gap:.3em}
+.rigidity-guide .r-switch button,.rigidity-guide #choices button{min-width:2.15em;min-height:42px}
+.rigidity-guide button[aria-pressed=true]{color:var(--rust);box-shadow:inset 0 -2px currentColor}
+.rigidity-guide .r-result{margin:.65em 0;font-size:1.13em}
+/* Keep the active result above the index in single-pane layouts as well. */
+#companion .rigidity-guide #connections>:is(.legend,h2){display:none}
+#companion .rigidity-guide #connections .proofgrid{display:flex;flex-direction:column;align-items:stretch;gap:.8em;margin:0}
+#companion .rigidity-guide #map{order:-1}
+.rigidity-guide #model .plane{max-width:20em}
+.rigidity-guide #model .plane text{font-size:15px}
+.rigidity-guide #model .coordinate{font: .95em var(--mono);color:var(--blue);margin:.65em auto}
+.rigidity-guide #model .r-switch button{min-width:2.2em;min-height:40px}
+.rigidity-guide #model .matrix{display:grid;grid-template-columns:repeat(6,1fr);line-height:1.5;font:1.13em/1.45 var(--mono);max-width:12em;margin:auto}
+.rigidity-guide .matrix .selected{background:var(--rule);color:var(--rust);font-weight:600}
+.rigidity-guide [data-point]:hover{cursor:pointer;stroke:var(--ink);stroke-width:1}
+#companion[data-pane=links]:has(.rigidity-guide) .current{display:none}
+#paperText #fig\:programme-map table{width:100%}
+#paperText #fig\:programme-map caption{padding-bottom:.5em}
+#paperText figure figcaption p{display:inline}
+#paperText code{font: .87em var(--mono);overflow-wrap:anywhere}

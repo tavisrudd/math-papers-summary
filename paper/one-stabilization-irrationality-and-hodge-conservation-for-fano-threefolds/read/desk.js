@@ -382,10 +382,11 @@ function createPane(root,api,host){
       $('term').value='';
       pane('lean');declaration(name);
       scrollToElement(scroller,$('signature'));
-      if(name&&$('proof-'+current)){
+      const proof=$('proof-'+($(current)?.dataset.proof||current));
+      if(name&&proof){
         const passage=passages.get(name);
         highlight(passage);
-        scrollToElement(paper,passage||$('proof-'+current));
+        scrollToElement(paper,passage||proof);
       }
     }else if(type==='node'){
       if(nodes[key].page)openResult(key,'links');
@@ -495,9 +496,13 @@ for(const el of paper.querySelectorAll('.statement')){
     btn.onclick=()=>visit(()=>targetPane(type).openResult(key,type));
     row.append(btn);
   }
-  const proof=element('button','Proof ↓');
-  proof.onclick=()=>visit(()=>jumpPaper('proof-'+key));
-  if($('proof-'+key))row.append(proof);
+  const proofKey=el.dataset.proof||key;
+  for(const passage of paper.querySelectorAll('.written[data-for="'+CSS.escape(proofKey)+'"]')){
+    const part=passage.dataset.part;
+    const proof=element('button',part?'Proof '+part+' ↓':proofKey===key?'Proof ↓':'Joint proof ↓');
+    proof.onclick=()=>visit(()=>jumpPaper(passage.id));
+    row.append(proof);
+  }
   if(profile&&claims[key]&&$('proof-'+key)){
     const formal=element('button','Lean · '+nodes[key].coverage.replaceAll('_',' '),'lean-step');
     formal.onclick=()=>visit(()=>targetPane('lean').select(key,'lean'));
