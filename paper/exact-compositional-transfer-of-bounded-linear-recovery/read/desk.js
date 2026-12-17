@@ -146,7 +146,9 @@ function createPane(root,api,host){
   }
   const companion=$('companion'),scroller=$('compScroll');
   // Share the interactive controls and their state across both views.
-  $('connections').after(companion.querySelector('.spread'));
+  const visualHeading=element('h3','Visual');
+  visualHeading.className='visualHeading';
+  $('connections').after(visualHeading,companion.querySelector('.spread'));
   const actions=companion.querySelectorAll('button[data-pane]');
   let pinned=false,current,mode='links',restoreMode='links',reference,symbolRef;
   const close=companion.querySelector('.closePane');
@@ -612,6 +614,8 @@ function markNotation(block,section,context){
   for(let node;node=walker.nextNode();){
     if(!node.data.includes('\\(')&&!node.data.includes('\\['))continue;
     const scope=new Map(definitions.get(section));
+    const local=paragraphScopes.get(paragraphBlock(context||block));
+    for(const [form,i] of definitions.get(local)||[])scope.set(form,i);
     const ancestors=[];
     for(let el=context||node.parentElement;el&&el!==paper;el=el.parentElement)ancestors.unshift(el);
     for(const el of ancestors){
@@ -628,6 +632,11 @@ function markNotation(block,section,context){
           const after=rest[f.length]||'';
           // Juxtaposed matrices such as DC are separate TeX atoms. Only
           // split a run if every factor has a definition in this scope.
+          if(/^[A-Za-z]$/.test(f)&&/[A-Za-z]/.test(after)){
+            const run=rest.match(/^[A-Za-z]+/)[0];
+            if(profile?.products?.some(product=>product.endsWith(run))&&
+               [...run].every(letter=>scope.has(letter)))return true;
+          }
           if(/^[A-Z]$/.test(f)&&/^[A-Z]/.test(after)){
             const run=rest.match(/^[A-Za-z]+/)[0];
             return [...run].every(letter=>scope.has(letter));
@@ -844,11 +853,16 @@ connect('thm:bridge',0,'Squared coupling identity','switchedCoupling_cos_two_mul
 // Use the paper's existing paragraphs, figures and proof blocks as units.
 // This keeps all prose and anchors available to browser search on first paint.
 const blocks=[...paper.children].filter(el=>!el.matches('script'));
-const sections=new Map();
+// A paragraph can introduce a new use of a section symbol until the next heading.
+const sections=new Map(),paragraphScopes=new Map();
+let paragraphScope;
 let section,observer;
 for(const block of blocks){
   if(block.matches('h1,h2'))section=block.id;
   sections.set(block,section);
+  if(block.matches('h1,h2,h3,h4'))paragraphScope=undefined;
+  if(profile?.notationScopes?.includes(block.id))paragraphScope=block.id;
+  if(paragraphScope)paragraphScopes.set(block,paragraphScope);
 }
 const ready=new WeakSet(), runs=[];
 function paragraphBlock(el){

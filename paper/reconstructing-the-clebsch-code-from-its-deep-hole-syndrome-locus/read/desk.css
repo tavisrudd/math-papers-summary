@@ -83,7 +83,10 @@
 #companion #declarations a{font-size:.875rem}
 #companion #signature pre{font-size:.875rem}
 #companion .current a{font-size:.8125rem}
-.book #reader figure{padding:.25em;margin:0 auto .5em;max-width:700px}
+.book #reader .spread>figure{padding:.25em;margin:0 auto .5em;width:100%;max-width:25rem}
+@container side (min-width:685px){
+ .book #reader .spread{display:grid;grid-template-columns:minmax(0,min(53%,25rem)) minmax(0,1fr);gap:3%;align-items:start}
+}
 .book #reader :is(#declarations,#nodes){max-height:9em;margin-bottom:.45em}
 .book #reader #signature pre{padding:.55em;line-height:1.4;margin:.4em 0}
 .book #reader .legend{flex-wrap:wrap}
@@ -99,7 +102,7 @@
 #citation .citation-copy{padding:.5em 0;border-block:1px solid var(--rule);margin:.5em 0}
 #citation .jumpbar{display:none}
 @container side (min-width:1000px){
- .book #reader .spread,.book #reader .proofgrid{display:grid;gap:3%}
+ .book #reader .proofgrid{display:grid;gap:3%}
  .book #reader .proofgrid{grid-template-columns:29% minmax(0,1fr)}
  .book #reader :is(#declarations,#nodes){max-height:22em}
 }
@@ -226,6 +229,11 @@ html:has(.book){overflow:hidden}
 #companion #map h3{margin:.1em 0}
 #companion #map small:not(:first-child){padding-top:.42em;margin-top:.65em}
 #companion #map a{margin-top:.22em}
+#companion #reader .visualHeading{display:none}
+#companion[data-pane=links][data-featured] #reader .visualHeading{
+ display:block;border-top:1px solid var(--rule);margin:.9em 0 0;padding-top:.42em;
+ font:.8125rem/1.45 var(--mono);letter-spacing:.045em;text-transform:uppercase;color:var(--heading)
+}
 #companion :is(#map,#citation,.definition,#signature) p{margin-block:.35em}
 #companion #reader figcaption{margin-top:.3em;padding-top:.35em}
 @media(pointer:coarse){
