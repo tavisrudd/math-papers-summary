@@ -9,6 +9,8 @@ const entries = Object.keys(nodes);
 const paneTemplate = document.getElementById('companion')?.cloneNode(true);
 function createReader(root){
 const $ = id => root.getElementById(id);
+const paperLink = !paneTemplate && root.querySelector('.trail span a');
+const passage = key => paperLink.getAttribute('href').split('#')[0]+'#'+key;
 const fmt = n => String(n).replace('-', '−');
 const names = ['r₁','r₂','r₃','−c₁','−c₂','−c₃'];
 const steps = {
@@ -195,7 +197,12 @@ function inspect(key){
     window.renderMathInElement?.(box,{throwOnError:false});
   }
   if(node.page){
-    const page=element('a','Paper · p. '+node.page+' ↗');
+    if(paperLink){
+      const read=element('a','Read in context →','passage');
+      read.href=passage(key);
+      box.append(read,' · ');
+    }
+    const page=element('a','PDF · p. '+node.page+' ↗');
     page.href=pdf(node.page);page.target='_blank';page.rel='noopener';
     box.append(page,element('span','  ·  Lean coverage — '+node.coverage,'coverage'));
   }
@@ -213,6 +220,7 @@ function inspect(key){
 function show(which,renderMath=box=>window.renderMathInElement?.(box,{throwOnError:false})){
   chapter=which;
   const key='thm:'+which, node=nodes[key], bridge=which==='bridge';
+  if(paperLink)paperLink.setAttribute('href',passage(key));
   claim=claims[key];
   for(const a of root.querySelectorAll('[data-step]')){
     const active=a.dataset.step===which;

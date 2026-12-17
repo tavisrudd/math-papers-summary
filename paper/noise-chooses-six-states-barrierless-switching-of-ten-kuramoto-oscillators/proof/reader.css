@@ -77,7 +77,7 @@
 #focusNote,.coverage{color:var(--muted)}
 #map h3{font-size:1.46em;margin-bottom:.3em}
 #map small:not(:first-child){border-top:1px solid var(--rule);padding-top:.85em;margin-top:1.25em}
-#map a:not([target]){display:block}
+#map a:not([target],.passage){display:block}
 #map p{white-space:pre-line}
 @media(max-width:940px){
   .spread,.proofgrid{grid-template-columns:minmax(0,1fr);gap:1.6em}
