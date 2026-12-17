@@ -3,16 +3,16 @@ function createGuide($,element,jump,root){
   const model=$('model'), choices=$('choices'), caption=$('caption');
   let scene, state, identify;
   const lessons={
-    pencil:['Which cubics are singular?', 'Complex parameters', 'from the paper',3,
+    pencil:['Six members of the pencil are singular', 'Complex parameters', 'from the paper',3,
       'Write a member as a s + b c and plot a/b. Here c is the triangle cubic. Select a marked parameter to see its singular set. The Segre cubic sits at infinity, where b vanishes.',
       'In characteristic zero the paper uses a Gröbner basis to finish the list. Only the two real points on either side of zero give a whole curve of singularities. The six points here are parameters, each representing one cubic.','lem:conference-pair'],
-    signs:['Why does switching preserve the cubic?', 'The signed pentagon', 'exact example',1,
+    signs:['Switching preserves every triangle sign', 'The signed pentagon', 'exact example',1,
       'Put ∞ at the centre. Start with positive sides and spokes, and negative diagonals. Choose a triple below, then switch a vertex to reverse every edge meeting it.',
       'Switching changes either two edges of a triangle or none. Its sign is the product of its three edge signs. Every coefficient of the triangle cubic therefore stays fixed.','lem:aligned-four-sets'],
-    balance:['What does one wrong edge cost?', 'Fifteen pair sums', 'exact example',1,
+    balance:['Reversing one edge unbalances eight pair sums', 'Fifteen pair sums', 'exact example',1,
       'Each pair lies in four triangles. Add their signs to get the entry m for that pair. The conference matrix gives two of each sign every time. Reverse a single edge and watch which sums change.',
       'An aligned four-set has the same sign on all four triangles. For six labels the sum of the fifteen squares equals sixteen times the number of aligned four-sets. The paper proves this by counting pairs of triangles with a common edge.','thm:frame-determinant'],
-    volumes:['How do the two chordal cubics arise?', 'Squared volumes', 'local argument',2,
+    volumes:['The two eigenspaces give the two chordal cubics', 'Squared volumes', 'local argument',2,
       'Over the reals project the six coordinate vectors onto the eigenspace of S with eigenvalue r. Each triple contributes its squared volume times the product of the corresponding three coordinates to the determinant.',
       'The squared volume is (5 + r σ)/100. Change the sign of r and the two weights trade places. On the hyperplane of coordinate sum zero, multiplying the determinant by 300 gives 5s + 3r c. The paper identifies its zero set with a chordal cubic.','thm:pencil']
   };

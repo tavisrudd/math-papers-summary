@@ -637,7 +637,7 @@ Ten oscillators coupled by a conference matrix can travel between six states of 
 
 [PDF](https://tavisrudd.github.io/kuramoto-split-square-barrier/main.pdf) · [repo](https://github.com/tavisrudd/kuramoto-split-square-barrier) · [visual guide](https://tavisrudd.github.io/kuramoto-split-square-barrier/visual_proof/guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25317096-blue.svg)](https://doi.org/10.5281/zenodo.25317096) · First public deposit 2026-12-17 ([10.5281/zenodo.25317097](https://doi.org/10.5281/zenodo.25317097))
 
-At the critical baseline density the barrier falls as the eighth power of the angular splitting.
+In the split square, escaping to lower energy and reaching synchrony cost the same to leading order. Every nearly optimal path passes close to one of four saddles in rescaled coordinates.
 
 > **Abstract.** Does reaching synchrony cost more energy than escaping a stable nonsynchronous state? We prove that the two barriers agree to leading order for O’Keeffe’s path-corrected family of seven weighted clusters. Escape here means reaching any state of lower energy. Let s > 0 be the angular splitting and t ≥ 0 the shortfall in the baseline crossed-link density from its critical value. We determine the leading term of the barrier uniformly in both parameters. It has order s⁶(s + t)² as s + t → 0. At t = 0 the barrier vanishes to eighth order in s. Allowing a third, stiffer rotation to adjust produces a negative quartic term in the energy of the two soft rotations. Every asymptotically optimal path to either target must pass near one of four limiting saddles in rescaled coordinates.
 

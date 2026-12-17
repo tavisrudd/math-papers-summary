@@ -4,22 +4,22 @@ function createGuide($,element,jump,root){
   const model=$('model'),choices=$('choices'),text=$('text');
   let scene,state,annotate,update;
   const lessons={
-    round:[3,'How close is close enough?','One rotated qutrit','exact example',
+    round:[3,'Within distance ¼, an exact Clifford conversion exists','One rotated qutrit','exact example',
       'Give the first level of one qutrit a phase θ. Its marginal is maximally mixed, so the overlap with the original state has magnitude |2 + exp(iθ)| / 3.',
       'Here the identity is an exact Clifford correction at every angle. The theorem goes further. Within distance ¼ it guarantees an exact conversion even for two different stabilizer AME states, regardless of dimension or party count.'],
-    cut:[1,'Why do two sites suffice?','Four qutrits','exact state',
+    cut:[1,'Every pair of sites is maximally mixed','Four qutrits','exact state',
       'Each of the nine terms has amplitude ⅓ and labels (x, y, x + y, x + 2y) modulo three. Choose a pair of sites. Each possible pair of values selects exactly one term.',
       'The complementary pair also distinguishes all nine terms. Tracing it out kills every cross term, leaving equal weights of 1/9. This verifies maximal mixing. The proposition then uses the stabilizer structure to recover all nine Weyl labels at each site of a triple.'],
-    match:[2,'Which axes have to match?','Independent labels','probability model',
+    match:[2,'The two largest atoms must pair up','Independent labels','probability model',
       'Each cell is a product of the row and column probabilities. The outlined cells form the graph of a bijection. Its mass cannot exceed the largest probability in either margin.',
       'The proof gives graph mass at least 49/64. Both largest atoms must exceed ¾, so their joint mass exceeds 9/16. It cannot fit outside the graph. The example isolates this probability argument using three bins.'],
-    encoder:[4,'What does average leakage guarantee?','Error on every input','upper bound',
+    encoder:[4,'Small average leakage bounds the error on every input','Error on every input','upper bound',
       'Average leakage measures how much of the maximally mixed input misses the target code. The polar factor converts this average into a bound on the distance between Choi states.',
       'For stabilizer AME encoders, leakage at most 1/32 puts that distance within ¼. After Clifford rounding, the compression argument bounds the operator error on every encoded input. The estimate is stronger from five outputs onward.'],
-    path:[5,'Why must the path leave the code?','Two competing rates','analytic bound',
+    path:[5,'Paths between distinct exact physical rays must leak','Two competing rates','analytic bound',
       'Translate the first endpoint to the identity. The mean trace defect starts at zero and ends at least at m/(2m−1), above ½. Continuity forces the path to cross every value in between.',
       'At radius two, the two lines meet at a = ⅕. Their common value is ⅘, giving the exponential base 16/25 after squaring. The peak bound also uses a separate radius for m = 2. It applies to any AME Choi state.'],
-    components:[6,'Which low-leakage gates can be joined?','Two rounded gates','logical alternatives',
+    components:[6,'Low-leakage paths preserve the rounded physical ray','Two rounded gates','logical alternatives',
       'For stabilizer AME encoders, round each endpoint of leakage at most 1/32 to an exact physical conversion. The two short rounding paths stay below ¼.',
       'With the same physical ray the paths can meet. With different rays, a low-leakage connection would join distinct exact endpoints below their compulsory peak. Agreement on the logical action alone does not suffice.']
   };

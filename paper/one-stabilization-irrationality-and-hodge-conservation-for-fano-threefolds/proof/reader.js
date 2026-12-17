@@ -89,7 +89,7 @@ function createGuide($,element,jump,root){
     }
   }
   function show(key,claim,node){
-    $('guideTitle').textContent=key===firstKey?'Why one extra coordinate cannot make a cubic threefold rational':node.title;
+    $('guideTitle').textContent=key===firstKey?'One extra coordinate leaves the cubic threefold irrational':node.title;
     for(const link of root.querySelectorAll('.chapters a:not(#indexLink)')){
       if(link.hash==='#'+key)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
     }

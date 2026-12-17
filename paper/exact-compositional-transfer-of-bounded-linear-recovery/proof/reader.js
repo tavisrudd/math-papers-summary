@@ -2,19 +2,19 @@
 function createGuide($,element,jump,root){
   const model=$('model'),choices=$('choices'),text=$('text');
   const examples={
-    helpers:['What survives when two copies fail?', 'Three repairs of u',1,
+    helpers:['Two helpers recover the bit after both copies fail', 'Three repairs of u',1,
       'Switch off the two copies of u. The last two helpers still recover the lost bit because v + (u + v) = u.',
       'Recording only the cheapest repairs discards this fallback. With unit capacities, the three disjoint supports can also serve three requests at once.',
       'prop:associated-pair'],
-    pair:['Which choices give the same answer?', 'Sixteen coefficient vectors',3,
+    pair:['Adding a kernel vector preserves the repair', 'Sixteen coefficient vectors',3,
       'Read each bit from left to right as a switch for one helper. Add their columns over the binary field. Only the rows giving 0 or u belong to the target space.',
       'The four choices giving zero form the kernel. Add any of them to a choice giving u and the answer stays u. These two rows are the two cosets of the kernel in the helper code.',
       'thm:minimal-support-confinement'],
-    outside:['When is outside help necessary?', 'Two independent blocks',7,
+    outside:['Minimal repairs stay inside an independent block', 'Two independent blocks',7,
       'A local copy recovers u for a cost of one. The cheapest way to add an outside contribution that cancels is to take two copies of the same bit from the other block.',
       'This gives an equation using three helpers. Remove the outside pair and the repair still works. Independent blocks cannot supply a missing direction in the target block, so no minimal repair needs an outside helper.',
       'prop:functional-label-separation'],
-    alignment:['Why can identical local costs give different repairs?', 'Two encoders over 𝔽₄',5,
+    alignment:['Identical local prices can hide different repair costs', 'Two encoders over 𝔽₄',5,
       'The first coordinate is the target. The two encoders have columns (1, 1, ω) and (1, 1, ω²). Each has the same local repair and the same list of prices once the labels are erased.',
       'The outer code pairs s with sω. Pick a row and follow its two costs. For s = 1 the first encoder supplies ω directly. The second must add 1 and ω². The zero label costs three for either encoder.',
       'thm:main']

@@ -2,19 +2,19 @@
 function createGuide($,element,jump,root){
   const model=$('model'),choices=$('choices'),caption=$('caption');
   const lessons={
-    holes:[2,'Which directions require three errors?','Projective plane',
+    holes:[2,'The fifteen chords miss twelve points on a conic','Projective plane',
       'Each numbered point is a column of the parity-check matrix. The hexagon shows which positions are paired. Join the six columns in pairs. Each chord covers twelve directions, including its endpoints. Add the chords and watch which points remain.',
       'After all fifteen chords, the twelve rings left over satisfy XZ = Y². For this example they form a conic. The rigidity theorem goes further. If the missed points of any six-arc over 𝔽₁₁ lie on a conic, the arc is a Clebsch hexagon up to projectivity.',
       'prop:decoding-oracle'],
-    decode:[1,'How many nearest words are there?','Syndrome direction',
+    decode:[1,'Each deep hole has twenty nearest codewords','Syndrome direction',
       'A syndrome is the vector left by the parity check. Choose a dot, use the arrow keys or try the examples below. The six columns show a received word above a nearest codeword. Cycle through the corrections to see which positions change.',
       'A numbered point needs one column. Every other covered point needs two, with a choice of one pair per chord through it. At a ring no pair works. Every triple is a basis, so all twenty triples give different nearest corrections.',
       'def:hexagon'],
-    triples:[3,'Where do three chords meet?','Pairings of six',
+    triples:[3,'Ten of the fifteen pairings give concurrent chords','Pairings of six',
       'A point outside the hexagon cannot be on two chords sharing a vertex. Three chords through one point therefore pair up all six vertices. Step through the fifteen pairings.',
       'Ten pairings give a common point. These ten Brianchon points define the Clebsch hexagon among six-arcs. In the chord-defect identity each contributes one, leaving 22 − 10 = 12 uncovered directions over 𝔽₁₁.',
       'thm:conference-two-graphs'],
-    signs:[9,'Which signs survive switching?','Conference matrix',
+    signs:[9,'Switching preserves the sign of every triple','Conference matrix',
       'Choose a triple of positions. Its three highlighted entries multiply to the sign of its support. Switch any position to negate its row and column. Either zero or two highlighted factors change.',
       'The twenty triples split into two classes of ten. Complementary triples have opposite signs. Negating the whole matrix exchanges the classes, so the decoder determines the partition without choosing a positive class.',
       'thm:rigidity']
