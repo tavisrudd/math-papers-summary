@@ -43,13 +43,35 @@ function divide(n){
   bar.setAttribute('aria-valuenow',value);
   restore();
 }
-bar.onpointerdown=e=>bar.setPointerCapture(e.pointerId);
-bar.onpointermove=e=>{
-  if(!bar.hasPointerCapture(e.pointerId))return;
-  const r=desk.getBoundingClientRect();
-  divide(100*(desk.dataset.layout==='stack'?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width));
+// Measure from the initial contact so grabbing the edge never moves the split.
+let drag;
+bar.title='Drag to resize. Tap for more paper, more companion, or equal panes.';
+bar.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  bar.setPointerCapture(e.pointerId);
+  const vertical=desk.dataset.layout==='stack';
+  drag={id:e.pointerId,axis:vertical?'clientY':'clientX',
+    size:vertical?desk.clientHeight:desk.clientWidth,
+    start:vertical?e.clientY:e.clientX,value:+bar.getAttribute('aria-valuenow'),moved:false};
 };
-bar.ondblclick=()=>divide(50);
+bar.onpointermove=e=>{
+  if(drag?.id!==e.pointerId)return;
+  const delta=e[drag.axis]-drag.start;
+  if(!drag.moved&&e.pointerType==='touch'&&Math.abs(delta)<6)return;
+  drag.moved=true;
+  divide(drag.value+100*delta/drag.size);
+};
+bar.onpointerup=e=>{
+  if(drag?.id!==e.pointerId)return;
+  if(!drag.moved&&e.pointerType==='touch'){
+    const morePaper=desk.classList.contains('reverse')?35:65;
+    divide(drag.value===50?morePaper:drag.value===morePaper?100-morePaper:50);
+    e.preventDefault();
+  }
+  drag=null;
+};
+bar.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};
+bar.ondblclick=e=>{if(!e.sourceCapabilities?.firesTouchEvents)divide(50)};
 bar.onkeydown=e=>{
   if(!e.key.startsWith('Arrow'))return;
   e.preventDefault();

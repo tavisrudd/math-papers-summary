@@ -21,12 +21,14 @@
 #desk[data-layout=stack] #divider{cursor:row-resize;background-size:44px 3px,100% 1px}
 #divider:hover,#divider:focus-visible{background-color:var(--rule)}
 #companion{container:side / inline-size;background:color-mix(in srgb,var(--paper),var(--ink) 2%)}
-#manuscript{container:page / inline-size}
+#manuscript{container:page / inline-size;background:var(--paper)}
+.bookbar,.tools{background:var(--paper)}
+#companion .tools{background:inherit}
 .tools{padding:.36em var(--edge);border-bottom:1px solid var(--rule);min-height:54px;overflow:auto;scrollbar-width:thin}
 
 #lock{margin-left:auto;color:var(--blue)}
 #paperText,#compScroll{overflow:auto;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;overscroll-behavior:contain;outline-offset:-3px}
-#paperText{line-height:1.5;padding:1.45em max(clamp(16px,2vw,34px), (100% - 50rem)/2) 40vh;overflow-wrap:anywhere}
+#paperText{flex:1;min-height:0;line-height:1.5;padding:1.45em max(clamp(16px,2vw,34px), (100% - 50rem)/2) 0;overflow-wrap:anywhere}
 #paperText h1{font-size:1.75em;line-height:1.15;margin:0 0 .5em}
 #paperText h2{font-size:1.4em;line-height:1.2;border-top:1px solid var(--rule);padding-top:.8em}
 #paperText h3{font-size:1.2em;line-height:1.25;margin-bottom:.55em}
@@ -294,3 +296,11 @@ html:has(.book){overflow:hidden}
 #citation .source-notes p:last-child{padding-left:.75em;border-left:2px solid var(--rule)}
 #citation .source-links a{display:block;margin:.3em 0 0 .75em}
 :is(#citation .source-context,#map) .katex{font-size:1.04em;color:var(--math-ink)}
+
+/* End space must scroll with the paper. Padding forces a minimum pane height. */
+#paperText::after{content:"";display:block;height:40vh}
+#divider,.paneHandle{background-color:var(--paper);user-select:none;-webkit-user-select:none}
+@media (pointer:coarse),(max-width:720px){
+ #desk[data-layout=stack] #divider,.paneHandle{flex-basis:32px;position:relative;background-size:56px 4px,100% 1px}
+ #desk[data-layout=stack] #divider::after,.paneHandle::after{content:"";position:absolute;inset:-12px 0 0;margin:auto;width:88px;height:44px}
+}
