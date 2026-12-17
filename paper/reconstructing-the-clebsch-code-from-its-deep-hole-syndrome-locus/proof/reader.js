@@ -3,12 +3,12 @@ function createGuide($,element,jump,root){
   const model=$('model'),choices=$('choices'),caption=$('caption');
   const lessons={
     holes:[2,'Which directions require three errors?','Projective plane',
-      'Each open square is a column of the parity-check matrix. Join the six columns in pairs. Each chord covers twelve directions, including its endpoints. Add the chords and watch which points remain.',
+      'Each numbered point is a column of the parity-check matrix. The hexagon shows which positions are paired. Join the six columns in pairs. Each chord covers twelve directions, including its endpoints. Add the chords and watch which points remain.',
       'After all fifteen chords, the twelve rings left over satisfy XZ = Y². For this example they form a conic. The rigidity theorem goes further. If the missed points of any six-arc over 𝔽₁₁ lie on a conic, the arc is a Clebsch hexagon up to projectivity.',
       'prop:decoding-oracle'],
     decode:[1,'How many nearest words are there?','Syndrome direction',
-      'A syndrome is the vector left by the parity check. Choose a dot, use the arrow keys or try the examples below. Each error vector shown produces the chosen syndrome. Subtract it from a received word with that syndrome to obtain a nearest codeword.',
-      'A square needs one column. Every other covered point needs two, with a choice of one pair per chord through it. At a ring no pair works. Every triple is a basis, so all twenty triples give different nearest corrections.',
+      'A syndrome is the vector left by the parity check. Choose a dot, use the arrow keys or try the examples below. The six columns show a received word above a nearest codeword. Cycle through the corrections to see which positions change.',
+      'A numbered point needs one column. Every other covered point needs two, with a choice of one pair per chord through it. At a ring no pair works. Every triple is a basis, so all twenty triples give different nearest corrections.',
       'def:hexagon'],
     triples:[3,'Where do three chords meet?','Pairings of six',
       'A point outside the hexagon cannot be on two chords sharing a vertex. Three chords through one point therefore pair up all six vertices. Step through the fifteen pairings.',
@@ -37,7 +37,7 @@ function createGuide($,element,jump,root){
     return k>j?[[i,j,k]]:[];
   }));
   const B=['0+++++','+0++--','++0-+-','++-0-+','+-+-0+','+--++0'];
-  const initial=()=>({count:15,index:0,leader:0,pairing:1,triple:0,mask:0,global:1});
+  const initial=()=>({inspect:false,count:15,index:0,leader:0,pairing:1,triple:0,mask:0,global:1});
   let state,scene,identify;
   function symbol(label,form,scope){
     const el=element('span',label);identify?.(el,form,scope);return el;
@@ -62,7 +62,7 @@ function createGuide($,element,jump,root){
     svg.setAttribute('viewBox',plane?'0 0 312 286':'0 0 306 258');
     svg.setAttribute('role','img');svg.setAttribute('aria-label',title);
     if(plane)svg.classList.add('plane');
-    if(scene==='decode'){
+    if(plane&&(scene==='decode'||state.inspect)){
       svg.classList.add('selectable');
       svg.setAttribute('tabindex','0');
       svg.setAttribute('role','slider');
@@ -72,7 +72,7 @@ function createGuide($,element,jump,root){
       svg.setAttribute('aria-valuenow',state.index);
       svg.setAttribute('aria-valuetext',points[state.index].join(' : '));
       svg.onkeydown=e=>{
-        const shift={ArrowRight:1,ArrowLeft:-1,ArrowUp:1,ArrowDown:-1,
+        const shift={ArrowRight:1,ArrowLeft:-1,ArrowUp:11,ArrowDown:-11,
                      Home:-state.index,End:132-state.index}[e.key];
         if(shift===undefined)return;
         e.preventDefault();
@@ -88,78 +88,174 @@ function createGuide($,element,jump,root){
     };
   }
   const blue='var(--blue)',red='var(--rust)',ink='var(--ink)';
-  function plane(){
-    const decoding=scene==='decode', count=decoding?15:state.count;
-    const mark=canvas('121 affine directions and 12 at infinity. Rings mark directions outside the chord cover.',true);
+  function hexagon(box,count,support){
+    const edge=pairs[count-1],active=support||edge||[];
+    const xy=ids.map(i=>[92+68*Math.sin(Math.PI*i/3),92-68*Math.cos(Math.PI*i/3)]);
+    const mark=canvas('The six column indices. Highlighted positions '+active.join(', '));
+    const svg=model.lastElementChild;
+    svg.setAttribute('viewBox','0 0 184 184');
+    box.append(svg);
+    mark('circle',{cx:92,cy:92,r:68,stroke:'var(--rule)',fill:'none'});
+    pairs.slice(0,count).forEach(([i,j],k)=>{
+      const strong=support?active.length===2&&active.includes(i)&&active.includes(j):k===count-1;
+      mark('line',{x1:xy[i][0],y1:xy[i][1],x2:xy[j][0],y2:xy[j][1],
+        stroke:blue,'stroke-width':strong?4:1.5,opacity:strong?1:.32});
+    });
+    xy.forEach(([cx,cy],i)=>{
+      mark('circle',{cx,cy,r:15,fill:active.includes(i)?blue:ink});
+      mark('text',{x:cx,y:cy+6,style:'fill:var(--paper);font-size:20px'},i);
+    });
+    const label=support?'Change '+support.join(', '):count?'Chord '+edge.join('–'):'Six columns';
+    box.append(element('div',label,'r-label'));
+  }
+  function plane(existing){
+    const decoding=scene==='decode'||state.inspect, count=decoding?15:state.count;
+    const selected=decoding?state.index:-1;
+    const hits=incidence[state.index];
+    const options=hits.length===5?[[A.findIndex(v=>v.every((a,k)=>a===points[state.index][k]))]]:
+      hits.length?hits.map(j=>pairs[j]):triples;
+    const support=decoding?options[state.leader]:null;
     const missing=incidence.filter(arr=>!arr.some(i=>i<count)).length;
-    mark('text',{x:141,y:14},'X = 1');
-    mark('text',{x:296,y:14},'X = 0');
-    mark('path',{d:'M278 22V284',stroke:'var(--rule)'});
+    const wrap=row('r-charts'),side=element('div','','r-side');
+    const mark=canvas('The projective plane modulo eleven. Pick a direction to decode.',true);
+    const grid=model.lastElementChild;
+    grid.setAttribute('viewBox','0 0 370 338');
+    wrap.append(grid,side);
+    hexagon(side,count,support);
+    const heading=element('div','','r-count');
+    side.append(heading);
+    if(decoding){
+      heading.append(symbol('Distance','w(s)','sec:intro'),' '+support.length,
+        element('div',options.length+(options.length===1?' nearest word':' nearest words')));
+    }else{
+      heading.append(count+(count===1?' chord':' chords'),element('div',missing+' missed directions'));
+      if(count===15)heading.append('|',symbol('U(A)','\\cU(A)','paper-start'),'| = 12');
+    }
+    mark('text',{x:155,y:17},'[1 : Y : Z]');
+    mark('text',{x:337,y:17},'X = 0');
+    mark('path',{d:'M302 24V334 M26 295H289',stroke:'var(--rule)'});
+    for(let i=0;i<11;i+=2){
+      mark('text',{x:36+24*i,y:315},i);
+      mark('text',{x:13,y:282-24*i},i);
+    }
+    mark('text',{x:13,y:17},'Z');
+    mark('text',{x:295,y:315},'Y');
     points.forEach((p,i)=>{
-      const x=i<121?21+i%11*24:296,y=i<121?32+Math.floor(i/11)*24:30+(i-121)*22;
-      const hits=incidence[i],vertex=hits.length===5,covered=hits.some(j=>j<count);
-      const last=!decoding&&hits.includes(count-1);
-      if(vertex)mark('rect',{x:x-6,y:y-6,width:12,height:12,fill:'none',stroke:blue,'stroke-width':2});
-      if(!vertex||last)mark('circle',{cx:x,cy:y,r:last?4:covered?2.6:5,
-        fill:last?blue:covered?'var(--muted)':'none',stroke:covered?'none':red,'stroke-width':1.8});
-      if(decoding&&i===state.index)mark('circle',{cx:x,cy:y,r:10,stroke:ink,fill:'none','stroke-width':1.5});
-      const hit=mark('rect',{x:x-11,y:y-11,width:22,height:22,fill:'transparent','data-point':i});
+      const x=i<121?36+i%11*24:337,y=i<121?277-Math.floor(i/11)*24:i===132?320:277-(i-121)*24;
+      const linesHere=incidence[i],vertex=linesHere.length===5;
+      const multiplicity=linesHere.filter(j=>j<count).length;
+      const latest=!decoding&&linesHere.includes(count-1);
+      const circle=(r,fill,stroke='none',w=0,opacity=1)=>mark('circle',{cx:x,cy:y,r,fill,stroke,'stroke-width':w,'fill-opacity':opacity});
+      if(vertex){
+        const column=A.findIndex(v=>v.every((a,k)=>a===p[k]));
+        circle(9,latest||support?.includes(column)?blue:ink);
+        mark('text',{x,y:y+5,style:'fill:var(--paper);font-size:15px'},column);
+      }else if(!multiplicity)circle(5.6,'none',red,1.8);
+      else circle(3+multiplicity,blue,'none',0,.25+.23*multiplicity);
+      if(latest)circle(11,'none',blue,1.5);
+      if(i===selected)circle(11,'none',ink,2.4);
+      const hit=mark('rect',{x:x-11.8,y:y-11.8,width:23.6,height:23.6,fill:'transparent','data-point':i});
       const tip=document.createElementNS(hit.namespaceURI,'title');
       tip.textContent='['+p.join(' : ')+']';hit.append(tip);
-      if(decoding)hit.onclick=()=>{state.index=i;state.leader=0;draw()};
+      hit.onclick=()=>{state.index=i;state.leader=0;state.inspect=true;draw()};
     });
-    if(decoding){decoder();return}
-    row().append(count+(count===1?' chord · ':' chords · ')+missing+' missed directions');
-    if(count===15)row().append('|',symbol('U(A)','\\cU(A)','paper-start'),'| = 12');
-    for(const n of [1,5,10,15])button(choices,String(n),()=>state.count=n,n===count);
-    step('Next chord',()=>state.count=count%15+1);
-    caption.textContent='The latest chord joins columns '+pairs[count-1].join(' and ')+'. Its points are blue. The grid lists [1 : Y : Z] with Z increasing downwards. The right strip lists [0 : 1 : Z] and [0 : 0 : 1]. Finite lines can wrap across rows.';
+    if(decoding){
+      decoder(options);
+      if(scene==='holes')step('Back to chords',()=>state.inspect=false);
+      return;
+    }
+    if(existing){
+      model.prepend(wrap);
+      existing.children[0].disabled=count===0;
+      existing.children[2].disabled=count===15;
+      existing.children[3].textContent=count===15?'Clear':'All 15';
+    }else{
+      const controls=element('div','','r-range');
+      const slider=element('input');
+      slider.type='range';slider.min=0;slider.max=15;slider.value=count;
+      slider.setAttribute('aria-label','Chords drawn');
+      const adjust=n=>{
+        state.count=n;
+        // Keep the live range in place through pointer capture.
+        for(const el of [...model.children])if(el!==controls)el.remove();
+        plane(controls);
+      };
+      const less=button(controls,'−',()=>state.count--);
+      less.setAttribute('aria-label','Remove a chord');less.disabled=!count;
+      controls.append(slider);
+      const more=button(controls,'+',()=>state.count++);
+      more.setAttribute('aria-label','Add a chord');more.disabled=count===15;
+      button(controls,count===15?'Clear':'All 15',()=>state.count=state.count===15?0:15);
+      slider.oninput=()=>adjust(Number(slider.value));
+      model.append(controls);
+    }
+    caption.textContent=count===15?'The twelve red rings satisfy XZ = Y² modulo 11. Select any point to decode a word.':
+      count?'Blue rings mark the twelve points of the latest chord. Darker dots lie on more chords. Select a point to decode using all fifteen.':
+      'The six numbered points are the columns. Add chords to cover the plane or select a point to decode.';
   }
-  function decoder(){
-    const i=state.index,s=points[i],hits=incidence[i];
-    const choicesOfSupport=hits.length===5?[[A.findIndex(v=>v.every((a,k)=>a===s[k]))]]:
-      hits.length?hits.map(j=>pairs[j]):triples;
-    const support=choicesOfSupport[state.leader];
+  function decoder(options){
+    const s=points[state.index],support=options[state.leader];
     // Extend a support to a basis. Cramer's rule gives zero on the added columns.
-    const basis=[...support,...ids.filter(k=>!support.includes(k))].slice(0,3);
-    const columns=basis.map(k=>A[k]);
-    const inv=seq(11).find(x=>mod(x*det(...columns))===1);
-    const e=ids.map(k=>basis.includes(k)?mod(inv*det(...basis.map(j=>j===k?s:A[j]))):0);
-    row().append(symbol('s','s','sec:intro'),' = ('+s.join(', ')+') · ',symbol('w(s)','w(s)','sec:intro'),' = '+support.length);
-    row('coordinate').textContent='e = ('+e.join(', ')+')';
-    const n=choicesOfSupport.length;
-    row().textContent='Nearest error '+(state.leader+1)+' of '+n;
+    function solve(indices){
+      const basis=[...indices,...ids.filter(k=>!indices.includes(k))].slice(0,3);
+      const columns=basis.map(k=>A[k]);
+      const inv=seq(11).find(x=>mod(x*det(...columns))===1);
+      return ids.map(k=>basis.includes(k)?mod(inv*det(...basis.map(j=>j===k?s:A[j]))):0);
+    }
+    const word=solve(options[0]),error=solve(support);
+    const nearest=word.map((n,k)=>mod(n-error[k]));
+    row('coordinate').append(symbol('Syndrome s','s','sec:intro'),' = ('+s.join(', ')+')');
+    const cells=row('r-word');
+    for(const [title,values] of [['Position',ids],['Received',word],['',error.map(n=>n?'↓':'·')],['Nearest',nearest]]){
+      cells.append(element('span',title));
+      values.forEach((n,k)=>cells.append(element('span',n,error[k]?'r-change':'')));
+    }
+    const n=options.length;
+    row('r-counter').textContent='Nearest word '+(state.leader+1)+' of '+n;
     for(const [size,label] of [[5,'Vertex'],[1,'One chord'],[2,'Two'],[3,'Three'],[0,'Deep hole']]){
       button(choices,label,()=>{
         do state.index=(state.index+1)%133;while(incidence[state.index].length!==size);
         state.leader=0;
-      },size===hits.length);
+      },size===incidence[state.index].length);
     }
-    if(n>1)step('Next error',()=>state.leader=(state.leader+1)%n);
-    caption.textContent='The nonzero entries select column'+(support.length===1?' ':'s ')+support.join(', ')+'. Their weighted sum equals s modulo 11. The strip on the right contains the twelve directions with X = 0.';
+    if(n>1)step('Next nearest',()=>state.leader=(state.leader+1)%n);
+    caption.textContent=(support.length===1?'One column gives this syndrome.':
+      support.length===2?'Each chord through this point gives a different two-position correction.':
+      'No pair reaches this point. Each of the twenty triples gives a different nearest word.')+
+      ' Subtract ('+error.join(', ')+') modulo 11.';
   }
   function triplesView(){
     const k=state.pairing,edges=matchings[k];
-    const mark=canvas('Six coordinates arranged schematically in a circle. The finite-plane intersection test appears below.');
-    const xy=ids.map(i=>[153+102*Math.sin(Math.PI*i/3),129-102*Math.cos(Math.PI*i/3)]);
+    const [a,b,c]=edges.map(j=>lines[j]);
+    const p=points.find(v=>!dot(v,a)&&!dot(v,b));
+    const test=dot(c,p);
+    const mark=canvas('Three pairs of columns. '+(test?'The three lines meet in three different points.':'All three lines meet at a single point.'));
+    const svg=model.lastElementChild;
+    svg.setAttribute('viewBox','0 0 306 218');
+    // A schematic of incidence, with concurrence decided in the finite field.
+    const y=test?156:108;
+    const positions=[[53,28,253,188],[253,28,53,188],[23,y,283,y]];
+    const xy=[];
+
     edges.forEach((j,h)=>{
-      const [a,b]=pairs[j], [x1,y1]=xy[a],[x2,y2]=xy[b];
+      const [a,b]=pairs[j], [x1,y1,x2,y2]=positions[h];
+      xy[a]=[x1,y1];xy[b]=[x2,y2];
       mark('line',{x1,x2,y1,y2,stroke:[blue,red,ink][h],'stroke-dasharray':['none','9 5','3 4'][h],'stroke-width':3});
     });
     xy.forEach(([x,y],i)=>{
       mark('circle',{cx:x,cy:y,r:16,fill:'var(--paper)',stroke:blue});
       mark('text',{x,y:y+6},i);
     });
-    const [a,b,c]=edges.map(j=>lines[j]);
-    const p=points.find(v=>!dot(v,a)&&!dot(v,b));
-    const test=dot(c,p);
+    for(const [cx,cy] of test?[[153,108],[93,y],[213,y]]:[[153,108]]){
+      mark('circle',{cx,cy,r:7,fill:red,stroke:'var(--paper)','stroke-width':2,'data-meeting':1});
+    }
     row().textContent=edges.map(j=>pairs[j].join('')).join('  ·  ');
     row().textContent='First two meet at ['+p.join(' : ')+']';
     row('coordinate').textContent='Third line at this point = '+test;
     row().append('Pairing '+(k+1)+' / 15 · ',test?'three intersections':'one triple point');
     step('Previous',()=>state.pairing=(k+14)%15);
     step('Next pairing',()=>state.pairing=(k+1)%15);
-    caption.textContent='The circle shows the pairing only. The first two lines are solid and dashed. Evaluate the third line modulo 11 using the cross product of its columns. Zero means all three meet. Across the fifteen pairings, ten give zero.';
+    caption.textContent='The sketch shows incidence, with the intersections marked in red. The first two lines are solid and dashed. Evaluate the third line modulo 11 using the cross product of its columns. Zero means all three meet. Across the fifteen pairings, ten give zero.';
   }
   function signs(){
     const t=triples[state.triple],other=ids.filter(i=>!t.includes(i));
@@ -210,7 +306,7 @@ function createGuide($,element,jump,root){
       return;
     }
     const [plate,title,heading,intro,lesson,next]=lessons[scene];
-    $('guideTitle').textContent=title;$('figtitle').textContent=heading;$('kind').textContent='exact example';
+    $('guideTitle').textContent=title;$('figtitle').textContent=heading;$('kind').textContent=scene==='triples'?'incidence sketch':'exact example';
     $('plate').href=doc+'visual_proof/guide.pdf#page='+(plate+1);
     $('plate').textContent='Visual guide · plate '+plate+' ↗';
     $('text').replaceChildren(element('h3',title),element('p',intro),element('p',lesson),

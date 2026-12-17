@@ -24,3 +24,24 @@
 #paperText #fig\:programme-map caption{padding-bottom:.5em}
 #paperText figure figcaption p{display:inline}
 #paperText code{font: .87em var(--mono);overflow-wrap:anywhere}
+.rigidity-guide #model{container-type:inline-size}
+.rigidity-guide .r-charts{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);align-items:center;gap:2%}
+.rigidity-guide #model .plane{max-width:25em}
+.rigidity-guide .r-side{color:var(--blue)}
+.rigidity-guide .r-label,.rigidity-guide .r-counter{font: .88em/1.5 var(--mono)}
+.rigidity-guide .r-count{color:var(--ink);line-height:1.4;margin-top:.5em}
+.rigidity-guide .r-range{display:flex;align-items:center;gap:.5em;margin:.6em auto 0}
+.rigidity-guide .r-range button{font: .95em var(--mono);border:1px solid var(--rule);min-height:40px;min-width:40px;padding:0 .55em}
+.rigidity-guide .r-range button:disabled{opacity:.45}
+.rigidity-guide .r-range input{flex:1;min-width:0;accent-color:var(--blue);margin:0}
+.rigidity-guide .r-word{display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));max-width:25em;margin:.6em auto;gap:0 .25em;line-height:1.5;font-variant-numeric:tabular-nums}
+.rigidity-guide .r-word span:nth-child(7n+1){text-align:left;font-size:.9em;color:var(--muted)}
+.rigidity-guide .r-word span:nth-child(-n+7){font: .8em/2 var(--mono)}
+.rigidity-guide .r-change{color:var(--rust);background:color-mix(in srgb,var(--rust) 8%,transparent)}
+@container (max-width:440px){
+ .rigidity-guide .r-charts{display:flex;flex-direction:column}
+ .rigidity-guide .r-side{display:grid;grid-template-columns:40% 60%;width:100%;max-width:18em;align-items:center}
+ .rigidity-guide .r-side svg{grid-row:span 2}
+ .rigidity-guide .r-count{align-self:start;margin-top:.15em}
+ .rigidity-guide .r-label{align-self:end}
+}
