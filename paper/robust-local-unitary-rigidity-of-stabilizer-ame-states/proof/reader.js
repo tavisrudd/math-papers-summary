@@ -612,8 +612,12 @@ const primaryReader=createReader(document);
     const fy=rect.height?(frame.top+y-rect.top)/rect.height:.5;
     scale=Math.min(8,Math.max(1,value));
     if(image.naturalWidth){
-      const fit=Math.min(view.offsetWidth,view.offsetHeight*image.naturalWidth/image.naturalHeight);
-      image.style.width=Math.floor(fit*scale)+'px';
+      // At Fit, one source pixel occupies at most one physical display pixel.
+      // Measure the viewport without zoom scrollbars so Fit restores its original size.
+      const density=window.devicePixelRatio||1;
+      const available=Math.min(view.offsetWidth,view.offsetHeight*image.naturalWidth/image.naturalHeight);
+      const pixels=Math.min(image.naturalWidth,Math.floor(available*density));
+      image.style.width=(pixels*scale/density)+'px';
       view.scrollLeft=fx*image.offsetWidth-x;
       view.scrollTop=fy*image.offsetHeight-y;
     }
