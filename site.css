@@ -118,6 +118,7 @@ nav a {white-space:nowrap}
 .guide-cover:hover span {color:var(--blue);text-decoration:underline}
 .guide-field,.guide-topic a,.guide-jumps small {font:.75rem/1.4 var(--mono);color:var(--rust)}
 .guide-field {margin:.85rem 0 .3rem;letter-spacing:.035em;text-transform:uppercase}
+.guide-cover + .related-paper {margin-top:.55rem}
 .guide-grid .related-paper {font-size:1rem;line-height:1.3;text-wrap:pretty}
 .guide-grid details,.guide-grid details a,.guide-grid .series-link {margin-top:.6rem}
 .guide-grid summary,.guide-grid .series-link {cursor:pointer;font:.8125rem/1.4 var(--mono);color:var(--blue)}
