@@ -16,6 +16,7 @@ toggleStack.onclick=()=>layout(desk.dataset.layout==='paper'?'stack':'paper');
 // Retain the top paragraph through changes in line wrapping.
 let place;
 function remember(){
+  place=null;
   if(!paper.clientWidth)return;
   const rect=paper.getBoundingClientRect();
   const top=rect.top+Math.min(40,rect.height/3);
@@ -29,6 +30,8 @@ function layout(which){
   remember();
   desk.dataset.layout=small.matches&&which==='side'?'stack':which;
   const expanded=desk.dataset.layout!=='paper';
+  const toolbar=expanded?$('lock').parentNode:$('paperPDF').parentNode;
+  if(toggleStack.parentNode!==toolbar)toolbar.insertBefore(toggleStack,expanded?$('lock'):null);
   toggleStack.setAttribute('aria-expanded',expanded);
   toggleStack.title=(expanded?'Hide':'Show')+' companion stack';
   toggleStack.setAttribute('aria-label',toggleStack.title);
@@ -43,40 +46,65 @@ small.addEventListener('change',()=>layout(desk.dataset.layout));
 layout(small.matches?'stack':'side');
 const bar=$('divider');
 function divide(n){
-  remember();
+  const rewrap=desk.dataset.layout==='side';
+  if(rewrap)remember();
   const value=Math.max(25,Math.min(75,Math.round(n)));
   desk.style.setProperty('--split',value+'%');
   bar.setAttribute('aria-valuenow',value);
-  restore();
+  if(rewrap)restore();
 }
 // Measure from the initial contact so grabbing the edge never moves the split.
 let drag;
 bar.title='Drag to resize. Tap for more paper, more companion, or equal panes.';
-bar.onpointerdown=e=>{
-  if(!e.isPrimary||e.button!==0)return;
-  bar.setPointerCapture(e.pointerId);
+function beginDrag(point,id){
   const vertical=desk.dataset.layout==='stack';
-  drag={id:e.pointerId,axis:vertical?'clientY':'clientX',
-    size:vertical?desk.clientHeight:desk.clientWidth,
-    start:vertical?e.clientY:e.clientX,value:+bar.getAttribute('aria-valuenow'),moved:false};
-};
-bar.onpointermove=e=>{
-  if(drag?.id!==e.pointerId)return;
-  const delta=e[drag.axis]-drag.start;
-  if(!drag.moved&&e.pointerType==='touch'&&Math.abs(delta)<6)return;
+  drag={id,axis:vertical?'clientY':'clientX',size:vertical?desk.clientHeight:desk.clientWidth,
+    start:vertical?point.clientY:point.clientX,value:+bar.getAttribute('aria-valuenow'),moved:false};
+}
+function moveDrag(point,touch){
+  const delta=point[drag.axis]-drag.start;
+  if(!drag.moved&&touch&&Math.abs(delta)<6)return;
   drag.moved=true;
   divide(drag.value+100*delta/drag.size);
-};
-bar.onpointerup=e=>{
-  if(drag?.id!==e.pointerId)return;
-  if(!drag.moved&&e.pointerType==='touch'){
+}
+function endDrag(touch){
+  if(!drag.moved&&touch){
     const morePaper=desk.classList.contains('reverse')?35:65;
     divide(drag.value===50?morePaper:drag.value===morePaper?100-morePaper:50);
-    e.preventDefault();
   }
   drag=null;
+}
+bar.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||drag)return;
+  beginDrag(e,e.pointerId);
+  if(e.pointerType!=='touch'){e.preventDefault();bar.setPointerCapture(e.pointerId)}
 };
-bar.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};
+bar.onpointermove=e=>{
+  if(drag?.id===e.pointerId)moveDrag(e,e.pointerType==='touch');
+};
+bar.onpointerup=e=>{
+  if(drag?.id===e.pointerId)endDrag(e.pointerType==='touch');
+};
+bar.onpointercancel=bar.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};
+// Touch events stay on the original separator even when WebKit cancels
+// pointer capture. Suppress scrolling only on the handle.
+bar.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1){drag=null;return}
+  e.preventDefault();
+  beginDrag(e.touches[0],'touch');
+},{passive:false});
+bar.addEventListener('touchmove',e=>{
+  if(drag?.id!=='touch')return;
+  e.preventDefault();
+  moveDrag(e.touches[0],true);
+},{passive:false});
+bar.addEventListener('touchend',e=>{
+  if(drag?.id!=='touch')return;
+  moveDrag(e.changedTouches[0],true);
+  endDrag(true);
+  saveLayout();
+});
+bar.addEventListener('touchcancel',()=>{drag=null});
 bar.ondblclick=e=>{if(!e.sourceCapabilities?.firesTouchEvents)divide(50)};
 bar.onkeydown=e=>{
   if(!e.key.startsWith('Arrow'))return;
@@ -177,6 +205,7 @@ function createPane(root,api,host){
   const visualHeading=element('h3','Visual');
   visualHeading.className='visualHeading';
   $('connections').after(visualHeading,companion.querySelector('.spread'));
+  if(root!==document)$('toggleStack').onclick=()=>layout('paper');
   const actions=companion.querySelectorAll('button[data-pane]');
   let pinned=false,current,mode='links',restoreMode='links',reference,symbolRef;
   const close=companion.querySelector('.closePane');

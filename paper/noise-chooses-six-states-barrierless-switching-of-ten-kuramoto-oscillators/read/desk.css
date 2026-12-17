@@ -128,11 +128,19 @@
  .bookbar .overview{display:block;padding:0;font-size:18px}
  .layouts{order:3;width:100%;overflow:auto;justify-content:space-between}
 }
-#toggleStack{display:none}
+.stackToggle{display:none}
 @media(max-width:720px){
- #toggleStack{display:grid;place-items:center;width:44px;height:44px;color:var(--blue)}
- #toggleStack[aria-expanded=false]{color:var(--muted)}
- #toggleStack[aria-expanded=false] path:last-child{display:none}
+ #companion .tools :is(#lock,.addPane,.closePane:disabled){display:none}
+ #companion .tools .stackToggle,#manuscript .tools .stackToggle{
+   display:grid;place-items:center;flex:0 0 44px;height:44px;margin-left:auto;
+   padding:0;color:#999;touch-action:manipulation;-webkit-appearance:none
+ }
+ .stackToggle svg{pointer-events:none}
+ .stackToggle[aria-expanded=false] path:last-child{display:none}
+ #companion .tools{position:relative;z-index:1;background:var(--paper)}
+ #desk[data-layout=stack] #manuscript{overflow:clip}
+ #desk[data-layout=stack] #divider{z-index:1;background-color:var(--paper)}
+ #desk[data-layout=stack] #paperText{contain:paint}
  .bookbar .overview{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
  [data-layout=side]:is(button){display:none}
  .tools{min-height:43px;padding-block:.1em}
@@ -308,4 +316,8 @@ html:has(.book){overflow:hidden}
 @media (pointer:coarse),(max-width:720px){
  #desk[data-layout=stack] #divider,.paneHandle{flex-basis:32px;position:relative;background-size:56px 4px,100% 1px}
  #desk[data-layout=stack] #divider::after,.paneHandle::after{content:"";position:absolute;inset:-12px 0 0;margin:auto;width:88px;height:44px}
+}
+@media(max-width:359px){
+ #companion .tools{padding-inline:3px;column-gap:4px}
+ #companion .tools [data-pane]{font-size:11px;letter-spacing:-.02em}
 }
