@@ -1,0 +1,18 @@
+.book .skew-guide #guideTitle,body:not(.book) .skew-guide #text h3{display:none}
+.skew-guide .chapters{gap:.45em 1.45em;flex-wrap:wrap}
+.skew-guide #text h3{margin:.55em 0}
+.skew-guide #text p{margin:.7em 0}
+.skew-guide #model svg{display:block;width:100%;max-width:26rem;margin:.35em auto;fill:var(--ink);text-anchor:middle;font:17px 'STIX Two Text',serif}
+.skew-guide #model text[data-symbol]:hover{fill:var(--rust);text-decoration:underline}
+.skew-guide #choices{display:flex;flex-wrap:wrap;gap:.25em .9em;justify-content:center;align-items:center}
+.skew-guide #choices button{padding:.35em .15em;min-width:2em;min-height:40px;color:var(--blue);border-bottom:2px solid transparent}
+.skew-guide #choices button[aria-pressed=true]{border-color:var(--rust);color:var(--ink)}
+.skew-guide #choices label.track{display:flex;gap:.6em;width:100%;align-items:center;text-transform:none;color:var(--ink);font:1em 'STIX Two Text',serif;letter-spacing:normal}
+.skew-guide #choices input{min-width:0;flex:1;accent-color:var(--rust);height:38px}
+.skew-guide #choices output{min-width:3em;text-align:right;color:var(--blue)}
+.skew-guide #caption{font-size:.95em;line-height:1.45;min-height:3.5em}
+.skew-guide #model [role=button]{cursor:pointer}
+.skew-guide #model [role=button]:hover .rim,.skew-guide #model [role=button]:focus-visible .rim{stroke:var(--blue)}
+#companion .skew-guide #connections>:is(.legend,h2){display:none}
+#companion .skew-guide #connections .proofgrid{display:flex;flex-direction:column;gap:.8em;margin:0}
+#companion .skew-guide #map{order:-1}
