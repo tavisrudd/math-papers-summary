@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Our map of mathematics · Tavis Rudd</title>
 <meta name="description" content="Explore a map of mathematical papers, trace objects across fields and follow the questions they raised.">
-<link rel="stylesheet" href="atlas.css?v=998e298c3a78">
+<link rel="stylesheet" href="atlas.css?v=5094a5b69a40">
 <script defer src="data.js?v=a3427dc6d0d1"></script>
-<script defer src="atlas.js?v=9ccb90e05278"></script>
+<script defer src="atlas.js?v=6931bb36560e"></script>
 <!-- Portfolio style -->
+<script src="../site.js"></script>
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/package/dist/katex.min.css">
 <script defer src="../assets/package/dist/katex.min.js"></script>
@@ -99,7 +100,7 @@
  "ERG": "../ergodis/"
 }</script>
 <style>
-body {font-size:1rem;line-height:1.5;background:#f2eee3}
+body {font-size:1rem;line-height:1.5;background:var(--paper)}
 h1 {font-size:clamp(1.9rem,3vw,2.625rem)}
 h2 {font-size:clamp(1.5rem,2.1vw,1.75rem)}
 .reading .paper {font-size:1rem}
@@ -109,6 +110,33 @@ h2 {font-size:clamp(1.5rem,2.1vw,1.75rem)}
 .imprint,.kicker,footer,.number,.label,.related .kicker,.field .number {font-size:.8125rem}
 #sheet {background:white}
 small {font-size:.875rem}
+:root {
+  --paper:#f2eee3; --ink:#282820; --muted:#666458; --blue:#254c87; --rust:#ad3d28;
+  --rule:color-mix(in srgb,var(--ink) 12%,transparent);
+  --mono:'IBM Plex Mono',monospace;
+}
+:root[data-theme=carbon] {
+  --paper:#181819; --ink:#eae4d8; --muted:#b1afab; --blue:#9db8e5; --rust:#dd8873;
+  --inset-tint:var(--blue);
+  color-scheme:dark;
+}
+* {box-sizing:border-box}
+body {margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 'STIX Two Text',Georgia,serif}
+.bar {width:min(89%,1280px);margin:auto}
+header {border-bottom:1px solid var(--rule)}
+.bar,header nav,footer,.actions {display:flex;align-items:center;gap:clamp(16px,2.4vw,40px)}
+.bar,footer {justify-content:space-between;padding:21px 0}
+.bar {flex-wrap:wrap;padding:15px 0}
+@media(max-width:1120px) {
+ .bar {gap:12px}
+ header nav {order:3;width:100%;flex-wrap:wrap;gap:10px 22px}
+}
+a,header button {color:var(--blue);cursor:pointer;text-decoration:none}
+a:hover,a[aria-current] {text-decoration:underline;text-underline-offset:.24em}
+header button {background:none;padding:0;border:0}
+header nav,header button {font:.875rem/1.45 var(--mono)}
+header nav a {color:var(--ink)}
+a[aria-current],.eyebrow,small {color:var(--blue)}
 .brand {
   display:inline-grid;text-align:center;white-space:nowrap;color:var(--ink);
   font:400 clamp(1.125rem,1.6vw,1.375rem)/1 'STIX Two Text',Georgia,serif;
@@ -121,11 +149,14 @@ small {font-size:.875rem}
 </style><!-- End portfolio style -->
 </head>
 <body>
-<header>
-  <div class="imprint"><a class="brand" aria-label="Hard Problems over Hidden Structure" href="../"><span>Hard Problems</span><em>Hidden Structure</em></a>　<a href="../visual-guides/">Visual Guides</a></div>
+<header><div class="bar"><a class="brand" aria-label="Hard Problems over Hidden Structure" href="../"><span>Hard Problems</span><em>Hidden Structure</em></a>
+<nav><a  href="../discover/">Discover</a><a  href="../papers/">Papers</a><a  href="../visual-guides/">Visual Guides</a><a  href="../ergodis/">Ergodis</a><a aria-current="page" href="../docs/">Atlas ↗</a></nav>
+<button id="theme" aria-label="Switch colour theme">Carbon</button></div></header>
+<div class="atlas-page">
+<div class="map-heading">
   <h1>Our map of mathematics</h1>
   <nav aria-label="Map views"><a href="#papers">Papers</a><a href="#r0">Objects</a><a href="#q0">Questions</a></nav>
-</header>
+</div>
 <main>
   <section aria-label="Interactive map">
     <div id="tools">
@@ -146,7 +177,7 @@ small {font-size:.875rem}
 </main>
 <footer>
   <a href="../">Research portfolio ↗</a>
-  <a href="../investigate/">Paper catalogue ↗</a>
+  <a href="../papers/">Paper catalogue ↗</a>
   <a id="pdf" href="../atlas/atlas.pdf">Open the atlas (PDF) ↗</a>
 </footer>
 <dialog id="paper-dialog" aria-labelledby="paper-title">
@@ -156,5 +187,6 @@ small {font-size:.875rem}
   <div id="paper-actions"></div>
   <div id="paper-extra"></div>
 </dialog>
+</div>
 </body>
 </html>

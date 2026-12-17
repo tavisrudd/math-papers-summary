@@ -3,7 +3,7 @@ const {papers, fields, routes, questions, links} = atlas;
 const el = id => document.getElementById(id);
 const view = el('viewport'), sheet = el('sheet'), notes = el('notes'), tip = el('tip');
 const paperRoutes = JSON.parse(el('paper-routes').textContent);
-const tabs = document.querySelectorAll('nav a');
+const tabs = document.querySelectorAll('.map-heading nav a');
 const keys = Object.keys(fields);
 const fieldId = area => 'field' + area;
 const questionId = area => 'q' + questions.findIndex(q => q.area === area);
