@@ -1,14 +1,14 @@
 #reader{padding-top:1.25em;--wash:color-mix(in srgb,var(--paper),var(--ink) 3%);overflow-wrap:anywhere}
 #reader [hidden]{display:none}
 .trail,.chapters,.legend,.measure,.track,.controls,.more{display:flex;align-items:baseline;justify-content:space-between;gap:1em}
-.trail,.legend,#reader label,#reader small,#indexLink{font:clamp(14px,1.18vw,17px)/1.45 var(--mono);color:var(--blue)}
+.trail,.legend,#reader label,#reader small,#indexLink{font:.875rem/1.45 var(--mono);color:var(--blue)}
 .trail span,.legend>span:first-child,#reader label,#reader small{text-transform:uppercase;letter-spacing:.045em}
 .chapters{margin:1.1em 0 1.65em;border-block:1px solid var(--rule);align-items:stretch;justify-content:flex-start;gap:2.2em}
 .chapters a{padding:.52em 0;font-size:1.12em;line-height:1.2}
 .chapters a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--rust);text-decoration:none}
 #reader small{display:block;margin-bottom:.26em}
 #indexLink{margin-left:auto;align-self:center}
-#reader h1{font-size:clamp(40px,4.85vw,72px);margin:0 0 .22em}
+#reader h1{font-size:clamp(1.75rem,2.8vw,2.25rem);margin:0 0 .22em}
 #title-graph>p,#title-bridge>p{max-width:78ch;font-size:1.1em}
 .spread,.proofgrid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:5%;align-items:start;margin:1.5em 0}
 #reader figure{padding:1.05em;background:var(--wash)}
@@ -72,10 +72,10 @@
   #declarations a{font-size:clamp(14px,1.08vw,16px);padding:.63em .4em}
   #declarations{max-height:clamp(16em,55vh,28em);scrollbar-width:thin}
 }
-#signature pre{white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(15px,1.24vw,19px)/1.62 var(--mono);padding:1em;background:var(--wash)}
+#signature pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.9375rem/1.55 var(--mono);padding:1em;background:var(--wash)}
 #signature code{font:inherit}
 #focusNote,.coverage{color:var(--muted)}
-#map h3{font-size:1.46em;margin-bottom:.3em}
+#map h3{font-size:1.25em;margin-bottom:.3em}
 #map small:not(:first-child){border-top:1px solid var(--rule);padding-top:.85em;margin-top:1.25em}
 #map a:not([target],.passage){display:block}
 #map p{white-space:pre-line}
@@ -94,7 +94,7 @@
   #indexLink{grid-column:span 2;margin:0}
   #reader figure{padding:.7em}
   #reader .controls{gap:.4em}
-  #reader .controls button{font-size:18px;min-height:44px}
+  #reader .controls button{font-size:1rem;min-height:44px}
   .legend i{font-size:16px}
   #reader .legend{gap:.3em}
   #reader .katex-display{font-size: .85em}
@@ -131,3 +131,11 @@
 #record code a{text-decoration:underline;text-underline-offset:.16em}
 #record .katex{font-size:1.03em}
 #record p{line-height:1.66}
+#map .result-meta,#map .result-actions{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2em 1em}
+#map .result-meta{justify-content:space-between}
+#map .result-meta small{margin:0}
+#map .result-meta .coverage{font:.8125rem/1.4 var(--mono);margin-left:auto}
+#map .result-scope{margin:.4em 0;line-height:1.4;max-width:62ch}
+#map .result-actions{margin:.35em 0 .65em}
+#map .result-actions a{margin-top:0;white-space:nowrap}
+#map .result-actions a[target]{margin-left:auto;font-size:.92em}

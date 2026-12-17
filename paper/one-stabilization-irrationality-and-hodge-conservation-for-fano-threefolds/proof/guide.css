@@ -1,0 +1,20 @@
+.book #guideTitle{display:none}
+.fano #model img,.fano #model svg{display:block;width:100%;height:auto}
+.fano #model img{margin:.65em auto}
+.fano #model text{font:27px 'STIX Two Text',serif;fill:var(--ink);text-anchor:middle;white-space:pre}
+.fano #model rect{stroke-width:1.5}
+.fano .simple{stroke:var(--muted);fill:none}
+.fano .counted{stroke:var(--rust);fill:color-mix(in srgb,var(--rust) 10%,transparent)}
+.fano #choices{gap:.4em;flex-wrap:wrap}
+.fano #choices [aria-pressed=true]{box-shadow:0 2px var(--rust);color:var(--ink)}
+.fano #choices :disabled{opacity:.5}
+.fano #text>a{display:block;margin:.35em 0;font-size:.92em}
+.fano #text h3{margin:.6em 0;font-size:1.25em}
+.fano #text details[open] summary::after{content:'●';font-size:.65em}
+.fano #text details:not([open]) summary::after{content:'○';font-size:.65em}
+.fano #text details[open] p{margin:.2em auto}
+.fano #record{overflow-wrap:anywhere}
+.fano .chapters{flex-wrap:wrap;gap:.25em 1em}
+#paperText table{display:block;max-width:100%;overflow-x:auto}
+.fano #model text.rank{font:17px var(--mono);fill:var(--muted)}
+.fano #model text[data-symbol]:hover{fill:var(--rust)}

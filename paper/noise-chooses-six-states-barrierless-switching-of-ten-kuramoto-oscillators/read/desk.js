@@ -6,7 +6,7 @@ const headings=[...paper.querySelectorAll('h1,h2')];
 const contexts=[...paper.querySelectorAll('[data-for],h1,h2')];
 let pending=false;
 const {element,jump}=primaryReader;
-const macros={'\\R':'\\mathbb{R}','\\C':'\\mathbb{C}','\\Z':'\\mathbb{Z}','\\one':'\\mathbf{1}',
+const macros=profile?.macros||{'\\R':'\\mathbb{R}','\\C':'\\mathbb{C}','\\Z':'\\mathbb{Z}','\\one':'\\mathbf{1}',
   '\\diag':'\\operatorname{diag}','\\tr':'\\operatorname{tr}','\\supp':'\\operatorname{supp}',
   '\\M':'\\mathcal{M}','\\Q':'\\mathcal{Q}','\\D':'\\mathcal{D}','\\E':'\\mathcal{E}',
   '\\dd':'\\,\\mathrm{d}','\\dvol':'\\,\\mathrm{d}\\mathrm{vol}'};
@@ -154,7 +154,8 @@ function createPane(root,api,host){
   }
   if(root!==document)root.addEventListener('click',binding);
   bindPreviews(companion,symbolSelector);
-  api.onDraw(bridge=>{
+  if(profile)api.identifyGuide((el,form)=>identify(el,'sec:cubic-proof',form));
+  else api.onDraw(bridge=>{
     const labels=[...$('scene').querySelectorAll('text')];
     if(bridge){
       for(const label of labels.filter(n=>n.textContent.startsWith('λ')))
@@ -187,7 +188,7 @@ function createPane(root,api,host){
   }
   function select(id,which){
     const featured=Object.hasOwn(claims,id);
-    if(featured&&api.chapter!==id.slice(4))show(id.slice(4),block=>renderBlock(block,document.getElementById(id)));
+    if(featured&&api.chapter!==chapterFor(id))show(chapterFor(id),block=>renderBlock(block,document.getElementById(id)));
 
     if(current!==id||api.picked!==id){
       $('query').value='';
@@ -206,20 +207,22 @@ function createPane(root,api,host){
   }
   $('locate').onclick=()=>visit(()=>jumpPaper(current));
   function bibliography(box,id,heading,copy,go){
-    const source=Object.entries(nodes).find(([,n])=>n.bib===id);
+    const sources=Object.entries(nodes).filter(([,n])=>n.bib===id);
     const cited=new Map();
-    if(source){
-      const [key,node]=source;
+    for(const [key,node] of sources){
       const context=element('section','','source-context');
       const [pinpoint,use]=node.detail.split('\n\n');
       context.append(element('small',heading),element('h3',node.title),
-        element('p',pinpoint),element('p',use),copy,api.sourceNotes(node));
+        element('p',pinpoint),element('p',use));
+      if(node===sources[0][1])context.append(copy);
+      context.append(api.sourceNotes(node));
       renderMathInElement(context,{throwOnError:false});
       box.append(context);
       for(const [k,n] of Object.entries(nodes)){
         if(n.sources.includes(key))cited.set(k,n.number+' · '+n.title);
       }
-    }else{
+    }
+    if(!sources.length){
       box.append(element('h3',heading),copy);
     }
     const places=new Map();
@@ -367,7 +370,7 @@ function createPane(root,api,host){
     }
     const [type,key,name]=id.split('/');
     if(type==='lean'){
-      if(key!==api.chapter)openResult('thm:'+key,'lean');
+      if(key!==api.chapter)openResult(keyFor(key),'lean');
       $('term').value='';
       pane('lean');declaration(name);
       scrollToElement(scroller,$('signature'));
@@ -380,7 +383,7 @@ function createPane(root,api,host){
       if(nodes[key].page)openResult(key,'links');
       else {inspect(key);pane('links')}
       scrollToElement(scroller,$('map'));
-    }else if(type==='graph'||type==='bridge')openResult('thm:'+type,'visual');
+    }else if(Object.hasOwn(claims,keyFor(type)))openResult(keyFor(type),'visual');
   }
 
   function sync(key){
@@ -439,7 +442,7 @@ function createPane(root,api,host){
     select(key,'lean');declaration(name);scrollToElement(scroller,$('signature'));
     highlight(paragraph);scrollToElement(paper,paragraph);
   }
-  if(root===document)select('thm:graph','visual');
+  if(root===document)select(firstKey,'visual');
   return {host,close,configure,save,restore,sync,select,openResult,navigateLink,symbolCard,revealSymbol,showReference,leanStep,
     get mode(){return mode},get pinned(){return pinned},get current(){return current}};
 }
@@ -453,9 +456,10 @@ function follow(){
   const context=contexts.findLast(above)||headings[0];
   let key=context.dataset.for;
   if(!key){
-    if(['paper-start','sec:intro','sec:geometry'].includes(context.id))key='thm:graph';
+    if(profile)key=profile.sections[context.id];
+    else if(['paper-start','sec:intro','sec:geometry'].includes(context.id))key='thm:graph';
     else if(context.id==='sec:bridge')key='thm:bridge';
-    else key=contexts.slice(contexts.indexOf(context)+1).find(el=>el.dataset.for)?.dataset.for;
+    if(!key)key=contexts.slice(contexts.indexOf(context)+1).find(el=>el.dataset.for)?.dataset.for;
   }
   for(const p of panels)p.sync(key);
 }
@@ -474,17 +478,23 @@ function excerpt(target){
 }
 for(const el of paper.querySelectorAll('.statement')){
   const key=el.id;
+  if(!nodes[key])continue;
   const row=element('div','','jumpbar');
   const opts=claims[key]?['visual','lean','links']:['links'];
   for(const type of opts){
-    const title={visual:'Explore visually',lean:'Lean · '+nodes[key].coverage,links:'Connections'}[type];
+    const title={visual:'Explore visually',lean:'Lean · '+nodes[key].coverage.replaceAll('_',' '),links:'Connections'}[type];
     const btn=element('button',title);
     btn.onclick=()=>visit(()=>targetPane(type).openResult(key,type));
     row.append(btn);
   }
   const proof=element('button','Proof ↓');
   proof.onclick=()=>visit(()=>jumpPaper('proof-'+key));
-  row.append(proof);
+  if($('proof-'+key))row.append(proof);
+  if(profile&&claims[key]&&$('proof-'+key)){
+    const formal=element('button','Lean · '+nodes[key].coverage.replaceAll('_',' '),'lean-step');
+    formal.onclick=()=>visit(()=>targetPane('lean').select(key,'lean'));
+    $('proof-'+key).append(formal);
+  }
   el.append(row);
 }
 const toc=$('toc'),contents=$('contents'),menu=$('sectionList'),peek=$('peek');
@@ -772,6 +782,10 @@ function binding(e){
   if(!link.hash||link.origin!==location.origin||link.pathname!==location.pathname)return;
   e.preventDefault();
   const id=link.hash.slice(1);
+  if(link.dataset.explore){
+    visit(()=>targetPane('visual').openResult(link.dataset.explore,'visual'));
+    return;
+  }
   if(link.hasAttribute('data-passage')||link.classList.contains('permalink')){
     visit(()=>jumpPaper(id));
     return;
@@ -782,7 +796,7 @@ function binding(e){
     return;
   }
   const type=id.startsWith('lean/')?'lean':id.startsWith('node/')?'links':
-    ['graph','bridge'].includes(id)?'visual':link.closest('.statement h3')?(claims[id]?'visual':'links'):'ref';
+    Object.hasOwn(claims,keyFor(id))?'visual':link.closest('.statement h3')?(claims[id]?'visual':'links'):'ref';
   visit(()=>targetPane(type).navigateLink(link));
 }
 desk.addEventListener('click',binding);
@@ -802,9 +816,11 @@ function highlight(p){
   paper.querySelector('.focused')?.classList.remove('focused');
   p?.classList.add('focused');
 }
+if(!profile){
 connect('thm:graph',0,'Energy along the circle','phaseEnergy_quadratureCircle');
 connect('thm:graph',1,'The rectangle argument','rectangleGroundState_onCircle');
 connect('thm:bridge',0,'Squared coupling identity','switchedCoupling_cos_two_mul_sq');
+}
 // Use the paper's existing paragraphs, figures and proof blocks as units.
 // This keeps all prose and anchors available to browser search on first paint.
 const blocks=[...paper.children].filter(el=>!el.matches('script'));

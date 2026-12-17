@@ -99,13 +99,19 @@
  "ERG": "../ergodis/"
 }</script>
 <style>
-body {font-size:21px;line-height:1.42;background:#f2eee3}
-.imprint,.kicker,footer,.number,.label,.related .kicker,.field .number {font-size:16px}
+body {font-size:1rem;line-height:1.5;background:#f2eee3}
+h1 {font-size:clamp(1.9rem,3vw,2.625rem)}
+h2 {font-size:clamp(1.5rem,2.1vw,1.75rem)}
+.reading .paper {font-size:1rem}
+#paper-dialog,#paper-actions,#paper-extra blockquote {font-size:.9375rem}
+#paper-title {font-size:1.375rem}
+#tip {font-size:.875rem}
+.imprint,.kicker,footer,.number,.label,.related .kicker,.field .number {font-size:.8125rem}
 #sheet {background:white}
-small {font-size:17px}
+small {font-size:.875rem}
 .brand {
   display:inline-grid;text-align:center;white-space:nowrap;color:var(--ink);
-  font:400 clamp(21px,1.8vw,27px)/1 'STIX Two Text',Georgia,serif;
+  font:400 clamp(1.125rem,1.6vw,1.375rem)/1 'STIX Two Text',Georgia,serif;
   text-transform:none;letter-spacing:-.025em;
 }
 .brand span {padding:0 .25em .14em;border-bottom:1.5px solid var(--rust)}

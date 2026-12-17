@@ -1,4 +1,4 @@
-.book{height:100dvh;display:flex;flex-direction:column;overflow:hidden;--edge:clamp(18px,2.7vw,48px);font-size:clamp(19px,1.48vw,23px)}
+.book{height:100dvh;display:flex;flex-direction:column;overflow:hidden;--edge:clamp(18px,2.7vw,48px);font-size:1rem}
 .bookbar,.layouts,.tools,.current{display:flex;align-items:center;gap:1.25em}
 .bookbar{padding:12px 2.4%;gap:2em}
 .bookbar .brand{font-size:21px}
@@ -26,13 +26,13 @@
 
 #lock{margin-left:auto;color:var(--blue)}
 #paperText,#compScroll{overflow:auto;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;overscroll-behavior:contain;outline-offset:-3px}
-#paperText{line-height:1.54;padding:1.45em max(clamp(18px,2vw,34px), (100% - 84ch)/2) 40vh;overflow-wrap:anywhere}
-#paperText h1{font-size:clamp(34px,6cqw,60px);margin:0 0 .5em}
-#paperText h2{font-size:clamp(30px,4.6cqw,44px);border-top:1px solid var(--rule);padding-top:.8em}
-#paperText h3{font-size:1.32em;line-height:1.25;margin-bottom:.55em}
-#paperText h4,.byline{color:var(--blue);font:16px/1.5 var(--mono);margin:1.3em 0 .55em}
+#paperText{line-height:1.5;padding:1.45em max(clamp(16px,2vw,34px), (100% - 50rem)/2) 40vh;overflow-wrap:anywhere}
+#paperText h1{font-size:1.75em;line-height:1.15;margin:0 0 .5em}
+#paperText h2{font-size:1.4em;line-height:1.2;border-top:1px solid var(--rule);padding-top:.8em}
+#paperText h3{font-size:1.2em;line-height:1.25;margin-bottom:.55em}
+#paperText h4,.byline{color:var(--blue);font:14px/1.5 var(--mono);margin:1.3em 0 .55em}
 #paperText h4{text-transform:uppercase;letter-spacing:.06em}
-.reader-feedback{color:var(--muted);font:15px/1.5 var(--mono)}
+.reader-feedback{color:var(--muted);font:14px/1.5 var(--mono)}
 .reader-feedback a{white-space:nowrap}
 .book{--math-ink:color-mix(in srgb,var(--blue) 59%,var(--ink))}
 .book figcaption span{margin-right:0}
@@ -54,7 +54,7 @@
 #paperText .written h4{display:inline;font:italic 1.08em 'STIX Two Text',serif;letter-spacing:0;text-transform:none;color:var(--ink)}
 #paperText .written h4{margin:0}
 #paperText .written .qed{float:right}
-#paperText .jumpbar{display:flex;flex-wrap:wrap;gap:1em;margin:.55em 0 0}
+#paperText .jumpbar{display:flex;flex-wrap:wrap;gap:.15em 1em;margin:.55em 0 0}
 #paperText .jumpbar button{font-size:15px;min-height:36px}
 #paperText .jumpbar button:hover{text-decoration:underline}
 #paperText figure{margin:1.6em auto;overflow:auto}
@@ -76,10 +76,16 @@
 .book #reader :is(.trail,.chapters,#title-graph,#title-bridge,#return,#backStep,#toggleIndex){display:none}
 .book #reader .spread,.book #reader .proofgrid{width:100%;margin:.5em 0;display:block}
 .book #reader section{padding:0;margin:.5em 0}
-.book #reader h2{font-size:1.25em}
+#companion :is(#reader h2,#glossary h2,#map h3,#citation h3,#text h3){font-size:1.1em;line-height:1.2}
+#companion #text summary{font-size:1.06em}
+#companion #reader :is(.legend,small,label:not(.track)){font-size:.8125rem}
+#companion .legend i{font-size:.9375rem}
+#companion #declarations a{font-size:.875rem}
+#companion #signature pre{font-size:.875rem}
+#companion .current a{font-size:.8125rem}
 .book #reader figure{padding:.25em;margin:0 auto .5em;max-width:700px}
 .book #reader :is(#declarations,#nodes){max-height:9em;margin-bottom:.45em}
-.book #reader #signature pre{font-size:clamp(15px,2.35cqw,18px);padding:.55em;line-height:1.4;margin:.4em 0}
+.book #reader #signature pre{padding:.55em;line-height:1.4;margin:.4em 0}
 .book #reader .legend{flex-wrap:wrap}
 .book #reader #leanIndex label{border:none;padding:0}
 .book #reader .controls button{min-height:40px}
@@ -88,7 +94,7 @@
 #companion:not([data-pane=links]) #compScroll #connections,#companion:not([data-pane=ref]) #citation,
 #companion[data-pane=ref] :is(#reader,.current){display:none}
 #citation{margin-top:.45em;overflow-wrap:anywhere}
-#citation h3{font-size:1.2em;margin:.25em 0}
+#citation h3{margin:.25em 0}
 #citation .citation-copy{padding:.5em 0;border-block:1px solid var(--rule);margin:.5em 0}
 #citation .jumpbar{display:none}
 @container side (min-width:1000px){
@@ -101,8 +107,8 @@
  .tools{gap:.85em;font-size:16px}
  .tools button,.current a{font-size:13px}
  .book #reader .measure{font-size:1em}
- .book #reader .controls{font-size:17px}
- .book #reader .legend{font-size:14px}
+ .book #reader .controls{font-size:15px}
+ .book #reader .legend{font-size:13px}
  .book #reader .vertices button{width:34px;height:34px}
 }
 @media(max-width:1230px){
@@ -148,12 +154,12 @@ html:has(.book){overflow:hidden}
 #sectionList[hidden]{display:none}
 #sectionList:not([hidden]){display:block}
 #sectionList{position:absolute;top:100%;left:-.7em;width:calc(100% + 1.4em);max-height:min(68dvh,38em);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:.35em 0;z-index:3}
-#sectionList a{display:block;padding:.47em .9em;font:1.14rem/1.32 'STIX Two Text',serif;white-space:normal;text-decoration:none;border-left:2px solid transparent}
+#sectionList a{display:block;padding:.47em .9em;font:.9375rem/1.32 'STIX Two Text',serif;white-space:normal;text-decoration:none;border-left:2px solid transparent}
 #sectionList a[aria-current],#sectionList a:hover,#sectionList a:focus-visible{background:var(--rule);color:var(--blue)}
 #sectionList a[aria-current]{border-color:var(--rust)}
-#peek{position:fixed;z-index:6;padding:.85em 1em;width:max-content;max-width:min(36em,92vw);max-height:44dvh;overflow:auto;overscroll-behavior:contain;font:clamp(18px,1.27vw,21px)/1.45 'STIX Two Text',Georgia,serif;overflow-wrap:anywhere;scrollbar-width:thin}
-#peek small{display:block;color:var(--blue);margin-bottom:.4em;font-size:14px}
-#peek h3{font-size:1.25em;margin-bottom:.5em}
+#peek{position:fixed;z-index:6;padding:.85em 1em;width:max-content;max-width:min(36em,92vw);max-height:44dvh;overflow:auto;overscroll-behavior:contain;font:.875rem/1.45 'STIX Two Text',Georgia,serif;overflow-wrap:anywhere;scrollbar-width:thin}
+#peek small{display:block;color:var(--blue);margin-bottom:.4em;font-size:.75rem}
+#peek h3{font-size:1rem;margin-bottom:.5em}
 #peek img{max-height:29dvh;object-fit:contain}
 #peek :is(.jumpbar,.lean-step){display:none}
 #peek .citation-copy{pointer-events:none}
@@ -170,6 +176,7 @@ html:has(.book){overflow:hidden}
 :is(#paperText,#companion) [data-symbol]:is(:hover,[aria-describedby]){color:var(--rust);background:color-mix(in srgb,var(--rust) 9%,transparent)}
 .definition{font-size:1em;max-width:32em}
 #peek:has(.definition){width:min(26em,92vw);max-height:65dvh}
+#peek .definition h3 .katex{font-size:1.06em}
 .definition h3{display:flex;align-items:baseline;gap:.6em;font-size:1.3em;line-height:1.15;margin:.32em 0}
 .definition h3 .katex{color:var(--blue)}
 .definition .kind{color:var(--muted);font-style:italic}
@@ -180,7 +187,7 @@ html:has(.book){overflow:hidden}
 
 #companion[data-pane=notation] :is(#reader,.current),
 #companion:not([data-pane=notation]) #compScroll #glossary{display:none}
-#glossary h2{margin:.12em 0 .35em;font-size:1.2em;line-height:1.15}
+#glossary h2{margin:.12em 0 .35em}
 #glossary details{border-top:1px solid var(--rule)}
 #glossary summary{display:grid;grid-template-columns:minmax(min(5em,22%),max-content) 1fr auto;gap:.75em;align-items:baseline;cursor:pointer;padding:.21em 0;line-height:1.2}
 #glossary summary::-webkit-details-marker{display:none}
@@ -193,7 +200,7 @@ html:has(.book){overflow:hidden}
 #glossary .definition .limits{border:none;padding:0}
 @container side (max-width:650px){
  #companion .tools{font-size:15px;gap:1em;padding-inline:14px;flex-wrap:wrap;row-gap:.1em}
- #companion .tools button{font-size:14px}
+ #companion .tools button{font-size:13px}
 }
 @container side (max-width:460px){
  #companion .tools{gap:.6em;padding-inline:10px;row-gap:0}
@@ -210,14 +217,14 @@ html:has(.book){overflow:hidden}
 #companion.duplex[data-pane=links] .current{display:none}
 #companion.duplex #connections{margin-top:0;border-top:none;padding-top:0}
 
-#companion{--heading:color-mix(in srgb,var(--rust) 80%,var(--ink));font-size:clamp(18px,1.32vw,21px);line-height:1.38}
+#companion{--heading:color-mix(in srgb,var(--rust) 80%,var(--ink));font-size:.9375rem;line-height:1.4}
 #companion :is(small,.legend,label:not(.track)),#companion .legend span{color:var(--heading)}
 #companion .tools{min-height:40px;padding-block:.1em}
 #companion #reader section>.legend{padding-top:.4em}
 #companion #reader h2{margin:.2em 0}
 #companion #reader input[type=search]{display:block;width:100%;border:1px solid var(--muted);background:transparent;color:var(--ink);font:inherit;margin:.25em 0;padding:.15em .4em}
 #companion :is(#declarations,#nodes) a{padding:.33em .4em;line-height:1.32}
-#companion #map h3{font-size:1.22em;margin:.1em 0}
+#companion #map h3{margin:.1em 0}
 #companion #map small:not(:first-child){padding-top:.42em;margin-top:.65em}
 #companion #map a{margin-top:.22em}
 #companion :is(#map,#citation,.definition,#signature) p{margin-block:.35em}
@@ -273,7 +280,7 @@ html:has(.book){overflow:hidden}
 #companion .vertices button{pointer-events:auto}
 #companion #scene text[data-symbol]:hover{fill:var(--rust)}
 #citation .source-context h3{line-height:1.15;margin-bottom:.5em}
-#citation :is(.source-context,.source-notes,.source-links) small{display:block;font:14px/1.4 var(--mono);letter-spacing:.045em;text-transform:uppercase}
+#citation :is(.source-context,.source-notes,.source-links) small{display:block;font:.8125rem/1.4 var(--mono);letter-spacing:.045em;text-transform:uppercase}
 #citation .source-context .citation-copy{font-size:.93em;color:var(--muted)}
 #citation .source-notes summary{color:var(--blue);cursor:pointer}
 #citation .source-notes small,#citation .source-links{border-top:1px solid var(--rule);padding-top:.55em;margin-top:.65em}

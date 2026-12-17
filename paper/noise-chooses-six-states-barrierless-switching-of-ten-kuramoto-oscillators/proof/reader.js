@@ -1,8 +1,11 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const {claims,nodes} = JSON.parse($('sources').textContent);
-const doc = '../conference-noise-metastability/';
-const pdf = page => doc+'main.pdf#page='+page;
+const {claims,nodes,profile} = JSON.parse($('sources').textContent);
+const chapterFor = id => profile ? id : id.slice(4);
+const keyFor = chapter => profile ? chapter : 'thm:'+chapter;
+const firstKey = profile?.start || 'thm:graph';
+const doc = profile?.directory || '../conference-noise-metastability/';
+const pdf = page => doc+(profile?.pdf||'main.pdf')+'#page='+page;
 const url = hash => location.pathname+'#'+hash;
 const entries = Object.keys(nodes);
 // Each companion owns its controls and selection, sharing immutable paper data.
@@ -88,8 +91,10 @@ function choose(i) {
   $('figtitle').textContent=next?'Choose the second state':'The graph & the ten phases';
   draw();
 }
+const visual=profile && createGuide($,element,jump,root);
 const selectors=document.createElement('div');
 selectors.className='vertices';
+if(!visual){
 $('scene').after(selectors);
 points.forEach(([x,y],i)=>{
   const btn=document.createElement('button');
@@ -103,6 +108,7 @@ $('middle').onclick=()=>{$('travel').value=90;draw()};
 $('flip').onclick=()=>{side*=-1;draw()};
 $('reset').onclick=()=>{a=0;b=1;side=1;next=0;if(chapter==='graph')$('figtitle').textContent='The graph & the ten phases';$('travel').value=64;draw()};
 
+}
 function element(tag,text,cls){
   const el=document.createElement(tag);
   el.textContent=text;
@@ -127,7 +133,7 @@ function list(id,items,current,make){
   if(active)box.scrollTop=Math.max(0,active.offsetTop-box.clientHeight/3);
 }
 const chaptersByName=new Map(Object.entries(claims).flatMap(([id,c])=>
-  c.declarations.map(d=>[d.name,id.slice(4)])));
+  c.declarations.map(d=>[d.name,chapterFor(id)])));
 function sourceText(tokens){
   return tokens.map(t=>typeof t==='string'?t:t[1]).join('');
 }
@@ -163,8 +169,8 @@ function declaration(name){
   $('backStep').href=url(chapter);
   renderLean($('proofCode'),selection.proof);
   renderLean(root.querySelector('#signature code'),selection.signature);
-  const step=steps[chapter].find(s=>s[2]===selection.name);
-  $('focusNote').textContent=step?'In the argument · '+step[0]:nodes['thm:'+chapter].number+' · '+nodes['thm:'+chapter].title;
+  const step=steps[chapter]?.find(s=>s[2]===selection.name);
+  $('focusNote').textContent=step?'In the argument · '+step[0]:nodes[keyFor(chapter)].number+' · '+nodes[keyFor(chapter)].title;
   terms();
 }
 let picked;
@@ -185,7 +191,13 @@ function inspect(key){
   if(!Object.hasOwn(nodes,key))return;
   picked=key;
   const node=nodes[key], box=$('map');
-  box.replaceChildren(element('small',node.number),element('h3',node.title));
+  const heading=element('div','','result-meta');
+  heading.append(element('small',node.number));
+  if(node.page){
+    const status=node.coverage==='absent'?'No Lean coverage':'Lean · '+node.coverage.replaceAll('_',' ');
+    heading.append(element('span',status,'coverage'));
+  }
+  box.replaceChildren(heading,element('h3',node.title));
   if(node.detail)box.append(element('p',node.detail));
   if(node.citation){
     box.append(element('p',node.citation,'citation'));
@@ -197,16 +209,23 @@ function inspect(key){
     window.renderMathInElement?.(box,{throwOnError:false});
   }
   if(node.page){
+    const links=element('div','','result-actions');
+    if(Object.hasOwn(claims,key)){
+      box.append(element('p',claims[key].scope,'result-scope'));
+      const explore=jump(chapterFor(key),'Explore proof →');
+      explore.dataset.explore=key;
+      links.append(explore);
+    }
     if(paperLink){
       const read=element('a','Read in context →','passage');
       read.href=passage(key);
-      box.append(read,' · ');
+      links.append(read);
     }
     const page=element('a','PDF · p. '+node.page+' ↗');
     page.href=pdf(node.page);page.target='_blank';page.rel='noopener';
-    box.append(page,element('span','  ·  Lean coverage — '+node.coverage,'coverage'));
+    links.append(page);
+    box.append(links);
   }
-  if(Object.hasOwn(claims,key))box.append(jump(key.slice(4),'Explore this proof →'));
   const leadsTo=type=>entries.filter(k=>nodes[k][type].includes(key));
   for(const [title,keys] of [['Uses in the proof',node.uses],['Sources & evidence',node.sources],
       ['Used in proofs',leadsTo('uses')],['Cited by',leadsTo('sources')],['Context for this statement',node.context],
@@ -219,23 +238,12 @@ function inspect(key){
 }
 function show(which,renderMath=box=>window.renderMathInElement?.(box,{throwOnError:false})){
   chapter=which;
-  const key='thm:'+which, node=nodes[key], bridge=which==='bridge';
+  const key=keyFor(which), node=nodes[key], bridge=which==='bridge';
   if(paperLink)paperLink.setAttribute('href',passage(key));
   claim=claims[key];
-  for(const a of root.querySelectorAll('[data-step]')){
-    const active=a.dataset.step===which;
-    $('title-'+a.dataset.step).hidden=!active;
-    if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
-  }
-  selectors.hidden=bridge;
-  $('figtitle').textContent=bridge?'Normal rates & phases':'The graph & the ten phases';
   $('number').textContent=node.number;
   $('page').href=pdf(node.page);$('page').textContent='Paper · p. '+node.page+' ↗';
   $('page').target='_blank';
-  $('plate').href=doc+'visual_proof/noise_visual_proof.pdf#page='+(bridge?3:2);
-  $('plate').textContent='Visual guide · plate '+(bridge?'2':'1')+' ↗';
-  $('seeLean').href=url('lean/'+chapter);
-  $('seeLean').textContent=bridge?'Lean fragment ↓':'Lean proof ↓';
   $('status').textContent=node.number+' · '+claim.coverage;
   $('scope').textContent=claim.scope;
   const record=$('record').querySelector('div');
@@ -257,36 +265,51 @@ function show(which,renderMath=box=>window.renderMathInElement?.(box,{throwOnErr
   renderMath(record);
   $('return').href=url(chapter);
   $('indexLink').href=url('node/'+key);
-  $('text').replaceChildren();
-  steps[chapter].forEach(([title,body,ref],i)=>{
-    const block=element('details','');
-    block.open=i===1;
-    block.append(element('summary','0'+(i+1)+'   '+title),element('p',body));
-    if(i===1)block.append(element('div',bridge?'\\[W^2=9I-\\sin^2(2τ)G\\]':'\\[z=s_a\\cos τ+i\\,s_b\\sin τ\\]'),
-      element('p',bridge?'This squared identity is where the Lean fragment ends.':'Each clock has squared length cos² τ + sin² τ = 1. The combination stays in the +3 eigenspace, so it stays at the minimum.'));
-    block.append(Object.hasOwn(nodes,ref)?jump('node/'+ref,nodes[ref].title+' ↓'):jump('lean/'+chapter+'/'+ref,'See this step in Lean ↓'));
-    $('text').append(block);
-  });
-  renderMath($('text'));
+  if(visual)visual.show(key,claim,node,renderMath);
+  else{
+    for(const a of root.querySelectorAll('[data-step]')){
+      const active=a.dataset.step===which;
+      $('title-'+a.dataset.step).hidden=!active;
+      if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    }
+    selectors.hidden=bridge;
+    $('figtitle').textContent=bridge?'Normal rates & phases':'The graph & the ten phases';
+    $('plate').href=doc+'visual_proof/noise_visual_proof.pdf#page='+(bridge?3:2);
+    $('plate').textContent='Visual guide · plate '+(bridge?'2':'1')+' ↗';
+    $('seeLean').href=url('lean/'+chapter);
+    $('seeLean').textContent=bridge?'Lean fragment ↓':'Lean proof ↓';
+    $('text').replaceChildren();
+    steps[chapter].forEach(([title,body,ref],i)=>{
+      const block=element('details','');
+      block.open=i===1;
+      block.append(element('summary','0'+(i+1)+'   '+title),element('p',body));
+      if(i===1)block.append(element('div',bridge?'\\[W^2=9I-\\sin^2(2τ)G\\]':'\\[z=s_a\\cos τ+i\\,s_b\\sin τ\\]'),
+        element('p',bridge?'This squared identity is where the Lean fragment ends.':'Each clock has squared length cos² τ + sin² τ = 1. The combination stays in the +3 eigenspace, so it stays at the minimum.'));
+      block.append(Object.hasOwn(nodes,ref)?jump('node/'+ref,nodes[ref].title+' ↓'):jump('lean/'+chapter+'/'+ref,'See this step in Lean ↓'));
+      $('text').append(block);
+    });
+    renderMath($('text'));
+    draw();
+  }
   $('query').value=$('term').value='';
-  draw();declaration();inspect(key);
+  declaration();inspect(key);
 }
 function route(){
   const [type,key,name]=location.hash.slice(1).split('/');
   const which=type==='lean'?key:type;
-  if(['graph','bridge'].includes(which)){
+  if(Object.hasOwn(claims,keyFor(which))){
     if(which!==chapter)show(which);
-  }else if(!chapter)show(key==='thm:bridge'?'bridge':'graph');
+  }else if(!chapter)show(chapterFor(Object.hasOwn(claims,key)?key:firstKey));
   let scroll;
   if(type==='lean'){
     $('term').value='';
     declaration(name);scroll='formal';
-    const i=steps[chapter].findIndex(step=>step[2]===name);
+    const i=steps[chapter]?.findIndex(step=>step[2]===name);
     if(i>=0) $('text').children[i].open=true;
   }else if(type==='node'){
     $('query').value='';
     inspect(key);scroll='connections';
-  }else if(type==='graph'||type==='bridge')scroll='reader';
+  }else if(Object.hasOwn(claims,keyFor(type)))scroll='reader';
   if(scroll){
     const target = matchMedia('(max-width:940px)').matches && name ? 'signature' : scroll;
     $(target).scrollIntoView({block:'start'});
@@ -309,8 +332,10 @@ if(!paneTemplate){
 
 return {element,jump,terms,index,show,inspect,declaration,sourceNotes,
   onDraw(callback){afterDraw=callback},
-  visualState(){return {a,b,side,next,angle:$('travel').value}},
+  identifyGuide(fn){visual?.identify(fn)},
+  visualState(){return visual?visual.save():{a,b,side,next,angle:$('travel').value}},
   restoreVisual(state){
+    if(visual)return visual.restore(state);
     ({a,b,side,next}=state);
     $('travel').value=state.angle;
     if(chapter==='graph')$('figtitle').textContent=next?'Choose the second state':'The graph & the ten phases';
