@@ -29,7 +29,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 ## Probability and dynamics
 
 - [How many radial moments identify a walk?](https://tavisrudd.github.io/radial-moment-inversion/visual_proof/radial.pdf) · [Paper](https://tavisrudd.github.io/radial-moment-inversion/main.pdf)
-- [When do two batches agree?](https://tavisrudd.github.io/phasor-moments/visual_proof/agreement.pdf) · [Paper](https://tavisrudd.github.io/phasor-moments/main.pdf)
+- [Exact moments and gradients of random phasors](https://tavisrudd.github.io/phasor-moments/visual_proof/agreement.pdf) · [Paper](https://tavisrudd.github.io/phasor-moments/main.pdf)
 - [How many moments does a recurrence need?](https://tavisrudd.github.io/phasor-recurrences/visual_proof/phasor-width.pdf) · [Paper](https://tavisrudd.github.io/phasor-recurrences/main.pdf)
 - [The skewness density at zero for five normal observations](https://tavisrudd.github.io/skewness-k3-five/visual_proof/five.pdf) · [Paper](https://tavisrudd.github.io/skewness-k3-five/main.pdf)
 - [How often is skewness almost zero?](https://tavisrudd.github.io/skewness-k3/visual_proof/skewness_visual_proof.pdf) · [Paper](https://tavisrudd.github.io/skewness-k3/main.pdf)
@@ -48,17 +48,17 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [The plane hidden in pairs](https://tavisrudd.github.io/q13-passant-code/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/q13-passant-code/passant_code_q13.pdf)
 - [Recognizing symplectic graphs from affine matchings](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf) · [Working notes](https://tavisrudd.github.io/symplectic-graph-reconstruction/main.pdf)
 - [Can a graph remember a carry?](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/fano-proof.pdf) · [Working notes](https://tavisrudd.github.io/symplectic-graph-reconstruction/main.pdf)
-- [How Much Must Cross the Cut?](https://tavisrudd.github.io/surviving-block-loss/visual_proof/width.pdf) · [Paper](https://tavisrudd.github.io/surviving-block-loss/main.pdf)
+- [The cost of spanning after one block fails](https://tavisrudd.github.io/surviving-block-loss/visual_proof/width.pdf) · [Paper](https://tavisrudd.github.io/surviving-block-loss/main.pdf)
 - [Repair costs in concatenated codes](https://tavisrudd.github.io/compositional-recovery/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/compositional-recovery/compositional_recovery.pdf)
-- [What can a repair reveal?](https://tavisrudd.github.io/repair-prices/visual_proof/repair_guide.pdf) · [Paper](https://tavisrudd.github.io/repair-prices/repair_prices.pdf)
-- [Which Lines Should We Read?](https://tavisrudd.github.io/projective-block-recovery/visual_proof/access.pdf) · [Paper](https://tavisrudd.github.io/projective-block-recovery/main.pdf)
-- [What can half the vertices tell us?](https://tavisrudd.github.io/balanced-trace-decoding/visual_proof/matchings.pdf) · [Paper](https://tavisrudd.github.io/balanced-trace-decoding/main.pdf)
+- [What repair costs reveal about linear codes](https://tavisrudd.github.io/repair-prices/visual_proof/repair_guide.pdf) · [Paper](https://tavisrudd.github.io/repair-prices/repair_prices.pdf)
+- [Two batches recover projective line records](https://tavisrudd.github.io/projective-block-recovery/visual_proof/access.pdf) · [Paper](https://tavisrudd.github.io/projective-block-recovery/main.pdf)
+- [Recovering sign matrices from balanced fourth traces](https://tavisrudd.github.io/balanced-trace-decoding/visual_proof/matchings.pdf) · [Paper](https://tavisrudd.github.io/balanced-trace-decoding/main.pdf)
 
 ## Quantum information and linear recovery
 
-- [How much of a shared bit survives?](https://tavisrudd.github.io/channel-information-profiles/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/channel-information-profiles/main.pdf)
+- [Information profiles of finite channels](https://tavisrudd.github.io/channel-information-profiles/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/channel-information-profiles/main.pdf)
 
-- [The bit a gate leaves alone](https://tavisrudd.github.io/local-circuit-traversal/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/local-circuit-traversal/main.pdf) · 5 plates plus cover
+- [Traversal bounds for local quantum circuits](https://tavisrudd.github.io/local-circuit-traversal/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/local-circuit-traversal/main.pdf) · 5 plates plus cover
 - [Survival along transversal paths in stabilizer LDPC codes](https://tavisrudd.github.io/transversal-survival/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/transversal-survival/transversal_survival.pdf) · 5 plates plus cover
 - [Mean and peak leakage of transversal logical gates](https://tavisrudd.github.io/transversal-leakage-cost/visual_proof/leakage.pdf) · [Paper](https://tavisrudd.github.io/transversal-leakage-cost/main.pdf) · 6 plates plus cover
 - [Why distance five forces leakage](https://tavisrudd.github.io/limited-independence-leakage/visual_proof/guide.pdf) · [Working notes](https://tavisrudd.github.io/limited-independence-leakage/main.pdf) · 6 plates plus cover
@@ -70,13 +70,13 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [The conic seen through six squares](https://tavisrudd.github.io/chordal-conference-reconstruction/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/chordal-conference-reconstruction/chordal_conference_reconstruction.pdf)
 - [Three presentations of one cubic](https://tavisrudd.github.io/icosahedral-cubic-pencil/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/icosahedral-cubic-pencil/icosahedral_cubic_pencil.pdf)
 - [The obstruction that survives an extra dimension](https://tavisrudd.github.io/cubic-stabilization-m1/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/cubic-stabilization-m1/irrationality_after_one_stabilization.pdf)
-- [Why two variables suffice](https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/cubic-stabilization-irrationality/cubic_stabilization_irrationality.pdf) · 7 plates plus cover
+- [Cubic threefolds that need exactly two extra variables](https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/cubic-stabilization-irrationality/cubic_stabilization_irrationality.pdf) · 7 plates plus cover
 - [Two proofs, one cubic threefold](https://tavisrudd.github.io/cubic-stabilization-m1/visual_proof/comparison/guide.pdf) · [Paper](https://tavisrudd.github.io/cubic-stabilization-m1/irrationality_after_one_stabilization.pdf)
 - [Rationality and recovery of cubic threefolds after stabilization](https://tavisrudd.github.io/cubic-stabilization-m1/visual_proof/afterwards/guide.pdf) · [Paper](https://tavisrudd.github.io/cubic-stabilization-m1/irrationality_after_one_stabilization.pdf)
-- [Where does this fit in the recent literature?](https://tavisrudd.github.io/cubic-stabilization-m1/visual_proof/stabilization/guide.pdf) · [Paper](https://tavisrudd.github.io/cubic-stabilization-m1/irrationality_after_one_stabilization.pdf)
+- [Cubic threefolds after one stabilization](https://tavisrudd.github.io/cubic-stabilization-m1/visual_proof/stabilization/guide.pdf) · [Paper](https://tavisrudd.github.io/cubic-stabilization-m1/irrationality_after_one_stabilization.pdf)
 - [The Cubic at the Boundary](https://tavisrudd.github.io/cubic-theta-notes/visual_proof/cubic-guide.pdf) · [Working notes](https://tavisrudd.github.io/cubic-theta-notes/main.pdf)
 - [From one local class to almost every curve](https://tavisrudd.github.io/sym5-griffiths-density/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/sym5-griffiths-density/sym5_griffiths_density.pdf)
-- [How one loop lets us change primes](https://tavisrudd.github.io/sym5-griffiths-exceptional/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/sym5-griffiths-exceptional/sym5_griffiths_exceptional.pdf) · 6 plates plus cover
+- [The symmetric-fifth summand of the Griffiths group](https://tavisrudd.github.io/sym5-griffiths-exceptional/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/sym5-griffiths-exceptional/sym5_griffiths_exceptional.pdf) · 6 plates plus cover
 
 ## Arithmetic geometry
 
