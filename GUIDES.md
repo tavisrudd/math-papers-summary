@@ -21,10 +21,10 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 
 ## Approximation and Simulation
 
-- [Which way does the pentagon bend?](https://tavisrudd.github.io/cycle-power-cusps/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/cycle-power-cusps/main.pdf) · 5 plates plus cover
+- [Lovász theta has a cusp at every rational ratio above two](https://tavisrudd.github.io/cycle-power-cusps/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/cycle-power-cusps/main.pdf) · 5 plates plus cover
 - [What must survive the last arrival?](https://tavisrudd.github.io/attention-subset-cost/visual_proof/support.pdf) · [Paper](https://tavisrudd.github.io/attention-subset-cost/main.pdf)
 - [The best approximation to an ordered family by one distribution](https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf) · [Paper](https://tavisrudd.github.io/ordered-reconstruction/main.pdf)
-- [Why does one ball break into shells?](https://tavisrudd.github.io/private-multisampling/visual_proof/simulation.pdf) · [Paper](https://tavisrudd.github.io/private-multisampling/main.pdf)
+- [Extra observations change the optimal noise for private simulation](https://tavisrudd.github.io/private-multisampling/visual_proof/simulation.pdf) · [Paper](https://tavisrudd.github.io/private-multisampling/main.pdf)
 
 ## Probability and dynamics
 
@@ -59,10 +59,10 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [How much of a shared bit survives?](https://tavisrudd.github.io/channel-information-profiles/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/channel-information-profiles/main.pdf)
 
 - [The bit a gate leaves alone](https://tavisrudd.github.io/local-circuit-traversal/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/local-circuit-traversal/main.pdf) · 5 plates plus cover
-- [How much of a code survives?](https://tavisrudd.github.io/transversal-survival/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/transversal-survival/transversal_survival.pdf) · 5 plates plus cover
+- [Survival along transversal paths in stabilizer LDPC codes](https://tavisrudd.github.io/transversal-survival/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/transversal-survival/transversal_survival.pdf) · 5 plates plus cover
 - [What does a peak limit cost?](https://tavisrudd.github.io/transversal-leakage-cost/visual_proof/leakage.pdf) · [Paper](https://tavisrudd.github.io/transversal-leakage-cost/main.pdf) · 6 plates plus cover
 - [Why distance five forces leakage](https://tavisrudd.github.io/limited-independence-leakage/visual_proof/guide.pdf) · [Working notes](https://tavisrudd.github.io/limited-independence-leakage/main.pdf) · 6 plates plus cover
-- [How close is close enough?](https://tavisrudd.github.io/ame-lu/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/ame-lu/ame-lu.pdf)
+- [Exact Clifford conversions between stabilizer AME states](https://tavisrudd.github.io/ame-lu/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/ame-lu/ame-lu.pdf)
 
 ## Cubics and algebraic cycles
 
@@ -72,7 +72,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [The obstruction that survives an extra dimension](https://tavisrudd.github.io/cubic-stabilization-m1/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/cubic-stabilization-m1/irrationality_after_one_stabilization.pdf)
 - [Why two variables suffice](https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/cubic-stabilization-irrationality/cubic_stabilization_irrationality.pdf) · 7 plates plus cover
 - [Two proofs, one cubic threefold](https://tavisrudd.github.io/cubic-stabilization-m1/visual_proof/comparison/guide.pdf) · [Paper](https://tavisrudd.github.io/cubic-stabilization-m1/irrationality_after_one_stabilization.pdf)
-- [Two steps, many partners](https://tavisrudd.github.io/cubic-stabilization-m1/visual_proof/afterwards/guide.pdf) · [Paper](https://tavisrudd.github.io/cubic-stabilization-m1/irrationality_after_one_stabilization.pdf)
+- [Rationality and recovery of cubic threefolds after stabilization](https://tavisrudd.github.io/cubic-stabilization-m1/visual_proof/afterwards/guide.pdf) · [Paper](https://tavisrudd.github.io/cubic-stabilization-m1/irrationality_after_one_stabilization.pdf)
 - [Where does this fit in the recent literature?](https://tavisrudd.github.io/cubic-stabilization-m1/visual_proof/stabilization/guide.pdf) · [Paper](https://tavisrudd.github.io/cubic-stabilization-m1/irrationality_after_one_stabilization.pdf)
 - [The Cubic at the Boundary](https://tavisrudd.github.io/cubic-theta-notes/visual_proof/cubic-guide.pdf) · [Working notes](https://tavisrudd.github.io/cubic-theta-notes/main.pdf)
 - [From one local class to almost every curve](https://tavisrudd.github.io/sym5-griffiths-density/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/sym5-griffiths-density/sym5_griffiths_density.pdf)
@@ -82,7 +82,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 
 - [Can we choose the fields first?](https://tavisrudd.github.io/odd-symmetric-nonvanishing/visual_proof/odd_guide.pdf) · [Paper](https://tavisrudd.github.io/odd-symmetric-nonvanishing/odd_symmetric_nonvanishing.pdf) · 7 plates plus cover
 - [How far do the towers overlap?](https://tavisrudd.github.io/paired-division-fields/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/paired-division-fields/main.pdf) · 4 plates plus cover
-- [Can two cycles fill the whole lattice?](https://tavisrudd.github.io/sym5-fano-selmer/visual_proof/selmer_visual_proof.pdf) · [Paper](https://tavisrudd.github.io/sym5-fano-selmer/sym5_fano_selmer.pdf) · 8 plates plus cover
+- [Two Fano cycles form a 7-adic Selmer basis](https://tavisrudd.github.io/sym5-fano-selmer/visual_proof/selmer_visual_proof.pdf) · [Paper](https://tavisrudd.github.io/sym5-fano-selmer/sym5_fano_selmer.pdf) · 8 plates plus cover
 - [Two Fano cycles and 44 digits of agreement](https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/sym5-fano-heights/sym5_fano_heights.pdf) · 6 plates plus cover
 - [Where did the eighth sign go?](https://tavisrudd.github.io/projective-nine-signs/visual_proof/signs-guide.pdf) · [Paper](https://tavisrudd.github.io/projective-nine-signs/main.pdf) · 5 plates plus cover
 
