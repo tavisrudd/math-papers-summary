@@ -22,7 +22,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 
 - [Which way does the pentagon bend?](https://tavisrudd.github.io/cycle-power-cusps/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/cycle-power-cusps/main.pdf) · 5 plates plus cover
 - [What must survive the last arrival?](https://tavisrudd.github.io/attention-subset-cost/visual_proof/support.pdf) · [Paper](https://tavisrudd.github.io/attention-subset-cost/main.pdf)
-- [What can one law cover?](https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf) · [Paper](https://tavisrudd.github.io/ordered-reconstruction/main.pdf)
+- [The best approximation to an ordered family by one distribution](https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf) · [Paper](https://tavisrudd.github.io/ordered-reconstruction/main.pdf)
 - [Why does one ball break into shells?](https://tavisrudd.github.io/private-multisampling/visual_proof/simulation.pdf) · [Paper](https://tavisrudd.github.io/private-multisampling/main.pdf)
 
 ## Probability and dynamics
@@ -30,7 +30,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [How many radial moments identify a walk?](https://tavisrudd.github.io/radial-moment-inversion/visual_proof/radial.pdf) · [Paper](https://tavisrudd.github.io/radial-moment-inversion/main.pdf)
 - [When do two batches agree?](https://tavisrudd.github.io/phasor-moments/visual_proof/agreement.pdf) · [Paper](https://tavisrudd.github.io/phasor-moments/main.pdf)
 - [How many moments does a recurrence need?](https://tavisrudd.github.io/phasor-recurrences/visual_proof/phasor-width.pdf) · [Paper](https://tavisrudd.github.io/phasor-recurrences/main.pdf)
-- [What fixes the scale?](https://tavisrudd.github.io/skewness-k3-five/visual_proof/five.pdf) · [Paper](https://tavisrudd.github.io/skewness-k3-five/main.pdf)
+- [The skewness density at zero for five normal observations](https://tavisrudd.github.io/skewness-k3-five/visual_proof/five.pdf) · [Paper](https://tavisrudd.github.io/skewness-k3-five/main.pdf)
 - [How often is skewness almost zero?](https://tavisrudd.github.io/skewness-k3/visual_proof/skewness_visual_proof.pdf) · [Paper](https://tavisrudd.github.io/skewness-k3/main.pdf)
 - [How does the density cross a critical value?](https://tavisrudd.github.io/skewness-distribution/visual_proof/distribution_visual_proof.pdf) · [Working notes](https://tavisrudd.github.io/skewness-distribution/main.pdf)
 - [How graphs recover a rare peak of sample skewness](https://tavisrudd.github.io/skewness-peaks/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/skewness-peaks/main.pdf) · 6 plates plus cover
@@ -40,12 +40,12 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 
 ## Finite geometry and codes
 
-- [Geometry from absence](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/clebsch-rigidity/clebsch_rigidity.pdf)
+- [A conic of missed points determines the six-point configuration](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/clebsch-rigidity/clebsch_rigidity.pdf)
 - [Why Fifteen Lines Force the Golden Ratio](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/golden-ratio/guide.pdf) · [Paper](https://tavisrudd.github.io/clebsch-rigidity/clebsch_rigidity.pdf)
 - [What a missed point costs](https://tavisrudd.github.io/arcs-complete-outside-conic/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/arcs-complete-outside-conic/arcs_complete_outside_conic.pdf)
 - [What the conic forgets](https://tavisrudd.github.io/clebsch-factorization/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/clebsch-factorization/clebsch_factorization.pdf)
 - [The plane hidden in pairs](https://tavisrudd.github.io/q13-passant-code/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/q13-passant-code/passant_code_q13.pdf)
-- [When do the pieces fit?](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf) · [Working notes](https://tavisrudd.github.io/symplectic-graph-reconstruction/main.pdf)
+- [Recognizing symplectic graphs from affine matchings](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf) · [Working notes](https://tavisrudd.github.io/symplectic-graph-reconstruction/main.pdf)
 - [Can a graph remember a carry?](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/fano-proof.pdf) · [Working notes](https://tavisrudd.github.io/symplectic-graph-reconstruction/main.pdf)
 - [How Much Must Cross the Cut?](https://tavisrudd.github.io/surviving-block-loss/visual_proof/width.pdf) · [Paper](https://tavisrudd.github.io/surviving-block-loss/main.pdf)
 - [What a repair must remember](https://tavisrudd.github.io/compositional-recovery/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/compositional-recovery/compositional_recovery.pdf)
