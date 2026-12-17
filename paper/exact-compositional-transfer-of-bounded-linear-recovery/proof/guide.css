@@ -1,0 +1,55 @@
+.book #guideTitle,body:not(.book) .repair-guide #text h3{display:none}
+.repair-guide #text h3{margin:.6em 0}
+.repair-guide #text p{margin:.65em 0}
+.repair-guide #model{margin:.9em 0}
+.repair-guide #choices{flex-wrap:wrap;justify-content:space-evenly}
+.repair-guide #model button{min-height:42px;line-height:1.3;display:grid;align-items:center;text-align:center}
+.repair-guide :is(.helper-row,.repair-paths,.cosets,.align-head,.aligned,.prices,.blocks){
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;gap:.45em;width:100%}
+.repair-guide .helper-row button{border:1px solid var(--blue);padding:.5em 0;color:var(--blue)}
+.repair-guide .helper-row span,.repair-guide .blocks span{font-size:1.34em}
+.repair-guide .helper-row button[aria-pressed=true]{color:var(--rust);border:1px dashed var(--rust)}
+.repair-guide .helper-row button[aria-pressed=true] span{text-decoration:line-through}
+.repair-guide .helper-row button small:last-child{font-size:.72rem}
+.repair-guide .helper-row button small{color:inherit!important;margin:0!important}
+.repair-guide .repair-paths>div{display:grid;justify-items:center;font-size:1.14em;color:var(--blue)}
+.repair-guide .repair-paths>div::before{content:"";height:1em;border-left:1px solid currentColor}
+.repair-guide .repair-paths>div:last-child{grid-column:span 2}
+.repair-guide .repair-paths>div:last-child::before{width:52%;border:1px solid currentColor;border-top:0}
+.repair-guide .repair-paths .offline{color:var(--muted);opacity:.68}
+.repair-guide .offline span:last-child{visibility:hidden}
+.repair-guide .repair-paths .live span:last-child{border:1px solid;border-radius:50%;width:1.65em;line-height:1.6}
+.repair-guide .cosets{grid-template-columns:1.25fr repeat(4,1fr);align-items:center;gap:.12em}
+.repair-guide .cosets button{font: .84rem var(--mono)}
+.repair-guide .inside{background:color-mix(in srgb,var(--blue) 7%,transparent)}
+.repair-guide .beyond button{color:var(--muted)}
+.repair-guide .blocks{grid-template-columns:1fr 1fr}
+.repair-guide .blocks>div{display:grid;gap:.7em;padding:.7em 0;border:1px solid var(--rule)}
+.repair-guide .calculation{margin:.8em 0;text-align:center;color:var(--blue);white-space:pre-wrap}
+.repair-guide :is(.align-head,.aligned){grid-template-columns:1fr 1fr 2.5fr 2.5fr}
+.repair-guide .aligned,.repair-guide .prices{font-variant-numeric:tabular-nums;border-bottom:1px solid var(--rule);padding:.45em 0}
+.repair-guide .prices{grid-template-columns:2fr 2.5fr 2.5fr}
+.repair-guide .align-head{color:var(--muted)}
+.repair-guide #model :is(.aligned,.cosets button)[aria-pressed=true]{box-shadow:inset 0 -2px var(--rust);background:color-mix(in srgb,var(--rust) 8%,transparent);color:var(--ink)}
+.recovery-flow{display:grid;gap:2em;line-height:1.33;text-align:center;font-size:.94em;margin:.65em auto 1.2em}
+.recovery-flow>div{position:relative;align-content:center;border:1px solid var(--rule);padding:.55em .32em;background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.recovery-flow.hierarchy{grid-template-columns:1fr 1fr;column-gap:14%}
+.hierarchy :is(.flow-full,.flow-rghw){grid-column:span 2;justify-self:center;width:74%}
+.hierarchy :is(.flow-labels,.flow-compose){color:var(--blue);border-color:currentColor}
+.hierarchy :is(.flow-supports,.flow-reliability){color:var(--rust);border-color:currentColor}
+.hierarchy :is(.flow-labels,.flow-supports,.flow-compose,.flow-reliability)::before,
+.pipeline>div+div::before{position:absolute;content:'↓';left:50%;top:-1.42em;transform:translateX(-50%);font:1.3em/1.25 var(--mono)}
+.hierarchy :is(.flow-labels,.flow-supports)::after{position:absolute;content:'';top:50%;width:10%;height:calc(50% + 4em + var(--lower));border-top:1px dashed currentColor}
+.hierarchy .flow-labels::after{left:100%;border-right:1px dashed currentColor}
+.hierarchy .flow-supports::after{right:100%;border-left:1px dashed currentColor}
+.hierarchy{--lower:6em;grid-template-rows:auto auto var(--lower) auto}
+.hierarchy .flow-rghw::before,.hierarchy .flow-rghw::after{position:absolute;content:'';bottom:100%;border:.3em solid transparent;border-bottom:0;border-top:.5em solid var(--blue);left:calc(46.35% - .3em)}
+.hierarchy .flow-rghw::after{left:auto;right:calc(46.35% - .3em);border-top-color:var(--rust)}
+.pipeline{grid-template-columns:repeat(4,1fr);gap:1.5em}
+.pipeline>div+div::before{top:50%;left:-.62em;transform:translate(-50%,-50%);content:'→';color:var(--blue)}
+figure:has(.recovery-flow){container-type:inline-size}
+@container (max-width:610px){
+ .pipeline{grid-template-columns:1fr;gap:2em}
+ .pipeline>div+div::before{content:'↓';top:-1.42em;left:50%;transform:translateX(-50%)}
+ .hierarchy{--lower:9em;font-size:.86em}
+}

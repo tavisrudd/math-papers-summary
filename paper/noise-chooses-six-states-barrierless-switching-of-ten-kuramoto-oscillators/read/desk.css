@@ -16,7 +16,7 @@
 #desk:not(.reverse) #manuscript,#desk.reverse #sidebar{flex:0 0 var(--split)}
 #desk[data-layout=paper] #sidebar,#desk[data-layout=notes] #manuscript,
 #desk:is([data-layout=paper],[data-layout=notes]) #divider{display:none}
-#desk:is([data-layout=paper],[data-layout=notes]) .pane{flex:1}
+#desk[data-layout=paper] #manuscript,#desk[data-layout=notes] #sidebar{flex:1}
 #divider{flex:0 0 11px;touch-action:none;cursor:col-resize;background:linear-gradient(var(--muted),var(--muted)) center/3px 44px no-repeat,linear-gradient(var(--rule),var(--rule)) center/1px 100% no-repeat}
 #desk[data-layout=stack] #divider{cursor:row-resize;background-size:44px 3px,100% 1px}
 #divider:hover,#divider:focus-visible{background-color:var(--rule)}
