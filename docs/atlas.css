@@ -56,7 +56,6 @@ footer { flex-wrap:wrap; justify-content:space-between; border-top:1px solid var
 }
 small { display:block; margin-top:.18em; color:#514f45; font:italic .91rem/1.25 "STIX Two Text",Georgia,serif }
 #viewport.detail { aspect-ratio:696/552; max-height:none; overflow:auto; scrollbar-width:thin }
-#tools select { max-width:70%; min-width:0; margin:0; width:auto; font-style:normal }
 .reading .paper { font-size:1.11rem; padding:.72em 0; }
 .result { display:block; margin-top:.35em; font-size:1rem; font-weight:normal; color:var(--ink); line-height:1.35 }
 .paper:hover { text-decoration:none }
@@ -70,7 +69,6 @@ small { display:block; margin-top:.18em; color:#514f45; font:italic .91rem/1.25 
 
 .journey #world { display:none }
 .journey #overlay { position:static; aspect-ratio:9/7 }
-.journey #tools select { flex:1; max-width:none }
 #hint { margin-top:.55em; font-style:italic; color:#514f45; font-size:1rem }
 .journey aside { padding:0 }
 .journey h2,.journey .lede { margin:0 0 .7em }
@@ -89,13 +87,9 @@ small { display:block; margin-top:.18em; color:#514f45; font:italic .91rem/1.25 
 .stop .result { margin:0; color:#514f45 }
 @media (max-width:600px) {
   .journey #tools { flex-wrap:wrap; gap:6px }
-  .journey #tools select { max-width:100%; font-size:16px }
   .journey #tools div { margin-left:auto }
   .journey h2 { font-size:1.5rem }
   .stop { padding-left:2em }
-}
-@media (max-width:380px) {
-  .journey #tools select { flex-basis:100% }
 }
 
 #paper-dialog {
@@ -117,15 +111,34 @@ body:has(#paper-dialog[open]) {overflow:hidden}
 #paper-extra blockquote {margin:.65em 0 0;font-size:19px}
 #paper-extra .katex {font-size:1em}
 
-.map-menu { display:none }
-@media (max-width:1000px), (pointer:coarse), (hover:none) {
-  #tools select { display:none }
-  #tools { flex-wrap:wrap }
-  #tools div { margin-left:auto }
-  .map-menu { display:block; flex:1 1 18rem; min-width:0; color:var(--blue); font:normal 17px/1.3 "STIX Two Text",Georgia,serif; border:1px solid var(--blue) }
-  .map-menu summary, .map-menu a { cursor:pointer; min-height:44px; padding:11px 12px }
-  .map-menu summary:focus-visible { outline:2px solid var(--rust) }
-  .map-menu ul { list-style:none; padding:0; margin:0; max-height:45vh; overflow:auto; overscroll-behavior:contain }
-  .map-menu a { display:block; border-top:1px solid var(--rule) }
-  .map-menu a[aria-current] { background:#f2eee3; color:var(--ink) }
+.reading #tools { justify-content:flex-end }
+.map-menu {
+  position:relative; z-index:6; margin:0 0 .65em auto; width:min(100%,22.1em);
+  background:white; color:var(--blue); border:1px solid var(--blue);
+}
+@media (min-width:1001px) {
+  main.reading { grid-template-rows:auto 1fr; row-gap:0 }
+  .reading section { grid-row:1/3; grid-column:1 }
+  .map-menu { grid-area:1/2 }
+  .reading aside { grid-area:2/2 }
+}
+.map-menu summary { display:flex; align-items:center; justify-content:space-between; gap:.75em }
+.map-menu summary::after { content:'⌄'; font:1em var(--mono) }
+.map-menu[open] summary::after { content:'⌃' }
+.map-menu summary,.map-menu a { cursor:pointer; padding:.4em .75em }
+.map-menu summary:focus-visible { outline:2px solid var(--rust) }
+.map-menu ul {
+  position:absolute; top:100%; right:-1px; width:max-content; min-width:calc(100% + 2px);
+  max-width:min(50rem,92vw); max-height:48dvh; overflow:auto; overscroll-behavior:contain;
+  list-style:none; padding:0; margin:0; background:white; border:1px solid var(--blue);
+  box-shadow:0 8px 20px #2828201c;
+}
+.map-menu a { display:block; border-bottom:1px solid var(--rule) }
+.map-menu a:is([aria-current],:hover,:focus-visible) { background:#f2eee3; color:var(--ink) }
+@media (max-width:1000px) {
+  .map-menu { width:100% }
+  .map-menu ul { max-width:calc(100% + 2px) }
+}
+@media (pointer:coarse) {
+  .map-menu summary,.map-menu a { min-height:44px }
 }

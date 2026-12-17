@@ -139,10 +139,16 @@ function closePane(host){
 }
 function createPane(root,api,host){
   const $=id=>root.getElementById(id)||document.getElementById(id);
-  const {terms,index,show,inspect,declaration}=api;
+  const {terms,index,show,declaration}=api;
+  function inspect(id){
+    api.inspect(id);
+    companion.toggleAttribute('data-featured',Object.hasOwn(claims,id));
+  }
   const companion=$('companion'),scroller=$('compScroll');
+  // Share the interactive controls and their state across both views.
+  $('connections').after(companion.querySelector('.spread'));
   const actions=companion.querySelectorAll('button[data-pane]');
-  let pinned=false,current,mode='visual',restoreMode='visual',reference,symbolRef;
+  let pinned=false,current,mode='links',restoreMode='links',reference,symbolRef;
   const close=companion.querySelector('.closePane');
   close.onclick=()=>visit(()=>closePane(host));
   for(const btn of actions){
@@ -442,7 +448,7 @@ function createPane(root,api,host){
     select(key,'lean');declaration(name);scrollToElement(scroller,$('signature'));
     highlight(paragraph);scrollToElement(paper,paragraph);
   }
-  if(root===document)select(firstKey,'visual');
+  if(root===document)select(firstKey,'links');
   return {host,close,configure,save,restore,sync,select,openResult,navigateLink,symbolCard,revealSymbol,showReference,leanStep,
     get mode(){return mode},get pinned(){return pinned},get current(){return current}};
 }
@@ -613,6 +619,12 @@ function markNotation(block,section,context){
         const form=forms.find(f=>{
           if(!rest.startsWith(f)||source[i-1]==='_')return false;
           const after=rest[f.length]||'';
+          // Juxtaposed matrices such as DC are separate TeX atoms. Only
+          // split a run if every factor has a definition in this scope.
+          if(/^[A-Z]$/.test(f)&&/^[A-Z]/.test(after)){
+            const run=rest.match(/^[A-Za-z]+/)[0];
+            return [...run].every(letter=>scope.has(letter));
+          }
           return after!=='_'&&!(/[a-zA-Z]$/.test(f)&&/[a-zA-Z]/.test(after));
         });
         if(form){
@@ -945,15 +957,24 @@ function saveLayout(){
 }
 function loadLayout(){
   let saved;
-  try{saved=JSON.parse(localStorage.getItem(storageKey))}catch{return}
+  try{saved=JSON.parse(localStorage.getItem(storageKey))}catch{}
   if(!saved||!Array.isArray(saved.panes)||!saved.panes.length||
-     !saved.panes.every(p=>p&&['visual','lean','notation','links','ref'].includes(p.mode)))return;
+     !saved.panes.every(p=>p&&['visual','lean','notation','links','ref'].includes(p.mode))){
+    // Leave at least the 155px pane minimum after the 11px divider.
+    if(innerWidth<1100||sidebar.clientWidth<420||sidebar.clientHeight<5*155+11)return;
+    saved={panes:[{mode:'links',weight:4},{mode:'notation',weight:1}]};
+  }
   const key=panels[0].current;
   saved.panes.forEach((item,i)=>{
     const id=item.pinned&&Object.hasOwn(nodes,item.current)?item.current:key;
     if(i)addPane(item.mode,id);
     const p=panels[i];
     p.configure(item,id);
+    if(i){
+      const above=panels[i-1].host.offsetHeight;
+      const total=above+p.host.offsetHeight;
+      if(total)p.host.previousElementSibling.setAttribute('aria-valuenow',Math.round(100*above/total));
+    }
   });
   sidebar.scrollTop=0;
   desk.classList.toggle('reverse',!!saved.reverse);

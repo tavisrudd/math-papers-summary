@@ -95,58 +95,51 @@ function directory() {
   notes.append(make('p','Dotted paths join neighbours. For a longer walk, follow the ten ways of splitting six labels into two triples from algebraic geometry into statistics.'),
     link('r0','Follow the ten splits →','jump'));
 }
-// On touch screens use ordinary fragment links. Native pickers can reopen
-// during hash navigation even when the select stays mounted.
-function addTouchMenu(select) {
-  const menu = make('details', '', 'map-menu');
-  const heading = make('summary');
-  const choices = make('ul');
-  menu.append(heading, choices);
-  for (const option of select.options) {
+// Fragment links work on touch screens without reopening a native picker.
+const menu = make('details', '', 'map-menu');
+const heading = make('summary');
+const choices = make('ul');
+menu.append(heading, choices);
+document.querySelector('main').prepend(menu);
+function syncMenu(id, label, options) {
+  menu.hidden = false;
+  choices.replaceChildren();
+  for (const [value, title] of options) {
     const row = make('li');
-    row.append(link(option.value, option.text));
+    const choice = link(value, title);
+    if (value === id) {
+      heading.textContent = title;
+      heading.setAttribute('aria-label', label + ' · ' + title);
+      choice.setAttribute('aria-current','page');
+    }
+    row.append(choice);
     choices.append(row);
   }
-  menu.addEventListener('click', event => {
-    if (event.target.closest('a')) {
-      menu.open = false;
-      if (event.detail === 0) heading.focus({preventScroll:true});
-    }
-  });
-  menu.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menu.open) {
-      menu.open = false;
-      heading.focus({preventScroll:true});
-    }
-  });
-  select.after(menu);
 }
-
-function syncMenu(select) {
-  const menu = select.nextElementSibling;
-  menu.open = false;
-  menu.querySelector('summary').textContent = select.selectedOptions[0].text;
-  for (const choice of menu.querySelectorAll('a')) {
-    if (choice.dataset.id === select.value) choice.setAttribute('aria-current','page');
-    else choice.removeAttribute('aria-current');
+menu.addEventListener('click', event => {
+  if (event.target.closest('a')) {
+    menu.open = false;
+    if (event.detail === 0) heading.focus({preventScroll:true});
   }
-}
+});
+menu.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.open) {
+    menu.open = false;
+    heading.focus({preventScroll:true});
+  }
+});
+document.addEventListener('pointerdown', e => {
+  if (menu.open && !menu.contains(e.target)) menu.open = false;
+});
+menu.addEventListener('focusout', e => {
+  if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false;
+});
 
 function region(key) {
   const {members,label} = fields[key];
   const q = questionId(key), question = questions[+q.slice(1)];
   notes.append(link('papers','‹ All regions','kicker'), make('h2',label));
-  const group = el('region') || make('select');
-  if (!group.isConnected) {
-    group.setAttribute('aria-label','Choose another region');
-    for (const area of keys) group.add(new Option(fields[area].label,fieldId(area)));
-    group.id = 'region';
-    group.onchange = () => { location.hash = group.value; };
-    el('tools').replaceChild(group,el('help'));
-    addTouchMenu(group);
-  }
-  group.value = fieldId(key);
-  syncMenu(group);
+  syncMenu(fieldId(key), 'Choose another region', keys.map(area => [fieldId(area),fields[area].label]));
   const refs = question.refs.map(id => papers[id].n).join(' & ');
   for (const k of members) {
     notes.append(paper(k));
@@ -160,18 +153,8 @@ function region(key) {
 function journey(prefix, i) {
   const items = prefix === 'q' ? questions : routes;
   const {area, question, intro, stops} = items[i];
-  const select = el('choose') || make('select');
-  if (!select.isConnected) {
-    select.dataset.prefix = prefix;
-    select.setAttribute('aria-label', question ? 'Choose a question' : 'Follow an object or idea');
-    select.id = 'choose';
-    items.forEach(({title},j) => select.add(new Option(String(j+1).padStart(2,'0')+' / '+title,prefix+j)));
-    select.onchange = () => { location.hash = select.value; };
-    el('help').replaceWith(select);
-    addTouchMenu(select);
-  }
-  select.selectedIndex = i;
-  syncMenu(select);
+  syncMenu(prefix+i, question ? 'Choose a question' : 'Follow an object or idea',
+    items.map(({title},j) => [prefix+j, String(j+1).padStart(2,'0')+' / '+title]));
   notes.append(make(question ? 'h2' : 'p', question || intro, question ? '' : 'lede'));
   const list = make('ol');
   stops.forEach(({id, label, text}, j) => {
@@ -201,17 +184,11 @@ function render() {
   if (el('paper-dialog').open) el('paper-dialog').close();
   const fromNotes = notes.contains(document.activeElement);
   const regional = id.startsWith('field');
-  const control = el('region') || el('choose');
-  // Preserve the native picker when selecting a different entry in the
-  // same list. Refocusing a newly created select can reopen mobile pickers.
-  const reuse = control && (regional ? control.id === 'region' :
-    mode && control.dataset.prefix === id[0]);
-  if (control && !reuse) {
-    const label = make('span');
-    label.id = 'help';
-    el('tools').querySelector('.map-menu').remove();
-    control.replaceWith(label);
-  }
+  const reuse = !menu.hidden && menu.dataset.mode === String(mode) && id !== 'papers';
+  menu.dataset.mode = mode;
+  menu.open = false;
+  menu.hidden = id === 'papers';
+  el('help').hidden = !menu.hidden;
   document.querySelector('main').classList.toggle('reading', id !== 'papers');
   document.querySelector('main').classList.toggle('journey', !!mode);
   tabs.forEach((a,i) => i === mode ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));

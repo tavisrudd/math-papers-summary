@@ -3,8 +3,8 @@
 .bookbar{padding:12px 2.4%;gap:2em}
 .bookbar .brand{font-size:21px}
 .bookbar .overview{margin-right:auto;color:var(--ink)}
-.bookbar button,.tools button,.tools select,.tools a,.current a{font:15px/1.45 var(--mono)}
-.bookbar :is(button,.overview),.tools button,.tools a{padding:.45em 0;white-space:nowrap}
+.bookbar button,.tools button,.tools select,.tools a,.current a{font:.8125rem/1.45 var(--mono)}
+.bookbar :is(button,.overview),.tools button,.tools a{padding:.425rem 0;white-space:nowrap}
 .layouts,.tools{gap:1.05em}
 .layouts button,.tools button{color:var(--ink)}
 .book button[aria-pressed=true]{box-shadow:0 2px var(--rust);color:var(--blue)}
@@ -55,7 +55,7 @@
 #paperText .written h4{margin:0}
 #paperText .written .qed{float:right}
 #paperText .jumpbar{display:flex;flex-wrap:wrap;gap:.15em 1em;margin:.55em 0 0}
-#paperText .jumpbar button{font-size:15px;min-height:36px}
+#paperText .jumpbar button{font-size:.8125rem;min-height:36px}
 #paperText .jumpbar button:hover{text-decoration:underline}
 #paperText figure{margin:1.6em auto;overflow:auto}
 :root[data-theme=atlas]{color-scheme:light}
@@ -90,7 +90,8 @@
 .book #reader #leanIndex label{border:none;padding:0}
 .book #reader .controls button{min-height:40px}
 .book #reader .controls{gap:.45em}
-#companion:not([data-pane=visual]) #reader .spread,#companion:not([data-pane=lean]) #formal,
+#companion:not([data-pane=visual],[data-pane=links][data-featured]) #reader .spread,
+#companion:not([data-pane=lean]) #formal,
 #companion:not([data-pane=links]) #compScroll #connections,#companion:not([data-pane=ref]) #citation,
 #companion[data-pane=ref] :is(#reader,.current){display:none}
 #citation{margin-top:.45em;overflow-wrap:anywhere}
@@ -121,13 +122,12 @@
  .bookbar .brand{display:none}
  .bookbar .overview{display:block;padding:0;font-size:18px}
  .layouts{order:3;width:100%;overflow:auto;justify-content:space-between}
- .layouts button,.bookbar button{font-size:14px}
 }
 @media(max-width:720px){
  [data-layout=side]:is(button){display:none}
  .tools{min-height:43px;padding-block:.1em}
  #paperText{padding-top:1em}
- .bookbar button{font-size:13px}
+ .bookbar button{font-size:.75rem}
 }
 /* Keep absolutely positioned math glyphs and fragment navigation in their pane. */
 html:has(.book){overflow:hidden}
@@ -200,11 +200,10 @@ html:has(.book){overflow:hidden}
 #glossary .definition .limits{border:none;padding:0}
 @container side (max-width:650px){
  #companion .tools{font-size:15px;gap:1em;padding-inline:14px;flex-wrap:wrap;row-gap:.1em}
- #companion .tools button{font-size:13px}
 }
+#companion .tools button{font-size:.75rem}
 @container side (max-width:460px){
  #companion .tools{gap:.6em;padding-inline:10px;row-gap:0}
- #companion .tools button{font-size:12px}
 }
 
 #map>a[href*="#node/"]{padding-inline-start:.85em}
@@ -241,7 +240,7 @@ html:has(.book){overflow:hidden}
 .paneHandle:is(:hover,:focus-visible){background-color:var(--rule)}
 #companion .tools{padding-inline:12px;column-gap:.6em}
 .tabPair:not([hidden]){display:inline-flex;align-items:center}
-#companion .tools .addPane,#companion .tools .closePane{font:19px/1 var(--mono);padding:.3em .22em;color:var(--muted)}
+#companion .tools .addPane,#companion .tools .closePane{font:1rem/1 var(--mono);padding:.45rem .3rem;color:var(--muted)}
 #companion .tools :is(.addPane,.closePane):is(:hover,:focus-visible){color:var(--rust);background:var(--wash)}
 .closePane:disabled{visibility:hidden}
 @container side (max-width:550px){
