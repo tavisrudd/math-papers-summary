@@ -16,13 +16,13 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 
 ## Grid Enumeration and Data Structures
 
-- [How much can a grid hide?](https://tavisrudd.github.io/edit-robust-summaries/visual_proof/grid-guide.pdf) · [Paper](https://tavisrudd.github.io/edit-robust-summaries/main.pdf) · 8 plates plus cover
-- [How can one more job leave more room?](https://tavisrudd.github.io/ordered-allocation-tests/visual_proof/walk.pdf) · [Paper](https://tavisrudd.github.io/ordered-allocation-tests/main.pdf) · 3 plates plus cover
+- [Space for grid queries after score updates](https://tavisrudd.github.io/edit-robust-summaries/visual_proof/grid-guide.pdf) · [Paper](https://tavisrudd.github.io/edit-robust-summaries/main.pdf) · 8 plates plus cover
+- [Adaptive search in two-resource allocation](https://tavisrudd.github.io/ordered-allocation-tests/visual_proof/walk.pdf) · [Paper](https://tavisrudd.github.io/ordered-allocation-tests/main.pdf) · 3 plates plus cover
 
 ## Approximation and Simulation
 
 - [Lovász theta has a cusp at every rational ratio above two](https://tavisrudd.github.io/cycle-power-cusps/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/cycle-power-cusps/main.pdf) · 5 plates plus cover
-- [What must survive the last arrival?](https://tavisrudd.github.io/attention-subset-cost/visual_proof/support.pdf) · [Paper](https://tavisrudd.github.io/attention-subset-cost/main.pdf)
+- [Original pairs for softmax attention offline and in a stream](https://tavisrudd.github.io/attention-subset-cost/visual_proof/support.pdf) · [Paper](https://tavisrudd.github.io/attention-subset-cost/main.pdf)
 - [The best approximation to an ordered family by one distribution](https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf) · [Paper](https://tavisrudd.github.io/ordered-reconstruction/main.pdf)
 - [Extra observations change the optimal noise for private simulation](https://tavisrudd.github.io/private-multisampling/visual_proof/simulation.pdf) · [Paper](https://tavisrudd.github.io/private-multisampling/main.pdf)
 
@@ -35,7 +35,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [How often is skewness almost zero?](https://tavisrudd.github.io/skewness-k3/visual_proof/skewness_visual_proof.pdf) · [Paper](https://tavisrudd.github.io/skewness-k3/main.pdf)
 - [How does the density cross a critical value?](https://tavisrudd.github.io/skewness-distribution/visual_proof/distribution_visual_proof.pdf) · [Working notes](https://tavisrudd.github.io/skewness-distribution/main.pdf)
 - [How graphs recover a rare peak of sample skewness](https://tavisrudd.github.io/skewness-peaks/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/skewness-peaks/main.pdf) · 6 plates plus cover
-- [Can two singularities cancel?](https://tavisrudd.github.io/weighted-sphere-moments/visual_proof/survival.pdf) · [Paper](https://tavisrudd.github.io/weighted-sphere-moments/main.pdf)
+- [Singularities in the density of weighted sample skewness](https://tavisrudd.github.io/weighted-sphere-moments/visual_proof/survival.pdf) · [Paper](https://tavisrudd.github.io/weighted-sphere-moments/main.pdf)
 - [A flat energy landscape becomes a graph](https://tavisrudd.github.io/conference-noise-metastability/visual_proof/noise_visual_proof.pdf) · [Paper](https://tavisrudd.github.io/conference-noise-metastability/main.pdf)
 - [The energy barrier to synchrony](https://tavisrudd.github.io/kuramoto-split-square-barrier/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/kuramoto-split-square-barrier/main.pdf)
 
@@ -49,7 +49,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [Recognizing symplectic graphs from affine matchings](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf) · [Working notes](https://tavisrudd.github.io/symplectic-graph-reconstruction/main.pdf)
 - [Can a graph remember a carry?](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/fano-proof.pdf) · [Working notes](https://tavisrudd.github.io/symplectic-graph-reconstruction/main.pdf)
 - [How Much Must Cross the Cut?](https://tavisrudd.github.io/surviving-block-loss/visual_proof/width.pdf) · [Paper](https://tavisrudd.github.io/surviving-block-loss/main.pdf)
-- [What a repair must remember](https://tavisrudd.github.io/compositional-recovery/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/compositional-recovery/compositional_recovery.pdf)
+- [Repair costs in concatenated codes](https://tavisrudd.github.io/compositional-recovery/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/compositional-recovery/compositional_recovery.pdf)
 - [What can a repair reveal?](https://tavisrudd.github.io/repair-prices/visual_proof/repair_guide.pdf) · [Paper](https://tavisrudd.github.io/repair-prices/repair_prices.pdf)
 - [Which Lines Should We Read?](https://tavisrudd.github.io/projective-block-recovery/visual_proof/access.pdf) · [Paper](https://tavisrudd.github.io/projective-block-recovery/main.pdf)
 - [What can half the vertices tell us?](https://tavisrudd.github.io/balanced-trace-decoding/visual_proof/matchings.pdf) · [Paper](https://tavisrudd.github.io/balanced-trace-decoding/main.pdf)
@@ -60,7 +60,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 
 - [The bit a gate leaves alone](https://tavisrudd.github.io/local-circuit-traversal/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/local-circuit-traversal/main.pdf) · 5 plates plus cover
 - [Survival along transversal paths in stabilizer LDPC codes](https://tavisrudd.github.io/transversal-survival/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/transversal-survival/transversal_survival.pdf) · 5 plates plus cover
-- [What does a peak limit cost?](https://tavisrudd.github.io/transversal-leakage-cost/visual_proof/leakage.pdf) · [Paper](https://tavisrudd.github.io/transversal-leakage-cost/main.pdf) · 6 plates plus cover
+- [Mean and peak leakage of transversal logical gates](https://tavisrudd.github.io/transversal-leakage-cost/visual_proof/leakage.pdf) · [Paper](https://tavisrudd.github.io/transversal-leakage-cost/main.pdf) · 6 plates plus cover
 - [Why distance five forces leakage](https://tavisrudd.github.io/limited-independence-leakage/visual_proof/guide.pdf) · [Working notes](https://tavisrudd.github.io/limited-independence-leakage/main.pdf) · 6 plates plus cover
 - [Exact Clifford conversions between stabilizer AME states](https://tavisrudd.github.io/ame-lu/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/ame-lu/ame-lu.pdf)
 
@@ -80,11 +80,11 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 
 ## Arithmetic geometry
 
-- [Can we choose the fields first?](https://tavisrudd.github.io/odd-symmetric-nonvanishing/visual_proof/odd_guide.pdf) · [Paper](https://tavisrudd.github.io/odd-symmetric-nonvanishing/odd_symmetric_nonvanishing.pdf) · 7 plates plus cover
-- [How far do the towers overlap?](https://tavisrudd.github.io/paired-division-fields/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/paired-division-fields/main.pdf) · 4 plates plus cover
+- [One field sequence for nonzero central values of odd symmetric powers](https://tavisrudd.github.io/odd-symmetric-nonvanishing/visual_proof/odd_guide.pdf) · [Paper](https://tavisrudd.github.io/odd-symmetric-nonvanishing/odd_symmetric_nonvanishing.pdf) · 7 plates plus cover
+- [Intersections of division fields for paired branch points](https://tavisrudd.github.io/paired-division-fields/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/paired-division-fields/main.pdf) · 4 plates plus cover
 - [Two Fano cycles form a 7-adic Selmer basis](https://tavisrudd.github.io/sym5-fano-selmer/visual_proof/selmer_visual_proof.pdf) · [Paper](https://tavisrudd.github.io/sym5-fano-selmer/sym5_fano_selmer.pdf) · 8 plates plus cover
 - [Two Fano cycles and 44 digits of agreement](https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/sym5-fano-heights/sym5_fano_heights.pdf) · 6 plates plus cover
-- [Where did the eighth sign go?](https://tavisrudd.github.io/projective-nine-signs/visual_proof/signs-guide.pdf) · [Paper](https://tavisrudd.github.io/projective-nine-signs/main.pdf) · 5 plates plus cover
+- [Square classes constrain signs over projective 9-division fields](https://tavisrudd.github.io/projective-nine-signs/visual_proof/signs-guide.pdf) · [Paper](https://tavisrudd.github.io/projective-nine-signs/main.pdf) · 5 plates plus cover
 
 ## Feynman integrals
 
@@ -95,4 +95,4 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 ## Groups and braids
 
 - [Can one braid pass every test?](https://tavisrudd.github.io/strand-deletion-images/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/strand-deletion-images/strand_deletion_images.pdf) · 4 plates plus cover
-- [How much does a path cost?](https://tavisrudd.github.io/transvection-paths/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/transvection-paths/main.pdf) · 4 plates plus cover
+- [Path costs in groups generated by powers of transvections](https://tavisrudd.github.io/transvection-paths/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/transvection-paths/main.pdf) · 4 plates plus cover
