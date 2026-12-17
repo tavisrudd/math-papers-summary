@@ -283,11 +283,10 @@ async function paperDetails(id, url) {
   const p = papers[id];
   const actions = el('paper-actions'), extra = el('paper-extra');
   const full = action('Paper overview →',url);
-  const repo = action('Repository ↗',p.url);
   el('paper-field').textContent = p.n + ' · ' + fields[p.area].label;
   el('paper-title').textContent = p.title;
   el('paper-result').textContent = p.headline;
-  actions.replaceChildren(full,repo);
+  actions.replaceChildren(full);
   extra.replaceChildren();
   hide();
   popup.showModal();
@@ -308,8 +307,8 @@ async function paperDetails(id, url) {
     const pdf = article.querySelector('a[href$=".pdf"]');
     const guide = article.querySelector('.guide h2 a');
     const doi = article.querySelector('a[href^="https://doi.org/"]');
-    if (pdf) repo.before(action('PDF ↗',resolve(pdf)));
-    if (guide) repo.before(action('Visual guide ↗',resolve(guide)));
+    if (pdf) actions.append(action('PDF ↗',resolve(pdf)));
+    if (guide) actions.append(action('Visual guide ↗',resolve(guide)));
     if (doi) actions.append(action('DOI ↗',resolve(doi)));
     const abstract = article.querySelector('blockquote');
     if (abstract) {

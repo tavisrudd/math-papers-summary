@@ -1,6 +1,6 @@
 // Generated from the atlas and the public catalogue.
 const atlas = {
- "home": "https://github.com/tavisrudd/math-papers-summary",
+ "home": "../",
  "keySprite": {
   "height": 671,
   "step": 61,
@@ -237,7 +237,7 @@ const atlas = {
  "papers": {
   "cubic_stabilization_m1__irrationality_after_one_stabilization": {
    "title": "One-Stabilization Irrationality and Hodge Conservation for Fano Threefolds",
-   "url": "https://github.com/tavisrudd/cubic-stabilization-m1",
+   "url": "../paper/one-stabilization-irrationality-and-hodge-conservation-for-fano-threefolds/",
    "area": "AG",
    "n": "01",
    "headline": "Across all 17 Picard-rank-one complex Fano threefold families, one stabilization preserves rationality and the rational Hodge structure on H³.",
@@ -245,7 +245,7 @@ const atlas = {
   },
   "cubic_stabilization_irrationality": {
    "title": "Two-Variable Rationalization and Sharp Stabilization of Cubic Threefolds",
-   "url": "https://github.com/tavisrudd/cubic-stabilization-irrationality",
+   "url": "../paper/two-variable-rationalization-and-sharp-stabilization-of-cubic-threefolds/",
    "area": "AG",
    "n": "02",
    "headline": "In a three-parameter family of smooth cubic threefolds, one extra variable never suffices for rationality. Two always do.",
@@ -253,7 +253,7 @@ const atlas = {
   },
   "cubic_stabilization_m1__six_axis_cubic_pencil": {
    "title": "Integral Divisor Products on the Nonstandard A₅-Invariant Cubic Pencil",
-   "url": "https://github.com/tavisrudd/cubic-stabilization-m1",
+   "url": "../paper/integral-divisor-products-on-the-nonstandard-a-invariant-cubic-pencil/",
    "area": "AG",
    "n": "03",
    "headline": "Every smooth member is universally CH₀-trivial, yet every one stays irrational after adding a variable.",
@@ -261,7 +261,7 @@ const atlas = {
   },
   "hodge_atom_marker_ledger": {
    "title": "Hodge Atoms as Occurrence-Indexed Marker Ledgers",
-   "url": "https://github.com/tavisrudd/hodge-atom-marker-ledger",
+   "url": "../paper/hodge-atoms-as-occurrence-indexed-marker-ledgers/",
    "area": "AG",
    "n": "04",
    "headline": "Counting repeated Hodge atoms separately gives rules for disjoint unions, blowups and projective bundles.",
@@ -269,7 +269,7 @@ const atlas = {
   },
   "discrepancy_one_flips": {
    "title": "Standard Flips of Discrepancy One: Extremal J-Normalization and the Meijer Aperture at ν = 1",
-   "url": "https://github.com/tavisrudd/discrepancy-one-flips",
+   "url": "../paper/standard-flips-of-discrepancy-one-extremal-j-normalization-and-the-meijer-aperture-at-1/",
    "area": "AG",
    "n": "05",
    "headline": "We extend the extremal quantum spectrum and Gamma-class results of Shen and Shoemaker to standard flips of discrepancy one.",
@@ -277,7 +277,7 @@ const atlas = {
   },
   "blown_up_theta_lattice": {
    "title": "Integral Cohomology and Modular Decomposition for the Theta Divisor of a Cubic Threefold",
-   "url": "https://github.com/tavisrudd/blown-up-theta-lattice",
+   "url": "../paper/integral-cohomology-and-modular-decomposition-for-the-theta-divisor-of-a-cubic-threefold/",
    "area": "AG",
    "n": "06",
    "headline": "For smooth complex cubic threefolds, the theta divisor’s integral IH³ is free of rank 130.",
@@ -285,7 +285,7 @@ const atlas = {
   },
   "cubic_stabilization_m1__cubic_framed_monodromy": {
    "title": "Framed Formal Monodromy of Cubic Threefolds",
-   "url": "https://github.com/tavisrudd/cubic-stabilization-m1",
+   "url": "../paper/framed-formal-monodromy-of-cubic-threefolds/",
    "area": "AG",
    "n": "07",
    "headline": "For a smooth cubic threefold X, the count ν₆ doubles from two to four on X × P¹. Birational invariance remains conditional.",
@@ -293,7 +293,7 @@ const atlas = {
   },
   "elliptic_integral_hodge": {
    "title": "The Integral Hodge Conjecture in Codimension at Most Four for Products of Elliptic Curves",
-   "url": "https://github.com/tavisrudd/elliptic-integral-hodge",
+   "url": "../paper/the-integral-hodge-conjecture-in-codimension-at-most-four-for-products-of-elliptic-curves/",
    "area": "AG",
    "n": "08",
    "headline": "On products of complex elliptic curves, every integral Hodge class of dimension or codimension at most four is algebraic.",
@@ -301,7 +301,7 @@ const atlas = {
   },
   "cubic_gluing_resolvent": {
    "title": "The Discriminant Resolvent of the A₅-Cubic Pencil",
-   "url": "https://github.com/tavisrudd/cubic-gluing-resolvent",
+   "url": "../paper/the-discriminant-resolvent-of-the-a-cubic-pencil/",
    "area": "AG",
    "n": "09",
    "headline": "The root cover tracks three of the five gluing kernels and the discriminant cover tracks the other two.",
@@ -309,7 +309,7 @@ const atlas = {
   },
   "cm_divisor_threshold": {
    "title": "Ramification and Integral Products of Divisors on Abelian Varieties",
-   "url": "https://github.com/tavisrudd/cm-divisor-threshold",
+   "url": "../paper/ramification-and-integral-products-of-divisors-on-abelian-varieties/",
    "area": "AG",
    "n": "10",
    "headline": "A ramification test gives the integral Hodge conjecture in every degree on the cube of the Jacobian of y² = x⁷ − 1.",
@@ -317,7 +317,7 @@ const atlas = {
   },
   "cubic_theta_notes": {
    "title": "Theta Reconstruction of Cubic Threefolds and Their Degenerations (Working Notes)",
-   "url": "https://github.com/tavisrudd/cubic-theta-notes",
+   "url": "../paper/theta-reconstruction-of-cubic-threefolds-and-their-degenerations/",
    "area": "AG",
    "n": "11",
    "headline": "For a general plane quartic with two labelled elliptic tails, the notes propose 56 local branches, one per marked bitangent contact.",
@@ -325,7 +325,7 @@ const atlas = {
   },
   "sym5_fano_selmer": {
    "title": "Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve",
-   "url": "https://github.com/tavisrudd/sym5-fano-selmer",
+   "url": "../paper/fano-surfaces-of-cubic-threefolds-and-a-rank-two-selmer-group-for-the-symmetric-fifth-power-of-an-elliptic-curve/",
    "area": "AR",
    "n": "12",
    "headline": "For 176c2, both the central vanishing order of L(Sym⁵ E, s) and the 7-adic Bloch–Kato Selmer dimension are two; two Fano cycles form an integral Selmer basis.",
@@ -333,7 +333,7 @@ const atlas = {
   },
   "sym5_fano_heights": {
    "title": "Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve",
-   "url": "https://github.com/tavisrudd/sym5-fano-heights",
+   "url": "../paper/finite-height-contributions-of-two-fano-cycles-on-the-fifth-power-of-an-elliptic-curve/",
    "area": "AR",
    "n": "13",
    "headline": "Draft. For 176c2, interval arithmetic certifies that L″(Sym⁵E, 3)/(2ΩR) agrees with 1/(2¹³ × 11³) to 44 digits without assuming central vanishing.",
@@ -341,7 +341,7 @@ const atlas = {
   },
   "sym5_fano_family": {
    "title": "Selmer Rank in a Symmetric Fifth-Power Family",
-   "url": "https://github.com/tavisrudd/sym5-fano-family",
+   "url": "../paper/selmer-rank-in-a-symmetric-fifth-power-family/",
    "area": "AR",
    "n": "14",
    "headline": "For every prime ℓ at least 7, two Fano cycles give independent Sym⁵ Selmer classes at all but finitely many rational parameters u, and a positive proportion on X₀(3) have root number +1 and central order at least two.",
@@ -349,7 +349,7 @@ const atlas = {
   },
   "sym5_griffiths_tower": {
    "title": "Induced Galois Representations in the Symmetric-Fifth Griffiths Group of an Elliptic Curve",
-   "url": "https://github.com/tavisrudd/sym5-griffiths-tower",
+   "url": "../paper/induced-galois-representations-in-the-symmetric-fifth-griffiths-group-of-an-elliptic-curve/",
    "area": "AR",
    "n": "15",
    "headline": "At each positive depth n divisible by three in a 3-isogeny tower over 176c2, conjugate Fano cycles span 3ⁿ dimensions.",
@@ -357,7 +357,7 @@ const atlas = {
   },
   "sym5_griffiths_density": {
    "title": "Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over Q",
-   "url": "https://github.com/tavisrudd/sym5-griffiths-density",
+   "url": "../paper/infinite-dimensional-symmetric-fifth-griffiths-groups-for-almost-all-elliptic-curves-over-q/",
    "area": "AR",
    "n": "16",
    "headline": "For almost every elliptic curve over ℚ by naive height, the Sym⁵ part of the Griffiths group is infinite-dimensional.",
@@ -365,7 +365,7 @@ const atlas = {
   },
   "sym5_griffiths_exceptional": {
    "title": "Infinite-Dimensional Symmetric-Fifth Griffiths Groups for All but Finitely Many Rational j-Invariants",
-   "url": "https://github.com/tavisrudd/sym5-griffiths-exceptional",
+   "url": "../paper/infinite-dimensional-symmetric-fifth-griffiths-groups-for-all-but-finitely-many-rational-j-invariants/",
    "area": "AR",
    "n": "17",
    "headline": "Outside a finite set of rational j-invariants, the Sym⁵ part of the Griffiths group of E⁵ is infinite-dimensional.",
@@ -373,7 +373,7 @@ const atlas = {
   },
   "sym5_griffiths_level3": {
    "title": "Three-Adic Images and the Level-Three Exceptional Curves of the Symmetric-Fifth Griffiths Problem",
-   "url": "https://github.com/tavisrudd/sym5-griffiths-level3",
+   "url": "../paper/three-adic-images-and-the-level-three-exceptional-curves-of-the-symmetric-fifth-griffiths-problem/",
    "area": "AR",
    "n": "18",
    "headline": "Five of the eight level-three curves have no rational points above non-CM j-invariants.",
@@ -381,7 +381,7 @@ const atlas = {
   },
   "sym5_fano_second_fibre": {
    "title": "A Second Leading-Term Comparison for a Symmetric Fifth Power",
-   "url": "https://github.com/tavisrudd/sym5-fano-second-fibre",
+   "url": "../paper/a-second-leading-term-comparison-for-a-symmetric-fifth-power/",
    "area": "AR",
    "n": "19",
    "headline": "At u = 3/2, assuming the stated local factors and finite heights, the ratio lies within 1.13 parts per million of 405/29³.",
@@ -389,7 +389,7 @@ const atlas = {
   },
   "sym3_bst_comparison": {
    "title": "A Symmetric Cube Leading-Term Comparison for the Buhler–Schoen–Top Cycles",
-   "url": "https://github.com/tavisrudd/sym3-bst-comparison",
+   "url": "../paper/a-symmetric-cube-leading-term-comparison-for-the-buhler-schoen-top-cycles/",
    "area": "AR",
    "n": "20",
    "headline": "Under the height and L-value assumptions, the draft’s ratio for 39a4 agrees with 1/638976 to about 13 digits.",
@@ -397,7 +397,7 @@ const atlas = {
   },
   "sym3_griffiths_cofinite": {
    "title": "Infinite-Dimensional Griffiths Groups of E³ for Cofinitely Many Bounded-Degree j-Invariants",
-   "url": "https://github.com/tavisrudd/sym3-griffiths-cofinite",
+   "url": "../paper/infinite-dimensional-griffiths-groups-of-e-for-cofinitely-many-bounded-degree-j-invariants/",
    "area": "AR",
    "n": "21",
    "headline": "For j of bounded degree, the rational Griffiths group of one-cycles on E³ over the algebraic numbers is infinite-dimensional outside finitely many j.",
@@ -405,7 +405,7 @@ const atlas = {
   },
   "sym5_griffiths_all_depth": {
    "title": "All-Depth Griffiths Classes and Selmer Growth in a Symmetric Fifth Power",
-   "url": "https://github.com/tavisrudd/sym5-griffiths-all-depth",
+   "url": "../paper/all-depth-griffiths-classes-and-selmer-growth-in-a-symmetric-fifth-power/",
    "area": "AR",
    "n": "22",
    "headline": "Under the cycle, trace and 3-adic transport hypotheses, 176c2 yields Griffiths classes at every positive depth.",
@@ -413,7 +413,7 @@ const atlas = {
   },
   "optimal_selmer_fields": {
    "title": "Optimal Fields for Signed-Permutation Selmer Representations",
-   "url": "https://github.com/tavisrudd/optimal-selmer-fields",
+   "url": "../paper/optimal-fields-for-signed-permutation-selmer-representations/",
    "area": "AR",
    "n": "23",
    "headline": "For full signed permutations, the least extension degree giving r invariant dimensions is 2ʳ times the least index of a pointwise stabilizer of r coordinates.",
@@ -421,7 +421,7 @@ const atlas = {
   },
   "sunset_order": {
    "title": "The Picard–Fuchs Order of the Two-Dimensional Sunset Pencil",
-   "url": "https://github.com/tavisrudd/sunset-order",
+   "url": "../paper/the-picard-fuchs-order-of-the-two-dimensional-sunset-pencil/",
    "area": "FI",
    "n": "24",
    "headline": "Working notes show that for two or more positive masses, multiplicities alone fix the order of the closed periods.",
@@ -429,7 +429,7 @@ const atlas = {
   },
   "sunset_monodromy__sunset_monodromy": {
    "title": "Integral Monodromy of the Two-Dimensional Sunset Pencil",
-   "url": "https://github.com/tavisrudd/sunset-monodromy",
+   "url": "../paper/integral-monodromy-of-the-two-dimensional-sunset-pencil/",
    "area": "FI",
    "n": "25",
    "headline": "Working notes find finite-index monodromy for generic positive masses at every loop count from two up.",
@@ -437,7 +437,7 @@ const atlas = {
   },
   "sunset_monodromy__sunset_congruence": {
    "title": "Congruence Images of the Fixed-Mass Sunset Group",
-   "url": "https://github.com/tavisrudd/sunset-monodromy",
+   "url": "../paper/congruence-images-of-the-fixed-mass-sunset-group/",
    "area": "FI",
    "n": "26",
    "headline": "For five positive masses with distinct subset sums, working notes show that 48 is the least congruence level.",
@@ -445,7 +445,7 @@ const atlas = {
   },
   "skewness_distribution": {
    "title": "Reconstructing the Distribution of Sample Skewness at Fixed Sample Size",
-   "url": "https://github.com/tavisrudd/skewness-distribution",
+   "url": "../paper/reconstructing-the-distribution-of-sample-skewness-at-fixed-sample-size/",
    "area": "ST",
    "n": "27",
    "headline": "For n > 2 independent draws from one normal law, working notes recover the skewness density from n − 2 equations.",
@@ -453,7 +453,7 @@ const atlas = {
   },
   "skewness_k3": {
    "title": "A K3 Period for the Density of Sample Skewness at Zero",
-   "url": "https://github.com/tavisrudd/skewness-k3",
+   "url": "../paper/a-k3-period-for-the-density-of-sample-skewness-at-zero/",
    "area": "ST",
    "n": "28",
    "headline": "For six independent normal draws, a K3 period gives the exact height of the sharp corner at zero in the skewness density.",
@@ -461,7 +461,7 @@ const atlas = {
   },
   "skewness_peaks": {
    "title": "Recovering Rare Peaks of Sample Skewness from Graph Moments",
-   "url": "https://github.com/tavisrudd/skewness-peaks",
+   "url": "../paper/recovering-rare-peaks-of-sample-skewness-from-graph-moments/",
    "area": "ST",
    "n": "29",
    "headline": "Graph counts recover both peaks of moment-biased normal sample skewness near the transition, even the exponentially rare one.",
@@ -469,7 +469,7 @@ const atlas = {
   },
   "clebsch_rigidity__clebsch_rigidity": {
    "title": "Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus",
-   "url": "https://github.com/tavisrudd/clebsch-rigidity",
+   "url": "../paper/reconstructing-the-clebsch-code-from-its-deep-hole-syndrome-locus/",
    "area": "CL",
    "n": "30",
    "headline": "The twelve points missed by all fifteen chords identify the Clebsch code up to rescaling and permutation.",
@@ -477,7 +477,7 @@ const atlas = {
   },
   "clebsch_rigidity__clebsch_rigidity_computational_companion": {
    "title": "Computational Strengthenings of Clebsch Syndrome Rigidity",
-   "url": "https://github.com/tavisrudd/clebsch-rigidity",
+   "url": "../paper/computational-strengthenings-of-clebsch-syndrome-rigidity-companion/",
    "area": "CL",
    "n": "31",
    "headline": "Only over the field of eleven elements can the chords of a six-arc leave exactly a conic uncovered.",
@@ -485,7 +485,7 @@ const atlas = {
   },
   "clebsch_factorization": {
    "title": "Quadratic Trade Rigidity and Cubic Orientation in Conic Matching Quotients",
-   "url": "https://github.com/tavisrudd/clebsch-factorization",
+   "url": "../paper/quadratic-trade-rigidity-and-cubic-orientation-in-conic-matching-quotients/",
    "area": "CL",
    "n": "32",
    "headline": "In two exceptional conic matching orbits, a cubic moment separates the sides after quadratic moments cancel.",
@@ -493,7 +493,7 @@ const atlas = {
   },
   "clebsch_passages": {
    "title": "The Clebsch Cubic: Hitchin's Icosahedral Double Cover and Conference-Matrix Rigidity",
-   "url": "https://github.com/tavisrudd/clebsch-passages",
+   "url": "../paper/the-clebsch-cubic-hitchin-s-icosahedral-double-cover-and-conference-matrix-rigidity/",
    "area": "CL",
    "n": "33",
    "headline": "The fibre over the cubic xyz reveals the factor of five in the equation of Hitchin’s double cover.",
@@ -501,7 +501,7 @@ const atlas = {
   },
   "chordal_conference_reconstruction": {
    "title": "Chordal and Conference Cubics: Golden Frame Determinants of the Icosahedral Pencil",
-   "url": "https://github.com/tavisrudd/chordal-conference-reconstruction",
+   "url": "../paper/chordal-and-conference-cubics-golden-frame-determinants-of-the-icosahedral-pencil/",
    "area": "CL",
    "n": "34",
    "headline": "Together the two chordal cubics recover the six points of the icosahedral pencil, but neither does so alone.",
@@ -509,7 +509,7 @@ const atlas = {
   },
   "conference_cut_spectra": {
    "title": "Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy",
-   "url": "https://github.com/tavisrudd/conference-cut-spectra",
+   "url": "../paper/balanced-cuts-of-conference-matrices-squared-spectrum-rigidity-and-hermitian-holonomy/",
    "area": "CL",
    "n": "35",
    "headline": "Only symmetric conference matrices of orders two and six give the same exchange spectrum for every balanced cut.",
@@ -517,7 +517,7 @@ const atlas = {
   },
   "clebsch_cubic_phase": {
    "title": "Strength-Two Trades and Transversal Cubic Gates: The Clebsch Cubic-Phase Codes and Their Magic",
-   "url": "https://github.com/tavisrudd/clebsch-cubic-phase",
+   "url": "../paper/strength-two-trades-and-transversal-cubic-gates-the-clebsch-cubic-phase-codes-and-their-magic/",
    "area": "CL",
    "n": "36",
    "headline": "No Clifford unitary can turn the ten-qudit Clebsch state over the field of eleven elements into a product state.",
@@ -525,7 +525,7 @@ const atlas = {
   },
   "conference_noise_metastability": {
    "title": "Noise Chooses Six States: Barrierless Switching of Ten Kuramoto Oscillators",
-   "url": "https://github.com/tavisrudd/conference-noise-metastability",
+   "url": "../paper/noise-chooses-six-states-barrierless-switching-of-ten-kuramoto-oscillators/",
    "area": "CL",
    "n": "37",
    "headline": "Weak noise concentrates the equilibrium law at six junctions even though all thirty connecting arcs have the same minimum energy.",
@@ -533,7 +533,7 @@ const atlas = {
   },
   "icosahedral_cubic_pencil": {
    "title": "Equivariant Pfaffian Presentations of the Icosahedral Cubic Pencil",
-   "url": "https://github.com/tavisrudd/icosahedral-cubic-pencil",
+   "url": "../paper/equivariant-pfaffian-presentations-of-the-icosahedral-cubic-pencil/",
    "area": "CL",
    "n": "38",
    "headline": "In characteristic zero, each smooth cubic in the pencil has three equivariant Pfaffian presentations, and one prime separates any finite list of rational parameters by point count.",
@@ -541,7 +541,7 @@ const atlas = {
   },
   "high_weight_grs_cosets": {
    "title": "High-Weight Cosets of Generalized and Extended Reed–Solomon Codes",
-   "url": "https://github.com/tavisrudd/high-weight-grs-cosets",
+   "url": "../paper/high-weight-cosets-of-generalized-and-extended-reed-solomon-codes/",
    "area": "FG",
    "n": "39",
    "headline": "For redundancy r > 5 and fields above an explicit size bound, we classify all cosets of weight at least r − 1.",
@@ -549,7 +549,7 @@ const atlas = {
   },
   "arcs_complete_outside_conic": {
    "title": "Secant Defects with Prescribed Holes: Arcs, Caps, and Matching Designs",
-   "url": "https://github.com/tavisrudd/arcs-complete-outside-conic",
+   "url": "../paper/secant-defects-with-prescribed-holes-arcs-caps-and-matching-designs/",
    "area": "FG",
    "n": "40",
    "headline": "We account point by point for the gap between an arc’s secant coverage and its counting bound outside chosen holes.",
@@ -557,7 +557,7 @@ const atlas = {
   },
   "integral_secant_arcs": {
    "title": "Integral Secant Distributions and Line-Code Obstructions for Complete (k,n)-Arcs",
-   "url": "https://github.com/tavisrudd/integral-secant-arcs",
+   "url": "../paper/integral-secant-distributions-and-line-code-obstructions-for-complete-k-n-arcs/",
    "area": "FG",
    "n": "41",
    "headline": "On rational equality families, integer secant counts raise the arc size bound by a term linear in the plane order.",
@@ -565,7 +565,7 @@ const atlas = {
   },
   "continuation_graph_rigidity": {
    "title": "Reconstructing Projective Frames from Their Continuation Graphs",
-   "url": "https://github.com/tavisrudd/continuation-graph-rigidity",
+   "url": "../paper/reconstructing-projective-frames-from-their-continuation-graphs/",
    "area": "FG",
    "n": "42",
    "headline": "For fields with at least nine elements, the graph of incompatible fifth points recovers both frame and field.",
@@ -573,7 +573,7 @@ const atlas = {
   },
   "equivariant_robust_completion": {
    "title": "Frobenius-Equivariant Pair Extension and Robust Repair of Eight-Arcs",
-   "url": "https://github.com/tavisrudd/equivariant-robust-completion",
+   "url": "../paper/frobenius-equivariant-pair-extension-and-robust-repair-of-eight-arcs/",
    "area": "FG",
    "n": "43",
    "headline": "In PG(2,s²) for s > 4, every eight-arc invariant under the Frobenius involution admits a new conjugate pair.",
@@ -581,7 +581,7 @@ const atlas = {
   },
   "secant_hyperplane_defects": {
    "title": "Secant–Hyperplane Defects of Complete Caps",
-   "url": "https://github.com/tavisrudd/secant-hyperplane-defects",
+   "url": "../paper/secant-hyperplane-defects-of-complete-caps/",
    "area": "FG",
    "n": "44",
    "headline": "Counting overlaps in hyperplane sections rules out five sizes of complete caps at the counting bound.",
@@ -589,7 +589,7 @@ const atlas = {
   },
   "m0n_forgetful_rigidity": {
    "title": "Combinatorial Rigidity of Forgetful-Map Graphs on M₀,ₙ(F)",
-   "url": "https://github.com/tavisrudd/m0n-forgetful-rigidity",
+   "url": "../paper/combinatorial-rigidity-of-forgetful-map-graphs-on-m-f/",
    "area": "FG",
    "n": "45",
    "headline": "For at least seven labels over a field with at least that many elements, the graph determines the field and all relabellings.",
@@ -597,7 +597,7 @@ const atlas = {
   },
   "q13_passant_code": {
    "title": "Reconstructing PG(2,13), Its Conic, and Polarity from the Minimum Words of a Binary Conic Code",
-   "url": "https://github.com/tavisrudd/q13-passant-code",
+   "url": "../paper/reconstructing-pg-2-13-its-conic-and-polarity-from-the-minimum-words-of-a-binary-conic-code/",
    "area": "FG",
    "n": "46",
    "headline": "Pair counts from 364 minimum words recover the plane PG(2,13), its conic and its polarity without coordinates.",
@@ -605,7 +605,7 @@ const atlas = {
   },
   "symplectic_graph_reconstruction": {
    "title": "Recognizing Symplectic Graphs from Affine Designs",
-   "url": "https://github.com/tavisrudd/symplectic-graph-reconstruction",
+   "url": "../paper/recognizing-symplectic-graphs-from-affine-designs/",
    "area": "FG",
    "n": "47",
    "headline": "From rank two up, working notes distinguish the graphs over the dual numbers from those over length-two Witt rings.",
@@ -613,7 +613,7 @@ const atlas = {
   },
   "punctured_conic_reconstruction": {
    "title": "Reconstructing a Conic from Two Punctured Cubes",
-   "url": "https://github.com/tavisrudd/punctured-conic-reconstruction",
+   "url": "../paper/reconstructing-a-conic-from-two-punctured-cubes/",
    "area": "FG",
    "n": "48",
    "headline": "Seven prescribed chord concurrences force a labelled seven-arc onto a conic and recover the field of eight elements.",
@@ -621,7 +621,7 @@ const atlas = {
   },
   "ame_lu": {
    "title": "Robust Local-Unitary Rigidity of Stabilizer AME States",
-   "url": "https://github.com/tavisrudd/ame-lu",
+   "url": "../paper/robust-local-unitary-rigidity-of-stabilizer-ame-states/",
    "area": "QI",
    "n": "49",
    "headline": "For even n > 2, product unitaries within distance 1/4 of another stabilizer AME state round to Cliffords, and continuous paths between distinct gates leak at least 1/4.",
@@ -629,7 +629,7 @@ const atlas = {
   },
   "mds_css_transversal_groups": {
    "title": "Exact Transversal Logical Groups of Quantum MDS–CSS Codes",
-   "url": "https://github.com/tavisrudd/mds-css-transversal-groups",
+   "url": "../paper/exact-transversal-logical-groups-of-quantum-mds-css-codes/",
    "area": "QI",
    "n": "50",
    "headline": "Over odd prime fields, the Schur square of a half-rate MDS code fixes its CSS transversal logical group.",
@@ -637,7 +637,7 @@ const atlas = {
   },
   "compositional_recovery": {
    "title": "Exact Compositional Transfer of Bounded Linear Recovery",
-   "url": "https://github.com/tavisrudd/compositional-recovery",
+   "url": "../paper/exact-compositional-transfer-of-bounded-linear-recovery/",
    "area": "QI",
    "n": "51",
    "headline": "Two exact labelled-cost thresholds—for external coefficients and external helpers—compose associatively across concatenated code blocks and decide when reliability and allocations transfer.",
@@ -645,7 +645,7 @@ const atlas = {
   },
   "sym5_griffiths_certificates": {
    "title": "Symmetric-Fifth Griffiths Groups for Algebraic j-Invariants",
-   "url": "https://github.com/tavisrudd/sym5-griffiths-certificates",
+   "url": "../paper/symmetric-fifth-griffiths-groups-for-algebraic-j-invariants/",
    "area": "AR",
    "n": "52",
    "headline": "Draft. If F has a real place or a place above 3 of odd local degree, the Sym⁵ Griffiths group is infinite-dimensional for all but finitely many j in F.",
@@ -653,7 +653,7 @@ const atlas = {
   },
   "projective_nine_signs": {
    "title": "When Do Square Roots over Projective 9-Division Fields Retain Full Degree?",
-   "url": "https://github.com/tavisrudd/projective-nine-signs",
+   "url": "../paper/when-do-square-roots-over-projective-9-division-fields-retain-full-degree/",
    "area": "AR",
    "n": "53",
    "headline": "A pair of factors can cost a sign infinitely often. Just three ratios of rational marks escape.",
@@ -661,7 +661,7 @@ const atlas = {
   },
   "frobenius_avoidance": {
    "title": "Forced Frobenius Ratios in Conjugate-Orthogonal Weil Representations",
-   "url": "https://github.com/tavisrudd/frobenius-avoidance",
+   "url": "../paper/forced-frobenius-ratios-in-conjugate-orthogonal-weil-representations/",
    "area": "AR",
    "n": "54",
    "headline": "A divisor test decides which residual Frobenius ratios can be excluded alongside any finite list of eigenvalues; one cycle supplies the obstruction.",
@@ -669,7 +669,7 @@ const atlas = {
   },
   "phasor_moments": {
    "title": "Fast Exact Moments and Gradients for Random Phasors",
-   "url": "https://github.com/tavisrudd/phasor-moments",
+   "url": "../paper/fast-exact-moments-and-gradients-for-random-phasors/",
    "area": "RW",
    "n": "55",
    "headline": "The first M squared-length moments and gradients of a planar random walk take nearly linear bit operations in (n + M)M, and n moments recover the squared step lengths.",
@@ -677,7 +677,7 @@ const atlas = {
   },
   "phasor_recurrences": {
    "title": "Minimum Recurrence Width for the Moments of a Planar Walk with Prescribed Step Lengths",
-   "url": "https://github.com/tavisrudd/phasor-recurrences",
+   "url": "../paper/minimum-recurrence-width-for-the-moments-of-a-planar-walk-with-prescribed-step-lengths/",
    "area": "RW",
    "n": "56",
    "headline": "Grouping equal step lengths, the choices of reversals leaving a positive signed sum give the exact minimum recurrence width, even when sums coincide.",
@@ -685,7 +685,7 @@ const atlas = {
   },
   "radial_moment_inversion": {
    "title": "Sharp Radial Moment Counts for Planar Random Walks with Unknown Gaussian Noise",
-   "url": "https://github.com/tavisrudd/radial-moment-inversion",
+   "url": "../paper/sharp-radial-moment-counts-for-planar-random-walks-with-unknown-gaussian-noise/",
    "area": "RW",
    "n": "57",
    "headline": "For two through seven planar steps plus unknown Gaussian noise, the first n + 3 squared-distance moments identify both step lengths and noise eigenvalues; one fewer leaves two fits.",
@@ -693,7 +693,7 @@ const atlas = {
   },
   "attention_subset_cost": {
    "title": "Sharp Support Bounds for Offline and Streaming Softmax Attention",
-   "url": "https://github.com/tavisrudd/attention-subset-cost",
+   "url": "../paper/sharp-support-bounds-for-offline-and-streaming-softmax-attention/",
    "area": "AS",
    "n": "58",
    "headline": "Keeping original key–value pairs eligible in streaming softmax attention costs one extra block of moments over offline approximation, unless values are tied to keys.",
@@ -701,7 +701,7 @@ const atlas = {
   },
   "ordered_reconstruction": {
    "title": "Minimax Reconstruction of Ordered Families in Total Variation",
-   "url": "https://github.com/tavisrudd/ordered-reconstruction",
+   "url": "../paper/minimax-reconstruction-of-ordered-families-in-total-variation/",
    "area": "AS",
    "n": "59",
    "headline": "For an ordered unimodal family, an increasing path of settings certifies the minimax total-variation error, attained for binomial laws by a count partition.",
@@ -709,7 +709,7 @@ const atlas = {
   },
   "private_multisampling": {
    "title": "Private Simulation of Product Laws from a Known Law or an Observed Sample",
-   "url": "https://github.com/tavisrudd/private-multisampling",
+   "url": "../paper/private-simulation-of-product-laws-from-a-known-law-or-an-observed-sample/",
    "area": "AS",
    "n": "60",
    "headline": "Protecting a sample when simulating a product law forces a density bound before Gaussian smoothing, splitting optimal support from a ball into infinitely many radial shells.",
@@ -717,7 +717,7 @@ const atlas = {
   },
   "skewness_k3_five": {
    "title": "A K3 Period for Sample Skewness with Five Observations",
-   "url": "https://github.com/tavisrudd/skewness-k3-five",
+   "url": "../paper/a-k3-period-for-sample-skewness-with-five-observations/",
    "area": "ST",
    "n": "61",
    "headline": "For five normal observations, a ratio of Gamma products gives the exact density of unadjusted sample skewness at zero via a K3 period.",
@@ -725,7 +725,7 @@ const atlas = {
   },
   "weighted_sphere_moments": {
    "title": "Survival of Singularities in Weighted Sample Skewness",
-   "url": "https://github.com/tavisrudd/weighted-sphere-moments",
+   "url": "../paper/survival-of-singularities-in-weighted-sample-skewness/",
    "area": "ST",
    "n": "62",
    "headline": "In weighted sample skewness, every critical value gives a density singularity even after leading cancellations, and the first n − 1 nonconstant even moments recover the weights.",
@@ -733,7 +733,7 @@ const atlas = {
   },
   "projective_block_recovery": {
    "title": "Two-Batch Recovery of Projective Line Records at the Unique Decoding Radius",
-   "url": "https://github.com/tavisrudd/projective-block-recovery",
+   "url": "../paper/two-batch-recovery-of-projective-line-records-at-the-unique-decoding-radius/",
    "area": "FG",
    "n": "63",
    "headline": "Two randomized batches of order U probes recover a message from corrupted projective-line records at the unique decoding radius, whereas one list or deterministic adaptation needs order U².",
@@ -741,7 +741,7 @@ const atlas = {
   },
   "balanced_trace_decoding": {
    "title": "Robust Recovery of Sign Matrices from Balanced Fourth Traces",
-   "url": "https://github.com/tavisrudd/balanced-trace-decoding",
+   "url": "../paper/robust-recovery-of-sign-matrices-from-balanced-fourth-traces/",
    "area": "FG",
    "n": "64",
    "headline": "Seven perfect matchings build a quadratic list of half-size fourth-trace queries that recovers a sign matrix under a fixed fraction of arbitrary errors.",
@@ -749,7 +749,7 @@ const atlas = {
   },
   "limited_independence_leakage": {
    "title": "Sharp Product Bounds under Limited Independence and a Distance-Five Threshold for Quantum Codes",
-   "url": "https://github.com/tavisrudd/limited-independence-leakage",
+   "url": "../paper/sharp-product-bounds-under-limited-independence-and-a-distance-five-threshold-for-quantum-codes/",
    "area": "QI",
    "n": "65",
    "headline": "Under k-wise independence in the unit disk, factorization error scales with floor(k/2) powers of total variance, triggering a simultaneous leakage barrier at quantum code distance five.",
@@ -757,7 +757,7 @@ const atlas = {
   },
   "transversal_survival": {
    "title": "Exponential Survival Bounds for Transversal Paths in Stabilizer LDPC Codes",
-   "url": "https://github.com/tavisrudd/transversal-survival",
+   "url": "../paper/exponential-survival-bounds-for-transversal-paths-in-stabilizer-ldpc-codes/",
    "area": "QI",
    "n": "66",
    "headline": "On bounded-weight stabilizer LDPC codes, every continuous transversal path between distinct exact logical actions hits a common time of exponentially small survival, with matching bounds at the prescribed-Pauli scale.",
@@ -765,7 +765,7 @@ const atlas = {
   },
   "surviving_block_loss": {
    "title": "Minimum-Cost Spanning Families Resilient to One Subspace Loss",
-   "url": "https://github.com/tavisrudd/surviving-block-loss",
+   "url": "../paper/minimum-cost-spanning-families-resilient-to-one-subspace-loss/",
    "area": "QI",
    "n": "67",
    "headline": "A deterministic algorithm finds a cheapest spanning family of subspaces resilient to any single loss in linear time in the number of candidates after input reduction.",
@@ -773,7 +773,7 @@ const atlas = {
   },
   "surviving_multiple_losses": {
    "title": "Minimum-Cost Spanning Families under Multiple Subspace Failures",
-   "url": "https://github.com/tavisrudd/surviving-multiple-losses",
+   "url": "../paper/minimum-cost-spanning-families-under-multiple-subspace-failures/",
    "area": "QI",
    "n": "68",
    "headline": "At fixed field size and bounded vulnerable dimension, a deterministic algorithm finds a cheapest spanning family surviving up to k simultaneous subspace failures.",
@@ -781,7 +781,7 @@ const atlas = {
   },
   "odd_symmetric_nonvanishing": {
    "title": "Universal Continuation of Nonvanishing for Odd Symmetric Power L-Functions",
-   "url": "https://github.com/tavisrudd/odd-symmetric-nonvanishing",
+   "url": "../paper/universal-continuation-of-nonvanishing-for-odd-symmetric-power-l-functions/",
    "area": "AR",
    "n": "69",
    "headline": "One sequence of cyclic fields preserves central nonvanishing for all odd symmetric powers of a fixed finite family of non-CM elliptic curves, after discarding finitely many initial fields per twist.",
@@ -789,7 +789,7 @@ const atlas = {
   },
   "sym5_fano_rigidity": {
    "title": "Two Fano Classes Generate the Generic Symmetric Fifth-Power Cohomology",
-   "url": "https://github.com/tavisrudd/sym5-fano-rigidity",
+   "url": "../paper/two-fano-classes-generate-the-generic-symmetric-fifth-power-cohomology/",
    "area": "AR",
    "n": "70",
    "headline": "For every number field L and prime ℓ at least 7, two normalized Fano classes generate the entire first Galois cohomology of the twisted Sym⁵ Tate module over L(u), with primitive norm ideal (19).",
@@ -797,7 +797,7 @@ const atlas = {
   },
   "paired_division_fields": {
    "title": "Intersections of Division Towers for Hyperelliptic Jacobians with Paired Branch Points",
-   "url": "https://github.com/tavisrudd/paired-division-fields",
+   "url": "../paper/intersections-of-division-towers-for-hyperelliptic-jacobians-with-paired-branch-points/",
    "area": "AR",
    "n": "71",
    "headline": "For n > 2 pairs of varying branch points, the simultaneous 2-adic division image of hyperelliptic Jacobians is fixed modulo 2ⁿ⁺¹, and at 2-power torsion level m at most m + 1 pairs at a time suffice.",
@@ -805,7 +805,7 @@ const atlas = {
   },
   "strand_deletion_images": {
    "title": "Symplectic Images of Strand-Deletion Subgroups of Braid Groups",
-   "url": "https://github.com/tavisrudd/strand-deletion-images",
+   "url": "../paper/symplectic-images-of-strand-deletion-subgroups-of-braid-groups/",
    "area": "FI",
    "n": "72",
    "headline": "For five or more strands, at most three bits per normalized matrix entry recognize symplectic images of pure braids killed by deleting prescribed strands; choosing the labels is NP-complete.",
@@ -813,7 +813,7 @@ const atlas = {
   },
   "transvection_paths": {
    "title": "Closed Groups Generated by Powers of Symplectic Transvections",
-   "url": "https://github.com/tavisrudd/transvection-paths",
+   "url": "../paper/closed-groups-generated-by-powers-of-symplectic-transvections/",
    "area": "FI",
    "n": "73",
    "headline": "Shortest paths decide membership in p-adic groups generated by p-th-multiple powers of a basis of symplectic transvections, while binary linear algebra gives the exact order correction at 2.",
@@ -821,7 +821,7 @@ const atlas = {
   },
   "edit_robust_summaries": {
    "title": "Counting Grid Sets with Few Predecessors",
-   "url": "https://github.com/tavisrudd/edit-robust-summaries",
+   "url": "../paper/counting-grid-sets-with-few-predecessors/",
    "area": "GR",
    "n": "74",
    "headline": "The logarithm of the number of k-thin subsets of an R × R grid is asymptotic to πR times the square root of k/3, pinning down the exact space needed for dominance summaries after k edits.",
@@ -829,7 +829,7 @@ const atlas = {
   },
   "ordered_allocation_tests": {
    "title": "When Adaptation Saves Lists in Two-Resource Allocation",
-   "url": "https://github.com/tavisrudd/ordered-allocation-tests",
+   "url": "../paper/when-adaptation-saves-lists-in-two-resource-allocation/",
    "area": "GR",
    "n": "75",
    "headline": "To learn an unknown monotone completion table by appending menus and reading only optimal total rewards, four adaptive lists suffice on an n² × n² grid where fixed designs need at least n/4.",
@@ -837,7 +837,7 @@ const atlas = {
   },
   "cycle_power_cusps": {
    "title": "Rational Cusps of Lovász Theta for Powers of Cycles",
-   "url": "https://github.com/tavisrudd/cycle-power-cusps",
+   "url": "../paper/rational-cusps-of-lov-sz-theta-for-powers-of-cycles/",
    "area": "AS",
    "n": "76",
    "headline": "As a function of p/b, the Lovász theta number of a cycle power has left and right cusp powers 1 − 2/a and 1 + 2/a at every reduced rational a/c > 2, and optimal circle sampling improves every a points.",
@@ -845,7 +845,7 @@ const atlas = {
   },
   "css_local_equivalence": {
    "title": "Local-Unitary Equivalence and Canonical Forms for CSS Codes in Prime Dimension",
-   "url": "https://github.com/tavisrudd/css-local-equivalence",
+   "url": "../paper/local-unitary-equivalence-and-canonical-forms-for-css-codes-in-prime-dimension/",
    "area": "QI",
    "n": "77",
    "headline": "For prime-dimension CSS codes on labelled sites, every local-unitary equivalence reduces to a local Clifford equivalence of reciprocal scalings and block exchanges, decidable in cubic field operations.",
@@ -853,7 +853,7 @@ const atlas = {
   },
   "transversal_leakage_cost": {
    "title": "Sharp Mean Leakage Costs for Transversal Logical Gates",
-   "url": "https://github.com/tavisrudd/transversal-leakage-cost",
+   "url": "../paper/sharp-mean-leakage-costs-for-transversal-logical-gates/",
    "area": "QI",
    "n": "78",
    "headline": "Under a fixed sum of one-site Hamiltonians, minimum worst-input mean leakage scales as πd/L (forcing twice that peak), while minimizing peak leakage makes both scale as π²d/(2L).",
@@ -861,7 +861,7 @@ const atlas = {
   },
   "local_circuit_traversal": {
    "title": "Sharp Traversal Bounds for Local Quantum Circuits",
-   "url": "https://github.com/tavisrudd/local-circuit-traversal",
+   "url": "../paper/sharp-traversal-bounds-for-local-quantum-circuits/",
    "area": "QI",
    "n": "79",
    "headline": "When each local gate has zero source-to-target amplitude, intermediate outside probabilities sum to at least the final target probability; two-qubit gates on three qubits attain peak 1/(m − 1) in m gates.",
@@ -869,7 +869,7 @@ const atlas = {
   },
   "repair_prices": {
    "title": "Repair Prices and Subspace Containment in Linear Codes",
-   "url": "https://github.com/tavisrudd/repair-prices",
+   "url": "../paper/repair-prices-and-subspace-containment-in-linear-codes/",
    "area": "QI",
    "n": "80",
    "headline": "Classifies all implications among nine observations of a linear repair port, bounds operational price ambiguity, and finds eight inequivalent binary designs matching on all prices and tag assignments.",
@@ -877,7 +877,7 @@ const atlas = {
   },
   "channel_information_profiles": {
    "title": "Which Information Profiles Can Finite Channels Realize?",
-   "url": "https://github.com/tavisrudd/channel-information-profiles",
+   "url": "../paper/which-information-profiles-can-finite-channels-realize/",
    "area": "QI",
    "n": "81",
    "headline": "The less noisy order cuts out the closure of simultaneously realizable mutual-information fractions across finite channels, and two ordered channels tying at one interior fraction tie at every interior fraction.",
@@ -885,7 +885,7 @@ const atlas = {
   },
   "ame_verification": {
    "title": "Two Allocations Suffice for Verifying Absolutely Maximally Entangled States Under a Total Site Budget",
-   "url": "https://github.com/tavisrudd/ame-verification",
+   "url": "../paper/two-allocations-suffice-for-verifying-absolutely-maximally-entangled-states-under-a-total-site-budget/",
    "area": "QI",
    "n": "82",
    "headline": "Under any total site budget across registers of an even-site AME state, at most two allocations suffice for optimal detection against entangled sources, while a single allocation can fall short.",
@@ -893,7 +893,7 @@ const atlas = {
   },
   "ERG": {
    "title": "Ergodis",
-   "url": "https://github.com/tavisrudd/ergodis",
+   "url": "../ergodis/",
    "area": "E",
    "n": "E",
    "headline": "Ergodis exploits structure to solve optimization problems exactly. In one scheduling test, 4,000 requests reduce to six types.",
