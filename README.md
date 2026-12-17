@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Computational Tractability through Mathematical Structure
 
-*82 preprints including companions · 1 exact Rust solver*
+*83 preprints including companions · 1 exact Rust solver*
 
 [Intro](#intro) · [Discover](#discover) · [Explore](#explore) · [Investigate](#investigate) · [All visual guides](GUIDES.md) · [Ergodis](#research-software-ergodis)
 
@@ -511,6 +511,7 @@ flowchart LR
     conference_cut_spectra["Conference Cut Spectra<br/>(order 6 unique · holonomy)"]
     clebsch_cubic_phase["Clebsch Cubic-Phase Magic<br/>([[22,10,2]]₁₁ · [[14,6,2]]₇)"]
     conference_noise_metastability["Noise Chooses Six States<br/>(10 Kuramoto oscillators · C² = 9I)"]
+    kuramoto_split_square_barrier["Energy barrier to synchrony<br/>(seven Kuramoto clusters)"]
     icosahedral_cubic_pencil["Icosahedral Pencil (VI)<br/>(Pfaffian torsor · X₀(3))"]
     clebsch_rigidity__clebsch_rigidity --> chordal_conference_reconstruction
     clebsch_factorization --> chordal_conference_reconstruction
@@ -518,6 +519,7 @@ flowchart LR
     clebsch_factorization --> clebsch_cubic_phase
     clebsch_passages --> conference_cut_spectra
     conference_cut_spectra --> conference_noise_metastability
+    conference_noise_metastability -. shared sign partitions .-> kuramoto_split_square_barrier
     chordal_conference_reconstruction --> icosahedral_cubic_pencil
   end
 
@@ -767,6 +769,7 @@ For independent draws from one normal distribution, a system of differential equ
 | **Equivariant Pfaffian Presentations of the Icosahedral Cubic Pencil** | Every member of the `A₅`-invariant cubic pencil is equivariantly Pfaffian; a smooth member has exactly three presentations, a torsor under `J^{A₅}`, a group of order three with the Galois module of a three-isogeny kernel over `X₀(3)`; `J ~ R_z⁵`; Fermat at `z = −3`, Klein at `z = 5 ± 8√−11`. One prime separates any finite list of nonzero rational parameters up to sign by point count. | Every member, characteristic 0 or `p ≥ 7`; torsor theorem for smooth members in characteristic 0. | [PDF](https://tavisrudd.github.io/icosahedral-cubic-pencil/icosahedral_cubic_pencil.pdf) · [repo](https://github.com/tavisrudd/icosahedral-cubic-pencil) · [DOI](https://doi.org/10.5281/zenodo.25031479) · [first release 2026-12-10](https://doi.org/10.5281/zenodo.25031480) · [abstract](ABSTRACTS.md#equivariant-pfaffian-presentations-of-the-icosahedral-cubic-pencil) |
 | **Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy** | Order 6 is the unique nontrivial cut-constant symmetric conference order (`{1/5, 4/5, 4/5}`); Hermitian triangle holonomy gives exact Pareto frontier and Frobenius stability. | Every symmetric conference matrix and balanced half; Hermitian order 6. | [PDF](https://tavisrudd.github.io/conference-cut-spectra/conference_cut_spectra.pdf) · [repo](https://github.com/tavisrudd/conference-cut-spectra) · [DOI](https://doi.org/10.5281/zenodo.21766747) · [first release 2026-08-03](https://doi.org/10.5281/zenodo.21766748) · [abstract](ABSTRACTS.md#balanced-cuts-of-conference-matrices-squared-spectrum-rigidity-and-hermitian-holonomy) |
 | **Noise Chooses Six States: Barrierless Switching of Ten Kuramoto Oscillators** | Weak noise selects six binary states. On the timescale `ε^{−3/2}`, finite-dimensional distributions converge to those of a six-state Markov chain with arc conductance `√30·π⁴/96`. | Ten identical conference-coupled oscillators (`C² = 9I`), with any fixed smooth perturbation `εV`. Start from the stationary law or that law conditioned on one valley. Six oscillators relax at Arrhenius rates. | [PDF](https://tavisrudd.github.io/conference-noise-metastability/main.pdf) · [repo](https://github.com/tavisrudd/conference-noise-metastability) · [DOI](https://doi.org/10.5281/zenodo.24986561) · [first release 2026-12-08](https://doi.org/10.5281/zenodo.24986562) · [abstract](ABSTRACTS.md#noise-chooses-six-states-barrierless-switching-of-ten-kuramoto-oscillators) |
+| **The Energy Barrier to Synchrony in a Split Square of Kuramoto Oscillators** | The least energy rise for reaching synchrony agrees to leading order with the cost of escape to lower energy. | O’Keeffe’s weighted seven-cluster branch with its path correction. The barrier has order s⁶(s + t)² as s > 0 and t ≥ 0 tend to zero. | [PDF](https://tavisrudd.github.io/kuramoto-split-square-barrier/main.pdf) · [repo](https://github.com/tavisrudd/kuramoto-split-square-barrier) · [abstract](ABSTRACTS.md#the-energy-barrier-to-synchrony-in-a-split-square-of-kuramoto-oscillators) |
 | **Strength-Two Trades and Transversal Cubic Gates: The Clebsch Cubic-Phase Codes and Their Magic** | Strength-two trades yield `[[2p,p−1,2]]_p` cubic-phase codes; `[[22,10,2]]₁₁` is non-product across every bipartition; `[[14,6,2]]₇` beats independent distillation menu. | Translation family for all primes `p ≥ 5`; conic examples at `p = 7, 11` under stated noise model. | [PDF](https://tavisrudd.github.io/clebsch-cubic-phase/clebsch-cubic-phase.pdf) · [repo](https://github.com/tavisrudd/clebsch-cubic-phase) · [DOI](https://doi.org/10.5281/zenodo.22666172) · [first release 2026-09-08](https://doi.org/10.5281/zenodo.22666173) · [abstract](ABSTRACTS.md#strength-two-trades-and-transversal-cubic-gates-the-clebsch-cubic-phase-codes-and-their-magic) |
 
 ---

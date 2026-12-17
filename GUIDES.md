@@ -1,6 +1,6 @@
 # Visual guides
 
-*58 visual guides · 49 distinct papers linked · 82 preprints in the portfolio*
+*59 visual guides · 50 distinct papers linked · 83 preprints in the portfolio*
 
 [Back to the portfolio](README.md) · [Abstracts](ABSTRACTS.md) · [Common Threads](THREADS.md)
 
@@ -36,6 +36,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [How graphs recover a rare peak of sample skewness](https://tavisrudd.github.io/skewness-peaks/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/skewness-peaks/main.pdf) · 6 plates plus cover
 - [Can two singularities cancel?](https://tavisrudd.github.io/weighted-sphere-moments/visual_proof/survival.pdf) · [Paper](https://tavisrudd.github.io/weighted-sphere-moments/main.pdf)
 - [A flat energy landscape becomes a graph](https://tavisrudd.github.io/conference-noise-metastability/visual_proof/noise_visual_proof.pdf) · [Paper](https://tavisrudd.github.io/conference-noise-metastability/main.pdf)
+- [The energy barrier to synchrony](https://tavisrudd.github.io/kuramoto-split-square-barrier/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/kuramoto-split-square-barrier/main.pdf)
 
 ## Finite geometry and codes
 

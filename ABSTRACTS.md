@@ -633,6 +633,16 @@ Ten oscillators coupled by a conference matrix can travel between six states of 
 
 ---
 
+### The Energy Barrier to Synchrony in a Split Square of Kuramoto Oscillators
+
+[PDF](https://tavisrudd.github.io/kuramoto-split-square-barrier/main.pdf) · [repo](https://github.com/tavisrudd/kuramoto-split-square-barrier) · [visual guide](https://tavisrudd.github.io/kuramoto-split-square-barrier/visual_proof/guide.pdf)
+
+At the critical baseline density the barrier falls as the eighth power of the angular splitting.
+
+> **Abstract.** How high must the energy rise before a stable nonsynchronous state can reach synchrony? For O’Keeffe’s weighted seven-cluster family with its path correction, we prove that reaching synchrony costs the same to leading order as first reaching a state below the starting energy. Let s > 0 be the angular splitting and t ≥ 0 the shortfall in the baseline crossed-link density from its critical value. As s + t → 0, the barrier has order s⁶(s + t)². At t = 0 it vanishes to eighth order in s. Three collective rotations give a limiting potential whose critical level is a Cayley cubic. A path through a saddle of this limiting potential gives the leading cost. We extend the corresponding path in the seven phases all the way to synchrony.
+
+---
+
 ### Strength-Two Trades and Transversal Cubic Gates: The Clebsch Cubic-Phase Codes and Their Magic
 
 [PDF](https://tavisrudd.github.io/clebsch-cubic-phase/clebsch-cubic-phase.pdf) · [Repository](https://github.com/tavisrudd/clebsch-cubic-phase) · [![Concept DOI](https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.22666172-blue.svg)](https://doi.org/10.5281/zenodo.22666172) · First public deposit 2026-09-08 ([10.5281/zenodo.22666173](https://doi.org/10.5281/zenodo.22666173))
