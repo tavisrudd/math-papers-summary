@@ -258,6 +258,33 @@ nav a {white-space:nowrap}
 .preview-diagrams svg line {stroke-width:4}
 .preview-diagrams svg circle[fill="var(--rust)"] {r:12px}
 #paper-preview:has(.preview-diagrams:not([hidden])) {max-width:min(690px,95vw)}
+
+/* Searchable field list */
+.paper-tools {display:flex;align-items:center;gap:.75rem 1.25rem;flex-wrap:wrap;margin:1.5rem 0 1rem}
+#toggle-fields {padding:.45rem .85rem;border:1px solid var(--blue);color:var(--blue)}
+#toggle-fields:disabled {opacity:.55;cursor:default}
+#paper-query {min-width:0;flex:1 1 15rem;font:inherit;color:inherit;background:transparent;border:1px solid var(--muted);padding:.4rem .6rem}
+#paper-count {font:.875rem var(--mono);color:var(--muted)}
+.paper-group summary {cursor:pointer;color:var(--blue);padding:.75em 0;border-top:1px solid var(--rule)}
+.paper-group summary:hover span {text-decoration:underline}
+.paper-group small {float:right;margin-left:.75rem}
+.paper-group .listing {margin:0 0 1em clamp(2.4rem,4vw,3.5rem)}
+.paper-group .row[hidden] {display:none}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .paper-group {interpolate-size:allow-keywords}
+    .paper-group::details-content {
+      block-size:0;overflow:clip;opacity:0;
+      transition:block-size .26s cubic-bezier(.22,.7,.3,1),opacity .2s ease,
+                 content-visibility .26s allow-discrete;
+    }
+    .paper-group[open]::details-content {block-size:auto;opacity:1}
+  }
+}
+#paper-preview.paper-card .eyebrow {
+  font:600 1rem/1.25 'STIX Two Text',Georgia,serif;
+  color:var(--blue);letter-spacing:normal;text-transform:none;overflow-wrap:anywhere
+}
 .brand {
   display:inline-grid;text-align:center;white-space:nowrap;color:var(--ink);
   font:400 clamp(1.125rem,1.6vw,1.375rem)/1 'STIX Two Text',Georgia,serif;

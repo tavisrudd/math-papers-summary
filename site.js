@@ -116,7 +116,9 @@ addEventListener('DOMContentLoaded', () => {
     diagrams.replaceChildren();
     diagrams.hidden = !diagram;
     if (diagram) diagrams.append(document.getElementById(diagram).content.cloneNode(true));
-    tip.querySelector('.eyebrow').textContent = field;
+    const paperRow = link.matches('a.row[href^="paper/"]');
+    tip.classList.toggle('paper-card', paperRow);
+    tip.querySelector('.eyebrow').textContent = paperRow ? link.textContent.trim() : field;
     tip.querySelector('p').textContent = headline;
     picture.hidden = !cover;
     if (cover) picture.src = cover;
@@ -154,6 +156,13 @@ addEventListener('DOMContentLoaded', () => {
   }
   tip.addEventListener('pointerenter', () => clearTimeout(timer));
   tip.addEventListener('pointerleave', leave);
+  document.querySelector('#paper-query')?.addEventListener('input', close);
+  document.querySelector('#toggle-fields')?.addEventListener('click', close);
+  document.querySelectorAll('.paper-group').forEach(group => {
+    group.addEventListener('toggle', () => {
+      if (!group.open && current && group.contains(current)) close();
+    });
+  });
   desktop.addEventListener('change', close);
   window.addEventListener('resize', close);
   window.addEventListener('scroll', close, {passive: true});
