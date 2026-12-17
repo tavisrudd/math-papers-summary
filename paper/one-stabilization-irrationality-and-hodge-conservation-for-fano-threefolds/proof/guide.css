@@ -1,6 +1,8 @@
 .book #guideTitle{display:none}
 .fano #model img,.fano #model svg{display:block;width:100%;height:auto}
-.fano #model img{margin:.65em auto}
+.fano #model img{margin:.65em auto;cursor:zoom-in}
+.fano #plateExpand{margin-left:auto;text-decoration:underline;text-underline-offset:.16em}
+.fano .legend{flex-wrap:wrap;gap:.2em .8em}
 .fano #model text{font:27px 'STIX Two Text',serif;fill:var(--ink);text-anchor:middle;white-space:pre}
 .fano #model rect{stroke-width:1.5}
 .fano .simple{stroke:var(--muted);fill:none}

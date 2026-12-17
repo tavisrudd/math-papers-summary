@@ -139,3 +139,24 @@
 #map .result-actions{margin:.35em 0 .65em}
 #map .result-actions a{margin-top:0;white-space:nowrap}
 #map .result-actions a[target]{margin-left:auto;font-size:.92em}
+
+
+#plateViewer{width:96vw;height:95dvh;max-width:none;max-height:none;box-sizing:border-box;padding:0;border:1px solid var(--rule);color:var(--ink);background:var(--paper);margin:auto}
+#plateViewer[open]{display:flex;flex-direction:column}
+#plateViewer::backdrop{background:#111b}
+body:has(#plateViewer[open]){overflow:hidden}
+#plateViewer .plateTools,#plateViewer .plateGroup{display:flex;align-items:center;justify-content:space-between}
+#plateViewer .plateTools{padding:0 .5rem;gap:0 .25rem;border-bottom:1px solid var(--rule);font:16px/1.25 var(--mono);flex-wrap:wrap}
+#plateViewer button{background:transparent;color:var(--blue);border:0;padding:0 .5em;font:inherit;cursor:pointer;min-width:44px;min-height:46px}
+#plateViewer button:disabled{opacity:.45;cursor:default;color:var(--ink)}
+#plateViewer button:enabled:hover{text-decoration:underline}
+#plateViewer #plateClose{font-weight:600}
+#plateCount{white-space:nowrap}
+#plateViewport{min-height:0;flex:1;display:flex;overflow:auto;overscroll-behavior:contain;background:#7771}
+#plateViewport img{flex:none;margin:auto;align-self:flex-start;max-width:none;height:auto;cursor:zoom-in}
+#plateViewport p{margin:auto;padding:1rem}
+@media(max-width:510px){
+  #plateViewer .plateTools{font-size:14px;padding:0 .15rem}
+  #plateViewer .plateZoom{order:3;flex-basis:100%;justify-content:center}
+  #plateViewer button{min-height:44px}
+}
