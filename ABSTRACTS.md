@@ -639,7 +639,7 @@ Ten oscillators coupled by a conference matrix can travel between six states of 
 
 At the critical baseline density the barrier falls as the eighth power of the angular splitting.
 
-> **Abstract.** How high must the energy rise before a stable nonsynchronous state can reach synchrony? For O’Keeffe’s weighted seven-cluster family with its path correction, we prove that reaching synchrony costs the same to leading order as first reaching a state below the starting energy. Let s > 0 be the angular splitting and t ≥ 0 the shortfall in the baseline crossed-link density from its critical value. As s + t → 0, the barrier has order s⁶(s + t)². At t = 0 it vanishes to eighth order in s. Three collective rotations give a limiting potential whose critical level is a Cayley cubic. A path through a saddle of this limiting potential gives the leading cost. We extend the corresponding path in the seven phases all the way to synchrony.
+> **Abstract.** Does reaching synchrony cost more energy than escaping a stable nonsynchronous state? We prove that the two barriers agree to leading order for O’Keeffe’s path-corrected family of seven weighted clusters. Escape here means reaching any state of lower energy. Let s > 0 be the angular splitting and t ≥ 0 the shortfall in the baseline crossed-link density from its critical value. We determine the leading term of the barrier uniformly in both parameters. It has order s⁶(s + t)² as s + t → 0. At t = 0 the barrier vanishes to eighth order in s. Allowing a third, stiffer rotation to adjust produces a negative quartic term in the energy of the two soft rotations. Every asymptotically optimal path to either target must pass near one of four limiting saddles in rescaled coordinates.
 
 ---
 
