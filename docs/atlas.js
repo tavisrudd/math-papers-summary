@@ -95,6 +95,43 @@ function directory() {
   notes.append(make('p','Dotted paths join neighbours. For a longer walk, follow the ten ways of splitting six labels into two triples from algebraic geometry into statistics.'),
     link('r0','Follow the ten splits →','jump'));
 }
+// On touch screens use ordinary fragment links. Native pickers can reopen
+// during hash navigation even when the select stays mounted.
+function addTouchMenu(select) {
+  const menu = make('details', '', 'map-menu');
+  const heading = make('summary');
+  const choices = make('ul');
+  menu.append(heading, choices);
+  for (const option of select.options) {
+    const row = make('li');
+    row.append(link(option.value, option.text));
+    choices.append(row);
+  }
+  menu.addEventListener('click', event => {
+    if (event.target.closest('a')) {
+      menu.open = false;
+      if (event.detail === 0) heading.focus({preventScroll:true});
+    }
+  });
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      heading.focus({preventScroll:true});
+    }
+  });
+  select.after(menu);
+}
+
+function syncMenu(select) {
+  const menu = select.nextElementSibling;
+  menu.open = false;
+  menu.querySelector('summary').textContent = select.selectedOptions[0].text;
+  for (const choice of menu.querySelectorAll('a')) {
+    if (choice.dataset.id === select.value) choice.setAttribute('aria-current','page');
+    else choice.removeAttribute('aria-current');
+  }
+}
+
 function region(key) {
   const {members,label} = fields[key];
   const q = questionId(key), question = questions[+q.slice(1)];
@@ -106,8 +143,10 @@ function region(key) {
     group.id = 'region';
     group.onchange = () => { location.hash = group.value; };
     el('tools').replaceChild(group,el('help'));
+    addTouchMenu(group);
   }
   group.value = fieldId(key);
+  syncMenu(group);
   const refs = question.refs.map(id => papers[id].n).join(' & ');
   for (const k of members) {
     notes.append(paper(k));
@@ -129,8 +168,10 @@ function journey(prefix, i) {
     items.forEach(({title},j) => select.add(new Option(String(j+1).padStart(2,'0')+' / '+title,prefix+j)));
     select.onchange = () => { location.hash = select.value; };
     el('help').replaceWith(select);
+    addTouchMenu(select);
   }
   select.selectedIndex = i;
+  syncMenu(select);
   notes.append(make(question ? 'h2' : 'p', question || intro, question ? '' : 'lede'));
   const list = make('ol');
   stops.forEach(({id, label, text}, j) => {
@@ -168,6 +209,7 @@ function render() {
   if (control && !reuse) {
     const label = make('span');
     label.id = 'help';
+    el('tools').querySelector('.map-menu').remove();
     control.replaceWith(label);
   }
   document.querySelector('main').classList.toggle('reading', id !== 'papers');

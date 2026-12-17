@@ -116,3 +116,16 @@ body:has(#paper-dialog[open]) {overflow:hidden}
 #paper-extra summary {color:var(--blue);cursor:pointer;margin-top:.9em}
 #paper-extra blockquote {margin:.65em 0 0;font-size:19px}
 #paper-extra .katex {font-size:1em}
+
+.map-menu { display:none }
+@media (max-width:1000px), (pointer:coarse), (hover:none) {
+  #tools select { display:none }
+  #tools { flex-wrap:wrap }
+  #tools div { margin-left:auto }
+  .map-menu { display:block; flex:1 1 18rem; min-width:0; color:var(--blue); font:normal 17px/1.3 "STIX Two Text",Georgia,serif; border:1px solid var(--blue) }
+  .map-menu summary, .map-menu a { cursor:pointer; min-height:44px; padding:11px 12px }
+  .map-menu summary:focus-visible { outline:2px solid var(--rust) }
+  .map-menu ul { list-style:none; padding:0; margin:0; max-height:45vh; overflow:auto; overscroll-behavior:contain }
+  .map-menu a { display:block; border-top:1px solid var(--rule) }
+  .map-menu a[aria-current] { background:#f2eee3; color:var(--ink) }
+}
