@@ -85,8 +85,8 @@ first order? The derivatives of s are 3xᵢ². On the zero level the radial
 derivative already vanishes, so we need all six squares equal. Centering then forces three
 entries of +1/√6 and three of −1/√6. There are twenty ways to choose the three positive
 positions. Reversing every sign pairs them off. The ten pairs give the ten nodes of the cubic.
-This is where the link to the oscillators ends. The splits label the oscillators. Their
-coupling and the way noise selects states require a separate argument.
+The signs label the oscillators. Their inner products also recover a block of the coupling
+matrix, as we show below.
 
 **What do the nodes explain?** Near each of the twenty points skewness rises in two directions
 and falls in two. In suitable local coordinates it is the difference of two squared radii.
@@ -109,6 +109,38 @@ resolved quartic. It also uses the earlier **height theorem**. Continuing the de
 the outer positive interval above the singularity at 1/√2 gives a complex value at zero.
 The continuation argument fixes the ratio of its imaginary part to its real part at −√(5/6).
 The real part is the height just evaluated, so the earlier theorem fixes the scale of both.
+
+## Four Nodes Give the Limiting Escape Routes
+
+Require the last two coordinates to agree. At a node, choose the common sign positive.
+Exactly one of the first four signs is positive. The four choices give four nodes.
+In [The Energy Barrier to Synchrony in a Split Square of Kuramoto Oscillators](ABSTRACTS.md#the-energy-barrier-to-synchrony-in-a-split-square-of-kuramoto-oscillators),
+the part of this section where the common coordinate is nonzero gives the Cayley cubic
+at the critical energy of three rescaled rotations. The four nodes are the four passes out of the well in that limit.
+
+**Why four?** At fixed radius the quadratic cost of the rescaled rotations is fixed.
+The remaining cubic term measures skewness in four successive angular differences.
+Negative skewness is greatest in magnitude when one difference is −3 and the other
+three are +1, up to scale. These four extrema and the six-observation critical samples
+above follow from the same calculation in
+[Survival of Singularities in Weighted Sample Skewness](ABSTRACTS.md#survival-of-singularities-in-weighted-sample-skewness).
+At a constrained critical point every observation solves the same quadratic, so there
+are only two values. The physical rotations have different scales. Their differences
+have skewness tending to zero at the saddles.
+
+**What do the same four signs determine elsewhere?**
+
+- In the ten-oscillator model they select the four rows where two binary states agree.
+  Orient those rows as above. Distinct rows differ in two places, so their inner product
+  is two. The conference coupling formula then gives +1 between each pair in this block.
+  Squaring the full conference matrix gives 9 times the identity. Subtracting the square
+  of the four-row block leaves eigenvalues 8, 8, 8 and 0 for the product of the cut block
+  with its transpose. This gives the factor 8/9 in the restoring rates along a switching
+  arc. The energy along that arc is flat.
+- In [Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy](ABSTRACTS.md#balanced-cuts-of-conference-matrices-squared-spectrum-rigidity-and-hermitian-holonomy),
+  the twenty balanced sign vectors are exactly the maximizers of each of three
+  degree-three Schur bounds on the six-dimensional cube. Tie the last two controls.
+  The same four nodes, with either overall sign, remain as maximizers.
 
 ## Residual Information as a Galois Action
 
