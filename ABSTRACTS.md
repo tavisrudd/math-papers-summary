@@ -635,7 +635,7 @@ Ten oscillators coupled by a conference matrix can travel between six states of 
 
 ### The Energy Barrier to Synchrony in a Split Square of Kuramoto Oscillators
 
-[PDF](https://tavisrudd.github.io/kuramoto-split-square-barrier/main.pdf) · [repo](https://github.com/tavisrudd/kuramoto-split-square-barrier) · [visual guide](https://tavisrudd.github.io/kuramoto-split-square-barrier/visual_proof/guide.pdf)
+[PDF](https://tavisrudd.github.io/kuramoto-split-square-barrier/main.pdf) · [repo](https://github.com/tavisrudd/kuramoto-split-square-barrier) · [visual guide](https://tavisrudd.github.io/kuramoto-split-square-barrier/visual_proof/guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25317096-blue.svg)](https://doi.org/10.5281/zenodo.25317096) · First public deposit 2026-12-17 ([10.5281/zenodo.25317097](https://doi.org/10.5281/zenodo.25317097))
 
 At the critical baseline density the barrier falls as the eighth power of the angular splitting.
 
