@@ -128,7 +128,12 @@
  .bookbar .overview{display:block;padding:0;font-size:18px}
  .layouts{order:3;width:100%;overflow:auto;justify-content:space-between}
 }
+#toggleStack{display:none}
 @media(max-width:720px){
+ #toggleStack{display:grid;place-items:center;width:44px;height:44px;color:var(--blue)}
+ #toggleStack[aria-expanded=false]{color:var(--muted)}
+ #toggleStack[aria-expanded=false] path:last-child{display:none}
+ .bookbar .overview{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
  [data-layout=side]:is(button){display:none}
  .tools{min-height:43px;padding-block:.1em}
  #paperText{padding-top:1em}

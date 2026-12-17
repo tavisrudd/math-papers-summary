@@ -11,6 +11,8 @@ const macros=profile?.macros||{'\\R':'\\mathbb{R}','\\C':'\\mathbb{C}','\\Z':'\\
   '\\M':'\\mathcal{M}','\\Q':'\\mathcal{Q}','\\D':'\\mathcal{D}','\\E':'\\mathcal{E}',
   '\\dd':'\\,\\mathrm{d}','\\dvol':'\\,\\mathrm{d}\\mathrm{vol}'};
 const layouts=document.querySelectorAll('.layouts [data-layout]');
+const toggleStack=$('toggleStack');
+toggleStack.onclick=()=>layout(desk.dataset.layout==='paper'?'stack':'paper');
 // Retain the top paragraph through changes in line wrapping.
 let place;
 function remember(){
@@ -26,6 +28,10 @@ function restore(){
 function layout(which){
   remember();
   desk.dataset.layout=small.matches&&which==='side'?'stack':which;
+  const expanded=desk.dataset.layout!=='paper';
+  toggleStack.setAttribute('aria-expanded',expanded);
+  toggleStack.title=(expanded?'Hide':'Show')+' companion stack';
+  toggleStack.setAttribute('aria-label',toggleStack.title);
   $('divider').setAttribute('aria-orientation',desk.dataset.layout==='stack'?'horizontal':'vertical');
   for(const btn of layouts)btn.setAttribute('aria-pressed',btn.dataset.layout===desk.dataset.layout);
   $('swap').hidden=['paper','notes'].includes(which);
