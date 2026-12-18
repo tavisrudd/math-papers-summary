@@ -270,7 +270,15 @@ nav a {white-space:nowrap}
 .paper-group summary:hover span {text-decoration:underline}
 .paper-group small {float:right;margin-left:.75rem}
 .paper-group .listing {margin:0 0 1em clamp(2.4rem,4vw,3.5rem)}
-.paper-group .row[hidden] {display:none}
+.reader-entry {position:relative}
+.reader-sigil {
+  position:absolute;right:calc(100% + .12em);top:.75em;
+  display:grid;place-items:center;width:1.8em;height:1.5em;
+  color:color-mix(in srgb,var(--blue) 26%,#909090);
+}
+.reader-sigil svg {width:1em;height:.9em}
+.reader-sigil:is(:hover,:focus-visible) {color:var(--blue);background:var(--rule);border-radius:.2em}
+.paper-group .row[hidden],.row[hidden]+.reader-sigil {display:none}
 @media (prefers-reduced-motion: no-preference) {
   @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
     .paper-group {interpolate-size:allow-keywords}
