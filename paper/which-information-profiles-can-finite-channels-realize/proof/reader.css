@@ -152,7 +152,9 @@ body:has(#plateViewer[open]){overflow:hidden}
 #plateViewer button:enabled:hover{text-decoration:underline}
 #plateViewer #plateClose{font-weight:600}
 #plateCount{white-space:nowrap}
-#plateViewport{min-height:0;flex:1;display:flex;overflow:auto;overscroll-behavior:contain;background:#7771}
+#plateViewport{min-height:0;flex:1;display:flex;overflow:auto;overscroll-behavior:contain;background:#7771;touch-action:none}
+#plateViewport img{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+@media(pointer:coarse),(max-width:720px){#plateViewport img{cursor:default}}
 #plateViewport img{flex:none;margin:auto;align-self:flex-start;max-width:none;height:auto;cursor:zoom-in}
 #plateViewport p{margin:auto;padding:1rem}
 @media(max-width:510px){

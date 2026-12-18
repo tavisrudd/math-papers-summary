@@ -628,11 +628,14 @@ const primaryReader=createReader(document);
   document.body.append(dialog);
   const view=$('plateViewport'),image=view.querySelector('img'),error=view.querySelector('p');
   const prev=$('platePrev'),next=$('plateNext'),close=$('plateClose');
-  let number,scale,opener,backdrop=false;
-  function zoom(value,x=view.clientWidth/2,y=view.clientHeight/2){
+  let number,scale,opener,gesture,backdrop=false;
+  function anchor(x,y){
     const rect=image.getBoundingClientRect(),frame=view.getBoundingClientRect();
     const fx=rect.width?(frame.left+x-rect.left)/rect.width:.5;
     const fy=rect.height?(frame.top+y-rect.top)/rect.height:.5;
+    return {fx,fy};
+  }
+  function zoom(value,x=view.clientWidth/2,y=view.clientHeight/2,focus=anchor(x,y)){
     scale=Math.min(8,Math.max(1,value));
     if(image.naturalWidth){
       // At Fit, one source pixel occupies at most one physical display pixel.
@@ -641,14 +644,15 @@ const primaryReader=createReader(document);
       const available=Math.min(view.offsetWidth,view.offsetHeight*image.naturalWidth/image.naturalHeight);
       const pixels=Math.min(image.naturalWidth,Math.floor(available*density));
       image.style.width=(pixels*scale/density)+'px';
-      view.scrollLeft=fx*image.offsetWidth-x;
-      view.scrollTop=fy*image.offsetHeight-y;
+      view.scrollLeft=focus.fx*image.offsetWidth-x;
+      view.scrollTop=focus.fy*image.offsetHeight-y;
     }
     $('plateZoomOut').disabled=scale===1;
     $('plateZoomIn').disabled=scale===8;
   }
   function page(n){
     if(n<1||n>captions.length)return;
+    gesture=null;
     number=n;
     $('plateCount').textContent='Plate '+n+' / '+captions.length;
     const active=document.activeElement;
@@ -667,9 +671,51 @@ const primaryReader=createReader(document);
   image.onerror=()=>{image.hidden=true;error.hidden=false};
   new ResizeObserver(()=>{if(dialog.open)zoom(scale)}).observe(view);
   image.onclick=e=>{
+    if(e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents||
+       matchMedia('(pointer:coarse), (max-width:720px)').matches)return;
     const rect=view.getBoundingClientRect();
     zoom(scale===8?1:scale*2,e.clientX-rect.left,e.clientY-rect.top);
   };
+  // Keep the original image point under the midpoint as both fingers move.
+  function pair([a,b]){
+    const r=view.getBoundingClientRect();
+    return {x:(a.clientX+b.clientX)/2-r.left,y:(a.clientY+b.clientY)/2-r.top,
+      distance:Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY))};
+  }
+  function single(t,swipe){
+    return {x:t.clientX,y:t.clientY,left:view.scrollLeft,top:view.scrollTop,swipe};
+  }
+  view.addEventListener('touchstart',e=>{
+    if(image.hidden||!image.naturalWidth)return;
+    e.preventDefault();
+    if(e.touches.length===1)gesture=single(e.touches[0],scale===1);
+    else if(e.touches.length===2){
+      const {x,y,distance}=pair(e.touches);
+      gesture={focus:anchor(x,y),distance,scale};
+    }else gesture=null;
+  },{passive:false});
+  view.addEventListener('touchmove',e=>{
+    if(!gesture)return;
+    e.preventDefault();
+    if(gesture.focus&&e.touches.length===2){
+      const {x,y,distance}=pair(e.touches);
+      zoom(gesture.scale*distance/gesture.distance,x,y,gesture.focus);
+    }else if(!gesture.swipe&&e.touches.length===1){
+      view.scrollLeft=gesture.left+gesture.x-e.touches[0].clientX;
+      view.scrollTop=gesture.top+gesture.y-e.touches[0].clientY;
+    }
+  },{passive:false});
+  view.addEventListener('touchend',e=>{
+    if(!gesture)return;
+    const start=gesture;
+    // Lifting one finger after a pinch can start a pan, never a page turn.
+    gesture=e.touches.length===1?single(e.touches[0],false):null;
+    if(!start.swipe||e.touches.length)return;
+    const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;
+    if(Math.abs(dx)>=Math.min(80,view.clientWidth*.15)&&Math.abs(dx)>1.5*Math.abs(dy))
+      page(number-Math.sign(dx));
+  });
+  view.addEventListener('touchcancel',()=>{gesture=null});
   prev.onclick=()=>page(number-1);
   next.onclick=()=>page(number+1);
   $('plateZoomIn').onclick=()=>zoom(scale*2);
