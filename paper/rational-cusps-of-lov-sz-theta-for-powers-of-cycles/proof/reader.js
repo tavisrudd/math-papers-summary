@@ -24,11 +24,11 @@ function createGuide($,element,jump,root){
       else a.removeAttribute('aria-current');
     }
     const link=element('a',''),img=element('img','');
-    link.href=doc+'visual_proof/pages/page-'+page+'.png';
+    link.href=doc+'visual_proof/pages/page-'+(profile.guidePages?.[page-1] ?? page)+'.png';
     link.setAttribute('aria-haspopup','dialog');
     img.alt=step.alt;img.src=link.href;link.append(img);
     $('model').replaceChildren(link);
-    $('plate').href=doc+'visual_proof/guide.pdf#page='+page;
+    $('plate').href=doc+'visual_proof/'+(profile.guidePDF ?? 'guide.pdf')+'#page='+page;
     $('plate').textContent='Visual guide · plate '+step.plate;
     $('choices').replaceChildren();$('caption').replaceChildren();
     if(step.budget){
@@ -466,7 +466,7 @@ const primaryReader=createReader(document);
     error.hidden=true;
     image.hidden=false;
     image.alt=captions[n-1];
-    image.src=new URL('pages/page-'+(n+1)+'.png',base);
+    image.src=new URL('pages/page-'+(profile?.guidePages?.[n] ?? n+1)+'.png',base);
     error.querySelector('a').hash='page='+(n+1);
     zoom(1);
   }

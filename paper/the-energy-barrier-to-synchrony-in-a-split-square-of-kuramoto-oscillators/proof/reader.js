@@ -728,7 +728,7 @@ const primaryReader=createReader(document);
     error.hidden=true;
     image.hidden=false;
     image.alt=captions[n-1];
-    image.src=new URL('pages/page-'+(n+1)+'.png',base);
+    image.src=new URL('pages/page-'+(profile?.guidePages?.[n] ?? n+1)+'.png',base);
     error.querySelector('a').hash='page='+(n+1);
     zoom(1);
   }

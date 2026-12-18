@@ -1,0 +1,10 @@
+.book .plate-guide #guideTitle,body:not(.book) .plate-guide #text h3{display:none}
+.plate-guide .chapters{gap:.45em 1.45em;flex-wrap:wrap}
+.plate-guide #text h3{margin:.55em 0}
+.plate-guide #text p{margin:.7em 0}
+.plate-guide #model img{display:block;width:100%;height:auto;margin:.65em 0;cursor:zoom-in}
+.plate-guide #choices label{display:flex;align-items:center;gap:1em;flex-wrap:wrap}
+.plate-guide #choices input{min-width:6em;flex:1;accent-color:var(--blue)}
+.plate-guide #caption{font-size:.95em;margin:.4em 0}
+.plate-guide #choices:empty,.plate-guide #caption:empty{display:none}
+.plate-guide .more{flex-wrap:wrap}
