@@ -28,12 +28,12 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 
 ## Probability and dynamics
 
-- [How many radial moments identify a walk?](https://tavisrudd.github.io/radial-moment-inversion/visual_proof/radial.pdf) · [Paper](https://tavisrudd.github.io/radial-moment-inversion/main.pdf)
+- [Recovering path powers from radial moments](https://tavisrudd.github.io/radial-moment-inversion/visual_proof/radial.pdf) · [Paper](https://tavisrudd.github.io/radial-moment-inversion/main.pdf)
 - [Exact moments and gradients of random phasors](https://tavisrudd.github.io/phasor-moments/visual_proof/agreement.pdf) · [Paper](https://tavisrudd.github.io/phasor-moments/main.pdf)
-- [How many moments does a recurrence need?](https://tavisrudd.github.io/phasor-recurrences/visual_proof/phasor-width.pdf) · [Paper](https://tavisrudd.github.io/phasor-recurrences/main.pdf)
+- [Recurrence widths for planar walk moments](https://tavisrudd.github.io/phasor-recurrences/visual_proof/phasor-width.pdf) · [Paper](https://tavisrudd.github.io/phasor-recurrences/main.pdf)
 - [The skewness density at zero for five normal observations](https://tavisrudd.github.io/skewness-k3-five/visual_proof/five.pdf) · [Paper](https://tavisrudd.github.io/skewness-k3-five/main.pdf)
-- [How often is skewness almost zero?](https://tavisrudd.github.io/skewness-k3/visual_proof/skewness_visual_proof.pdf) · [Paper](https://tavisrudd.github.io/skewness-k3/main.pdf)
-- [How does the density cross a critical value?](https://tavisrudd.github.io/skewness-distribution/visual_proof/distribution_visual_proof.pdf) · [Working notes](https://tavisrudd.github.io/skewness-distribution/main.pdf)
+- [The density of sample skewness at zero for six observations](https://tavisrudd.github.io/skewness-k3/visual_proof/skewness_visual_proof.pdf) · [Paper](https://tavisrudd.github.io/skewness-k3/main.pdf)
+- [The distribution of sample skewness at fixed sample size](https://tavisrudd.github.io/skewness-distribution/visual_proof/distribution_visual_proof.pdf) · [Working notes](https://tavisrudd.github.io/skewness-distribution/main.pdf)
 - [How graphs recover a rare peak of sample skewness](https://tavisrudd.github.io/skewness-peaks/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/skewness-peaks/main.pdf) · 6 plates plus cover
 - [Singularities in the density of weighted sample skewness](https://tavisrudd.github.io/weighted-sphere-moments/visual_proof/survival.pdf) · [Paper](https://tavisrudd.github.io/weighted-sphere-moments/main.pdf)
 - [A flat energy landscape becomes a graph](https://tavisrudd.github.io/conference-noise-metastability/visual_proof/noise_visual_proof.pdf) · [Paper](https://tavisrudd.github.io/conference-noise-metastability/main.pdf)
@@ -61,15 +61,15 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [Traversal bounds for local quantum circuits](https://tavisrudd.github.io/local-circuit-traversal/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/local-circuit-traversal/main.pdf) · 5 plates plus cover
 - [Survival along transversal paths in stabilizer LDPC codes](https://tavisrudd.github.io/transversal-survival/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/transversal-survival/transversal_survival.pdf) · 5 plates plus cover
 - [Mean and peak leakage of transversal logical gates](https://tavisrudd.github.io/transversal-leakage-cost/visual_proof/leakage.pdf) · [Paper](https://tavisrudd.github.io/transversal-leakage-cost/main.pdf) · 6 plates plus cover
-- [Why distance five forces leakage](https://tavisrudd.github.io/limited-independence-leakage/visual_proof/guide.pdf) · [Working notes](https://tavisrudd.github.io/limited-independence-leakage/main.pdf) · 6 plates plus cover
+- [Leakage along product paths in pure quantum codes](https://tavisrudd.github.io/limited-independence-leakage/visual_proof/guide.pdf) · [Working notes](https://tavisrudd.github.io/limited-independence-leakage/main.pdf) · 6 plates plus cover
 - [Exact Clifford conversions between stabilizer AME states](https://tavisrudd.github.io/ame-lu/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/ame-lu/ame-lu.pdf)
 
 ## Cubics and algebraic cycles
 
 - [Two configurations, one cubic](https://tavisrudd.github.io/clebsch-passages/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/clebsch-passages/clebsch_passages.pdf)
 - [The conic seen through six squares](https://tavisrudd.github.io/chordal-conference-reconstruction/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/chordal-conference-reconstruction/chordal_conference_reconstruction.pdf)
-- [Three presentations of one cubic](https://tavisrudd.github.io/icosahedral-cubic-pencil/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/icosahedral-cubic-pencil/icosahedral_cubic_pencil.pdf)
-- [The obstruction that survives an extra dimension](https://tavisrudd.github.io/cubic-stabilization-m1/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/cubic-stabilization-m1/irrationality_after_one_stabilization.pdf)
+- [Pfaffian presentations of the icosahedral cubic pencil](https://tavisrudd.github.io/icosahedral-cubic-pencil/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/icosahedral-cubic-pencil/icosahedral_cubic_pencil.pdf)
+- [Smooth complex cubic threefolds remain irrational after one stabilization](https://tavisrudd.github.io/cubic-stabilization-m1/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/cubic-stabilization-m1/irrationality_after_one_stabilization.pdf)
 - [Cubic threefolds that need exactly two extra variables](https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/cubic-stabilization-irrationality/cubic_stabilization_irrationality.pdf) · 7 plates plus cover
 - [Two proofs, one cubic threefold](https://tavisrudd.github.io/cubic-stabilization-m1/visual_proof/comparison/guide.pdf) · [Paper](https://tavisrudd.github.io/cubic-stabilization-m1/irrationality_after_one_stabilization.pdf)
 - [Rationality and recovery of cubic threefolds after stabilization](https://tavisrudd.github.io/cubic-stabilization-m1/visual_proof/afterwards/guide.pdf) · [Paper](https://tavisrudd.github.io/cubic-stabilization-m1/irrationality_after_one_stabilization.pdf)
@@ -83,16 +83,16 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [One field sequence for nonzero central values of odd symmetric powers](https://tavisrudd.github.io/odd-symmetric-nonvanishing/visual_proof/odd_guide.pdf) · [Paper](https://tavisrudd.github.io/odd-symmetric-nonvanishing/odd_symmetric_nonvanishing.pdf) · 7 plates plus cover
 - [Intersections of division fields for paired branch points](https://tavisrudd.github.io/paired-division-fields/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/paired-division-fields/main.pdf) · 4 plates plus cover
 - [Two Fano cycles form a 7-adic Selmer basis](https://tavisrudd.github.io/sym5-fano-selmer/visual_proof/selmer_visual_proof.pdf) · [Paper](https://tavisrudd.github.io/sym5-fano-selmer/sym5_fano_selmer.pdf) · 8 plates plus cover
-- [Two Fano cycles and 44 digits of agreement](https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/sym5-fano-heights/sym5_fano_heights.pdf) · 6 plates plus cover
+- [Finite height contributions of two Fano cycles](https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/sym5-fano-heights/sym5_fano_heights.pdf) · 6 plates plus cover
 - [Square classes constrain signs over projective 9-division fields](https://tavisrudd.github.io/projective-nine-signs/visual_proof/signs-guide.pdf) · [Paper](https://tavisrudd.github.io/projective-nine-signs/main.pdf) · 5 plates plus cover
 
 ## Feynman integrals
 
 - [How a walk counts the order of a sunset period](https://tavisrudd.github.io/sunset-order/visual_proof/sunset-guide.pdf) · [Working notes](https://tavisrudd.github.io/sunset-order/sunset-order.pdf)
 - [What a vanishing sphere generates](https://tavisrudd.github.io/sunset-monodromy/visual_proof/integral-guide.pdf) · [Working notes](https://tavisrudd.github.io/sunset-monodromy/sunset-monodromy.pdf)
-- [Why the level is forty-eight](https://tavisrudd.github.io/sunset-monodromy/visual_proof/level-guide.pdf) · [Working notes](https://tavisrudd.github.io/sunset-monodromy/sunset-congruence.pdf)
+- [The fixed-mass sunset group has level 48](https://tavisrudd.github.io/sunset-monodromy/visual_proof/level-guide.pdf) · [Working notes](https://tavisrudd.github.io/sunset-monodromy/sunset-congruence.pdf)
 
 ## Groups and braids
 
-- [Can one braid pass every test?](https://tavisrudd.github.io/strand-deletion-images/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/strand-deletion-images/strand_deletion_images.pdf) · 4 plates plus cover
+- [Braid matrices under strand deletion](https://tavisrudd.github.io/strand-deletion-images/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/strand-deletion-images/strand_deletion_images.pdf) · 4 plates plus cover
 - [Path costs in groups generated by powers of transvections](https://tavisrudd.github.io/transvection-paths/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/transvection-paths/main.pdf) · 4 plates plus cover
