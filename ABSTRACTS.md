@@ -329,6 +329,16 @@ Draft. A leading-term comparison for the symmetric cube on Buhler–Schoen–Top
 
 ---
 
+### Uniform Line-Field Descent and Rank-Two Selmer Bases for Symmetric Cubes of Elliptic Curves
+
+[PDF](https://tavisrudd.github.io/sym3-bst-selmer/sym3_bst_selmer.pdf) · [Repository](https://github.com/tavisrudd/sym3-bst-selmer) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25368541-blue.svg)](https://doi.org/10.5281/zenodo.25368541) · First public deposit 2026-12-18 ([10.5281/zenodo.25368542](https://doi.org/10.5281/zenodo.25368542))
+
+Uniform odd-prime line-field descent for `Sym^(ℓ-2)` and exact 5-adic Selmer bases of rank two (with trivial 5-primary Tate–Shafarevich group under ERH) on three Buhler–Schoen–Top curves.
+
+> **Abstract.** We prove a uniform residual line-field descent bound for the Bloch–Kato Selmer group of $T = \mathrm{Sym}^{\ell-2} T_{\ell}(E)(-(\ell-3)/2)$ attached to an elliptic curve $E/\mathbf{Q}$ and an odd prime $\ell$ with surjective mod-$\ell$ Galois representation, and apply it at $\ell = 5$ to three elliptic curves from the Buhler–Schoen–Top family: $t = 5/2$ (Cremona 39a4, conductor 39), $t = 4/3$ (conductor 312), and $t = 2$ (conductor 2793). Embedding $T/\ell T$ into a module induced from the stabilizer field $K$ of a line in $E[\ell]$ reduces the Selmer group to a character eigenspace of units and ideal classes in a cyclic extension $M/K$ of degree $\ell - 1$ and absolute degree $\ell^2 - 1$. For all three curves we prove unconditionally that the two Buhler–Schoen–Top 1-cycles on $E^3$ are linearly independent modulo 5 in $\mathrm{Sel}_5(T)/5$ (via a finite-field Frobenius-graph detector reducing the intersection on $E^3_{\mathbf{F}_p}$ to a univariate polynomial of degree $2p + 2$) and that $\dim_{\mathbf{F}_5} \mathrm{Sel}_5(T)/5 \le 2 + \dim_{\mathbf{F}_5} \mathrm{Cl}(M)[5]^{(\theta)}$. Assuming the Extended Riemann Hypothesis (ERH) for the Hilbert class fields of the three degree-24 character fields $M$ (equivalently, for all unramified Hecke characters of $M$), we certify via Bach's prime bound $12(\log|D_M|)^2$ that $\mathrm{Cl}(M) \cong \mathbf{Z}/2\mathbf{Z}$, hence $\mathrm{Sel}_5(\mathrm{Sym}^3 T_5(E)(-1)) \cong \mathbf{Z}_5^2$ with the two Buhler–Schoen–Top cycles as an integral basis, rational Bloch–Kato rank 2, and trivial 5-primary Tate–Shafarevich group in all three cases.
+
+---
+
 ### Forced Frobenius Ratios in Conjugate-Orthogonal Weil Representations
 
 [PDF](https://tavisrudd.github.io/frobenius-avoidance/frobenius_avoidance.pdf) · [Repository](https://github.com/tavisrudd/frobenius-avoidance) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25196853-blue.svg)](https://doi.org/10.5281/zenodo.25196853) · First public deposit 2026-12-14 ([10.5281/zenodo.25196854](https://doi.org/10.5281/zenodo.25196854))
