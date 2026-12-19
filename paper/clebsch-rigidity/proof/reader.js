@@ -1,4 +1,24 @@
 'use strict';
+// A drawing scales with its width, and its labels would scale with it. Give
+// each drawing the prose size in its own units, so that labels match the text.
+const figureType=(()=>{
+  // In a narrow drawing the labels give way a little before they collide, but
+  // never below four fifths of the prose.
+  const CROWDED=27,LEAST=.8;
+  const size=svg=>{
+    const box=svg.viewBox.baseVal,width=svg.getBoundingClientRect().width;
+    if(!box?.width||!width)return;
+    const prose=parseFloat(getComputedStyle(svg).getPropertyValue('--t'))||16;
+    const full=prose*box.width/width;
+    svg.style.setProperty('--svg',Math.max(LEAST*full,Math.min(full,box.width/CROWDED)).toFixed(2)+'px');
+  };
+  const resized=new ResizeObserver(entries=>{for(const {target} of entries)size(target)}),seen=new WeakSet();
+  return root=>{
+    const find=()=>{for(const svg of root.querySelectorAll('svg[viewBox]'))if(!seen.has(svg)){seen.add(svg);size(svg);resized.observe(svg)}};
+    find();new MutationObserver(find).observe(root,{childList:true,subtree:true});
+  };
+})();
+'use strict';
 function createGuide($,element,jump,root){
   const model=$('model'),choices=$('choices'),caption=$('caption');
   const lessons={
@@ -103,7 +123,7 @@ function createGuide($,element,jump,root){
     });
     xy.forEach(([cx,cy],i)=>{
       mark('circle',{cx,cy,r:15,fill:active.includes(i)?blue:ink});
-      mark('text',{x:cx,y:cy+6,style:'fill:var(--paper);font-size:20px'},i);
+      mark('text',{x:cx,y:cy+6,style:'fill:var(--paper)'},i);
     });
     const label=support?'Change '+support.join(', '):count?'Chord '+edge.join('–'):'Six columns';
     box.append(element('div',label,'r-label'));
@@ -149,7 +169,7 @@ function createGuide($,element,jump,root){
       if(vertex){
         const column=A.findIndex(v=>v.every((a,k)=>a===p[k]));
         circle(9,latest||support?.includes(column)?blue:ink);
-        mark('text',{x,y:y+5,style:'fill:var(--paper);font-size:15px'},column);
+        mark('text',{x,y:y+5,style:'fill:var(--paper);font-size:var(--svg-small)'},column);
       }else if(!multiplicity)circle(5.6,'none',red,1.8);
       else circle(3+multiplicity,blue,'none',0,.25+.23*multiplicity);
       if(latest)circle(11,'none',blue,1.5);
@@ -412,6 +432,7 @@ function choose(i) {
   $('figtitle').textContent=next?'Choose the second state':'The graph & the ten phases';
   draw();
 }
+figureType($('argument').parentElement);
 const visual=profile && createGuide($,element,jump,root);
 const selectors=document.createElement('div');
 selectors.className='vertices';

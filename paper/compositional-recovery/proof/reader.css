@@ -1,3 +1,10 @@
+/* One type scale for every Reader figure. Local styles name one of these sizes
+   and never write a number. figure_type.js supplies --svg. See
+   notes/visual-proof-design.md, "Type in interactive figures". */
+@property --t{syntax:'<length>';inherits:true;initial-value:16px}
+body,figure{--t:1em; /* the prose beside the figure, as an absolute length */
+ --fs:var(--t);--fs-note:calc(var(--t)*.9);--fs-mono:calc(var(--t)*.86);--fs-small:calc(var(--t)*.76)}
+svg{--svg:16px;--svg-small:calc(var(--svg)*.88)}
 #reader{padding-top:1.25em;--wash:color-mix(in srgb,var(--paper),var(--ink) 3%);overflow-wrap:anywhere}
 #reader [hidden]{display:none}
 .trail,.chapters,.legend,.measure,.track,.controls,.more{display:flex;align-items:baseline;justify-content:space-between;gap:1em}
@@ -13,9 +20,9 @@
 .spread,.proofgrid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:5%;align-items:start;margin:1.5em 0}
 #reader figure{padding:1.05em;background:var(--wash)}
 .legend{padding-bottom:.72em;border-bottom:1px solid var(--rule);flex-wrap:wrap;gap:.45em}
-.legend i{color:var(--muted);font:italic 18px 'STIX Two Text',Georgia,serif}
+.legend i{color:var(--muted);font:italic var(--fs) 'STIX Two Text',Georgia,serif}
 .picture{position:relative;margin:.9em auto}
-#scene text{fill:var(--ink);font-size:22px;text-anchor:middle}
+#scene text{fill:var(--ink);font-size:var(--svg);text-anchor:middle}
 .edge,.chosen,.dial{stroke:var(--muted);stroke-width:1.3;fill:none}
 .edge{opacity:.32}
 .chosen{stroke:var(--blue);stroke-width:3;stroke-dasharray:5 4}
@@ -23,13 +30,13 @@
 .vertices{position:absolute;inset:0}
 .vertices button{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%}
 .vertices button:hover,.vertices button:focus-visible{outline:2px solid var(--blue)}
-.measure{font-size:1.14em;align-items:center}
-#reader output{color:var(--rust);font-size:.8em}
+.measure{font-size:var(--fs);align-items:center}
+#reader output{color:var(--rust);font-size:var(--fs-mono)}
 #reader .track{align-items:center;gap:.65em;font:inherit;color:var(--ink);text-transform:none}
 .track input{width:100%;min-width:0;accent-color:var(--rust);height:36px;cursor:pointer}
 #reader .controls button{font:inherit;padding:.25em 0;font-size:.93em}
 #reader button:hover{text-decoration:underline}
-#reader figcaption{border-top:1px solid var(--rule);margin:.6em 0 0;padding-top:.65em;font-size:.9em;color:var(--muted)}
+#reader figcaption{border-top:1px solid var(--rule);margin:.6em 0 0;padding-top:.65em;font-size:var(--fs-note);color:var(--muted)}
 #reader figcaption b{color:var(--blue)}
 #reader figcaption strong{color:var(--rust)}
 #text details{border-bottom:1px solid var(--rule);padding:.7em 0}

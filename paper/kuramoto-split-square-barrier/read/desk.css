@@ -244,11 +244,17 @@ html:has(.book){overflow:hidden}
 #companion #map h3{margin:.1em 0}
 #companion #map small:not(:first-child){padding-top:.42em;margin-top:.65em}
 #companion #map a{margin-top:.22em}
+/* Every Reader's Connections pane: the statement first, then the index, at full width. */
+#companion #reader #connections>:is(.legend,h2){display:none}
+#companion #reader #connections .proofgrid{display:flex;flex-direction:column;align-items:stretch;gap:.8em;margin:0}
+#companion #reader #map{order:-1}
 #companion #reader .visualHeading{display:none}
 #companion[data-pane=links][data-featured] #reader .visualHeading{
- display:block;border-top:1px solid var(--rule);margin:.9em 0 0;padding-top:.42em;
+ display:flex;justify-content:space-between;align-items:baseline;
+ border-top:1px solid var(--rule);margin:4em 0 0;padding-top:.6em;
  font:.8125rem/1.45 var(--mono);letter-spacing:.045em;text-transform:uppercase;color:var(--heading)
 }
+#companion #reader .visualHeading a{letter-spacing:normal;text-transform:none;white-space:nowrap}
 #companion :is(#map,#citation,.definition,#signature) p{margin-block:.35em}
 #companion #reader figcaption{margin-top:.3em;padding-top:.35em}
 @media(pointer:coarse){

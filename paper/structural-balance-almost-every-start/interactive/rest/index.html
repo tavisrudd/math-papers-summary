@@ -98,9 +98,9 @@ function draw(){
     if(w>1)el('rect',{x:x0+c*(j+.5)-w/2,y:y0+c*(i+.5)-w/2,width:w,height:w,fill:z>0?'var(--ink)':'none',stroke:'var(--ink)','stroke-width':1.5},s)}
   el('rect',{x:x0,y:y0,width:c*n,height:c*n,fill:'none',stroke:'var(--ink)'},s);
   el('line',{x1:x0+c*k,x2:x0+c*k,y1:y0,y2:y0+c*n,stroke:'var(--ink)'},s);el('line',{x1:x0,x2:x0+c*n,y1:y0+c*k,y2:y0+c*k,stroke:'var(--ink)'},s);
-  el('text',{x:x0-12,y:y0+c*k/2+5,'text-anchor':'end','font-size':20,'font-style':'italic'},s,'A');el('text',{x:x0+c*n+12,y:y0+c*(n+k)/2+5,'font-size':20,'font-style':'italic'},s,'B');
-  el('text',{x:x0+c*n+12,y:y0+c*k/2+5,'font-size':15},s,'mixed');
-  el('text',{x:x0-12,y:y0+c*(n+k)/2+5,'text-anchor':'end','font-size':15},s,'mixed');
+  el('text',{x:x0-12,y:y0+c*k/2+5,'text-anchor':'end','font-style':'italic'},s,'A');el('text',{x:x0+c*n+12,y:y0+c*(n+k)/2+5,'font-style':'italic'},s,'B');
+  el('text',{x:x0+c*n+12,y:y0+c*k/2+5},s,'mixed');
+  el('text',{x:x0-12,y:y0+c*(n+k)/2+5,'text-anchor':'end'},s,'mixed');
   s.setAttribute('aria-label',`Size of A squared ${a.toFixed(3)}, size of B squared ${b.toFixed(3)}`);
   curves(v);ties();
   const now=cube(Z),e=loose?ending(Z):0;
@@ -110,15 +110,15 @@ function draw(){
 function curves(v){
   const s=$('plot');s.replaceChildren();const M=.5,x=t=>270+t/M*200,top=.4,y=d=>150-d/top*120;
   el('line',{x1:70,x2:470,y1:y(0),y2:y(0),stroke:'var(--muted)'},s);el('line',{x1:270,x2:270,y1:24,y2:276,stroke:'var(--rule)'},s);
-  el('text',{x:270,y:16,'text-anchor':'middle','font-size':15},s,'change in λ');el('text',{x:470,y:y(0)+20,'text-anchor':'end','font-size':14,fill:'var(--muted)'},s,'slider');
-  for(const t of [-.5,.5])el('text',{x:x(t),y:290,'text-anchor':'middle','font-size':14},s,minus(t,1));
+  el('text',{x:270,y:16,'text-anchor':'middle'},s,'change in λ');el('text',{x:470,y:y(0)+20,'text-anchor':'end',class:'sm',fill:'var(--muted)'},s,'slider');
+  for(const t of [-.5,.5])el('text',{x:x(t),y:290,'text-anchor':'middle',class:'sm'},s,minus(t,1));
   const clip=d=>Math.max(-top*1.05,Math.min(top*1.05,d));
   const style={a:['var(--blue)','none','inside positive'],b:['var(--rust)','8 5','inside negative'],m:['var(--ochre)','2 4','mixed']};
   for(const q of KEYS){if(!dirs[q])continue;const H=dirs[q],quad=(al-be)*({a:1,b:-1,m:0})[q]*norm2(q),[col,dash,name]=style[q],T=Array.from({length:61},(_,i)=>-M+i/60*2*M);
     el('path',{d:'M'+T.map(t=>x(t)+' '+y(clip(1.5*quad*t*t))).join('L'),fill:'none',stroke:'var(--muted)','stroke-width':1,opacity:.7},s);
     const f=T.map(t=>clip(cube(unit(combine(Z0,H,t)))-lam0));
     el('path',{d:'M'+T.map((t,i)=>x(t)+' '+y(f[i])).join('L'),fill:'none',stroke:col,'stroke-width':2.6,'stroke-dasharray':dash},s);
-    el('text',{x:474,y:y(f[60])+5+({a:0,b:0,m:-9})[q],'font-size':14},s,{a:'A',b:'B',m:'mix'}[q]);
+    el('text',{x:474,y:y(f[60])+5+({a:0,b:0,m:-9})[q],class:'sm'},s,{a:'A',b:'B',m:'mix'}[q]);
   }
   const main=KEYS.reduce((p,q)=>Math.abs(v[q])>Math.abs(v[p])?q:p,'a');
   if(!loose){const d=clip(cube(Z)-lam0);el('circle',{cx:x(v[main]),cy:y(d),r:6,fill:'var(--ink)'},s)}

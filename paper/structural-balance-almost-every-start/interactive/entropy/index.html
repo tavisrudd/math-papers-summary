@@ -125,22 +125,22 @@ function drawTrace(){
   const hi=bound(n,r,1),lo=bound(n,r,-1),y=e=>42+(hi-e)/(hi-lo)*150,T=Math.max(time,.5),x=t=>66+t/T*444;
   for(const [e,t,dy] of [[hi,'greatest: every triad multiplies to plus',-9],[lo,'least: every triad multiplies to minus',21]]){
     el('line',{x1:66,x2:510,y1:y(e),y2:y(e),stroke:'var(--ochre)','stroke-dasharray':'2 4'},s);
-    el('text',{x:510,y:y(e)+dy,'text-anchor':'end','font-size':15},s,t);
-    el('text',{x:58,y:y(e)+5,'text-anchor':'end','font-size':14},s,e.toFixed(Math.abs(hi-lo)<.02?4:2).replace('-','−'));
+    el('text',{x:510,y:y(e)+dy,'text-anchor':'end'},s,t);
+    el('text',{x:58,y:y(e)+5,'text-anchor':'end',class:'sm'},s,e.toFixed(Math.abs(hi-lo)<.02?4:2).replace('-','−'));
   }
   el('path',{d:'M'+hist.map(([t,e])=>x(t).toFixed(1)+' '+y(e).toFixed(1)).join('L'),fill:'none',stroke:'var(--ink)','stroke-width':2},s);
   el('circle',{cx:x(time),cy:y(h),r:4.5,fill:'var(--rust)'},s);
-  el('text',{x:66,y:244,'font-size':14,fill:'var(--muted)'},s,'start');
-  el('text',{x:510,y:244,'text-anchor':'end','font-size':14,fill:'var(--muted)'},s,'flow time →');
+  el('text',{x:66,y:244,class:'sm',fill:'var(--muted)'},s,'start');
+  el('text',{x:510,y:244,'text-anchor':'end',class:'sm',fill:'var(--muted)'},s,'flow time →');
   s.setAttribute('aria-label',`Entropy now ${h.toFixed(4)}, between ${lo.toFixed(4)} and ${hi.toFixed(4)}`);
 }
 function drawEigen(ev){
   const s=$('eig');s.replaceChildren();const x=t=>20+t*240;
   el('line',{x1:x(0),x2:x(2),y1:60,y2:60,stroke:'var(--muted)'},s);
-  for(const t of [0,1,2]){el('line',{x1:x(t),x2:x(t),y1:56,y2:64,stroke:'var(--muted)'},s);el('text',{x:x(t),y:84,'text-anchor':'middle','font-size':14},s,t)}
+  for(const t of [0,1,2]){el('line',{x1:x(t),x2:x(t),y1:56,y2:64,stroke:'var(--muted)'},s);el('text',{x:x(t),y:84,'text-anchor':'middle',class:'sm'},s,t)}
   for(const {value} of ev)el('circle',{cx:x(1+r*value),cy:60,r:7,fill:'var(--blue)','fill-opacity':.3,stroke:'var(--blue)','stroke-width':1.5},s);
   const groups=[];for(const {value} of ev){const v=1+r*value,g=groups.at(-1);if(g&&v-g.v<.004)g.m++;else groups.push({v,m:1})}
-  for(const g of groups)if(g.m>1)el('text',{x:x(g.v),y:40,'text-anchor':'middle','font-size':15},s,'× '+g.m);
+  for(const g of groups)if(g.m>1)el('text',{x:x(g.v),y:40,'text-anchor':'middle'},s,'× '+g.m);
   s.setAttribute('aria-label','Eigenvalues '+ev.map(e=>(1+r*e.value).toFixed(2)).join(', '));
   $('eigCap').textContent=`Values of the entropy are ½ ln det C, in nats, so independent variables have 0. The eigenvalues always add up to ${n}. At the end one stands alone ${dir>0?'above':'below'} 1 and the other ${n-1} coincide.`;
 }

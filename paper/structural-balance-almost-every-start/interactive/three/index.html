@@ -129,7 +129,7 @@ function draw(){
   shell(true,C.ink);
   // Start and moving point.
   for(const [u,size] of [[p,9],[path[head],6]]){const [x,y,d]=view(on(u));cx.beginPath();cx.arc(x,y,size,0,7);cx.strokeStyle=C.rust;cx.lineWidth=2;if(size===6){cx.fillStyle=C.rust;cx.globalAlpha=d<0?.45:1;cx.fill();cx.globalAlpha=1}else cx.stroke()}
-  cx.font="17px 'STIX Two Text',serif";cx.textAlign='center';cx.textBaseline='middle';
+  cx.font=getComputedStyle(document.body).fontSize+" 'STIX Two Text',serif";cx.textAlign='center';cx.textBaseline='middle';
   for(const c of corners){const [x,y]=view(c),o=view([0,0,0]),k=Math.hypot(x-o[0],y-o[1])||1;
     cx.beginPath();cx.arc(x,y,3.5,0,7);cx.fillStyle=C.blue;cx.fill();cx.fillStyle=C.ink;cx.fillText(c.map(v=>v>0?'+':'−').join(' '),Math.min(W-28,Math.max(28,x+(x-o[0])/k*24)),Math.min(H-12,Math.max(12,y+(y-o[1])/k*18)))}
 }
@@ -144,16 +144,16 @@ function words(){
 function plot(now){
   const s=$('plot');s.replaceChildren();const x=a=>60+a*430,y=d=>30+(1-d)*250;
   el('line',{x1:60,x2:490,y1:y(0),y2:y(0),stroke:'var(--muted)'},s);el('line',{x1:60,x2:60,y1:y(0),y2:y(1),stroke:'var(--muted)'},s);
-  for(const a of [0,.5,1])el('text',{x:x(a),y:y(0)+22,'text-anchor':'middle','font-size':14},s,a===.5?'½':a);
-  for(const d of [0,1])el('text',{x:50,y:y(d)+5,'text-anchor':'end','font-size':14},s,d);
-  el('text',{x:490,y:y(0)+42,'text-anchor':'end','font-size':15},s,'common size t of the correlations');el('text',{x:50,y:16,'font-size':15},s,'det C');
+  for(const a of [0,.5,1])el('text',{x:x(a),y:y(0)+22,'text-anchor':'middle',class:'sm'},s,a===.5?'½':a);
+  for(const d of [0,1])el('text',{x:50,y:y(d)+5,'text-anchor':'end',class:'sm'},s,d);
+  el('text',{x:490,y:y(0)+42,'text-anchor':'end'},s,'common size t of the correlations');el('text',{x:50,y:16},s,'det C');
   const line=(f,b,a)=>el('path',{d:'M'+Array.from({length:81},(_,i)=>{const q=b*i/80;return x(q)+' '+y(f(q))}).join('L'),fill:'none','stroke-width':2.4,...a},s);
   const up=q=>(1-q)**2*(1+2*q),dn=q=>(1+q)**2*(1-2*q);
   line(up,1,{stroke:'var(--blue)'});line(dn,.5,{stroke:'var(--rust)','stroke-dasharray':'7 5'});
   el('text',{x:x(.6)+8,y:y(up(.6))-10},s,'product plus');el('text',{x:x(.27),y:y(.22),'text-anchor':'end'},s,'product minus');
   el('line',{x1:x(t),x2:x(t),y1:y(up(t)),y2:y(dn(t)),stroke:'var(--ochre)','stroke-width':2},s);
   const r=t*Math.sqrt(3),d=1-3*t*t+2*r**3*now[0]*now[1]*now[2];
-  el('circle',{cx:x(t),cy:y(d),r:6,fill:'var(--rust)'},s);el('text',{x:x(t)+12,y:y(d)+5,'font-size':15},s,d.toFixed(3));
+  el('circle',{cx:x(t),cy:y(d),r:6,fill:'var(--rust)'},s);el('text',{x:x(t)+12,y:y(d)+5},s,d.toFixed(3));
   s.setAttribute('aria-label',`Determinant now ${d.toFixed(3)}. At this strength it lies between ${dn(t).toFixed(3)} and ${up(t).toFixed(3)}.`);
 }
 

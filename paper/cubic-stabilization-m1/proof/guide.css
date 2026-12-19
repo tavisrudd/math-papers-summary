@@ -3,7 +3,7 @@
 .fano #model img{margin:.65em auto;cursor:zoom-in}
 .fano #plateExpand{margin-left:auto;text-decoration:underline;text-underline-offset:.16em}
 .fano .legend{flex-wrap:wrap;gap:.2em .8em}
-.fano #model text{font:27px 'STIX Two Text',serif;fill:var(--ink);text-anchor:middle;white-space:pre}
+.fano #model text{font:var(--svg) 'STIX Two Text',serif;fill:var(--ink);text-anchor:middle;white-space:pre}
 .fano #model rect{stroke-width:1.5}
 .fano .simple{stroke:var(--muted);fill:none}
 .fano .counted{stroke:var(--rust);fill:color-mix(in srgb,var(--rust) 10%,transparent)}
@@ -18,5 +18,5 @@
 .fano #record{overflow-wrap:anywhere}
 .fano .chapters{flex-wrap:wrap;gap:.25em 1em}
 #paperText table{display:block;max-width:100%;overflow-x:auto}
-.fano #model text.rank{font:17px var(--mono);fill:var(--muted)}
+.fano #model text.rank{font:var(--svg-small) var(--mono);fill:var(--muted)}
 .fano #model text[data-symbol]:hover{fill:var(--rust)}

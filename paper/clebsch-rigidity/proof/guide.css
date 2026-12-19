@@ -3,20 +3,17 @@
 .rigidity-guide #text p{margin:.65em 0}
 .rigidity-guide #model{margin:.8em 0;text-align:center}
 .rigidity-guide #model svg{display:block;width:100%;max-width:23em;margin:auto}
-.rigidity-guide #model svg text{text-anchor:middle;fill:var(--ink);font:17px 'STIX Two Text',Georgia,serif}
+.rigidity-guide #model svg text{text-anchor:middle;fill:var(--ink);font:var(--svg) 'STIX Two Text',Georgia,serif}
 .rigidity-guide #choices,.rigidity-guide .r-switch{display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:center;gap:.3em}
 .rigidity-guide .r-switch button,.rigidity-guide #choices button{min-width:2.15em;min-height:42px}
 .rigidity-guide button[aria-pressed=true]{color:var(--rust);box-shadow:inset 0 -2px currentColor}
-.rigidity-guide .r-result{margin:.65em 0;font-size:1.13em}
+.rigidity-guide .r-result{margin:.65em 0;font-size:var(--fs)}
 /* Keep the active result above the index in single-pane layouts as well. */
-#companion .rigidity-guide #connections>:is(.legend,h2){display:none}
-#companion .rigidity-guide #connections .proofgrid{display:flex;flex-direction:column;align-items:stretch;gap:.8em;margin:0}
-#companion .rigidity-guide #map{order:-1}
 .rigidity-guide #model .plane{max-width:20em}
-.rigidity-guide #model .plane text{font-size:15px}
-.rigidity-guide #model .coordinate{font: .95em var(--mono);color:var(--blue);margin:.65em auto}
+.rigidity-guide #model .plane text{font-size:var(--svg-small)}
+.rigidity-guide #model .coordinate{font:var(--fs-mono) var(--mono);color:var(--blue);margin:.65em auto}
 .rigidity-guide #model .r-switch button{min-width:2.2em;min-height:40px}
-.rigidity-guide #model .matrix{display:grid;grid-template-columns:repeat(6,1fr);line-height:1.5;font:1.13em/1.45 var(--mono);max-width:12em;margin:auto}
+.rigidity-guide #model .matrix{display:grid;grid-template-columns:repeat(6,1fr);line-height:1.5;font:var(--fs)/1.45 var(--mono);max-width:12em;margin:auto}
 .rigidity-guide .matrix .selected{background:var(--rule);color:var(--rust);font-weight:600}
 .rigidity-guide [data-point]:hover{cursor:pointer;stroke:var(--ink);stroke-width:1}
 #companion[data-pane=links]:has(.rigidity-guide) .current{display:none}
@@ -28,15 +25,15 @@
 .rigidity-guide .r-charts{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);align-items:center;gap:2%}
 .rigidity-guide #model .plane{max-width:25em}
 .rigidity-guide .r-side{color:var(--blue)}
-.rigidity-guide .r-label,.rigidity-guide .r-counter{font: .88em/1.5 var(--mono)}
+.rigidity-guide .r-label,.rigidity-guide .r-counter{font:var(--fs-mono)/1.5 var(--mono)}
 .rigidity-guide .r-count{color:var(--ink);line-height:1.4;margin-top:.5em}
 .rigidity-guide .r-range{display:flex;align-items:center;gap:.5em;margin:.6em auto 0}
-.rigidity-guide .r-range button{font: .95em var(--mono);border:1px solid var(--rule);min-height:40px;min-width:40px;padding:0 .55em}
+.rigidity-guide .r-range button{font:var(--fs-mono) var(--mono);border:1px solid var(--rule);min-height:40px;min-width:40px;padding:0 .55em}
 .rigidity-guide .r-range button:disabled{opacity:.45}
 .rigidity-guide .r-range input{flex:1;min-width:0;accent-color:var(--blue);margin:0}
 .rigidity-guide .r-word{display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));max-width:25em;margin:.6em auto;gap:0 .25em;line-height:1.5;font-variant-numeric:tabular-nums}
-.rigidity-guide .r-word span:nth-child(7n+1){text-align:left;font-size:.9em;color:var(--muted)}
-.rigidity-guide .r-word span:nth-child(-n+7){font: .8em/2 var(--mono)}
+.rigidity-guide .r-word span:nth-child(7n+1){text-align:left;font-size:var(--fs-note);color:var(--muted)}
+.rigidity-guide .r-word span:nth-child(-n+7){font:var(--fs-mono)/2 var(--mono)}
 .rigidity-guide .r-change{color:var(--rust);background:color-mix(in srgb,var(--rust) 8%,transparent)}
 @container (max-width:440px){
  .rigidity-guide .r-charts{display:flex;flex-direction:column}

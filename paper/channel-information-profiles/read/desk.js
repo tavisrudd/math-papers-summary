@@ -204,6 +204,10 @@ function createPane(root,api,host){
   // Share the interactive controls and their state across both views.
   const visualHeading=element('h3','Visual');
   visualHeading.className='visualHeading';
+  // Repeat the toolbar's link to the proof explorer, since that bar is hidden here.
+  const explorer=$('fullProof'),callout=explorer.cloneNode(true);
+  callout.removeAttribute('id');
+  visualHeading.append(callout);
   $('connections').after(visualHeading,companion.querySelector('.spread'));
   if(root!==document)$('toggleStack').onclick=()=>layout('paper');
   const actions=companion.querySelectorAll('button[data-pane]');
@@ -264,8 +268,8 @@ function createPane(root,api,host){
     const n=nodes[id];
     $('locate').textContent=n.number+' · '+n.title;
     $('locate').title='Find this statement in the paper';
-    $('fullProof').hidden=!featured;
-    if(featured)$('fullProof').hash=api.chapter;
+    explorer.hidden=!featured;
+    if(featured)explorer.hash=callout.hash=api.chapter;
     for(const btn of actions)btn.parentElement.hidden=btn.dataset.pane==='lean'?!claims[id]:btn.dataset.pane==='visual'&&!hasVisual(id);
     if(which==='lean'&&!claims[id]||which==='visual'&&!hasVisual(id))which='links';
     if(which==='notation'&&mode==='notation')return;

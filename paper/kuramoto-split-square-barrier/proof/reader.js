@@ -1,3 +1,23 @@
+'use strict';
+// A drawing scales with its width, and its labels would scale with it. Give
+// each drawing the prose size in its own units, so that labels match the text.
+const figureType=(()=>{
+  // In a narrow drawing the labels give way a little before they collide, but
+  // never below four fifths of the prose.
+  const CROWDED=27,LEAST=.8;
+  const size=svg=>{
+    const box=svg.viewBox.baseVal,width=svg.getBoundingClientRect().width;
+    if(!box?.width||!width)return;
+    const prose=parseFloat(getComputedStyle(svg).getPropertyValue('--t'))||16;
+    const full=prose*box.width/width;
+    svg.style.setProperty('--svg',Math.max(LEAST*full,Math.min(full,box.width/CROWDED)).toFixed(2)+'px');
+  };
+  const resized=new ResizeObserver(entries=>{for(const {target} of entries)size(target)}),seen=new WeakSet();
+  return root=>{
+    const find=()=>{for(const svg of root.querySelectorAll('svg[viewBox]'))if(!seen.has(svg)){seen.add(svg);size(svg);resized.observe(svg)}};
+    find();new MutationObserver(find).observe(root,{childList:true,subtree:true});
+  };
+})();
 // Section 4. At each corner of the projected limiting well, w = −uv.
 // Number corners by the position of −3 in d, hence of +2 among Y₁,…,Y₄.
 function barrierSaddles(host,annotate=()=>{}) {
@@ -16,7 +36,7 @@ function barrierSaddles(host,annotate=()=>{}) {
       <i style="color:var(--muted);white-space:nowrap">local argument</i>
     </div>
     <svg viewBox="0 0 360 254" role="group" aria-label="Four limiting saddles and their sign partitions"
-         style="width:100%;max-width:435px;margin:.2em auto;display:block;font:18px 'STIX Two Text',serif;text-anchor:middle;fill:var(--ink)">
+         style="width:100%;max-width:435px;margin:.2em auto;display:block;font:var(--svg) 'STIX Two Text',serif;text-anchor:middle;fill:var(--ink)">
       <path d="M31 39H143V151H31Z" stroke="var(--blue)" stroke-width="1.6"
             fill="var(--blue)" fill-opacity=".055"/>
       <path d="M12 95H151m-5 -4 5 4 -5 4M87 168V20m-4 5 4 -5 4 5"
@@ -178,7 +198,7 @@ function mountBarrier(host,scene,annotate=()=>{},prose=host.closest("section")) 
         g+=circle(x,42,33,muted)+vector(x,42,30,angle,i===3?rust:blue)+label(x,99,'ABCW'[i]);
       });
       const xy=t=>[48+319*t,154+62*sin(t*PI/2)**3];
-      el('clocks').innerHTML=g+label(205,135,'ΔE / (8a<tspan baseline-shift="sub" font-size="12">∗</tspan>²ρ<tspan baseline-shift="sub" font-size="12">∗</tspan>)')+line(48,154,367,154)+line(48,154,48,216)+label(26,159,'0')
+      el('clocks').innerHTML=g+label(205,135,'ΔE / (8a<tspan baseline-shift="sub" font-size="70%">∗</tspan>²ρ<tspan baseline-shift="sub" font-size="70%">∗</tspan>)')+line(48,154,367,154)+line(48,154,48,216)+label(26,159,'0')
         +label(26,222,'−1')+label(60,238,'0°')+label(363,238,'90°')
         +curve(xy,blue,2.5)+dot(...xy(2*a/PI),rust,6);
       el('tval').value+= ' · '+(-Math.pow(sin(a),3)).toFixed(3).replace('-','−');
@@ -405,6 +425,7 @@ function choose(i) {
   $('figtitle').textContent=next?'Choose the second state':'The graph & the ten phases';
   draw();
 }
+figureType($('argument').parentElement);
 const visual=profile && createGuide($,element,jump,root);
 const selectors=document.createElement('div');
 selectors.className='vertices';

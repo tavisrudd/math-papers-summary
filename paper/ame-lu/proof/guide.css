@@ -5,9 +5,9 @@
 .ame-guide .spread:has(figure[hidden]){grid-template-columns:1fr}
 .ame-guide #model{padding:.8em 0}
 .ame-guide #model svg{display:block;width:100%;height:auto;max-height:350px}
-.ame-guide svg text{font:18px 'STIX Two Text',serif;fill:var(--ink)}
+.ame-guide svg text{font:var(--svg) 'STIX Two Text',serif;fill:var(--ink)}
 .ame-guide svg text:not([text-anchor]){text-anchor:middle}
-.ame-guide svg text.value{font-size:26px}
+.ame-guide svg text.value{font-weight:600}
 .ame-guide svg :is(line,path,circle){stroke:var(--muted);fill:none;stroke-width:1.3}
 .ame-guide svg .rule{stroke:var(--rule)}
 .ame-guide svg :is(.blue,.fill){stroke:var(--blue);stroke-width:3}
@@ -24,11 +24,11 @@
 .ame-guide #model button{min-height:42px;font:inherit;border:1px solid var(--rule)}
 .ame-guide .ame-sites,.ame-guide .ame-grid,.ame-guide .ame-mass{display:grid;gap:.28em;grid-template-columns:repeat(4,1fr)}
 .ame-guide .ame-grid{grid-template-columns:repeat(3,1fr);margin:.6em 0}
-.ame-guide #model .ame-grid button{color:var(--muted);font:1em var(--mono);letter-spacing:.16em;padding:0}
+.ame-guide #model .ame-grid button{color:var(--muted);font:var(--fs-mono) var(--mono);letter-spacing:.16em;padding:0}
 .ame-grid .observed{color:var(--blue);font-weight:600}
 .ame-guide :is(#choices,#model) button[aria-pressed=true]{box-shadow:inset 0 -2px var(--rust);background:color-mix(in srgb,var(--rust) 8%,transparent);color:var(--ink)}
-.ame-guide .ame-result{font-size:1.08em;text-align:center;margin-top:.65em;color:var(--blue);font-variant-numeric:tabular-nums}
-.ame-guide .ame-mass{font:.9em var(--mono);grid-template-columns:.8fr repeat(3,1fr)}
+.ame-guide .ame-result{font-size:var(--fs);text-align:center;margin-top:.65em;color:var(--blue);font-variant-numeric:tabular-nums}
+.ame-guide .ame-mass{font:var(--fs-mono) var(--mono);grid-template-columns:.8fr repeat(3,1fr)}
 .ame-mass span{padding:.9em 0;color:var(--muted);text-align:center}
 .ame-mass :is(.hit,.miss){background:color-mix(in srgb,var(--blue) calc(var(--mass) * .33),transparent);color:var(--ink)}
 .ame-mass .hit{outline:1px solid var(--rust)}

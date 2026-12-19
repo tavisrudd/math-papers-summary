@@ -1,11 +1,18 @@
+/* One type scale for every Reader figure. Local styles name one of these sizes
+   and never write a number. figure_type.js supplies --svg. See
+   notes/visual-proof-design.md, "Type in interactive figures". */
+@property --t{syntax:'<length>';inherits:true;initial-value:16px}
+body,figure{--t:1em; /* the prose beside the figure, as an absolute length */
+ --fs:var(--t);--fs-note:calc(var(--t)*.9);--fs-mono:calc(var(--t)*.86);--fs-small:calc(var(--t)*.76)}
+svg{--svg:16px;--svg-small:calc(var(--svg)*.88)}
 :root{--paper:#f2eee3;--ink:#282820;--muted:#666458;--blue:#254c87;--rust:#ad3d28;--ochre:#80601f;
  --rule:color-mix(in srgb,var(--ink) 12%,transparent);--mono:'IBM Plex Mono',monospace;--serif:'STIX Two Text','STIX Two Math',Georgia,serif}
 :root[data-theme=carbon]{--paper:#181819;--ink:#eae4d8;--muted:#b1afab;--blue:#9db8e5;--rust:#dd8873;--ochre:#d9b675}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.45 var(--serif)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 var(--serif)}
 main{max-width:1180px;margin:auto;padding:22px max(18px,3vw) 48px}
 .trail{display:flex;justify-content:space-between;align-items:center;gap:1em;font:13px/1.4 var(--mono);color:var(--blue)}
-h1{font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:400;margin:.45em 0 .25em}
+h1{font-size:clamp(26px,3.2vw,34px);line-height:1.1;font-weight:400;margin:.45em 0 .25em}
 .lead{max-width:44em;margin:0 0 1em}
 button,select{font:inherit;color:inherit;background:none;border:0;border-bottom:2px solid transparent;padding:.35em 0;min-height:44px;cursor:pointer}
 button[aria-pressed=true]{border-color:var(--rust)}
@@ -15,22 +22,22 @@ button:disabled{color:var(--muted);cursor:default}
 .controls .go{color:var(--blue);font-weight:600;min-width:4.2em;text-align:left}
 .controls label{display:flex;align-items:center;gap:.6em}
 input[type=range]{accent-color:var(--rust);width:8.5em;height:44px}
-output{font:14px var(--mono);color:var(--blue);min-width:2.6em}
+output{font:var(--fs-mono) var(--mono);color:var(--blue);min-width:2.6em}
 .spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:20px}
 figure,section{margin:0}
 .head{display:flex;justify-content:space-between;align-items:baseline;gap:1em}
-h2{font-size:22px;line-height:1.2;font-weight:400;margin:0}
-.head i{color:var(--muted);font-size:15px;white-space:nowrap;flex:none}
-svg{display:block;width:100%;height:auto;overflow:visible;font:16px var(--serif);fill:var(--ink)}
-figcaption,.cap{color:var(--muted);font-size:16px;line-height:1.4;border-top:1px solid var(--rule);padding-top:.5em;margin-top:.4em}
-#status{font-size:20px;text-align:center;margin:.9em 0 0;min-height:1.5em;font-weight:600}
+h2{font-size:1.12em;line-height:1.2;font-weight:400;margin:0}
+.head i{color:var(--muted);font-size:var(--fs-note);white-space:nowrap;flex:none}
+svg{display:block;width:100%;height:auto;overflow:visible;font:var(--svg) var(--serif);fill:var(--ink)}
+figcaption,.cap{color:var(--muted);font-size:var(--fs-note);line-height:1.4;border-top:1px solid var(--rule);padding-top:.5em;margin-top:.4em}
+#status{font-size:1.06em;text-align:center;margin:.8em 0 0;min-height:1.5em;font-weight:600}
 .why{border-top:1px solid var(--rule);margin-top:26px;padding-top:18px}
 .why p{margin:.5em 0}
-.math{text-align:center;font-size:1.1em;color:var(--blue);overflow-x:auto}
+.math{text-align:center;font-size:1.05em;color:var(--blue);overflow-x:auto}
 .tie{cursor:pointer}.tie:hover .seen,.tie:focus .seen{stroke:var(--ochre)}.tie:focus{outline:none}
 .note{font:13px/1.5 var(--mono);color:var(--muted);margin-top:26px}
 @media(max-width:820px){.spread{grid-template-columns:minmax(0,1fr);gap:26px}}
-.plates{display:flex;flex-wrap:wrap;gap:.1em 1.4em;font-size:16px;margin-top:.3em}
+.plates{display:flex;flex-wrap:wrap;gap:.1em 1.4em;font-size:.95em;margin-top:.3em}
 .plates a{color:var(--blue);text-decoration:none;padding:.5em 0;border-bottom:2px solid transparent}
 .plates a:hover{text-decoration:underline}.plates a[aria-current]{color:var(--ink);border-color:var(--rust)}
 .go{color:var(--blue);font-weight:600}
@@ -41,4 +48,12 @@ canvas{display:block;width:100%;touch-action:none;cursor:grab}
 .row output{min-width:3.4em;text-align:right}
 .trail a{color:inherit}
 .embed,.embed body{background:transparent}.embed header,.embed h1,.embed .lead,.embed .why,.embed .note{display:none}
-.embed main{padding:0 1px 6px}.embed body{font-size:17px;overflow:hidden}.embed .controls{border-top:0}
+/* Embedded: flow.js sets the body size from the surrounding pane, so everything here is relative. */
+.embed main{padding:0 1px 6px}.embed body{overflow:hidden}
+.embed .controls{border-top:0;padding:0 0 .3em;gap:0 1.2em;font-size:var(--fs)}
+.embed button{min-height:36px;padding:.2em 0}.embed input[type=range]{height:34px;width:7.5em}
+.embed #status{font-size:var(--fs);font-weight:400;margin:.6em 0 0}
+.embed h2{font-size:var(--fs)}
+.embed .spread{margin-top:.7em;gap:1.3em}.embed .row{font-size:var(--fs)}
+svg .sm{font-size:var(--svg-small)}
+.head+svg,.head+canvas{margin-top:.6em}

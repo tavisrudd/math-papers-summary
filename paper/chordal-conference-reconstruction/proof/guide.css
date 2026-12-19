@@ -3,26 +3,23 @@
 .chordal-guide #text p{margin:.65em 0}
 .chordal-guide #model{margin:.8em 0;text-align:center}
 .chordal-guide #model svg{display:block;width:100%;max-width:23em;margin:auto}
-.chordal-guide #model svg text{text-anchor:middle;fill:var(--ink);font:17px 'STIX Two Text',Georgia,serif}
+.chordal-guide #model svg text{text-anchor:middle;fill:var(--ink);font:var(--svg) 'STIX Two Text',Georgia,serif}
 .chordal-guide #choices,.chordal-guide .c-switch{display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:center;gap:.3em}
 .chordal-guide .c-switch button,.chordal-guide #choices button{min-width:2.15em;min-height:42px}
 .chordal-guide button[aria-pressed=true]{color:var(--rust);box-shadow:inset 0 -2px currentColor}
-.chordal-guide .c-result{margin:.65em 0;font-size:1.13em}
+.chordal-guide .c-result{margin:.65em 0;font-size:var(--fs)}
 .chordal-guide .c-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.25em}
-.chordal-guide .c-grid button{display:grid;justify-items:center;padding:.35em 0;border:1px solid var(--rule);font-size:1.05em}
-.chordal-guide .c-grid button small{font: .73em 'IBM Plex Mono',monospace;color:var(--muted);letter-spacing:-.09em;margin:.2em 0}
+.chordal-guide .c-grid button{display:grid;justify-items:center;padding:.35em 0;border:1px solid var(--rule);font-size:var(--fs)}
+.chordal-guide .c-grid button small{font:var(--fs-small) 'IBM Plex Mono',monospace;color:var(--muted);letter-spacing:-.09em;margin:.2em 0}
 .chordal-guide .c-grid button span{color:var(--ink)}
 .chordal-guide .c-grid .c-nonzero span{color:var(--rust);font-weight:bold}
 .chordal-guide .c-volumes{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.15em;margin:.6em 0}
 .chordal-guide .c-volumes>div:first-child{grid-column:1/-1}
-.chordal-guide .c-volumes>div:not(:first-child){position:relative;padding-top:6.3em;font-size:clamp(.73rem,3.2cqi,1rem);letter-spacing:-.035em}
+.chordal-guide .c-volumes>div:not(:first-child){position:relative;padding-top:6.3em;font-size:clamp(var(--fs-small),3.2cqi,var(--fs));letter-spacing:-.035em}
 .chordal-guide .c-volumes>div span{position:absolute;bottom:1.5em;inset-inline:17%;background:var(--blue)}
 .chordal-guide .c-volumes+.c-volumes>div span{background:var(--rust)}
 .chordal-guide #model{container-type:inline-size}
 /* Keep the active result above the index in single-pane layouts as well. */
-#companion .chordal-guide #connections>:is(.legend,h2){display:none}
-#companion .chordal-guide #connections .proofgrid{display:flex;flex-direction:column;align-items:stretch;gap:.8em;margin:0}
-#companion .chordal-guide #map{order:-1}
 #companion[data-pane=links]:has(.chordal-guide) .current{display:none}
 #paperText #fig\:programme-map table{width:100%}
 #paperText #fig\:programme-map caption{padding-bottom:.5em}

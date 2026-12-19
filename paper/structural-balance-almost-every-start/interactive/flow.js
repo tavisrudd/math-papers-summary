@@ -1,4 +1,24 @@
 'use strict';
+// A drawing scales with its width, and its labels would scale with it. Give
+// each drawing the prose size in its own units, so that labels match the text.
+const figureType=(()=>{
+  // In a narrow drawing the labels give way a little before they collide, but
+  // never below four fifths of the prose.
+  const CROWDED=27,LEAST=.8;
+  const size=svg=>{
+    const box=svg.viewBox.baseVal,width=svg.getBoundingClientRect().width;
+    if(!box?.width||!width)return;
+    const prose=parseFloat(getComputedStyle(svg).getPropertyValue('--t'))||16;
+    const full=prose*box.width/width;
+    svg.style.setProperty('--svg',Math.max(LEAST*full,Math.min(full,box.width/CROWDED)).toFixed(2)+'px');
+  };
+  const resized=new ResizeObserver(entries=>{for(const {target} of entries)size(target)}),seen=new WeakSet();
+  return root=>{
+    const find=()=>{for(const svg of root.querySelectorAll('svg[viewBox]'))if(!seen.has(svg)){seen.add(svg);size(svg);resized.observe(svg)}};
+    find();new MutationObserver(find).observe(root,{childList:true,subtree:true});
+  };
+})();
+'use strict';
 // Shared core of the plates. Classic script, so the pages open from disk.
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 const el=(tag,attrs,parent,text)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!==undefined)e.textContent=text;parent.append(e);return e};
@@ -92,6 +112,7 @@ const PLATES=[['entropy','Entropy'],['three','Three variables'],['rest','Unstabl
 const EMBED=parent!==window&&new URLSearchParams(location.search).has('embed');
 let repaint=()=>{};
 function page(name){
+  figureType(document.body);
   const root=document.documentElement,h=$('head'),k=PLATES.findIndex(p=>p[0]===name);
   const back=PUBLIC?'<a href="../../">← Structural balance</a>':'INTERACTIVE / STRUCTURAL BALANCE';
   h.innerHTML=`<div class="trail"><span>${back}</span><button id="theme" type="button"></button></div><nav class="plates" aria-label="Plates"></nav>`;
@@ -101,7 +122,9 @@ function page(name){
     root.classList.add('embed');
     const outer=parent.document.documentElement,follow=()=>theme(outer.dataset.theme==='carbon'?'carbon':'atlas');
     follow();new MutationObserver(follow).observe(outer,{attributes:true,attributeFilter:['data-theme']});
-    const main=document.querySelector('main');
+    const main=document.querySelector('main'),pane=frameElement.parentElement;
+    const size=()=>{const px=parent.getComputedStyle(pane).fontSize;if(document.body.style.fontSize!==px){document.body.style.fontSize=px;repaint()}};
+    size();new parent.ResizeObserver(size).observe(pane);
     new ResizeObserver(()=>parent.postMessage({plateHeight:Math.ceil(main.getBoundingClientRect().height)},location.origin)).observe(main);
     return;
   }

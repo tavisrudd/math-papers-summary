@@ -7,9 +7,9 @@
 <link rel="stylesheet" href="../../../../assets/fonts.css"><link rel="stylesheet" href="../atlas.css">
 <style>
 #map{cursor:crosshair}
-.ends{display:grid;grid-template-columns:auto minmax(0,1fr) 2.2em;gap:.25em .8em;align-items:center;font-size:16px;margin:.5em 0}
-.ends b{display:block;height:14px;background:var(--blue)}.ends b.other{background:none;border:2px solid var(--rust)}
-.ends span:nth-child(3n){font:14px var(--mono);text-align:right}
+.ends{display:grid;grid-template-columns:auto minmax(0,1fr) 2.2em;gap:.25em .8em;align-items:center;font-size:var(--fs-note);margin:.5em 0}
+.ends b{display:block;height:12px;background:var(--blue)}.ends b.other{background:none;border:2px solid var(--rust)}
+.ends span:nth-child(3n){font:var(--fs-mono) var(--mono);text-align:right}
 </style>
 </head>
 <body>
@@ -148,10 +148,10 @@ function words(){
 }
 function apart(){
   const s=$('apart');s.replaceChildren();const K=fan[0].length-1,lo=Math.floor(Math.log10(eps))-2,hi=Math.log10(2),x=k=>58+k/K*446,y=d=>18+(hi-Math.max(lo,Math.log10(Math.max(d,1e-12))))/(hi-lo)*232;
-  for(let p=lo;p<=0;p++){el('line',{x1:58,x2:504,y1:y(10**p),y2:y(10**p),stroke:'var(--rule)'},s);el('text',{x:50,y:y(10**p)+5,'text-anchor':'end','font-size':14},s,p===0?'1':'10'+'⁻'+[...String(-p)].map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join(''))}
+  for(let p=lo;p<=0;p++){el('line',{x1:58,x2:504,y1:y(10**p),y2:y(10**p),stroke:'var(--rule)'},s);el('text',{x:50,y:y(10**p)+5,'text-anchor':'end',class:'sm'},s,p===0?'1':'10'+'⁻'+[...String(-p)].map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join(''))}
   copies.forEach((c,i)=>{const same=c.end[0]===ref[0];let d='';for(let k=0;k<=head;k++){d+=(k?'L':'M')+x(k).toFixed(1)+' '+y(fan[i][k]).toFixed(1)}
     el('path',{d,fill:'none',stroke:same?'var(--blue)':'var(--rust)','stroke-width':1.2,'stroke-dasharray':same?'none':'5 3',opacity:.65},s)});
-  el('text',{x:504,y:274,'text-anchor':'end','font-size':14,fill:'var(--muted)'},s,'flow time →');
+  el('text',{x:504,y:274,'text-anchor':'end',class:'sm',fill:'var(--muted)'},s,'flow time →');
   s.setAttribute('aria-label','Distance between each copy and the original over time, on a logarithmic scale');
 }
 // Frequency of a changed ending for uniform starts and uniform directions of change.
@@ -166,16 +166,16 @@ function sample(budget){
 }
 function flips(){
   const s=$('flips');s.replaceChildren();const x=p=>64+(p+2.6)/2.2*380,y=f=>16+(0-Math.log10(f))/3.3*250;
-  for(const p of [0,-1,-2,-3]){el('line',{x1:64,x2:450,y1:y(10**p),y2:y(10**p),stroke:'var(--rule)'},s);el('text',{x:56,y:y(10**p)+5,'text-anchor':'end','font-size':14},s,['all','1 in 10','1 in 100','1 in 1000'][-p].replace('1 in ','1/'))}
-  for(const p of [-2,-1])el('text',{x:x(p),y:286,'text-anchor':'middle','font-size':14},s,10**p);
-  el('text',{x:450,y:310,'text-anchor':'end','font-size':15},s,'size ε of the change');
+  for(const p of [0,-1,-2,-3]){el('line',{x1:64,x2:450,y1:y(10**p),y2:y(10**p),stroke:'var(--rule)'},s);el('text',{x:56,y:y(10**p)+5,'text-anchor':'end',class:'sm'},s,['all','1 in 10','1 in 100','1 in 1000'][-p].replace('1 in ','1/'))}
+  for(const p of [-2,-1])el('text',{x:x(p),y:286,'text-anchor':'middle',class:'sm'},s,10**p);
+  el('text',{x:450,y:310,'text-anchor':'end'},s,'size ε of the change');
   const ends=[];
   SIZES.forEach((m,i)=>{const r=stat[i],P=STEPS.map((p,k)=>[p,r.hit[k]/r.runs,r.hit[k]]).filter(q=>q[2]>=5);if(!P.length)return;
     const dash=['none','8 4','3 3','10 3 2 3'][i];
     el('path',{d:'M'+P.map(q=>x(q[0])+' '+y(q[1])).join('L'),fill:'none',stroke:'var(--blue)','stroke-width':2,'stroke-dasharray':dash},s);
     for(const [p,f] of P){const g=Math.sqrt(f*(1-f)/r.runs);el('line',{x1:x(p),x2:x(p),y1:y(Math.max(f-g,1e-4)),y2:y(Math.min(1,f+g)),stroke:'var(--ink)'},s);el('circle',{cx:x(p),cy:y(f),r:3,fill:'var(--ink)'},s)}
     ends.push([y(P.at(-1)[1]),m,x(P.at(-1)[0])])});
-  ends.sort((a,b)=>a[0]-b[0]);let last=-99;for(const [h,m,X] of ends){last=Math.max(h+5,last+16);el('text',{x:X+10,y:last,'font-size':14},s,`${m} people`)}
+  ends.sort((a,b)=>a[0]-b[0]);let last=-99;for(const [h,m,X] of ends){last=Math.max(h+5,last+16);el('text',{x:X+10,y:last,class:'sm'},s,`${m} people`)}
   const least=Math.min(...stat.map(r=>r.runs));
   $('flipCap').textContent=`Random starts, each changed in a random direction. At least ${least} starts for each group size${least<MAX?', and counting':''}. Bars show one standard error. Points with fewer than five changed endings are left out.`;
   s.setAttribute('aria-label',SIZES.map((m,i)=>`${m} people: `+STEPS.map((p,k)=>`${(100*stat[i].hit[k]/Math.max(1,stat[i].runs)).toFixed(1)}% at ${(10**p).toFixed(3)}`).join(', ')).join('; '));
