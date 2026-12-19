@@ -61,6 +61,7 @@
 #paperText .jumpbar button:hover{text-decoration:underline}
 #paperText figure{margin:1.6em auto;overflow:auto}
 :root[data-theme=atlas]{color-scheme:light}
+#paperText .drawing{display:block;margin:0 auto 1em;height:auto}
 #paperText img,.citation-copy img{max-width:100%;height:auto;display:block;color-scheme:inherit}
 #paperText figcaption{max-width:none;font-size:.88em;color:var(--muted)}
 #paperText table,.citation-copy table{border-collapse:collapse;font-size:.86em}

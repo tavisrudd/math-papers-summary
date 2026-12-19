@@ -1,10 +1,12 @@
+/* The one palette: site, Readers, interactive plates and figures from every paper.
+   Atlas, then Carbon. Print values are in notes/visual-proof-design.md. */
 :root {
-  --paper:#f2eee3; --ink:#282820; --muted:#666458; --blue:#254c87; --rust:#ad3d28;
+  --paper:#f2eee3; --ink:#282820; --muted:#666458; --blue:#254c87; --rust:#ad3d28; --ochre:#80601f;
   --rule:color-mix(in srgb,var(--ink) 12%,transparent);
   --mono:'IBM Plex Mono',monospace;
 }
 :root[data-theme=carbon] {
-  --paper:#181819; --ink:#eae4d8; --muted:#b1afab; --blue:#9db8e5; --rust:#dd8873;
+  --paper:#181819; --ink:#eae4d8; --muted:#b1afab; --blue:#9db8e5; --rust:#dd8873; --ochre:#d9b675;
   --inset-tint:var(--blue);
   color-scheme:dark;
 }

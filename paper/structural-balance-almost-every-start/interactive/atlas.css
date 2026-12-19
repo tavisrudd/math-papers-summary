@@ -1,3 +1,15 @@
+/* The one palette: site, Readers, interactive plates and figures from every paper.
+   Atlas, then Carbon. Print values are in notes/visual-proof-design.md. */
+:root {
+  --paper:#f2eee3; --ink:#282820; --muted:#666458; --blue:#254c87; --rust:#ad3d28; --ochre:#80601f;
+  --rule:color-mix(in srgb,var(--ink) 12%,transparent);
+  --mono:'IBM Plex Mono',monospace;
+}
+:root[data-theme=carbon] {
+  --paper:#181819; --ink:#eae4d8; --muted:#b1afab; --blue:#9db8e5; --rust:#dd8873; --ochre:#d9b675;
+  --inset-tint:var(--blue);
+  color-scheme:dark;
+}
 /* One type scale for every Reader figure. Local styles name one of these sizes
    and never write a number. figure_type.js supplies --svg. See
    notes/visual-proof-design.md, "Type in interactive figures". */
@@ -5,9 +17,7 @@
 body,figure{--t:1em; /* the prose beside the figure, as an absolute length */
  --fs:var(--t);--fs-note:calc(var(--t)*.9);--fs-mono:calc(var(--t)*.86);--fs-small:calc(var(--t)*.76)}
 svg{--svg:16px;--svg-small:calc(var(--svg)*.88)}
-:root{--paper:#f2eee3;--ink:#282820;--muted:#666458;--blue:#254c87;--rust:#ad3d28;--ochre:#80601f;
- --rule:color-mix(in srgb,var(--ink) 12%,transparent);--mono:'IBM Plex Mono',monospace;--serif:'STIX Two Text','STIX Two Math',Georgia,serif}
-:root[data-theme=carbon]{--paper:#181819;--ink:#eae4d8;--muted:#b1afab;--blue:#9db8e5;--rust:#dd8873;--ochre:#d9b675}
+:root{--serif:'STIX Two Text','STIX Two Math',Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 var(--serif)}
 main{max-width:1180px;margin:auto;padding:22px max(18px,3vw) 48px}

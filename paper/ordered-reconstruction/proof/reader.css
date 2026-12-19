@@ -125,8 +125,6 @@ svg{--svg:16px;--svg-small:calc(var(--svg)*.88)}
 #record p{font-size:.92em}
 
 /* Restrict the proof palette to the same inks as the figures. */
-#formal{--ochre:#80601f}
-:root[data-theme=carbon] #formal{--ochre:#d9b675}
 .lean-keyword,.lean-literal{color:var(--rust)}
 .lean-tactic,.lean-name{color:var(--blue)}
 .lean-type{color:var(--ochre)}
