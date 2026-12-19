@@ -53,7 +53,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [Recurrence widths for planar walk moments](https://tavisrudd.github.io/phasor-recurrences/visual_proof/phasor-width.pdf) · [Paper](https://tavisrudd.github.io/phasor-recurrences/main.pdf)
 - [Recovering path powers from radial moments](https://tavisrudd.github.io/radial-moment-inversion/visual_proof/radial.pdf) · [Paper](https://tavisrudd.github.io/radial-moment-inversion/main.pdf)
 
-## Combinatorics: Enumeration, Search, and Graphs
+## Combinatorics: Graphs, Matrices, and Enumeration
 
 - [Space for grid queries after score updates](https://tavisrudd.github.io/edit-robust-summaries/visual_proof/grid-guide.pdf) · [Paper](https://tavisrudd.github.io/edit-robust-summaries/main.pdf) · 8 plates plus cover
 - [Adaptive search in two-resource allocation](https://tavisrudd.github.io/ordered-allocation-tests/visual_proof/walk.pdf) · [Paper](https://tavisrudd.github.io/ordered-allocation-tests/main.pdf) · 3 plates plus cover

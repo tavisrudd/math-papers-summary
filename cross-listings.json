@@ -1,5 +1,5 @@
 {
- "clebsch-passages": ["Combinatorics: Enumeration, Search, and Graphs"],
+ "clebsch-passages": ["Combinatorics: Graphs, Matrices, and Enumeration"],
  "sym3-griffiths-cofinite": ["Algebraic Geometry and Hodge Theory"],
  "optimal-selmer-fields": ["Group Theory: Braids and Matrix Groups"],
  "sym5-griffiths-density": ["Algebraic Geometry and Hodge Theory"],
@@ -7,7 +7,7 @@
  "sym5-griffiths-certificates": ["Algebraic Geometry and Hodge Theory"],
  "sunset-monodromy": ["Group Theory: Braids and Matrix Groups"],
  "sunset-congruence": ["Group Theory: Braids and Matrix Groups"],
- "symplectic-graph-reconstruction": ["Combinatorics: Enumeration, Search, and Graphs"],
- "continuation-graph-rigidity": ["Combinatorics: Enumeration, Search, and Graphs"],
+ "symplectic-graph-reconstruction": ["Combinatorics: Graphs, Matrices, and Enumeration"],
+ "continuation-graph-rigidity": ["Combinatorics: Graphs, Matrices, and Enumeration"],
  "m0n-forgetful-rigidity": ["Finite Geometry, Arcs, and Reed–Solomon Codes"]
 }

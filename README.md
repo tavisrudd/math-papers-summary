@@ -614,7 +614,7 @@ flowchart LR
     phasor_moments -. squared displacement .-> radial_moment_inversion
   end
 
-  subgraph COMB["Combinatorics: Enumeration, Search, and Graphs"]
+  subgraph COMB["Combinatorics: Graphs, Matrices, and Enumeration"]
     direction TB
     edit_robust_summaries["Grid sets with few predecessors<br/>Exact queries after edits"]
     ordered_allocation_tests["Two-resource allocation<br/>Adaptive and fixed lists"]
@@ -732,7 +732,7 @@ flowchart LR
 [Feynman Integrals and Monodromy](#feynman-integrals-and-monodromy) ·
 [Group Theory: Braids and Matrix Groups](#group-theory-braids-and-matrix-groups) ·
 [Random Walks and Exact Moments](#random-walks-and-exact-moments) ·
-[Combinatorics: Enumeration, Search, and Graphs](#combinatorics-enumeration-search-and-graphs) ·
+[Combinatorics: Graphs, Matrices, and Enumeration](#combinatorics-graphs-matrices-and-enumeration) ·
 [Approximation and Simulation](#approximation-and-simulation) ·
 [Exact Sampling Distributions](#exact-sampling-distributions) ·
 [Dynamical Systems on Networks](#dynamical-systems-on-networks) ·
@@ -884,7 +884,7 @@ Take steps of prescribed positive lengths in independent uniform directions. How
 
 ---
 
-## Combinatorics: Enumeration, Search, and Graphs
+## Combinatorics: Graphs, Matrices, and Enumeration
 
 Which points can we forget if a query must still give the right answer after $k$ edits? Counting the possible sets of points that can affect an answer tells us how many bits a summary needs. A second question asks how many lists of competing jobs reveal a hidden grid of feasible budgets. For a graph on the circle, how many points recover its Lovász number to a given accuracy?
 
@@ -990,7 +990,7 @@ For independent draws from one normal distribution, a system of differential equ
 
 **Also in this field**
 
-- [Combinatorial Rigidity of Forgetful-Map Graphs on M₀,ₙ(F)](ABSTRACTS.md#combinatorial-rigidity-of-forgetful-map-graphs-on-m₀ₙf) · Home field: [Combinatorics: Enumeration, Search, and Graphs](#combinatorics-enumeration-search-and-graphs)
+- [Combinatorial Rigidity of Forgetful-Map Graphs on M₀,ₙ(F)](ABSTRACTS.md#combinatorial-rigidity-of-forgetful-map-graphs-on-m₀ₙf) · Home field: [Combinatorics: Graphs, Matrices, and Enumeration](#combinatorics-graphs-matrices-and-enumeration)
 
 <!-- guests:end -->
 

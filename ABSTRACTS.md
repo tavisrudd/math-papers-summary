@@ -11,7 +11,7 @@ quoted from the owning paper's ledger.
 - [Feynman Integrals and Monodromy](#feynman-integrals-and-monodromy)
 - [Group Theory: Braids and Matrix Groups](#group-theory-braids-and-matrix-groups)
 - [Random Walks and Exact Moments](#random-walks-and-exact-moments)
-- [Combinatorics: Enumeration, Search, and Graphs](#combinatorics-enumeration-search-and-graphs)
+- [Combinatorics: Graphs, Matrices, and Enumeration](#combinatorics-graphs-matrices-and-enumeration)
 - [Approximation and Simulation](#approximation-and-simulation)
 - [Exact Sampling Distributions](#exact-sampling-distributions)
 - [Dynamical Systems on Networks](#dynamical-systems-on-networks)
@@ -470,7 +470,7 @@ A receiver observes power without phase. Five moments can put the weakest of thr
 
 ---
 
-## Combinatorics: Enumeration, Search, and Graphs
+## Combinatorics: Graphs, Matrices, and Enumeration
 
 ### Counting Grid Sets with Few Predecessors
 

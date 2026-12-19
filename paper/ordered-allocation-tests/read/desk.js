@@ -733,7 +733,7 @@ function definitionBox(entry,spelling){
   box.append(element('small',entry.frame+(spelling?' · Notation':'')));
   if(spelling)box.append(title);
   box.append(element('p',entry.kind,'kind'),
-    element('p',entry.meaning),element('p',entry.limits,'limits'));
+    element('p',entry.meaning),...(entry.limits?[element('p',entry.limits,'limits')]:[]));
   const footer=element('small','See '+entry.origin);
   box.append(footer);
   for(const part of box.querySelectorAll('p'))part.textContent=part.textContent.replace(/\$([^$]+)\$/g,'\\($1\\)');

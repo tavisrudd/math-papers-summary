@@ -1,4 +1,5 @@
 {
  "the-clebsch-and-conference-matrix-series": "series/clebsch",
- "grid-enumeration-and-data-structures": "subject/combinatorics-enumeration-search-and-graphs"
+ "grid-enumeration-and-data-structures": "subject/combinatorics-graphs-matrices-and-enumeration",
+ "combinatorics-enumeration-search-and-graphs": "subject/combinatorics-graphs-matrices-and-enumeration"
 }
