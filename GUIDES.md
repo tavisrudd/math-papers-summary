@@ -58,6 +58,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [Space for grid queries after score updates](https://tavisrudd.github.io/edit-robust-summaries/visual_proof/grid-guide.pdf) · [Paper](https://tavisrudd.github.io/edit-robust-summaries/main.pdf) · 8 plates plus cover
 - [Adaptive search in two-resource allocation](https://tavisrudd.github.io/ordered-allocation-tests/visual_proof/walk.pdf) · [Paper](https://tavisrudd.github.io/ordered-allocation-tests/main.pdf) · 3 plates plus cover
 - [Lovász theta has a cusp at every rational ratio above two](https://tavisrudd.github.io/cycle-power-cusps/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/cycle-power-cusps/main.pdf) · 5 plates plus cover
+- [Recovering sign matrices from balanced fourth traces](https://tavisrudd.github.io/balanced-trace-decoding/visual_proof/matchings.pdf) · [Paper](https://tavisrudd.github.io/balanced-trace-decoding/main.pdf)
 
 ## Approximation and Simulation
 
@@ -89,7 +90,6 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [Recognizing symplectic graphs from affine matchings](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf) · [Working notes](https://tavisrudd.github.io/symplectic-graph-reconstruction/main.pdf)
 - [Two nonisomorphic symplectic graphs on 120 vertices](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/fano-proof.pdf) · [Working notes](https://tavisrudd.github.io/symplectic-graph-reconstruction/main.pdf)
 - [Two batches recover projective line records](https://tavisrudd.github.io/projective-block-recovery/visual_proof/access.pdf) · [Paper](https://tavisrudd.github.io/projective-block-recovery/main.pdf)
-- [Recovering sign matrices from balanced fourth traces](https://tavisrudd.github.io/balanced-trace-decoding/visual_proof/matchings.pdf) · [Paper](https://tavisrudd.github.io/balanced-trace-decoding/main.pdf)
 
 ## Quantum Information and Linear Recovery
 

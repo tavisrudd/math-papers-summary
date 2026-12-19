@@ -619,6 +619,9 @@ flowchart LR
     edit_robust_summaries["Grid sets with few predecessors<br/>Exact queries after edits"]
     ordered_allocation_tests["Two-resource allocation<br/>Adaptive and fixed lists"]
     cycle_power_cusps["Powers of cycles<br/>Two slopes and optimal sampling"]
+    m0n_forgetful_rigidity["Forgetful-Map Graphs on M₀,ₙ<br/>(Aut = Sₙ × Aut(F))<br/>also in finite geometry"]
+    conference_cut_spectra["Conference Cut Spectra<br/>(order 6 unique · holonomy)"]
+    balanced_trace_decoding["Balanced fourth traces<br/>Seven matchings · error correction"]
   end
 
   subgraph ASIM["Approximation and Simulation"]
@@ -659,24 +662,18 @@ flowchart LR
     continuation_graph_rigidity["Continuation-Graph Rigidity<br/>(fields with ≥ 9 elements · O(n²) cert)<br/>also in combinatorics"]
     equivariant_robust_completion["Frobenius-Equivariant 8-Arcs<br/>(s ≥ 5 · at least four pairs over F₂₅)"]
     secant_hyperplane_defects["Secant–Hyperplane Cap Defects<br/>(PG(d,q) · five sizes excluded)"]
-    m0n_forgetful_rigidity["Forgetful-Map Graphs on M₀,ₙ<br/>(Aut = Sₙ × Aut(F))<br/>also in combinatorics"]
     q13_passant_code["Binary conic code<br/>364 minimum words recover PG(2,13)"]
     symplectic_graph_reconstruction["Symplectic graph recognition<br/>Affine fibres · rank ≥ 3<br/>also in combinatorics"]
     punctured_conic_reconstruction["Two punctured cubes<br/>Recovering a labelled conic"]
     projective_block_recovery["Projective line records<br/>Two-batch decoding"]
-    projective_block_recovery -. probe complexity .-> balanced_trace_decoding
-    balanced_trace_decoding["Balanced fourth traces<br/>Seven matchings · error correction<br/>also in combinatorics"]
-    symplectic_graph_reconstruction -. graph reconstruction .-> balanced_trace_decoding
     q13_passant_code -. conic reconstruction .-> punctured_conic_reconstruction
     continuation_graph_rigidity -. graph reconstruction .-> symplectic_graph_reconstruction
     q13_passant_code -. recovering polarity .-> symplectic_graph_reconstruction
     arcs_complete_outside_conic -. integer refinement .-> integral_secant_arcs
     arcs_complete_outside_conic --> secant_hyperplane_defects
-    continuation_graph_rigidity -. graph rigidity .-> m0n_forgetful_rigidity
     clebsch_rigidity__clebsch_rigidity["Clebsch code from deep holes<br/>Six-arcs in PG(2,11)"]
     clebsch_rigidity__clebsch_rigidity_computational_companion["Computational companion<br/>Conic-filling six-arcs force q = 11"]
     clebsch_factorization["Quadratic Trade Rigidity<br/>(B₃/F₇ & H₃/F₁₁)"]
-    conference_cut_spectra["Conference Cut Spectra<br/>(order 6 unique · holonomy)<br/>also in combinatorics"]
     clebsch_rigidity__clebsch_rigidity --> clebsch_rigidity__clebsch_rigidity_computational_companion
   end
 
@@ -714,6 +711,9 @@ flowchart LR
   clebsch_rigidity__clebsch_rigidity --> chordal_conference_reconstruction
   clebsch_factorization --> chordal_conference_reconstruction
   clebsch_factorization --> clebsch_cubic_phase
+  projective_block_recovery -. probe complexity .-> balanced_trace_decoding
+  symplectic_graph_reconstruction -. graph reconstruction .-> balanced_trace_decoding
+  continuation_graph_rigidity -. graph rigidity .-> m0n_forgetful_rigidity
   clebsch_passages --> conference_cut_spectra
   conference_cut_spectra --> conference_noise_metastability
   conference_cut_spectra -. unstable conference states .-> structural_balance_almost_every_start
@@ -888,11 +888,20 @@ Take steps of prescribed positive lengths in independent uniform directions. How
 
 Which points can we forget if a query must still give the right answer after $k$ edits? Counting the possible sets of points that can affect an answer tells us how many bits a summary needs. A second question asks how many lists of competing jobs reveal a hidden grid of feasible budgets. For a graph on the circle, how many points recover its Lovász number to a given accuracy?
 
+### Highlights
+
+- **Order six is the unique nontrivial cut-rigid symmetric conference order.** For symmetric conference matrices, balanced cross-block Gram spectra `spec(RRᵀ/q)` are cut-independent only at `n = 2, 6`; in the Hermitian order-six setting, triangle holonomy parametrizes the degree-three Pareto frontier with quantitative stability. ([Cut Spectra](https://tavisrudd.github.io/conference-cut-spectra/conference_cut_spectra.pdf))
+
+### Catalogue
+
 | Paper | Main Result | Scope / Quantifier | Links |
 |---|---|---|---|
 | **Counting Grid Sets with Few Predecessors** | The natural logarithm of the number of grid sets in which each point lies above at most $k$ others is asymptotic to $\pi R\sqrt{k/3}$. | Componentwise order on an $R\times R$ grid as $k\to\infty$ with $k=o(R^2)$. | [PDF](https://tavisrudd.github.io/edit-robust-summaries/main.pdf) · [repo](https://github.com/tavisrudd/edit-robust-summaries) · [DOI](https://doi.org/10.5281/zenodo.25258225) · [first release 2026-12-15](https://doi.org/10.5281/zenodo.25258226) · [visual guide](https://tavisrudd.github.io/edit-robust-summaries/visual_proof/grid-guide.pdf) · [abstract](ABSTRACTS.md#counting-grid-sets-with-few-predecessors) |
 | **When Adaptation Saves Lists in Two-Resource Allocation** | Four adaptive lists suffice where fixed designs need at least $n/4$. | Two capacities of $n^2$ each, integer $n\ge 2$, rewards $1+j/n$ for integers $j\ge 0$, and exact optimal values after each append. | [PDF](https://tavisrudd.github.io/ordered-allocation-tests/main.pdf) · [repo](https://github.com/tavisrudd/ordered-allocation-tests) · [DOI](https://doi.org/10.5281/zenodo.25262602) · [first release 2026-12-16](https://doi.org/10.5281/zenodo.25262603) · [visual guide](https://tavisrudd.github.io/ordered-allocation-tests/visual_proof/walk.pdf) · [abstract](ABSTRACTS.md#when-adaptation-saves-lists-in-two-resource-allocation) |
 | **Rational Cusps of Lovász Theta for Powers of Cycles** | At each reduced ratio $a/c>2$, the left and right powers are $1-2/a$ and $1+2/a$. The optimal closed-circle sample improves every $a$ points eventually. | Strict cyclic distance below $b$ on a cycle of length $p$ at ratio $p/b$. | [PDF](https://tavisrudd.github.io/cycle-power-cusps/main.pdf) · [repo](https://github.com/tavisrudd/cycle-power-cusps) · [visual guide](https://tavisrudd.github.io/cycle-power-cusps/visual_proof/guide.pdf) · [DOI](https://doi.org/10.5281/zenodo.25221680) · [first release 2026-12-15](https://doi.org/10.5281/zenodo.25221681) · [abstract](ABSTRACTS.md#rational-cusps-of-lovász-theta-for-powers-of-cycles) |
+| **Combinatorial Rigidity of Forgetful-Map Graphs on M₀,ₙ(F)** | Every isomorphism `Gₙ(F) → Gₙ(F′)` forces `F ≅ F′` and is uniquely induced by `Sₙ × Iso(F,F′)`, so `Aut(Gₙ(F)) ≅ Sₙ × Aut(F)`; sharp clique bound `\|C\| ≤ 10` at `n = 5`; deterministic `O(\|V\| + \|E\|·n²)` finite-field recognizer for `n ≥ 6`. | `n ≥ 7` with `\|F\| ≥ n`, `n = 6` with `\|F\| ≥ 10`, `n = 5` with `\|F\| ≥ 14`, plus computed small fields. | [PDF](https://tavisrudd.github.io/m0n-forgetful-rigidity/m0n_forgetful_rigidity.pdf) · [repo](https://github.com/tavisrudd/m0n-forgetful-rigidity) · [DOI](https://doi.org/10.5281/zenodo.24607948) · [first release 2026-11-27](https://doi.org/10.5281/zenodo.24607949) · [abstract](ABSTRACTS.md#combinatorial-rigidity-of-forgetful-map-graphs-on-m₀ₙf) |
+| **Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy** | Order 6 is the unique nontrivial cut-constant symmetric conference order (`{1/5, 4/5, 4/5}`); Hermitian triangle holonomy gives exact Pareto frontier and Frobenius stability. | Every symmetric conference matrix and balanced half; Hermitian order 6. | [PDF](https://tavisrudd.github.io/conference-cut-spectra/conference_cut_spectra.pdf) · [repo](https://github.com/tavisrudd/conference-cut-spectra) · [DOI](https://doi.org/10.5281/zenodo.21766747) · [first release 2026-08-03](https://doi.org/10.5281/zenodo.21766748) · [abstract](ABSTRACTS.md#balanced-cuts-of-conference-matrices-squared-spectrum-rigidity-and-hermitian-holonomy) |
+| **Robust Recovery of Sign Matrices from Balanced Fourth Traces** | Seven perfect matchings yield a quadratic list of distinct half-size queries tolerating a fixed fraction of arbitrary errors. The exact clean cost is $n(n-3)/2$ bits. | $n=2d$ with $d\ge 5$ and $d\equiv 1\pmod{4}$. One bit per rounded trace. Recovery up to switching and global reversal. | [PDF](https://tavisrudd.github.io/balanced-trace-decoding/main.pdf) · [repo](https://github.com/tavisrudd/balanced-trace-decoding) · [visual guide](https://tavisrudd.github.io/balanced-trace-decoding/visual_proof/matchings.pdf) · [DOI](https://doi.org/10.5281/zenodo.25167389) · [first release 2026-12-13](https://doi.org/10.5281/zenodo.25167390) · [abstract](ABSTRACTS.md#robust-recovery-of-sign-matrices-from-balanced-fourth-traces) |
 
 <!-- guests:start -->
 
@@ -901,9 +910,6 @@ Which points can we forget if a query must still give the right answer after $k$
 - [The Clebsch Cubic: Hitchin's Icosahedral Double Cover and Conference-Matrix Rigidity](ABSTRACTS.md#the-clebsch-cubic-hitchins-icosahedral-double-cover-and-conference-matrix-rigidity) · Home field: [Algebraic Geometry and Hodge Theory](#algebraic-geometry-and-hodge-theory)
 - [Recognizing Symplectic Graphs from Affine Designs](ABSTRACTS.md#recognizing-symplectic-graphs-from-affine-designs) · Home field: [Finite Geometry, Arcs, and Reed–Solomon Codes](#finite-geometry-arcs-and-reedsolomon-codes)
 - [Reconstructing Projective Frames from Their Continuation Graphs](ABSTRACTS.md#reconstructing-projective-frames-from-their-continuation-graphs) · Home field: [Finite Geometry, Arcs, and Reed–Solomon Codes](#finite-geometry-arcs-and-reedsolomon-codes)
-- [Combinatorial Rigidity of Forgetful-Map Graphs on M₀,ₙ(F)](ABSTRACTS.md#combinatorial-rigidity-of-forgetful-map-graphs-on-m₀ₙf) · Home field: [Finite Geometry, Arcs, and Reed–Solomon Codes](#finite-geometry-arcs-and-reedsolomon-codes)
-- [Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy](ABSTRACTS.md#balanced-cuts-of-conference-matrices-squared-spectrum-rigidity-and-hermitian-holonomy) · Home field: [Finite Geometry, Arcs, and Reed–Solomon Codes](#finite-geometry-arcs-and-reedsolomon-codes)
-- [Robust Recovery of Sign Matrices from Balanced Fourth Traces](ABSTRACTS.md#robust-recovery-of-sign-matrices-from-balanced-fourth-traces) · Home field: [Finite Geometry, Arcs, and Reed–Solomon Codes](#finite-geometry-arcs-and-reedsolomon-codes)
 
 <!-- guests:end -->
 
@@ -962,7 +968,6 @@ For independent draws from one normal distribution, a system of differential equ
 - **The second batch chooses where to look.** Near the correction limit, the first uncertain line locates the other lines that might need extra reads. For fixed field size, two randomized batches recover the whole message with linear access in the number of points. A fixed list needs quadratic access.
 - **Uncoloured pairwise conflicts recover a projective frame.** For every field `F` with at least nine elements, finite or infinite, the continuation graph of a four-point frame in `PG(2,F)` determines `F` up to isomorphism and extends every graph isomorphism uniquely to a semilinear equivalence, with `O(n²)` recognition over a supplied finite field (optimal for deterministic adjacency queries), checkable coordinate certificates, and exact small-field exceptions at `q = 5, 8`. ([PDF](https://tavisrudd.github.io/continuation-graph-rigidity/continuation_graph_rigidity.pdf) · [repo](https://github.com/tavisrudd/continuation-graph-rigidity) · [DOI](https://doi.org/10.5281/zenodo.22651105) · [first release 2026-09-08](https://doi.org/10.5281/zenodo.22651106))
 - **Deep-hole syndromes and quadratic trades isolate `q = 11` and `{B₃/F₇, H₃/F₁₁}`.** A six-arc in `PG(2,11)` whose uncovered locus lies on a conic must be the Clebsch hexagon, recovering its polarity, `A₅` symmetry, and conference matrix `B² = 5I` (`q = 11` is the unique field order admitting a conic-filling six-arc). On conic matching quotients over odd finite fields, a one-dimensional two-valued strength-two trade occurs only for `B₃/F₇` and `H₃/F₁₁`, with `q − 2` nonmatching orbits proving the matching carrier sharp. ([Clebsch Rigidity](https://tavisrudd.github.io/clebsch-rigidity/clebsch_rigidity.pdf) · [Quadratic Trades](https://tavisrudd.github.io/clebsch-factorization/clebsch_factorization.pdf))
-- **Order six is the unique nontrivial cut-rigid symmetric conference order.** For symmetric conference matrices, balanced cross-block Gram spectra `spec(RRᵀ/q)` are cut-independent only at `n = 2, 6`; in the Hermitian order-six setting, triangle holonomy parametrizes the degree-three Pareto frontier with quantitative stability. ([Cut Spectra](https://tavisrudd.github.io/conference-cut-spectra/conference_cut_spectra.pdf))
 
 ### Catalogue
 
@@ -977,12 +982,17 @@ For independent draws from one normal distribution, a system of differential equ
 | **Reconstructing PG(2,13), Its Conic, and Polarity from the Minimum Words of a Binary Conic Code** | Weighted pair concurrences of the 364 minimum words of the `[78,36,12]₂` passant-line code recover the code, `PG(2,13)`, its conic, and polarity. | Binary passant-line conic code over `F₁₃`. | [PDF](https://tavisrudd.github.io/q13-passant-code/passant_code_q13.pdf) · [repo](https://github.com/tavisrudd/q13-passant-code) · [DOI](https://doi.org/10.5281/zenodo.21783970) · [first release 2026-08-04](https://doi.org/10.5281/zenodo.21783971) · [abstract](ABSTRACTS.md#reconstructing-pg213-its-conic-and-polarity-from-the-minimum-words-of-a-binary-conic-code) |
 | **Recognizing Symplectic Graphs from Affine Designs** | A double-perpendicular count detects compatible coordinates. Each adjacency rule gives two types in odd characteristic and four over the binary field. | **Working notes.** Ordinary affine fibres over a symplectic design of rank at least three. Ring separation begins in rank two. | [PDF](https://tavisrudd.github.io/symplectic-graph-reconstruction/main.pdf) · [Repository](https://github.com/tavisrudd/symplectic-graph-reconstruction) · [Recognition guide](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf) · [Fano proof](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/fano-proof.pdf) · [DOI](https://doi.org/10.5281/zenodo.25136068) · [first release 2026-12-12](https://doi.org/10.5281/zenodo.25136069) · [abstract](ABSTRACTS.md#recognizing-symplectic-graphs-from-affine-designs) |
 | **Reconstructing Projective Frames from Their Continuation Graphs** | Uncoloured continuation graph determines the field and extends every isomorphism uniquely to a semilinear equivalence; optimal `O(n²)` recognition with coordinate certificate. | Four-point frames in `PG(2,F)` for every field with `\|F\| ≥ 9`, finite or infinite; finite census closes `5 ≤ q < 9`. | [PDF](https://tavisrudd.github.io/continuation-graph-rigidity/continuation_graph_rigidity.pdf) · [repo](https://github.com/tavisrudd/continuation-graph-rigidity) · [DOI](https://doi.org/10.5281/zenodo.22651105) · [first release 2026-09-08](https://doi.org/10.5281/zenodo.22651106) · [abstract](ABSTRACTS.md#reconstructing-projective-frames-from-their-continuation-graphs) |
-| **Combinatorial Rigidity of Forgetful-Map Graphs on M₀,ₙ(F)** | Every isomorphism `Gₙ(F) → Gₙ(F′)` forces `F ≅ F′` and is uniquely induced by `Sₙ × Iso(F,F′)`, so `Aut(Gₙ(F)) ≅ Sₙ × Aut(F)`; sharp clique bound `\|C\| ≤ 10` at `n = 5`; deterministic `O(\|V\| + \|E\|·n²)` finite-field recognizer for `n ≥ 6`. | `n ≥ 7` with `\|F\| ≥ n`, `n = 6` with `\|F\| ≥ 10`, `n = 5` with `\|F\| ≥ 14`, plus computed small fields. | [PDF](https://tavisrudd.github.io/m0n-forgetful-rigidity/m0n_forgetful_rigidity.pdf) · [repo](https://github.com/tavisrudd/m0n-forgetful-rigidity) · [DOI](https://doi.org/10.5281/zenodo.24607948) · [first release 2026-11-27](https://doi.org/10.5281/zenodo.24607949) · [abstract](ABSTRACTS.md#combinatorial-rigidity-of-forgetful-map-graphs-on-m₀ₙf) |
 | **Frobenius-Equivariant Pair Extension and Robust Repair of Eight-Arcs** | Carrierwise conjugate-pair counts with exact collision corrections: every invariant 8-arc extends (`≥ 4` pairs over `F₂₅`, min `32` for 2-fixed-point profile; `≥ 319` for `s ≥ 7`). | Quadratic Frobenius-invariant 8-arcs in `PG(2,s²)` for every prime power `s ≥ 5`. | [PDF](https://tavisrudd.github.io/equivariant-robust-completion/equivariant-robust-completion.pdf) · [repo](https://github.com/tavisrudd/equivariant-robust-completion) · [DOI](https://doi.org/10.5281/zenodo.22051735) · [first release 2026-08-22](https://doi.org/10.5281/zenodo.22051736) · [abstract](ABSTRACTS.md#frobenius-equivariant-pair-extension-and-robust-repair-of-eight-arcs) |
 | **Reconstructing a Conic from Two Punctured Cubes** | For $q=2^d\ge 8$, just $2d+1$ chord concurrences force a labelled arc of $q-1$ points onto a conic and recover a copy of the label field. | **Working notes.** Any ambient field. After erasures leaving at least $7q/8$ labels, a linear number of tests suffices if chosen after the erasures. | [Repository](https://github.com/tavisrudd/punctured-conic-reconstruction) · [PDF](https://tavisrudd.github.io/punctured-conic-reconstruction/main.pdf) · [DOI](https://doi.org/10.5281/zenodo.25141307) · [first release 2026-12-13](https://doi.org/10.5281/zenodo.25141308) · [abstract](ABSTRACTS.md#reconstructing-a-conic-from-two-punctured-cubes) |
 | **Two-Batch Recovery of Projective Line Records at the Unique Decoding Radius** | Two randomized batches recover the entire message in order U probes. A fixed random list and deterministic adaptation need order U². | Fixed field, U points, complete records, twice the errors plus erasures below distance, success at least 2/3 | [Abstract](ABSTRACTS.md#two-batch-recovery-of-projective-line-records-at-the-unique-decoding-radius) · [PDF](https://tavisrudd.github.io/projective-block-recovery/main.pdf) · [repo](https://github.com/tavisrudd/projective-block-recovery) · [visual guide](https://tavisrudd.github.io/projective-block-recovery/visual_proof/access.pdf) · [DOI](https://doi.org/10.5281/zenodo.25171184) · [first release 2026-12-14](https://doi.org/10.5281/zenodo.25171185) |
-| **Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy** | Order 6 is the unique nontrivial cut-constant symmetric conference order (`{1/5, 4/5, 4/5}`); Hermitian triangle holonomy gives exact Pareto frontier and Frobenius stability. | Every symmetric conference matrix and balanced half; Hermitian order 6. | [PDF](https://tavisrudd.github.io/conference-cut-spectra/conference_cut_spectra.pdf) · [repo](https://github.com/tavisrudd/conference-cut-spectra) · [DOI](https://doi.org/10.5281/zenodo.21766747) · [first release 2026-08-03](https://doi.org/10.5281/zenodo.21766748) · [abstract](ABSTRACTS.md#balanced-cuts-of-conference-matrices-squared-spectrum-rigidity-and-hermitian-holonomy) |
-| **Robust Recovery of Sign Matrices from Balanced Fourth Traces** | Seven perfect matchings yield a quadratic list of distinct half-size queries tolerating a fixed fraction of arbitrary errors. The exact clean cost is $n(n-3)/2$ bits. | $n=2d$ with $d\ge 5$ and $d\equiv 1\pmod{4}$. One bit per rounded trace. Recovery up to switching and global reversal. | [PDF](https://tavisrudd.github.io/balanced-trace-decoding/main.pdf) · [repo](https://github.com/tavisrudd/balanced-trace-decoding) · [visual guide](https://tavisrudd.github.io/balanced-trace-decoding/visual_proof/matchings.pdf) · [DOI](https://doi.org/10.5281/zenodo.25167389) · [first release 2026-12-13](https://doi.org/10.5281/zenodo.25167390) · [abstract](ABSTRACTS.md#robust-recovery-of-sign-matrices-from-balanced-fourth-traces) |
+
+<!-- guests:start -->
+
+**Also in this field**
+
+- [Combinatorial Rigidity of Forgetful-Map Graphs on M₀,ₙ(F)](ABSTRACTS.md#combinatorial-rigidity-of-forgetful-map-graphs-on-m₀ₙf) · Home field: [Combinatorics: Enumeration, Search, and Graphs](#combinatorics-enumeration-search-and-graphs)
+
+<!-- guests:end -->
 
 ---
 

@@ -289,6 +289,15 @@ nav a {white-space:nowrap}
 .guest[hidden] {display:none}
 .guest .row {padding:.75em 0 .15em}
 .guest p {margin:0 0 .75em;font-size:.9375rem;font-style:italic;color:var(--muted)}
+/* A paper found only through a keyword names it at the right. */
+.row[data-match]::after {content:attr(data-match);flex:0 1 auto;max-width:45%;margin-left:auto;text-align:right;font-size:.9375rem;font-style:italic;color:var(--muted)}
+@media(max-width:700px) {
+    .row[data-match] {display:block}
+    .row[data-match]::after {display:block;max-width:none;text-align:left}
+    .row[data-match][data-part] {display:grid;grid-template-columns:1.6em 1fr}
+    .row[data-match][data-part]::after {grid-column:2}
+}
+.keywords {font-size:.9375rem;color:var(--muted)}
 .eyebrow + .also-in {margin:.2em 0 .6em;font-size:.9375rem;font-style:italic;color:var(--muted)}
 .reader-entry {position:relative}
 .reader-sigil {

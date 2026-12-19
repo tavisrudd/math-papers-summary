@@ -9,7 +9,5 @@
  "sunset-congruence": ["Group Theory: Braids and Matrix Groups"],
  "symplectic-graph-reconstruction": ["Combinatorics: Enumeration, Search, and Graphs"],
  "continuation-graph-rigidity": ["Combinatorics: Enumeration, Search, and Graphs"],
- "m0n-forgetful-rigidity": ["Combinatorics: Enumeration, Search, and Graphs"],
- "conference-cut-spectra": ["Combinatorics: Enumeration, Search, and Graphs"],
- "balanced-trace-decoding": ["Combinatorics: Enumeration, Search, and Graphs"]
+ "m0n-forgetful-rigidity": ["Finite Geometry, Arcs, and Reed–Solomon Codes"]
 }

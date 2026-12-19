@@ -135,25 +135,25 @@ const atlas = {
    "color": "#7A3548",
    "subtitle": "Grids, search and cycles",
    "members": [
+    "conference_cut_spectra",
+    "m0n_forgetful_rigidity",
+    "balanced_trace_decoding",
     "edit_robust_summaries",
     "ordered_allocation_tests",
     "cycle_power_cusps"
    ],
    "window": [
-    690,
+    660,
     0,
-    410
+    440
    ],
-   "range": "74–76",
+   "range": "35, 45, 64, 74–76",
    "guests": [
     "clebsch_passages",
-    "conference_cut_spectra",
     "continuation_graph_rigidity",
-    "m0n_forgetful_rigidity",
-    "symplectic_graph_reconstruction",
-    "balanced_trace_decoding"
+    "symplectic_graph_reconstruction"
    ],
-   "guestRange": "33, 35, 42, 45, 47, 64"
+   "guestRange": "33, 42, 47"
   },
   "AS": {
    "label": "Approximation & simulation",
@@ -213,26 +213,27 @@ const atlas = {
     "clebsch_rigidity__clebsch_rigidity",
     "clebsch_rigidity__clebsch_rigidity_computational_companion",
     "clebsch_factorization",
-    "conference_cut_spectra",
     "high_weight_grs_cosets",
     "arcs_complete_outside_conic",
     "integral_secant_arcs",
     "continuation_graph_rigidity",
     "equivariant_robust_completion",
     "secant_hyperplane_defects",
-    "m0n_forgetful_rigidity",
     "q13_passant_code",
     "symplectic_graph_reconstruction",
     "punctured_conic_reconstruction",
-    "projective_block_recovery",
-    "balanced_trace_decoding"
+    "projective_block_recovery"
    ],
    "window": [
     0,
     248,
     445
    ],
-   "range": "30–32, 35, 39–48, 63–64"
+   "range": "30–32, 39–44, 46–48, 63",
+   "guests": [
+    "m0n_forgetful_rigidity"
+   ],
+   "guestRange": "45"
   },
   "QI": {
    "label": "Quantum information",
@@ -539,12 +540,9 @@ const atlas = {
   "conference_cut_spectra": {
    "title": "Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy",
    "url": "../paper/conference-cut-spectra/",
-   "area": "FG",
+   "area": "GR",
    "n": "35",
-   "headline": "Only symmetric conference matrices of orders two and six give the same exchange spectrum for every balanced cut.",
-   "also": [
-    "GR"
-   ]
+   "headline": "Only symmetric conference matrices of orders two and six give the same exchange spectrum for every balanced cut."
   },
   "clebsch_cubic_phase": {
    "title": "Strength-Two Trades and Transversal Cubic Gates: The Clebsch Cubic-Phase Codes and Their Magic",
@@ -615,11 +613,11 @@ const atlas = {
   "m0n_forgetful_rigidity": {
    "title": "Combinatorial Rigidity of Forgetful-Map Graphs on M₀,ₙ(F)",
    "url": "../paper/m0n-forgetful-rigidity/",
-   "area": "FG",
+   "area": "GR",
    "n": "45",
    "headline": "For at least seven labels over a field with at least that many elements, the graph determines the field and all relabellings.",
    "also": [
-    "GR"
+    "FG"
    ]
   },
   "q13_passant_code": {
@@ -757,12 +755,9 @@ const atlas = {
   "balanced_trace_decoding": {
    "title": "Robust Recovery of Sign Matrices from Balanced Fourth Traces",
    "url": "../paper/balanced-trace-decoding/",
-   "area": "FG",
+   "area": "GR",
    "n": "64",
-   "headline": "Seven perfect matchings build a quadratic list of half-size fourth-trace queries that recovers a sign matrix under a fixed fraction of arbitrary errors.",
-   "also": [
-    "GR"
-   ]
+   "headline": "Seven perfect matchings build a quadratic list of half-size fourth-trace queries that recovers a sign matrix under a fixed fraction of arbitrary errors."
   },
   "limited_independence_leakage": {
    "title": "Sharp Product Bounds under Limited Independence and a Distance-Five Threshold for Quantum Codes",
@@ -933,7 +928,7 @@ const atlas = {
     {
      "id": "conference_cut_spectra",
      "label": "Cuts",
-     "side": "below",
+     "side": "left",
      "text": "Use the same splits to cut a 6 × 6 conference matrix in half. Whichever three rows we take against the other three columns, the exchange spectrum is 1/5, 4/5, 4/5."
     },
     {
@@ -960,21 +955,21 @@ const atlas = {
     }
    ],
    "window": [
-    351,
-    214,
-    580
+    345,
+    60,
+    755
    ],
    "legs": [
     [
-     376,
-     372,
-     392,
-     424
+     560,
+     215,
+     880,
+     170
     ],
     [
-     498,
-     466,
-     590,
+     1000,
+     340,
+     830,
      400
     ],
     [
@@ -1053,7 +1048,7 @@ const atlas = {
     {
      "id": "conference_cut_spectra",
      "label": "Cuts",
-     "side": "below",
+     "side": "left",
      "text": "Instead of triangles, take two triples and keep the signs between them. Among symmetric conference matrices of order greater than two, only order six gives the same exchange spectrum for every balanced cut."
     },
     {
@@ -1064,9 +1059,9 @@ const atlas = {
     }
    ],
    "window": [
-    272,
-    253,
-    480
+    280,
+    60,
+    815
    ],
    "legs": [
     [
@@ -1076,15 +1071,15 @@ const atlas = {
      346
     ],
     [
-     462,
-     376,
-     448,
-     424
+     590,
+     220,
+     880,
+     170
     ],
     [
-     498,
-     466,
-     590,
+     1000,
+     340,
+     830,
      400
     ]
    ]
@@ -2291,8 +2286,8 @@ const atlas = {
    ],
    [
     "conference_cut_spectra",
-    386,
-    436,
+    1030,
+    222,
     49,
     30
    ],
@@ -2361,14 +2356,14 @@ const atlas = {
    ],
    [
     "m0n_forgetful_rigidity",
-    44,
-    506,
+    1014,
+    266,
     49,
     30
    ],
    [
     "q13_passant_code",
-    147,
+    166,
     530,
     49,
     30
@@ -2494,8 +2489,8 @@ const atlas = {
    ],
    [
     "balanced_trace_decoding",
-    209,
-    550,
+    1028,
+    308,
     49,
     30
    ],
@@ -2704,43 +2699,29 @@ const atlas = {
    ],
    [
     "clebsch_passages",
-    1029,
-    62,
-    32,
-    20
-   ],
-   [
-    "conference_cut_spectra",
-    984,
-    89,
+    1044,
+    161,
     32,
     20
    ],
    [
     "continuation_graph_rigidity",
-    984,
-    32,
-    32,
-    20
-   ],
-   [
-    "m0n_forgetful_rigidity",
-    1035,
-    143,
+    1050,
+    185,
     32,
     20
    ],
    [
     "symplectic_graph_reconstruction",
-    1047,
-    167,
+    984,
+    98,
     32,
     20
    ],
    [
-    "balanced_trace_decoding",
-    1050,
-    191,
+    "m0n_forgetful_rigidity",
+    210,
+    414,
     32,
     20
    ],
@@ -3177,6 +3158,27 @@ const atlas = {
   ],
   "fieldGR": [
    [
+    "conference_cut_spectra",
+    1030,
+    222,
+    49,
+    30
+   ],
+   [
+    "m0n_forgetful_rigidity",
+    1014,
+    266,
+    49,
+    30
+   ],
+   [
+    "balanced_trace_decoding",
+    1028,
+    308,
+    49,
+    30
+   ],
+   [
     "edit_robust_summaries",
     967,
     56,
@@ -3199,43 +3201,22 @@ const atlas = {
    ],
    [
     "clebsch_passages",
-    1029,
-    62,
-    32,
-    20
-   ],
-   [
-    "conference_cut_spectra",
-    984,
-    89,
+    1044,
+    161,
     32,
     20
    ],
    [
     "continuation_graph_rigidity",
-    984,
-    32,
-    32,
-    20
-   ],
-   [
-    "m0n_forgetful_rigidity",
-    1035,
-    143,
+    1050,
+    185,
     32,
     20
    ],
    [
     "symplectic_graph_reconstruction",
-    1047,
-    167,
-    32,
-    20
-   ],
-   [
-    "balanced_trace_decoding",
-    1050,
-    191,
+    984,
+    98,
     32,
     20
    ]
@@ -3346,13 +3327,6 @@ const atlas = {
     30
    ],
    [
-    "conference_cut_spectra",
-    386,
-    436,
-    49,
-    30
-   ],
-   [
     "high_weight_grs_cosets",
     215,
     438,
@@ -3395,15 +3369,8 @@ const atlas = {
     30
    ],
    [
-    "m0n_forgetful_rigidity",
-    44,
-    506,
-    49,
-    30
-   ],
-   [
     "q13_passant_code",
-    147,
+    166,
     530,
     49,
     30
@@ -3430,11 +3397,11 @@ const atlas = {
     30
    ],
    [
-    "balanced_trace_decoding",
-    209,
-    550,
-    49,
-    30
+    "m0n_forgetful_rigidity",
+    210,
+    414,
+    32,
+    20
    ]
   ],
   "fieldQI": [
@@ -3549,73 +3516,73 @@ const atlas = {
   "r0": [
    [
     "chordal_conference_reconstruction",
-    24.84,
-    195.18,
-    79.47,
-    79.32
+    18.5,
+    364.59,
+    79.4,
+    79.26
    ],
    [
     "chordal_conference_reconstruction",
-    110.38,
-    205.78,
-    175.81,
-    57.93
+    104.17,
+    375.36,
+    175.71,
+    57.88
    ],
    [
     "conference_cut_spectra",
-    91.22,
-    410.99,
-    79.47,
-    79.32
+    1007.77,
+    219.16,
+    79.4,
+    79.26
    ],
    [
     "conference_cut_spectra",
-    57.09,
-    499.4,
+    853.92,
+    229.93,
     147.74,
-    57.93
+    57.88
    ],
    [
     "conference_noise_metastability",
-    565.36,
-    424.24,
-    79.47,
-    79.32
+    433.74,
+    540.57,
+    79.4,
+    79.26
    ],
    [
     "conference_noise_metastability",
-    524.97,
-    357.04,
-    160.07,
-    57.93
+    393.52,
+    473.52,
+    159.97,
+    57.88
    ],
    [
     "skewness_distribution",
-    885.88,
-    477.25,
-    79.47,
-    79.32
+    679.96,
+    581.29,
+    79.4,
+    79.26
    ],
    [
     "skewness_distribution",
-    826.14,
-    599.17,
-    198.76,
-    57.93
+    620.37,
+    703.3,
+    198.73,
+    57.88
    ],
    [
     "skewness_k3",
-    749.33,
-    393.95,
-    79.47,
-    79.32
+    575.06,
+    517.3,
+    79.4,
+    79.26
    ],
    [
     "skewness_k3",
-    730.74,
-    326.75,
-    116.45,
-    57.93
+    556.56,
+    450.25,
+    116.56,
+    57.88
    ]
   ],
   "r1": [
@@ -3665,59 +3632,59 @@ const atlas = {
   "r2": [
    [
     "clebsch_rigidity__clebsch_rigidity",
-    136.81,
-    292.11,
-    79.52,
-    79.38
+    53.45,
+    415.76,
+    79.5,
+    79.35
    ],
    [
     "clebsch_rigidity__clebsch_rigidity",
-    106.33,
-    380.41,
-    140.25,
-    57.87
+    23.08,
+    504.14,
+    140.23,
+    57.93
    ],
    [
     "clebsch_passages",
-    368.27,
-    150.29,
-    79.52,
-    79.38
+    189.77,
+    332.23,
+    79.5,
+    79.35
    ],
    [
     "clebsch_passages",
-    292.42,
-    83.04,
-    231.0,
-    57.87
+    113.91,
+    265.14,
+    230.93,
+    57.93
    ],
    [
     "conference_cut_spectra",
-    299.52,
-    415.64,
-    79.52,
-    79.38
+    1018.48,
+    200.2,
+    79.5,
+    79.35
    ],
    [
     "conference_cut_spectra",
-    265.38,
-    503.94,
-    147.81,
-    57.87
+    864.61,
+    210.84,
+    147.79,
+    57.93
    ],
    [
     "conference_noise_metastability",
-    872.44,
-    431.65,
-    79.52,
-    79.38
+    486.7,
+    497.94,
+    79.5,
+    79.35
    ],
    [
     "conference_noise_metastability",
-    798.42,
-    364.4,
-    227.1,
-    57.87
+    412.74,
+    430.85,
+    227.15,
+    57.93
    ]
   ],
   "r3": [

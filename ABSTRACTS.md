@@ -500,6 +500,42 @@ The pentagon has ratio 5/2. Why does a small decrease in the ratio cost so much 
 
 ---
 
+### Combinatorial Rigidity of Forgetful-Map Graphs on M₀,ₙ(F)
+
+[PDF](https://tavisrudd.github.io/m0n-forgetful-rigidity/m0n_forgetful_rigidity.pdf) · [Repository](https://github.com/tavisrudd/m0n-forgetful-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24607948-blue.svg)](https://doi.org/10.5281/zenodo.24607948) · First public deposit 2026-11-27 ([10.5281/zenodo.24607949](https://doi.org/10.5281/zenodo.24607949))
+
+Join two configurations of labelled points on a projective line if they agree up to a change of coordinates after we forget one label. Leave the label off the edge. If every pair in a group is joined, can we forget the same label throughout? With six or more points we always can. With five, as many as ten configurations can agree pairwise this way without any one label working for them all.
+
+> **Abstract.** For n ≥ 5 and a field F, let M₀,ₙ(F) be the moduli space of n ordered distinct points on P¹(F) modulo PGL(2,F), and let Gₙ(F) be the undirected graph on M₀,ₙ(F) joining two configurations when they agree under at least one of the n forgetful maps M₀,ₙ(F) → M₀,ₙ₋₁(F). We prove a point-set combinatorial counterpart to the Bruno–Mella and Fantechi–Massarenti automorphism theorems: for every n ≥ 7 with |F| ≥ n (zero finite exceptions among fields with edges), for n = 6 with |F| ≥ 10, and for n = 5 with |F| ≥ 14 (extended computationally to F₇, F₈ at q = n ∈ {7,8}, F₇, F₉ at n = 6, and F₁₁, F₁₃ at n = 5), every graph isomorphism Gₙ(F) → Gₙ(F′) to a graph over an arbitrary field F′ forces F ≅ F′ and is uniquely induced by Sₙ × Iso(F,F′). In particular, Aut(Gₙ(F)) ≅ Sₙ × Aut(F), and Aut(Gₙ(R)) = Sₙ.
+>
+> The proof exposes a sharp phase transition between n = 5 and n ≥ 6. At n = 5 (the Bol 5-web on M̄₀,₅), non-fibre cliques reach size 10; we prove the sharp universal bound |C| ≤ 10 via Chasles's theorem and a Klein-four coset lemma, together with characteristic-dependent refinements for cliques meeting a fibre in four points. For n ≥ 6, non-fibre cliques disappear over every field, so fibres form a partial linear space recovered from edge neighbourhoods and grouped into the n fibration classes by a common-transversal relation.
+>
+> We also establish the partial forgetful-map rigidity threshold at k = n − 1, report the small-order boundary for n = 5, 6 (explaining the transitive exceptions via normalizer quotients N_{Sₙ}(H)/H and G₅(F₉) via piecewise Frobenius), and give a deterministic O(|V| + |E|·n²) adjacency-list recognizer for Gₙ(F_q) (n ≥ 6).
+
+---
+
+### Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy
+
+[PDF](https://tavisrudd.github.io/conference-cut-spectra/conference_cut_spectra.pdf) · [Repository](https://github.com/tavisrudd/conference-cut-spectra) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21766747-blue.svg)](https://doi.org/10.5281/zenodo.21766747) · First public deposit 2026-08-03 ([10.5281/zenodo.21766748](https://doi.org/10.5281/zenodo.21766748))
+
+Split six positions into two teams of three. What changes in the exchange spectrum if we swap players? For a real symmetric conference matrix all ten splits give `1/5, 4/5, 4/5`. To see why, take two rows from one team. Their inner product across the other team has to cancel the contribution from their one remaining teammate. Among real symmetric conference matrices, six is the only nontrivial order with this property.
+
+> **Abstract.** Let C be a symmetric conference matrix of order 2d, put q = 2d − 1, and for a balanced half Y write R = C[Y,Yᶜ]. We study the exchange spectrum spec(RRᵀ/q) and prove that it is independent of Y exactly when d ≤ 3. Since the order-two case is trivial and no symmetric conference matrix of order four exists, order six is the unique nontrivial case; its spectrum is {1/5, 4/5, 4/5}. For the associated diagonal-control transfer, the twenty balanced sign vectors in {±1}⁶ are exactly the maximizers of each degree-three Schur sector over [−1,1]⁶.
+>
+> For Hermitian conference matrices of order six, the conference identities fix the first two exchange moments, while squared real triangle holonomy parametrizes the complete Pareto frontier of the three degree-three sectors. Cutwise constancy of any one sector holds exactly for matrices equivalent, under switching and permutation, to a real symmetric conference matrix. An averaged squared-holonomy defect bounds the Frobenius distance from that class globally from below and locally from above. We interpret the order-six transfer through a conference interferometer, separating intrinsic, oriented, and calibrated observables and identifying the external resource required for direct three-fermion emulation; this is a theory and design-limit analysis, not a report of a built device. In arbitrary real dimension, singular values classify unframed port transfers; for invertible transfers, orientation adds exactly the determinant sign, and the determinant is, up to scale, the unique minimal-degree orientation-covariant polynomial.
+
+---
+
+### Robust Recovery of Sign Matrices from Balanced Fourth Traces
+
+[PDF](https://tavisrudd.github.io/balanced-trace-decoding/main.pdf) · [repo](https://github.com/tavisrudd/balanced-trace-decoding) · [visual guide](https://tavisrudd.github.io/balanced-trace-decoding/visual_proof/matchings.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25167389-blue.svg)](https://doi.org/10.5281/zenodo.25167389) · First public deposit 2026-12-13 ([10.5281/zenodo.25167390](https://doi.org/10.5281/zenodo.25167390))
+
+Choose half the vertices of a signed complete graph and read one bit from its fourth trace. Changing two choices independently gives four readings whose sum modulo two isolates the edges between the two pairs. Moving each test to fresh halves protects the decoder against bad readings.
+
+> **Abstract.** How much of a symmetric sign matrix with zero diagonal can we recover by reading the fourth spectral moment on half its indices at a time? For order $n=2d$ with $d\ge 5$ and $d\equiv 1\pmod{4}$, a deterministic nonadaptive list of $O(n^2)$ distinct principal submatrices suffices even when an adversary corrupts a fixed positive fraction of the readings. Recovery takes polynomial time up to switching and global reversal. One bit per rounded trace suffices. In this binary model the exact clean cost is $D=\binom{n}{2}-n$, attained using at most two exchanges from a fixed half. For any fixed positive number of errors, logarithmic redundancy over $D$ is necessary and sufficient as $n$ grows. The robust construction uses seven perfect matchings to turn balanced queries into bilinear measurements. Translating each four-query test separately prevents one corrupted trace from damaging several entries of a product code.
+
+---
+
 ## Approximation and Simulation
 
 ### Sharp Support Bounds for Offline and Streaming Softmax Attention
@@ -736,20 +772,6 @@ Start with four points in a projective plane, no three on a line. List every leg
 
 ---
 
-### Combinatorial Rigidity of Forgetful-Map Graphs on M₀,ₙ(F)
-
-[PDF](https://tavisrudd.github.io/m0n-forgetful-rigidity/m0n_forgetful_rigidity.pdf) · [Repository](https://github.com/tavisrudd/m0n-forgetful-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24607948-blue.svg)](https://doi.org/10.5281/zenodo.24607948) · First public deposit 2026-11-27 ([10.5281/zenodo.24607949](https://doi.org/10.5281/zenodo.24607949))
-
-Join two configurations of labelled points on a projective line if they agree up to a change of coordinates after we forget one label. Leave the label off the edge. If every pair in a group is joined, can we forget the same label throughout? With six or more points we always can. With five, as many as ten configurations can agree pairwise this way without any one label working for them all.
-
-> **Abstract.** For n ≥ 5 and a field F, let M₀,ₙ(F) be the moduli space of n ordered distinct points on P¹(F) modulo PGL(2,F), and let Gₙ(F) be the undirected graph on M₀,ₙ(F) joining two configurations when they agree under at least one of the n forgetful maps M₀,ₙ(F) → M₀,ₙ₋₁(F). We prove a point-set combinatorial counterpart to the Bruno–Mella and Fantechi–Massarenti automorphism theorems: for every n ≥ 7 with |F| ≥ n (zero finite exceptions among fields with edges), for n = 6 with |F| ≥ 10, and for n = 5 with |F| ≥ 14 (extended computationally to F₇, F₈ at q = n ∈ {7,8}, F₇, F₉ at n = 6, and F₁₁, F₁₃ at n = 5), every graph isomorphism Gₙ(F) → Gₙ(F′) to a graph over an arbitrary field F′ forces F ≅ F′ and is uniquely induced by Sₙ × Iso(F,F′). In particular, Aut(Gₙ(F)) ≅ Sₙ × Aut(F), and Aut(Gₙ(R)) = Sₙ.
->
-> The proof exposes a sharp phase transition between n = 5 and n ≥ 6. At n = 5 (the Bol 5-web on M̄₀,₅), non-fibre cliques reach size 10; we prove the sharp universal bound |C| ≤ 10 via Chasles's theorem and a Klein-four coset lemma, together with characteristic-dependent refinements for cliques meeting a fibre in four points. For n ≥ 6, non-fibre cliques disappear over every field, so fibres form a partial linear space recovered from edge neighbourhoods and grouped into the n fibration classes by a common-transversal relation.
->
-> We also establish the partial forgetful-map rigidity threshold at k = n − 1, report the small-order boundary for n = 5, 6 (explaining the transitive exceptions via normalizer quotients N_{Sₙ}(H)/H and G₅(F₉) via piecewise Frobenius), and give a deterministic O(|V| + |E|·n²) adjacency-list recognizer for Gₙ(F_q) (n ≥ 6).
-
----
-
 ### Frobenius-Equivariant Pair Extension and Robust Repair of Eight-Arcs
 
 [PDF](https://tavisrudd.github.io/equivariant-robust-completion/equivariant-robust-completion.pdf) · [Repository](https://github.com/tavisrudd/equivariant-robust-completion) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22051735-blue.svg)](https://doi.org/10.5281/zenodo.22051735) · First public deposit 2026-08-22 ([10.5281/zenodo.22051736](https://doi.org/10.5281/zenodo.22051736))
@@ -779,28 +801,6 @@ Seven points carry the seven nonzero binary triples. Draw the edges of their pun
 A few damaged lines can make a local prediction ambiguous. If two lines each see most of the allowed damage, their neighborhoods must overlap. The first uncertain line tells the reader where to spend the second batch, even when later digits have yet to be decoded.
 
 > **Abstract.** We study the number of records needed to recover a whole message from a corrupted array indexed by the lines of a finite projective space. Each record measures how the lifted points on one line depart from linearity. For a fixed field and $U$ points, we prove that two batches of randomized reads suffice with $O(U)$ probes at the full unique decoding radius. Both fixed randomized lists and deterministic adaptive strategies require $\Omega(U^2)$ probes for the same success probability of two thirds. With probability at least two thirds, the first inconclusive local vote, if any, identifies enough lines to cover every later request for data. The bounds hold at every finite precision when a probe returns the complete record. Deciding whether the input meets the fault promise requires order $U^2$ probes even with randomized adaptation.
-
----
-
-### Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy
-
-[PDF](https://tavisrudd.github.io/conference-cut-spectra/conference_cut_spectra.pdf) · [Repository](https://github.com/tavisrudd/conference-cut-spectra) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21766747-blue.svg)](https://doi.org/10.5281/zenodo.21766747) · First public deposit 2026-08-03 ([10.5281/zenodo.21766748](https://doi.org/10.5281/zenodo.21766748))
-
-Split six positions into two teams of three. What changes in the exchange spectrum if we swap players? For a real symmetric conference matrix all ten splits give `1/5, 4/5, 4/5`. To see why, take two rows from one team. Their inner product across the other team has to cancel the contribution from their one remaining teammate. Among real symmetric conference matrices, six is the only nontrivial order with this property.
-
-> **Abstract.** Let C be a symmetric conference matrix of order 2d, put q = 2d − 1, and for a balanced half Y write R = C[Y,Yᶜ]. We study the exchange spectrum spec(RRᵀ/q) and prove that it is independent of Y exactly when d ≤ 3. Since the order-two case is trivial and no symmetric conference matrix of order four exists, order six is the unique nontrivial case; its spectrum is {1/5, 4/5, 4/5}. For the associated diagonal-control transfer, the twenty balanced sign vectors in {±1}⁶ are exactly the maximizers of each degree-three Schur sector over [−1,1]⁶.
->
-> For Hermitian conference matrices of order six, the conference identities fix the first two exchange moments, while squared real triangle holonomy parametrizes the complete Pareto frontier of the three degree-three sectors. Cutwise constancy of any one sector holds exactly for matrices equivalent, under switching and permutation, to a real symmetric conference matrix. An averaged squared-holonomy defect bounds the Frobenius distance from that class globally from below and locally from above. We interpret the order-six transfer through a conference interferometer, separating intrinsic, oriented, and calibrated observables and identifying the external resource required for direct three-fermion emulation; this is a theory and design-limit analysis, not a report of a built device. In arbitrary real dimension, singular values classify unframed port transfers; for invertible transfers, orientation adds exactly the determinant sign, and the determinant is, up to scale, the unique minimal-degree orientation-covariant polynomial.
-
----
-
-### Robust Recovery of Sign Matrices from Balanced Fourth Traces
-
-[PDF](https://tavisrudd.github.io/balanced-trace-decoding/main.pdf) · [repo](https://github.com/tavisrudd/balanced-trace-decoding) · [visual guide](https://tavisrudd.github.io/balanced-trace-decoding/visual_proof/matchings.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25167389-blue.svg)](https://doi.org/10.5281/zenodo.25167389) · First public deposit 2026-12-13 ([10.5281/zenodo.25167390](https://doi.org/10.5281/zenodo.25167390))
-
-Choose half the vertices of a signed complete graph and read one bit from its fourth trace. Changing two choices independently gives four readings whose sum modulo two isolates the edges between the two pairs. Moving each test to fresh halves protects the decoder against bad readings.
-
-> **Abstract.** How much of a symmetric sign matrix with zero diagonal can we recover by reading the fourth spectral moment on half its indices at a time? For order $n=2d$ with $d\ge 5$ and $d\equiv 1\pmod{4}$, a deterministic nonadaptive list of $O(n^2)$ distinct principal submatrices suffices even when an adversary corrupts a fixed positive fraction of the readings. Recovery takes polynomial time up to switching and global reversal. One bit per rounded trace suffices. In this binary model the exact clean cost is $D=\binom{n}{2}-n$, attained using at most two exchanges from a fixed half. For any fixed positive number of errors, logarithmic redundancy over $D$ is necessary and sufficient as $n$ grows. The robust construction uses seven perfect matchings to turn balanced queries into bilinear measurements. Translating each four-query test separately prevents one corrupted trace from damaging several entries of a product code.
 
 ---
 
