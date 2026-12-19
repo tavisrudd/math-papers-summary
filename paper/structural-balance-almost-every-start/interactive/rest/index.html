@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why unbalanced rest points are unstable</title>
+<link rel="stylesheet" href="../../../../assets/fonts.css"><link rel="stylesheet" href="../atlas.css">
+</head>
+<body>
+<main>
+<header id="head"></header>
+<h1>One part of a small change decides whether a rest point holds</h1>
+<p class="lead">Now let the ties <i>z<sub>ij</sub></i> follow the balance flow, which raises λ = tr <i>Z</i>³ at fixed total strength. A connected rest point has just two eigenvalues. Split a small change into the part inside each eigenspace and the part that mixes them. Move one slider at a time.</p>
+<div class="controls">
+ <button data-state="pent" type="button">Six in a stalemate</button>
+ <button data-state="ring" type="button">Ring of five</button>
+ <button data-state="bal" type="button">Two camps</button>
+ <button id="release" class="go" type="button">Let it go</button>
+ <button id="back" type="button">Return to the rest point</button>
+</div>
+<p id="status" role="status"></p>
+<div class="spread">
+<figure>
+ <div class="head"><h2>The change, written in the eigenvectors</h2><i>exact example</i></div>
+ <svg id="block" viewBox="0 0 520 330" role="img"></svg>
+ <div class="row"><label for="a">Inside the positive space <input id="a" type="range" min="-0.5" max="0.5" step="0.01" value="0.3"><output id="aOut"></output></label></div>
+ <div class="row"><label for="b">Inside the negative space <input id="b" type="range" min="-0.5" max="0.5" step="0.01" value="0"><output id="bOut"></output></label></div>
+ <div class="row"><label for="m">Mixing the two <input id="m" type="range" min="-0.5" max="0.5" step="0.01" value="0"><output id="mOut"></output></label></div>
+ <figcaption>Filled squares are positive and open squares negative. Area shows size. A change inside one space also needs some mixing, to keep every self-tie at zero. That mixing has no effect on λ at second order.</figcaption>
+</figure>
+<figure>
+ <div class="head"><h2>What each change does to λ</h2><i>numerical evidence</i></div>
+ <svg id="plot" viewBox="0 0 520 300" role="img"></svg>
+ <p class="cap">Solid, dashed and dotted curves show λ after each change on its own, rescaled to the same total strength. Thin grey curves are the second-order predictions. The marker shows all three sliders together.</p>
+ <svg id="net" viewBox="0 0 520 250" role="img"></svg>
+ <p class="cap">The ties after the change. Solid blue is positive, dashed red negative.</p>
+</figure>
+</div>
+<div class="spread why">
+<section>
+ <div class="head"><h2>The mixed part cancels</h2><i>local argument</i></div>
+ <p>Let α &gt; 0 &gt; β be the two eigenvalues. Let <i>A</i> and <i>B</i> be the parts of the change inside the two eigenspaces. At a rest point α + β = λ, and this makes the mixed terms cancel. What is left is</p>
+ <p class="math">(α − β) ( |<i>A</i>|² − |<i>B</i>|² )</p>
+ <p>So a change raises λ at second order exactly when <i>A</i> is larger than <i>B</i>. Both parts have trace zero. What remains to show is that any such <i>A</i> can be completed to a change that leaves the self-ties at zero.</p>
+</section>
+<section>
+ <div class="head"><h2>Two camps leave no room for A</h2><i>visual proof</i></div>
+ <p>At a two-camp state the positive eigenspace is a line. A trace-zero change inside a line is zero, so <i>A</i> is missing and λ can only fall. The state holds.</p>
+ <p>At any other connected rest point the positive eigenspace has dimension at least two. There is room for <i>A</i>, and the state gives way. Choose “Two camps” and the first slider switches off.</p>
+</section>
+</div>
+<p class="note">From Theorem 2 of the paper. Curves are computed in floating point in this page.</p>
+</main>
+<script src="../flow.js"></script>
+<script>
+'use strict';
+{
+const KEYS=['a','b','m'];
+let Z0,k,n,vec,dirs,Z,al,be,lam0,loose=false;
+const cube=X=>inner(product(X,X),X);
+// Solve a small linear system by elimination.
+function solve(M,v){const N=v.length,A=M.map((r,i)=>[...r,v[i]]);
+  for(let c=0;c<N;c++){let q=c;for(let i=c;i<N;i++)if(Math.abs(A[i][c])>Math.abs(A[q][c]))q=i;[A[c],A[q]]=[A[q],A[c]];
+    for(let i=0;i<N;i++)if(i!==c){const f=A[i][c]/A[c][c];for(let j=c;j<=N;j++)A[i][j]-=f*A[c][j]}}
+  return A.map((r,i)=>r[N]/r[i])}
+function choose(which){
+  Z0=which==='pent'?pentagon():which==='ring'?ring(5):unit([1,1,1,-1,-1,1].map((s,i,S)=>Float64Array.from(S,(t,j)=>i===j?0:s*t)));
+  n=Z0.length;const ev=eigen(Z0).reverse();k=ev.filter(e=>e.value>1e-9).length;vec=ev.map(e=>e.vector);al=ev[0].value;be=ev[n-1].value;lam0=cube(Z0);
+  const P=zeros(n);for(let q=0;q<k;q++)for(let i=0;i<n;i++)for(let j=0;j<n;j++)P[i][j]+=vec[q][i]*vec[q][j];
+  // A symmetric form with entries f in the eigenvectors lo..hi, back in the original coordinates.
+  const form=f=>{const H=zeros(n);for(const [p,q,c] of f)for(let i=0;i<n;i++)for(let j=0;j<n;j++)H[i][j]+=c*(vec[p][i]*vec[q][j]+(p===q?0:vec[q][i]*vec[p][j]));return H};
+  // Add the mixed part PDQ+QDP that returns the diagonal to zero. Its matrix is a graph Laplacian.
+  const fix=H=>{const K=P.map((r,i)=>Array.from(r,(x,j)=>2*((i===j?P[i][i]:0)-x*x)+1)),t=solve(K,H.map((r,i)=>-r[i]));
+    return H.map((r,i)=>Float64Array.from(r,(x,j)=>i===j?0:x+P[i][j]*(t[i]+t[j])-2*P[i].reduce((s,y,l)=>s+y*t[l]*P[l][j],0)))};
+  const traceless=(lo,hi)=>hi-lo<2?null:form([[lo,lo,.6],[lo+1,lo+1,-.6],[lo,lo+1,.37417]]);
+  const A=traceless(0,k),B=traceless(k,n);dirs={a:A&&fix(A),b:B&&fix(B),m:null};
+  // A purely mixed change: project a mixed form onto zero diagonal.
+  if((k-1)*(n-k-1)>0){const M=fix(form([[0,k,.6],[1,k+1,.37],[0,k+1,.2]]));const s=Math.sqrt(inner(M,M));dirs.m=M.map(r=>r.map(x=>x/s))}
+  for(const q of KEYS){$(q).disabled=!dirs[q];$(q).value=0}
+  if(dirs.a)$('a').value=.3;else $('b').value=.3;
+  for(const b of document.querySelectorAll('[data-state]'))b.setAttribute('aria-pressed',b.dataset.state===which);
+  update();
+}
+const at=v=>{let H=Z0;for(const q of KEYS)if(dirs[q]&&v[q])H=combine(H,dirs[q],v[q]);return unit(H)};
+const values=()=>Object.fromEntries(KEYS.map(q=>[q,+$(q).value]));
+function update(){loose=false;Z=at(values());draw()}
+function part(X){const C=zeros(n);const d=combine(X,Z0,-1);for(let p=0;p<n;p++)for(let q=0;q<n;q++)for(let i=0;i<n;i++)for(let j=0;j<n;j++)C[p][q]+=vec[p][i]*d[i][j]*vec[q][j];return C}
+function draw(){
+  const v=values();for(const q of KEYS)$(q+'Out').textContent=dirs[q]?minus(v[q]):'none';
+  // The change itself, before rescaling.
+  let H=zeros(n);for(const q of KEYS)if(dirs[q])H=combine(H,dirs[q],v[q]);
+  const C=part(combine(H,Z0,1)),s=$('block');s.replaceChildren();
+  const c=Math.min(46,280/n),x0=260-c*n/2,y0=24;let a=0,b=0;
+  el('rect',{x:x0,y:y0,width:c*k,height:c*k,fill:'var(--blue)','fill-opacity':.1},s);el('rect',{x:x0+c*k,y:y0+c*k,width:c*(n-k),height:c*(n-k),fill:'var(--rust)','fill-opacity':.1},s);
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+    const z=C[i][j],w=Math.min(c-4,Math.sqrt(Math.abs(z)/.4)*c);if(i<k&&j<k)a+=z*z;if(i>=k&&j>=k)b+=z*z;
+    el('rect',{x:x0+c*j,y:y0+c*i,width:c,height:c,fill:'none',stroke:'var(--rule)'},s);
+    if(w>1)el('rect',{x:x0+c*(j+.5)-w/2,y:y0+c*(i+.5)-w/2,width:w,height:w,fill:z>0?'var(--ink)':'none',stroke:'var(--ink)','stroke-width':1.5},s)}
+  el('rect',{x:x0,y:y0,width:c*n,height:c*n,fill:'none',stroke:'var(--ink)'},s);
+  el('line',{x1:x0+c*k,x2:x0+c*k,y1:y0,y2:y0+c*n,stroke:'var(--ink)'},s);el('line',{x1:x0,x2:x0+c*n,y1:y0+c*k,y2:y0+c*k,stroke:'var(--ink)'},s);
+  el('text',{x:x0-12,y:y0+c*k/2+5,'text-anchor':'end','font-size':20,'font-style':'italic'},s,'A');el('text',{x:x0+c*n+12,y:y0+c*(n+k)/2+5,'font-size':20,'font-style':'italic'},s,'B');
+  el('text',{x:x0+c*n+12,y:y0+c*k/2+5,'font-size':15},s,'mixed');
+  el('text',{x:x0-12,y:y0+c*(n+k)/2+5,'text-anchor':'end','font-size':15},s,'mixed');
+  s.setAttribute('aria-label',`Size of A squared ${a.toFixed(3)}, size of B squared ${b.toFixed(3)}`);
+  curves(v);ties();
+  const now=cube(Z),e=loose?ending(Z):0;
+  $('status').textContent=loose?(e===1?'It ran to a two-camp state.':`Running: λ = ${minus(now,3)}`):
+    `|A|² = ${a.toFixed(2)}, |B|² = ${b.toFixed(2)}: ${Math.abs(a-b)<.004?'no change in λ at second order':a>b?'λ rises at second order':'λ falls at second order'}.`;
+}
+function curves(v){
+  const s=$('plot');s.replaceChildren();const M=.5,x=t=>270+t/M*200,top=.4,y=d=>150-d/top*120;
+  el('line',{x1:70,x2:470,y1:y(0),y2:y(0),stroke:'var(--muted)'},s);el('line',{x1:270,x2:270,y1:24,y2:276,stroke:'var(--rule)'},s);
+  el('text',{x:270,y:16,'text-anchor':'middle','font-size':15},s,'change in λ');el('text',{x:470,y:y(0)+20,'text-anchor':'end','font-size':14,fill:'var(--muted)'},s,'slider');
+  for(const t of [-.5,.5])el('text',{x:x(t),y:290,'text-anchor':'middle','font-size':14},s,minus(t,1));
+  const clip=d=>Math.max(-top*1.05,Math.min(top*1.05,d));
+  const style={a:['var(--blue)','none','inside positive'],b:['var(--rust)','8 5','inside negative'],m:['var(--ochre)','2 4','mixed']};
+  for(const q of KEYS){if(!dirs[q])continue;const H=dirs[q],quad=(al-be)*({a:1,b:-1,m:0})[q]*norm2(q),[col,dash,name]=style[q],T=Array.from({length:61},(_,i)=>-M+i/60*2*M);
+    el('path',{d:'M'+T.map(t=>x(t)+' '+y(clip(1.5*quad*t*t))).join('L'),fill:'none',stroke:'var(--muted)','stroke-width':1,opacity:.7},s);
+    const f=T.map(t=>clip(cube(unit(combine(Z0,H,t)))-lam0));
+    el('path',{d:'M'+T.map((t,i)=>x(t)+' '+y(f[i])).join('L'),fill:'none',stroke:col,'stroke-width':2.6,'stroke-dasharray':dash},s);
+    el('text',{x:474,y:y(f[60])+5+({a:0,b:0,m:-9})[q],'font-size':14},s,{a:'A',b:'B',m:'mix'}[q]);
+  }
+  const main=KEYS.reduce((p,q)=>Math.abs(v[q])>Math.abs(v[p])?q:p,'a');
+  if(!loose){const d=clip(cube(Z)-lam0);el('circle',{cx:x(v[main]),cy:y(d),r:6,fill:'var(--ink)'},s)}
+  s.setAttribute('aria-label','Change in lambda for each kind of change');
+}
+// Squared size of the A or B block of a direction.
+function norm2(q){const C=part(combine(dirs[q],Z0,1));let s=0;for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q==='a'?i<k&&j<k:q==='b'&&i>=k&&j>=k)s+=C[i][j]**2;return s}
+function ties(){
+  const s=$('net');s.replaceChildren();const f=Math.sqrt(n*(n-1)),P=Array.from({length:n},(_,i)=>{const t=-Math.PI/2+2*Math.PI*i/n;return [260+150*Math.cos(t),125+100*Math.sin(t)]});
+  for(let i=0;i<n;i++)for(let j=0;j<i;j++){const z=Z[i][j];el('line',{x1:P[i][0],y1:P[i][1],x2:P[j][0],y2:P[j][1],stroke:z<0?'var(--rust)':'var(--blue)','stroke-width':Math.min(7,.2+2.2*Math.abs(z)*f),'stroke-dasharray':z<0?'7 5':'none'},s)}
+  P.forEach((p,i)=>{el('circle',{cx:p[0],cy:p[1],r:13,fill:'var(--paper)',stroke:'var(--ink)','stroke-width':1.5},s);el('text',{x:p[0],y:p[1]+5,'text-anchor':'middle'},s,i+1)});
+  const T=triads(Z);s.setAttribute('aria-label',`${T.bad} of ${T.all} triads are unbalanced`);
+}
+for(const q of KEYS)$(q).oninput=update;
+for(const b of document.querySelectorAll('[data-state]'))b.onclick=()=>choose(b.dataset.state);
+$('back').onclick=()=>{for(const q of KEYS)$(q).value=0;update()};
+$('release').onclick=()=>{loose=true;draw()};
+function frame(){if(loose&&ending(Z)!==1){const f=powerFlow(Z,2,.12);Z=f.Z;if(f.size<1e-9){loose=false;draw();$('status').textContent='It stays at the rest point. Move a slider first.'}else draw()}requestAnimationFrame(frame)}
+page('rest');choose('pent');requestAnimationFrame(frame);
+window.demo={choose,check(){ // second differences of λ against the formula, and the diagonal
+  return KEYS.filter(q=>dirs[q]).map(q=>{const h=1e-3,f=t=>cube(unit(combine(Z0,dirs[q],t))),d=(f(h)+f(-h)-2*f(0))/(h*h),p=3*(al-be)*({a:1,b:-1,m:0})[q]*norm2(q);
+    return q+' '+d.toFixed(5)+' '+p.toFixed(5)+' diag '+Math.max(...dirs[q].map((r,i)=>Math.abs(r[i]))).toExponential(1)+' mixA '+norm2(q).toFixed(3)}).join('; ')}};
+}
+</script>
+</body>
+</html>

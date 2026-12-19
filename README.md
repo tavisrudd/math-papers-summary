@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Computational Tractability through Mathematical Structure
 
-*84 preprints including companions · 1 exact Rust solver*
+*85 preprints including companions · 1 exact Rust solver*
 
 [Intro](#intro) · [Discover](#discover) · [Explore](#explore) · [Investigate](#investigate) · [All visual guides](GUIDES.md) · [Ergodis](#research-software-ergodis)
 
@@ -645,6 +645,7 @@ flowchart LR
     clebsch_cubic_phase["Clebsch Cubic-Phase Magic<br/>([[22,10,2]]₁₁ · [[14,6,2]]₇)"]
     conference_noise_metastability["Noise Chooses Six States<br/>(10 Kuramoto oscillators · C² = 9I)"]
     kuramoto_split_square_barrier["Energy barrier to synchrony<br/>(seven Kuramoto clusters)"]
+    structural_balance_almost_every_start["Structural balance<br/>(almost every symmetric start)"]
     icosahedral_cubic_pencil["Icosahedral Pencil (VI)<br/>(Pfaffian torsor · X₀(3))"]
     clebsch_rigidity__clebsch_rigidity --> chordal_conference_reconstruction
     clebsch_factorization --> chordal_conference_reconstruction
@@ -653,6 +654,7 @@ flowchart LR
     clebsch_passages --> conference_cut_spectra
     conference_cut_spectra --> conference_noise_metastability
     conference_noise_metastability -. shared sign partitions .-> kuramoto_split_square_barrier
+    conference_cut_spectra -. unstable conference states .-> structural_balance_almost_every_start
     chordal_conference_reconstruction --> icosahedral_cubic_pencil
   end
 
@@ -904,6 +906,7 @@ For independent draws from one normal distribution, a system of differential equ
 | **Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy** | Order 6 is the unique nontrivial cut-constant symmetric conference order (`{1/5, 4/5, 4/5}`); Hermitian triangle holonomy gives exact Pareto frontier and Frobenius stability. | Every symmetric conference matrix and balanced half; Hermitian order 6. | [PDF](https://tavisrudd.github.io/conference-cut-spectra/conference_cut_spectra.pdf) · [repo](https://github.com/tavisrudd/conference-cut-spectra) · [DOI](https://doi.org/10.5281/zenodo.21766747) · [first release 2026-08-03](https://doi.org/10.5281/zenodo.21766748) · [abstract](ABSTRACTS.md#balanced-cuts-of-conference-matrices-squared-spectrum-rigidity-and-hermitian-holonomy) |
 | **Noise Chooses Six States: Barrierless Switching of Ten Kuramoto Oscillators** | Weak noise selects six binary states. On the timescale `ε^{−3/2}`, finite-dimensional distributions converge to those of a six-state Markov chain with arc conductance `√30·π⁴/96`. | Ten identical conference-coupled oscillators (`C² = 9I`), with any fixed smooth perturbation `εV`. Start from the stationary law or that law conditioned on one valley. Six oscillators relax at Arrhenius rates. | [PDF](https://tavisrudd.github.io/conference-noise-metastability/main.pdf) · [repo](https://github.com/tavisrudd/conference-noise-metastability) · [DOI](https://doi.org/10.5281/zenodo.24986561) · [first release 2026-12-08](https://doi.org/10.5281/zenodo.24986562) · [abstract](ABSTRACTS.md#noise-chooses-six-states-barrierless-switching-of-ten-kuramoto-oscillators) |
 | **The Energy Barrier to Synchrony in a Split Square of Kuramoto Oscillators** | The least energy rise for reaching synchrony agrees to leading order with the cost of escape to lower energy. | O’Keeffe’s weighted seven-cluster branch with its path correction. The barrier has order s⁶(s + t)² as s > 0 and t ≥ 0 tend to zero. | [PDF](https://tavisrudd.github.io/kuramoto-split-square-barrier/main.pdf) · [repo](https://github.com/tavisrudd/kuramoto-split-square-barrier) · [DOI](https://doi.org/10.5281/zenodo.25317096) · [first release 2026-12-17](https://doi.org/10.5281/zenodo.25317097) · [abstract](ABSTRACTS.md#the-energy-barrier-to-synchrony-in-a-split-square-of-kuramoto-oscillators) |
+| **Almost Every Symmetric Start Reaches Structural Balance** | In the pure-influence model, almost every symmetric group ends in at most two camps with all ties of equal size in the limit. This is the symmetric case of a conjecture of Cisneros-Velarde, Friedkin, Proskurnikov and Bullo. | Symmetric appraisals among `n ≥ 3` individuals, each pair connected and no self-appraisal. Every unbalanced equilibrium has an unstable direction. The asymmetric case is open. | [PDF](https://tavisrudd.github.io/structural-balance-almost-every-start/main.pdf) · [repo](https://github.com/tavisrudd/structural-balance-almost-every-start) · [DOI](https://doi.org/10.5281/zenodo.25402666) · [first release 2026-12-19](https://doi.org/10.5281/zenodo.25402667) · [abstract](ABSTRACTS.md#almost-every-symmetric-start-reaches-structural-balance) |
 | **Strength-Two Trades and Transversal Cubic Gates: The Clebsch Cubic-Phase Codes and Their Magic** | Strength-two trades yield `[[2p,p−1,2]]_p` cubic-phase codes; `[[22,10,2]]₁₁` is non-product across every bipartition; `[[14,6,2]]₇` beats independent distillation menu. | Translation family for all primes `p ≥ 5`; conic examples at `p = 7, 11` under stated noise model. | [PDF](https://tavisrudd.github.io/clebsch-cubic-phase/clebsch-cubic-phase.pdf) · [repo](https://github.com/tavisrudd/clebsch-cubic-phase) · [DOI](https://doi.org/10.5281/zenodo.22666172) · [first release 2026-09-08](https://doi.org/10.5281/zenodo.22666173) · [abstract](ABSTRACTS.md#strength-two-trades-and-transversal-cubic-gates-the-clebsch-cubic-phase-codes-and-their-magic) |
 
 ---

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every correlation matrix of three variables</title>
+<link rel="stylesheet" href="../../../../assets/fonts.css"><link rel="stylesheet" href="../atlas.css">
+</head>
+<body>
+<main>
+<header id="head"></header>
+<h1>Three variables: every correlation matrix in one solid</h1>
+<p class="lead">Use the correlations <i>x</i>, <i>y</i>, <i>z</i> of the three pairs as coordinates. The possible triples fill a rounded tetrahedron. Fixing the sum of their squares puts you on a sphere inside it. Drag the red point to choose a start. Drag anywhere else to turn the solid.</p>
+<div class="controls">
+ <button id="up" type="button" aria-pressed="true">Raise entropy</button>
+ <button id="down" type="button" aria-pressed="false">Lower entropy</button>
+ <button id="fresh" type="button">New random start</button>
+ <button id="curve" type="button">Start on a boundary curve</button>
+ <label for="t">Size <i>t</i> <input id="t" type="range" min="0.1" max="0.5" step="0.01" value="0.4"><output id="tOut"></output></label>
+</div>
+<p id="status" role="status"></p>
+<div class="spread">
+<figure>
+ <div class="head"><h2>The solid and the sphere of fixed strength</h2><i>exact example</i></div>
+ <canvas id="solid" tabindex="0" role="img"></canvas>
+ <figcaption>The shaded surface is det <i>C</i> = 0. Its four corners are the sign patterns with product plus, and the straight edges between them lie on it. On the sphere, solid blue discs attract when the entropy rises and open red circles when it falls. Squares are saddles. The sphere is tinted where <i>xyz</i> &lt; 0. Heavy curves separate the starts that reach different corners as the entropy rises. Arrow keys turn the solid.</figcaption>
+</figure>
+<figure>
+ <div class="head"><h2>The determinant for each sign of the product</h2><i>visual proof</i></div>
+ <svg id="plot" viewBox="0 0 520 330" role="img"></svg>
+ <p class="cap">At three correlations of equal size <i>t</i> the determinant is (1−<i>t</i>)²(1+2<i>t</i>) if their product is plus, and (1+<i>t</i>)²(1−2<i>t</i>) if it is minus. The second reaches zero first, at <i>t</i> = ½. There the sphere touches the surface.</p>
+</figure>
+</div>
+<div class="spread why">
+<section>
+ <div class="head"><h2>At fixed strength only the product matters</h2><i>visual proof</i></div>
+ <p class="math">det <i>C</i> = 1 − (<i>x</i>² + <i>y</i>² + <i>z</i>²) + 2<i>xyz</i></p>
+ <p>The entropy is ½ ln det <i>C</i> up to a constant. On the sphere the bracket is fixed at 3<i>t</i>². So raising the entropy means raising <i>xyz</i>, and the steepest path is the same at every strength. The product is greatest when the three sizes are equal and the signs multiply to plus.</p>
+</section>
+<section>
+ <div class="head"><h2>Two pairs decide the third</h2><i>visual proof</i></div>
+ <p>As <i>xyz</i> rises, each correlation is pushed toward the sign of the product of the other two. The two strongest keep their signs. The weakest is pushed until it agrees with them. So the signs of the two strongest correlations name the corner before the flow begins.</p>
+ <p>On a heavy curve the two weakest have equal size and the product is negative or zero. Neither can win, and the flow stops at a saddle, where a single correlation is left. The red circles are the exception: they are already at rest.</p>
+</section>
+</div>
+<p class="note">From Sections 1 and 3 of the paper. Paths are computed in floating point in this page.</p>
+</main>
+<script src="../flow.js"></script>
+<script>
+'use strict';
+{
+const cv=$('solid'),cx=cv.getContext('2d');
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],norm=a=>{const s=Math.hypot(...a);return a.map(x=>x/s)};
+let t=.4,dir=1,p,path=[],head=0,yaw=.55,tilt=.42,R,W=520,H=470,scale=170;
+
+// Path on the unit sphere: gradient of ±xyz.
+const grad=u=>{const g=[u[1]*u[2],u[2]*u[0],u[0]*u[1]].map(x=>dir*x),s=dot(g,u);return g.map((x,i)=>x-s*u[i])};
+function trace(){
+  path=[p];let u=p;
+  for(let k=0;k<6000;k++){
+    const a=grad(u);if(Math.hypot(...a)<1e-5)break;
+    const d=.04,b=grad(norm(u.map((x,i)=>x+d*a[i])));u=norm(u.map((x,i)=>x+d/2*(a[i]+b[i])));
+    // Keep an exact start on a boundary curve on that curve.
+    if(held)u=norm(held(u));
+    path.push(u);
+  }
+  head=calm?path.length-1:0;
+}
+let held=null;
+function start(u,h=null){held=h;p=norm(u);trace();words();draw()}
+
+const turn=()=>{const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(tilt),s=Math.sin(tilt);R=[[a,b,0],[b*s,-a*s,c],[-b*c,a*c,s]].map(r=>r)};
+// Screen right, screen up, toward the viewer.
+const view=v=>{const r=R.map(q=>dot(q,v));return [W/2+scale*r[0],H*.47-scale*r[1],r[2]]};
+function colours(){const c=getComputedStyle(document.documentElement);return Object.fromEntries(['paper','ink','muted','blue','rust','ochre'].map(k=>[k,c.getPropertyValue('--'+k).trim()]))}
+const corners=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]];
+
+// The surface x=cos a, y=cos b, z=cos(a+b), as small facets, with its six straight edges and nine level curves.
+const at=(a,b)=>[Math.cos(a),Math.cos(b),Math.cos(a+b)];
+const facets=[];{const M=22,q=Math.PI/M;for(let i=0;i<M;i++)for(let j=0;j<2*M;j++)facets.push([at(i*q,j*q),at((i+1)*q,j*q),at((i+1)*q,(j+1)*q),at(i*q,(j+1)*q)])}
+const edges=[];for(let i=0;i<4;i++)for(let j=0;j<i;j++)edges.push(Array.from({length:41},(_,k)=>corners[i].map((x,l)=>x+(corners[j][l]-x)*k/40)));
+const levels=[];for(const c of [Math.PI/4,Math.PI/2,3*Math.PI/4])for(const g of [q=>[Math.cos(c),Math.cos(q),Math.cos(c+q)],q=>[Math.cos(q),Math.cos(c),Math.cos(c+q)],q=>[Math.cos(q),Math.cos(c-q),Math.cos(c)]])levels.push(Array.from({length:73},(_,i)=>g(2*Math.PI*i/72)));
+// The outward normal is minus the gradient of det C = 1-x²-y²-z²+2xyz.
+const normal=v=>{const g=[v[0]-v[1]*v[2],v[1]-v[2]*v[0],v[2]-v[0]*v[1]],s=Math.hypot(...g);return s<1e-6?null:g.map(x=>x/s)};
+function shell(front,col){
+  cx.fillStyle=col;
+  for(const f of facets){const m=normal([0,1,2].map(k=>(f[0][k]+f[1][k]+f[2][k]+f[3][k])/4));if(!m)continue;
+    const d=dot(R[2],m);if(front!==d>=0)continue;
+    const light=.5+.5*(dot(R[0],m)*-.5+dot(R[1],m)*.7+d*.5);
+    cx.globalAlpha=front?.03+.17*(1-light):.10;cx.beginPath();f.forEach((q,k)=>{const [x,y]=view(q);k?cx.lineTo(x,y):cx.moveTo(x,y)});cx.fill()}
+  // A curve on the surface is visible where the surface faces the viewer.
+  for(const [set,w,a] of [[levels,.8,.3],[edges,1.8,.75]]){cx.globalAlpha=front?a:a*.35;cx.lineWidth=w;cx.strokeStyle=col;
+    for(const l of set){cx.beginPath();let on=false;for(const q of l){const m=normal(q),see=m?dot(R[2],m)>=-.02:view(q)[2]>=0,[x,y]=view(q);if(see===front){on?cx.lineTo(x,y):cx.moveTo(x,y)}on=see===front}cx.stroke()}}
+  cx.globalAlpha=1;
+}
+function stroke(points,front,col,w,dash=[],hide=0){ // pieces with depth on the chosen side
+  cx.strokeStyle=col;cx.lineWidth=w;cx.setLineDash(dash);cx.beginPath();let on=false;
+  for(const q of points){const [x,y,d]=view(q);const ok=front?d>=hide:d<hide;if(ok){on?cx.lineTo(x,y):cx.moveTo(x,y)}on=ok}
+  cx.stroke();cx.setLineDash([]);
+}
+function draw(){
+  const dpr=devicePixelRatio||1,w=cv.clientWidth;if(!w)return;
+  H=Math.round(Math.min(w*.92,490));W=w;scale=Math.min(w,H*1.12)*.275;
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+'px'}
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);turn();
+  const C=colours(),rho=t*Math.sqrt(3),on=u=>u.map(x=>x*rho);
+  shell(false,C.ink);
+  // The sphere, tinted where xyz<0.
+  const rad=rho*scale,ox=W/2,oy=H*.47;
+  cx.beginPath();cx.arc(ox,oy,rad,0,7);cx.fillStyle=C.paper;cx.globalAlpha=.9;cx.fill();
+  cx.globalAlpha=.16;cx.fillStyle=C.rust;const q=2;
+  for(let j=-rad;j<rad;j+=q)for(let i=-rad,run=null;;i+=q){
+    const a=i/rad,b=-j/rad,s=1-a*a-b*b;let neg=false;
+    if(i<rad&&s>0){const c=Math.sqrt(s),v=[0,1,2].map(k=>R[0][k]*a+R[1][k]*b+R[2][k]*c);neg=v[0]*v[1]*v[2]<0}
+    if(neg&&run===null)run=i;if(!neg&&run!==null){cx.fillRect(ox+run,oy+j,i-run,q);run=null}
+    if(i>=rad)break;
+  }
+  cx.globalAlpha=1;cx.beginPath();cx.arc(ox,oy,rad,0,7);cx.strokeStyle=C.ink;cx.lineWidth=1;cx.stroke();
+  // Boundary curves: two weakest equal in size, product at most zero.
+  for(let a=0;a<3;a++)for(const s of [1,-1])stroke(Array.from({length:61},(_,i)=>{const g=(i/30-1)*Math.atan(Math.SQRT2),v=[0,0,0];v[a]=s*Math.cos(g);v[(a+1)%3]=Math.sin(g)/Math.SQRT2;v[(a+2)%3]=-s*v[(a+1)%3];return on(v)}),true,C.ink,2.4);
+  stroke(path.slice(0,head+1).map(on),false,C.rust,1.2,[3,4]);
+  stroke(path.slice(0,head+1).map(on),true,C.rust,3);
+  const mark=(u,f)=>{const [x,y,d]=view(on(u));if(d>=-.01){cx.beginPath();f(x,y)}};
+  for(const c of corners){
+    mark(norm(c),(x,y)=>{cx.arc(x,y,6,0,7);cx.fillStyle=C.blue;cx.fill()});
+    mark(norm(c.map(x=>-x)),(x,y)=>{cx.arc(x,y,6,0,7);cx.fillStyle=C.paper;cx.fill();cx.strokeStyle=C.rust;cx.lineWidth=2;cx.stroke()});
+  }
+  for(let a=0;a<3;a++)for(const s of [1,-1]){const u=[0,0,0];u[a]=s;mark(u,(x,y)=>{cx.rect(x-4.5,y-4.5,9,9);cx.fillStyle=C.paper;cx.fill();cx.strokeStyle=C.ink;cx.lineWidth=1.6;cx.stroke()})}
+  shell(true,C.ink);
+  // Start and moving point.
+  for(const [u,size] of [[p,9],[path[head],6]]){const [x,y,d]=view(on(u));cx.beginPath();cx.arc(x,y,size,0,7);cx.strokeStyle=C.rust;cx.lineWidth=2;if(size===6){cx.fillStyle=C.rust;cx.globalAlpha=d<0?.45:1;cx.fill();cx.globalAlpha=1}else cx.stroke()}
+  cx.font="17px 'STIX Two Text',serif";cx.textAlign='center';cx.textBaseline='middle';
+  for(const c of corners){const [x,y]=view(c),o=view([0,0,0]),k=Math.hypot(x-o[0],y-o[1])||1;
+    cx.beginPath();cx.arc(x,y,3.5,0,7);cx.fillStyle=C.blue;cx.fill();cx.fillStyle=C.ink;cx.fillText(c.map(v=>v>0?'+':'−').join(' '),Math.min(W-28,Math.max(28,x+(x-o[0])/k*24)),Math.min(H-12,Math.max(12,y+(y-o[1])/k*18)))}
+}
+function words(){
+  const e=path.at(-1),now=path[head],s=e.map(x=>Math.abs(x)<.05?0:Math.sign(x)),zero=s.filter(x=>!x).length;
+  $('tOut').textContent=t.toFixed(2);
+  const sign=s.map(x=>x>0?'+':x<0?'−':'0').join(' ');
+  $('status').textContent=zero?`This start ends at a saddle, with signs ${sign}.`:dir>0?`This start leads to the corner ${sign}.`:`This start leads to ${sign}, where the product is minus.`;
+  cv.setAttribute('aria-label',`Solid of correlation matrices with a sphere inside. Start ${p.map(x=>minus(x*t*Math.sqrt(3))).join(', ')}. ${$('status').textContent}`);
+  plot(now);
+}
+function plot(now){
+  const s=$('plot');s.replaceChildren();const x=a=>60+a*430,y=d=>30+(1-d)*250;
+  el('line',{x1:60,x2:490,y1:y(0),y2:y(0),stroke:'var(--muted)'},s);el('line',{x1:60,x2:60,y1:y(0),y2:y(1),stroke:'var(--muted)'},s);
+  for(const a of [0,.5,1])el('text',{x:x(a),y:y(0)+22,'text-anchor':'middle','font-size':14},s,a===.5?'½':a);
+  for(const d of [0,1])el('text',{x:50,y:y(d)+5,'text-anchor':'end','font-size':14},s,d);
+  el('text',{x:490,y:y(0)+42,'text-anchor':'end','font-size':15},s,'common size t of the correlations');el('text',{x:50,y:16,'font-size':15},s,'det C');
+  const line=(f,b,a)=>el('path',{d:'M'+Array.from({length:81},(_,i)=>{const q=b*i/80;return x(q)+' '+y(f(q))}).join('L'),fill:'none','stroke-width':2.4,...a},s);
+  const up=q=>(1-q)**2*(1+2*q),dn=q=>(1+q)**2*(1-2*q);
+  line(up,1,{stroke:'var(--blue)'});line(dn,.5,{stroke:'var(--rust)','stroke-dasharray':'7 5'});
+  el('text',{x:x(.6)+8,y:y(up(.6))-10},s,'product plus');el('text',{x:x(.27),y:y(.22),'text-anchor':'end'},s,'product minus');
+  el('line',{x1:x(t),x2:x(t),y1:y(up(t)),y2:y(dn(t)),stroke:'var(--ochre)','stroke-width':2},s);
+  const r=t*Math.sqrt(3),d=1-3*t*t+2*r**3*now[0]*now[1]*now[2];
+  el('circle',{cx:x(t),cy:y(d),r:6,fill:'var(--rust)'},s);el('text',{x:x(t)+12,y:y(d)+5,'font-size':15},s,d.toFixed(3));
+  s.setAttribute('aria-label',`Determinant now ${d.toFixed(3)}. At this strength it lies between ${dn(t).toFixed(3)} and ${up(t).toFixed(3)}.`);
+}
+
+// Controls
+function heading(d){dir=d;$('up').setAttribute('aria-pressed',d>0);$('down').setAttribute('aria-pressed',d<0);start(p,d>0?held:null)}
+$('up').onclick=()=>heading(1);$('down').onclick=()=>heading(-1);
+const gauss=()=>norm([0,0,0].map(()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random())));
+$('fresh').onclick=()=>start(gauss());
+$('curve').onclick=()=>{if(dir<0){dir=1;$('up').setAttribute('aria-pressed',true);$('down').setAttribute('aria-pressed',false)}start([.8,.42,-.42],u=>{const m=(u[1]-u[2])/2;return [u[0],m,-m]})};
+$('t').oninput=e=>{t=+e.target.value;words();draw()};
+let grip=null;
+cv.onpointerdown=e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,s=view(p.map(v=>v*t*Math.sqrt(3)));
+  grip={x:e.clientX,y:e.clientY,point:s[2]>=-.02&&Math.hypot(x-s[0],y-s[1])<22};cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!grip)return;
+  if(grip.point){const b=cv.getBoundingClientRect(),rad=t*Math.sqrt(3)*scale;let a=(e.clientX-b.left-W/2)/rad,c=-(e.clientY-b.top-H*.47)/rad;const m=Math.hypot(a,c);if(m>.999){a*=.999/m;c*=.999/m}
+    const d=Math.sqrt(Math.max(0,1-a*a-c*c));start([0,1,2].map(k=>R[0][k]*a+R[1][k]*c+R[2][k]*d));head=path.length-1;words();draw()}
+  else{yaw+=(e.clientX-grip.x)*.008;tilt=Math.max(-1.5,Math.min(1.5,tilt+(e.clientY-grip.y)*.008));grip.x=e.clientX;grip.y=e.clientY;draw()}};
+cv.onpointerup=cv.onpointercancel=()=>{if(grip?.point&&!calm)head=0;grip=null};
+cv.onkeydown=e=>{const k={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(!k)return;e.preventDefault();yaw+=k[0];tilt=Math.max(-1.5,Math.min(1.5,tilt+k[1]));draw()};
+function frame(){if(!grip&&head<path.length-1){head=Math.min(path.length-1,head+2);draw();plot(path[head])}requestAnimationFrame(frame)}
+turn();start([-.62,.5,.6]);repaint=draw;page('three');new ResizeObserver(draw).observe(cv);document.fonts?.ready.then(draw);requestAnimationFrame(frame);
+window.demo={where(){return view(p.map(v=>v*t*Math.sqrt(3)))},go(u,d){dir=d;start(u);return path.at(-1)},end(){head=path.length-1;words();draw()}};
+}
+</script>
+</body>
+</html>

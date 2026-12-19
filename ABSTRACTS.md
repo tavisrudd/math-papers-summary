@@ -653,6 +653,16 @@ In the split square, escaping to lower energy and reaching synchrony cost the sa
 
 ---
 
+### Almost Every Symmetric Start Reaches Structural Balance
+
+[PDF](https://tavisrudd.github.io/structural-balance-almost-every-start/main.pdf) · [repo](https://github.com/tavisrudd/structural-balance-almost-every-start) · [visual guide](https://tavisrudd.github.io/structural-balance-almost-every-start/visual_proof/guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25402666-blue.svg)](https://doi.org/10.5281/zenodo.25402666) · First public deposit 2026-12-19 ([10.5281/zenodo.25402667](https://doi.org/10.5281/zenodo.25402667))
+
+When friends of friends influence one another, almost every symmetric group ends in at most two camps. Every other resting state has a direction in which small changes grow.
+
+> **Abstract.** In the pure-influence model of structural balance, appraisals evolve by Ẋ = X² with the diagonal deleted, so that nobody appraises themselves. We prove that from Lebesgue-almost every symmetric start the group ends as one friendly faction, or as two that are friendly inside and hostile to each other. This is the symmetric case of a conjecture of Cisneros-Velarde, Friedkin, Proskurnikov and Bullo. The appraisals diverge in finite time, and the ratios of their magnitudes tend to one. The reason is convexity of the square, which gives every unbalanced equilibrium of the normalized gradient flow an unstable direction. For random starts whose law has a density and is unchanged when one individual's appraisals all reverse sign, the 2ⁿ⁻¹ balanced states are equally likely. The asymmetric case remains open.
+
+---
+
 ### Strength-Two Trades and Transversal Cubic Gates: The Clebsch Cubic-Phase Codes and Their Magic
 
 [PDF](https://tavisrudd.github.io/clebsch-cubic-phase/clebsch-cubic-phase.pdf) · [Repository](https://github.com/tavisrudd/clebsch-cubic-phase) · [![Concept DOI](https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.22666172-blue.svg)](https://doi.org/10.5281/zenodo.22666172) · First public deposit 2026-09-08 ([10.5281/zenodo.22666173](https://doi.org/10.5281/zenodo.22666173))

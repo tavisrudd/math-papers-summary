@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Convexity decides which rest points hold</title>
+<link rel="stylesheet" href="../../../../assets/fonts.css"><link rel="stylesheet" href="../atlas.css">
+</head>
+<body>
+<main>
+<header id="head"></header>
+<h1>Compare a chord with its two tangents to see what holds</h1>
+<p class="lead">Replace the square in the balance flow by another function φ. A connected matrix of ties with just two eigenvalues, α &gt; 0 &gt; β, is a rest point for every φ. Draw the chord of φ from β to α. The slopes at its two ends decide whether that rest point is stable.</p>
+<div class="controls">
+ <button data-m="2" type="button">Square</button>
+ <button data-m="3" type="button">Cube</button>
+ <button data-m="4" type="button">Fourth power</button>
+ <label for="n">People <input id="n" type="range" min="4" max="9" value="6"><output id="nOut"></output></label>
+ <label for="k">Positive eigenvalues <input id="k" type="range" min="1" max="5" value="3"><output id="kOut"></output></label>
+</div>
+<p id="status" role="status"></p>
+<div class="spread">
+<figure>
+ <div class="head"><h2>The chord from β to α</h2><i>local argument</i></div>
+ <svg id="chord" viewBox="0 0 520 380" role="img"></svg>
+ <p class="cap" id="slopes"></p>
+</figure>
+<figure>
+ <div class="head"><h2>Where random starts end</h2><i>numerical evidence</i></div>
+ <svg id="tally" viewBox="0 0 520 380" role="img"></svg>
+ <div class="row"><button id="again" class="go" type="button">Run 100 new starts</button></div>
+ <p class="cap">Each small square is one random start, run until it settles. A filled blue square ends with every triad balanced. An open red one ends with every triad unbalanced. A dot marks a run that is still moving.</p>
+</figure>
+</div>
+<div class="spread why">
+<section>
+ <div class="head"><h2>The rule at each end</h2><i>local argument</i></div>
+ <p>The slope of the chord is the multiplier λ that holds the total strength fixed. A small change inside the α-eigenspace grows if φ has a larger slope at α than the chord. A change inside the β-eigenspace grows if φ has a larger slope at β than the chord. Mixed changes meet the chord's own slope and do neither.</p>
+ <p>If φ is strictly convex, the slope at α is always larger than the chord's and the slope at β is always smaller. So the only stable case is the one with no room for a change at α: a single positive eigenvalue. Those are the balanced states.</p>
+</section>
+<section>
+ <div class="head"><h2>The cube lets the wrong answer win</h2><i>exact example</i></div>
+ <p>Choose the cube and set the number of positive eigenvalues to its largest value. This is the all-unbalanced state. The curve bends down on the left of zero. At α its slope is now smaller than the chord's, so nothing grows there. Its slope at β is larger, but β is a single eigenvalue and leaves no room for a change. The state is stable, and some random starts run to it.</p>
+ <p>Convexity is what rules this out. The square and the fourth power have it. The cube does not.</p>
+</section>
+</div>
+<p class="note">From Section 3 of the paper. The runs are computed in floating point in this page.</p>
+</main>
+<script src="../flow.js"></script>
+<script>
+'use strict';
+{
+let m=2,n=6,k=3,runs=[],job=0;
+const f=t=>t**m,df=t=>m*t**(m-1);
+function info(){const al=Math.sqrt((n-k)/(n*k)),be=-Math.sqrt(k/(n*(n-k))),lam=(f(al)-f(be))/(al-be),sa=df(al)-lam,sb=df(be)-lam,A=k*(k+1)/2-1,B=(n-k)*(n-k+1)/2-1;
+  const e=1e-12;return {al,be,lam,sa,sb,A,B,up:(sa>e?A:0)+(sb>e?B:0)}}
+function draw(){
+  const q=info();$('nOut').textContent=n;$('kOut').textContent=k;$('k').max=n-1;
+  for(const b of document.querySelectorAll('[data-m]'))b.setAttribute('aria-pressed',+b.dataset.m===m);
+  const s=$('chord');s.replaceChildren();
+  const pad=.12,lo=Math.min(q.be-pad,-.25),hi=Math.max(q.al+pad,.25),T=Array.from({length:121},(_,i)=>lo+(hi-lo)*i/120),F=T.map(f);
+  const span=[Math.min(...F,0),Math.max(...F)],gap=(span[1]-span[0])*.14,x=t=>40+(t-lo)/(hi-lo)*440,y=v=>340-(v-span[0]+gap)/(span[1]-span[0]+2*gap)*310;
+  el('line',{x1:40,x2:480,y1:y(0),y2:y(0),stroke:'var(--muted)'},s);el('line',{x1:x(0),x2:x(0),y1:20,y2:350,stroke:'var(--rule)'},s);
+  el('path',{d:'M'+T.map((t,i)=>x(t)+' '+y(F[i])).join('L'),fill:'none',stroke:'var(--ink)','stroke-width':2.4},s);
+  const tangent=(t,col,dash)=>{const w=(hi-lo)*.17,d=df(t),px=440/(hi-lo),py=310/(span[1]-span[0]+2*gap),l=Math.min(w,75/Math.hypot(px,d*py));el('line',{x1:x(t-l),x2:x(t+l),y1:y(f(t)-l*d),y2:y(f(t)+l*d),stroke:col,'stroke-width':3,'stroke-dasharray':dash},s)};
+  el('line',{x1:x(q.be),x2:x(q.al),y1:y(f(q.be)),y2:y(f(q.al)),stroke:'var(--ochre)','stroke-width':2.4},s);
+  tangent(q.al,'var(--blue)','none');tangent(q.be,'var(--rust)','7 4');
+  for(const [t,l,mult] of [[q.al,'α',k],[q.be,'β',n-k]]){el('circle',{cx:x(t),cy:y(f(t)),r:5,fill:'var(--ink)'},s);
+    el('line',{x1:x(t),x2:x(t),y1:y(f(t)),y2:y(0),stroke:'var(--muted)','stroke-dasharray':'2 3'},s);
+    el('text',{x:x(t),y:y(0)+(f(t)<0?-10:22),'text-anchor':'middle'},s,`${l} × ${mult}`)}
+  el('text',{x:44,y:24,'font-size':16},s,'φ(t) = t'+({2:'²',3:'³',4:'⁴'})[m]);
+  const word=d=>Math.abs(d)<1e-12?'equal to':d>0?'larger than':'smaller than';
+  $('slopes').textContent=`The slope at α (solid blue) is ${word(q.sa)} the chord's: ${q.A?(q.sa>0?`${q.A} unstable directions`:`${q.A} directions, none unstable`):'no room for a change here'}. At β (dashed red) it is ${word(q.sb)} the chord's: ${q.B?(q.sb>1e-12?`${q.B} unstable directions`:`${q.B} directions, none unstable`):'no room for a change here'}.`;
+  s.setAttribute('aria-label',$('slopes').textContent);
+  const kind=k===1?'the balanced state':k===n-1?'the all-unbalanced state':'a rest point with '+k+' positive eigenvalues';
+  $('status').textContent=`For ${kind}: ${q.up===0?'stable':q.up+' unstable direction'+(q.up>1?'s':'')}.`;
+}
+function tally(){
+  const s=$('tally');s.replaceChildren();let c=[0,0,0];
+  runs.forEach((r,i)=>{const X=110+(i%10)*30,Y=14+Math.floor(i/10)*30;
+    if(r.end===1){c[0]++;el('rect',{x:X+4,y:Y+4,width:22,height:22,fill:'var(--blue)'},s)}
+    else if(r.end===-1){c[1]++;el('rect',{x:X+5,y:Y+5,width:20,height:20,fill:'none',stroke:'var(--rust)','stroke-width':2.4},s)}
+    else{c[2]++;el('circle',{cx:X+15,cy:Y+15,r:2.5,fill:'var(--muted)'},s)}});
+  el('text',{x:260,y:350,'text-anchor':'middle','font-size':18},s,`${c[0]} balanced, ${c[1]} all unbalanced${c[2]?`, ${c[2]} still moving`:''}`);
+  s.setAttribute('aria-label',`${c[0]} balanced, ${c[1]} all unbalanced, ${c[2]} still moving`);return c;
+}
+function start(){runs=Array.from({length:100},()=>({Z:randomZ(n),end:0,t:0}));tally()}
+function advance(){for(const r of runs)if(!r.end&&r.t<4000){const span=m===2?.5:m===3?1.5:4;r.Z=powerFlow(r.Z,m,span).Z;r.t+=span;r.end=ending(r.Z)}}
+for(const b of document.querySelectorAll('[data-m]'))b.onclick=()=>{m=+b.dataset.m;draw();start()};
+$('n').oninput=e=>{n=+e.target.value;k=Math.min(k,n-1);$('k').max=n-1;$('k').value=k;draw();start()};
+$('k').oninput=e=>{k=+e.target.value;draw()};
+$('again').onclick=start;
+function frame(){if(runs.some(r=>!r.end&&r.t<4000)){advance();tally()}requestAnimationFrame(frame)}
+page('convex');draw();start();requestAnimationFrame(frame);
+window.demo={set(a,b,c){m=a;n=b;k=c;$('n').value=n;$('k').max=n-1;$('k').value=k;draw();start()},finish(){for(let i=0;i<1500&&runs.some(r=>!r.end);i++)advance();return tally().join(' ')},info};
+}
+</script>
+</body>
+</html>

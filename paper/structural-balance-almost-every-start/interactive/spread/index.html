@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When a small change alters the ending</title>
+<link rel="stylesheet" href="../../../../assets/fonts.css"><link rel="stylesheet" href="../atlas.css">
+<style>
+#map{cursor:crosshair}
+.ends{display:grid;grid-template-columns:auto minmax(0,1fr) 2.2em;gap:.25em .8em;align-items:center;font-size:16px;margin:.5em 0}
+.ends b{display:block;height:14px;background:var(--blue)}.ends b.other{background:none;border:2px solid var(--rust)}
+.ends span:nth-child(3n){font:14px var(--mono);text-align:right}
+</style>
+</head>
+<body>
+<main>
+<header id="head"></header>
+<h1>When a small change alters the ending</h1>
+<p class="lead">Take one start and 60 copies, each changed by the same small amount ε. Run them all by the balance flow. Some starts shrug the change off. Near a boundary between endings, the copies part and finish in different camps.</p>
+<div class="controls">
+ <button data-kind="random" type="button">Random start</button>
+ <button data-kind="rest" type="button">Near a rest point</button>
+ <button data-kind="edge" type="button">On a boundary</button>
+ <button id="slice" type="button">Turn the slice</button>
+ <label for="n">People <input id="n" type="range" min="4" max="9" value="6"><output id="nOut"></output></label>
+ <label for="e">Change ε <input id="e" type="range" min="-4" max="-0.5" step="0.25" value="-1"><output id="eOut" style="min-width:4.2em"></output></label>
+</div>
+<p id="status" role="status"></p>
+<div class="spread">
+<figure>
+ <div class="head"><h2>Endings of the starts around this one</h2><i>numerical evidence</i></div>
+ <canvas id="map" role="img"></canvas>
+ <figcaption>A flat slice through the space of starts, centred on the chosen one. Untinted means the same camps as the centre. Deeper blue means more people on the other side. The ridges are starts that take long to decide. They mark the boundaries. The 60 copies lie on the circle of radius ε. Solid discs end like the centre, open red ones do not. Click to move the start. Reducing ε also magnifies the map.</figcaption>
+</figure>
+<figure>
+ <div class="head"><h2>Distance of each copy from the original</h2><i>numerical evidence</i></div>
+ <svg id="apart" viewBox="0 0 520 290" role="img"></svg>
+ <p class="cap">Each step up the scale is a factor of ten. Solid blue copies end in the same camps and close the gap. Dashed red copies end elsewhere. A straight climb is exponential growth. A start on a boundary first waits at a rest point while its copies leave. The lines then run flat until it chooses.</p>
+ <div class="head" style="margin-top:14px"><h2>Where the copies end</h2><i>numerical evidence</i></div>
+ <div class="ends" id="ends"></div>
+</figure>
+</div>
+<div class="spread why">
+<section>
+ <div class="head"><h2>How often a nudge changes the ending</h2><i>numerical evidence</i></div>
+ <svg id="flips" viewBox="0 0 520 320" role="img"></svg>
+ <p class="cap" id="flipCap"></p>
+</section>
+<section>
+ <div class="head"><h2>Balanced signs lock the ending</h2><i>visual proof</i></div>
+ <p>Suppose every triad is balanced. Then each product <i>x<sub>ik</sub> x<sub>kj</sub></i> has the same sign as <i>x<sub>ij</sub></i>. Every third person pushes the tie further the way it already points, so no tie can change sign again. The camps are fixed from that moment. This is the decision time shown on the map.</p>
+ <div class="head" style="margin-top:20px"><h2>Sensitive, but not chaotic</h2><i>from the paper</i></div>
+ <p>The flow climbs a potential, and almost every start reaches a two-camp state that attracts everything near it. So almost every start has a margin: a small enough change leaves its ending alone. Only the boundaries have none, and they have zero volume.</p>
+ <p>Runs close to a boundary linger near an unstable rest point. There the part of the change that points along an unstable direction grows exponentially, until one ending wins.</p>
+</section>
+</div>
+<p class="note">From Theorem 1 and Section 4 of the paper. The frequencies are observations, not part of the paper. All runs are computed in floating point in this page.</p>
+</main>
+<script src="../flow.js"></script>
+<script>
+'use strict';
+{
+// Flat matrices and a Heun step, quick enough for thousands of runs.
+const flat=Z=>Float64Array.from(Z.flatMap(a=>[...a]));
+const norm=z=>{let s=0;for(const x of z)s+=x*x;return Math.sqrt(s)};
+const scaled=(z,c)=>z.map(x=>x*c);
+function push(z,n,out){let l=0;
+  for(let i=0;i<n;i++)for(let j=0;j<i;j++){let s=0;for(let k=0;k<n;k++)s+=z[i*n+k]*z[j*n+k];out[i*n+j]=s;l+=2*s*z[i*n+j]}
+  for(let i=0;i<n;i++)for(let j=0;j<i;j++)out[i*n+j]=out[j*n+i]=out[i*n+j]-l*z[i*n+j]}
+const DT=.1,buffers={};
+function step(z,n){const [a,b,y]=buffers[n]??=[0,0,0].map(()=>new Float64Array(n*n)),N=n*n;
+  let s=0;for(let i=0;i<N;i++){y[i]=z[i]+DT*a[i];s+=y[i]*y[i]}s=1/Math.sqrt(s);for(let i=0;i<N;i++)y[i]*=s;
+  push(y,n,b);s=0;for(let i=0;i<N;i++){z[i]+=DT/2*(a[i]+b[i]);s+=z[i]*z[i]}s=1/Math.sqrt(s);for(let i=0;i<N;i++)z[i]*=s}
+// The camps as a bit pattern once every triad is balanced, otherwise -1.
+function camps(z,n){let c=0;for(let i=1;i<n;i++)if(z[i]<0)c|=1<<i;else if(z[i]===0)return -1;
+  for(let i=1;i<n;i++)for(let j=1;j<i;j++)if((z[i*n+j]<0)!==(((c>>i)^(c>>j))&1?true:false)||z[i*n+j]===0)return -1;return c}
+function decide(z0,n){const z=z0.slice();for(let k=0;k<1500;k++){const c=camps(z,n);if(c>=0)return [c,k*DT];step(z,n)}return [-1,150]}
+// Time until the potential is within one part in a thousand of its greatest value.
+function settle(z0){const z=z0.slice(),top=(n-2)/Math.sqrt(n*(n-1));for(let k=0;k<1300;k++){if(k%5===0){let l=0;for(let i=0;i<n;i++)for(let j=0;j<i;j++){let s=0;for(let q=0;q<n;q++)s+=z[i*n+q]*z[j*n+q];l+=2*s*z[i*n+j]}if(l>top*.999)return k*DT}step(z,n)}return 130}
+const bits=x=>{let c=0;for(;x;x&=x-1)c++;return c},differ=(a,b,n)=>{const d=bits(a^b);return Math.min(d,n-d)};
+
+let n=6,eps=.1,kind='random',C,U,V,ref,copies,fan,head=0,map,seed=0;
+const COPIES=60,SIZE=112,VIEW=2.4;
+function tangent(list){let z=flat(randomZ(n));for(const q of list){let s=0;z.forEach((x,i)=>s+=x*q[i]);z=z.map((x,i)=>x-s*q[i])}return scaled(z,1/norm(z))}
+function slice(){U=tangent([C]);V=tangent([C,U]);run()}
+const near=(x,y)=>{const z=C.map((c,i)=>c+x*U[i]+y*V[i]);return scaled(z,1/norm(z))};
+function choose(which){
+  kind=which;
+  if(which==='random')C=flat(randomZ(n));
+  else if(which==='rest'){const Z=n===6?pentagon():n===4?unit([0,1,2,3].map(i=>Float64Array.from([0,1,2,3],j=>i===j?0:(i>>1)===(j>>1)?1:1e-3))):ring(n);
+    const E=flat(randomZ(n));C=flat(Z).map((x,i)=>x+.01*E[i]);C=scaled(C,1/norm(C))}
+  else{ // bisect between two starts with different endings
+    let a=flat(randomZ(n)),b,ca=decide(a,n)[0],cb;do{b=flat(randomZ(n));cb=decide(b,n)[0]}while(cb===ca||cb<0);
+    for(let k=0;k<20;k++){let m=a.map((x,i)=>x+b[i]);m=scaled(m,1/norm(m));const c=decide(m,n)[0];if(c===ca)a=m;else if(c>=0)b=m;else break}
+    C=a}
+  slice();
+}
+function run(){
+  ref=decide(C,n);
+  copies=Array.from({length:COPIES},(_,i)=>{const t=2*Math.PI*(i+.5)/COPIES,z=near(eps*Math.cos(t),eps*Math.sin(t));return {t,z,end:decide(z,n)}});
+  // All runs in step, recording the distance to the original.
+  const T=Math.min(130,Math.max(12,Math.max(...[C,...copies.map(c=>c.z)].map(settle))+14)),o=C.slice(),zs=copies.map(c=>c.z.slice());fan=copies.map(()=>[]);
+  for(let k=0;k*DT<=T;k++){zs.forEach((z,i)=>{let s=0;for(let q=0;q<z.length;q++)s+=(z[q]-o[q])**2;fan[i].push(Math.sqrt(s))});step(o,n);for(const z of zs)step(z,n)}
+  head=calm?fan[0].length-1:0;map={code:new Int32Array(SIZE*SIZE).fill(-2),time:new Float32Array(SIZE*SIZE),pass:16,at:0};seed++;
+  words();paint();apart();
+}
+// Map, refined from coarse blocks to single cells.
+function refine(budget){
+  const t0=performance.now();
+  while(map.pass>=1){
+    const p=map.pass,w=Math.ceil(SIZE/p);
+    while(map.at<w*w){const i=map.at%w*p,j=Math.floor(map.at/w)*p,q=j*SIZE+i;map.at++;
+      if(p===16||i%(2*p)||j%(2*p)){const s=2*VIEW*eps/SIZE,[c,t]=decide(near((i+.5)*s-VIEW*eps,VIEW*eps-(j+.5)*s),n);
+        for(let b=j;b<Math.min(SIZE,j+p);b++)for(let a=i;a<Math.min(SIZE,i+p);a++){map.code[b*SIZE+a]=c;map.time[b*SIZE+a]=t}}
+      if(performance.now()-t0>budget)return true}
+    map.pass=p>1?p/2:0;map.at=0;
+  }
+  return false;
+}
+const probe=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+const rgb=name=>{probe.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--'+name).trim();probe.fillRect(0,0,1,1);return [...probe.getImageData(0,0,1,1).data].slice(0,3)};
+const tile=document.createElement('canvas');tile.width=tile.height=SIZE;
+function paint(){
+  const cv=$('map'),w=cv.clientWidth;if(!w||!map)return;const H=Math.min(w,500),dpr=devicePixelRatio||1,cx=cv.getContext('2d');
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+'px'}
+  const P=rgb('paper'),I=rgb('ink'),B=rgb('blue'),R=rgb('rust'),img=new ImageData(SIZE,SIZE),dark=document.documentElement.dataset.theme==='carbon';
+  const known=[...map.time].filter((_,i)=>map.code[i]>-2).sort((a,b)=>a-b),lo=known[0]||0,hi=Math.max(lo+3,known[Math.floor(known.length*.985)]||1);
+  for(let q=0;q<SIZE*SIZE;q++){const c=map.code[q],d=c<0?0:differ(c,ref[0],n),tint=d?.14+.5*d/Math.floor(n/2):0,s=c===-2?0:Math.min(1,Math.max(0,(map.time[q]-lo)/(hi-lo)))**1.5*.8;
+    const base=dark?P:[255,253,247];for(let k=0;k<3;k++){const x=base[k]+(B[k]-base[k])*tint;img.data[4*q+k]=x+(I[k]-x)*s}img.data[4*q+3]=255}
+  tile.getContext('2d').putImageData(img,0,0);
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,w,H);cx.imageSmoothingEnabled=map.pass<=1;const x0=(w-H)/2;cx.drawImage(tile,x0,0,H,H);
+  const px=x=>x0+H/2+x/(VIEW)*H/2,py=y=>H/2-y/VIEW*H/2,css=a=>`rgb(${a})`;
+  cx.strokeStyle=css(I);cx.lineWidth=1;cx.strokeRect(x0+.5,.5,H-1,H-1);cx.beginPath();cx.arc(px(0),py(0),H/2/VIEW,0,7);cx.stroke();
+  for(const c of copies){const same=c.end[0]===ref[0];cx.beginPath();cx.arc(px(Math.cos(c.t)),py(Math.sin(c.t)),same?3.6:4.4,0,7);cx.fillStyle=same?css(B):css(P);cx.fill();cx.strokeStyle=same?css(P):css(R);cx.lineWidth=same?1:2.2;cx.stroke()}
+  cx.strokeStyle=css(I);cx.lineWidth=2;cx.beginPath();cx.moveTo(px(0)-7,py(0));cx.lineTo(px(0)+7,py(0));cx.moveTo(px(0),py(0)-7);cx.lineTo(px(0),py(0)+7);cx.stroke();
+}
+const name=c=>{const a=[],b=[];for(let i=0;i<n;i++)((c>>i)&1?b:a).push(i+1);return a.join(' ')+(b.length?' | '+b.join(' '):'')};
+const small=x=>x>=.0999?x.toFixed(2):x>=.00999?x.toFixed(3):x.toExponential(1).replace('e-','×10⁻').replace(/⁻(\d)/,(_,d)=>'⁻'+'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+function words(){
+  const other=copies.filter(c=>c.end[0]!==ref[0]).length;$('nOut').textContent=n;$('eOut').textContent=small(eps);
+  for(const b of document.querySelectorAll('[data-kind]'))b.setAttribute('aria-pressed',b.dataset.kind===kind);
+  const t=ref[0]<0?'This start had not decided when the run stopped.':`The original ends as ${name(ref[0])}. ${other?`${other} of ${COPIES} copies end differently.`:`All ${COPIES} copies end the same way.`}`;
+  $('status').textContent=t;$('map').setAttribute('aria-label','Map of endings near the chosen start. '+t);
+  const count=new Map();for(const c of copies)count.set(c.end[0],(count.get(c.end[0])||0)+1);
+  const rows=[...count].sort((a,b)=>b[1]-a[1]),top=rows.slice(0,6),rest=rows.slice(6).reduce((s,r)=>s+r[1],0),E=$('ends');E.replaceChildren();
+  for(const [c,k] of [...top,...(rest?[['rest',rest]]:[])]){const a=document.createElement('span'),b=document.createElement('span'),v=document.createElement('span'),bar=document.createElement('b');
+    a.textContent=c==='rest'?`${rows.length-6} others`:c<0?'undecided':name(c);bar.style.width=100*k/COPIES+'%';if(c!==ref[0])bar.className='other';b.append(bar);v.textContent=k;E.append(a,b,v)}
+}
+function apart(){
+  const s=$('apart');s.replaceChildren();const K=fan[0].length-1,lo=Math.floor(Math.log10(eps))-2,hi=Math.log10(2),x=k=>58+k/K*446,y=d=>18+(hi-Math.max(lo,Math.log10(Math.max(d,1e-12))))/(hi-lo)*232;
+  for(let p=lo;p<=0;p++){el('line',{x1:58,x2:504,y1:y(10**p),y2:y(10**p),stroke:'var(--rule)'},s);el('text',{x:50,y:y(10**p)+5,'text-anchor':'end','font-size':14},s,p===0?'1':'10'+'⁻'+[...String(-p)].map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join(''))}
+  copies.forEach((c,i)=>{const same=c.end[0]===ref[0];let d='';for(let k=0;k<=head;k++){d+=(k?'L':'M')+x(k).toFixed(1)+' '+y(fan[i][k]).toFixed(1)}
+    el('path',{d,fill:'none',stroke:same?'var(--blue)':'var(--rust)','stroke-width':1.2,'stroke-dasharray':same?'none':'5 3',opacity:.65},s)});
+  el('text',{x:504,y:274,'text-anchor':'end','font-size':14,fill:'var(--muted)'},s,'flow time →');
+  s.setAttribute('aria-label','Distance between each copy and the original over time, on a logarithmic scale');
+}
+// Frequency of a changed ending for uniform starts and uniform directions of change.
+const SIZES=[4,6,8,10],STEPS=[-2.5,-2,-1.5,-1,-.5],stat=SIZES.map(()=>({runs:0,hit:STEPS.map(()=>0)})),MAX=3000;let turnOf=0;
+function sample(budget){
+  const t0=performance.now();if(stat.every(s=>s.runs>=MAX))return false;
+  do{const i=turnOf++%SIZES.length,s=stat[i],m=SIZES[i];if(s.runs>=MAX)continue;
+    const z=flat(randomZ(m)),[c]=decide(z,m);if(c<0)continue;
+    let e=flat(randomZ(m)),d=0;z.forEach((x,q)=>d+=x*e[q]);e=e.map((x,q)=>x-d*z[q]);e=scaled(e,1/norm(e));
+    STEPS.forEach((p,k)=>{const h=10**p,y=z.map((x,q)=>x+h*e[q]);if(decide(scaled(y,1/norm(y)),m)[0]!==c)s.hit[k]++});s.runs++;
+  }while(performance.now()-t0<budget&&stat.some(s=>s.runs<MAX));return true;
+}
+function flips(){
+  const s=$('flips');s.replaceChildren();const x=p=>64+(p+2.6)/2.2*380,y=f=>16+(0-Math.log10(f))/3.3*250;
+  for(const p of [0,-1,-2,-3]){el('line',{x1:64,x2:450,y1:y(10**p),y2:y(10**p),stroke:'var(--rule)'},s);el('text',{x:56,y:y(10**p)+5,'text-anchor':'end','font-size':14},s,['all','1 in 10','1 in 100','1 in 1000'][-p].replace('1 in ','1/'))}
+  for(const p of [-2,-1])el('text',{x:x(p),y:286,'text-anchor':'middle','font-size':14},s,10**p);
+  el('text',{x:450,y:310,'text-anchor':'end','font-size':15},s,'size ε of the change');
+  const ends=[];
+  SIZES.forEach((m,i)=>{const r=stat[i],P=STEPS.map((p,k)=>[p,r.hit[k]/r.runs,r.hit[k]]).filter(q=>q[2]>=5);if(!P.length)return;
+    const dash=['none','8 4','3 3','10 3 2 3'][i];
+    el('path',{d:'M'+P.map(q=>x(q[0])+' '+y(q[1])).join('L'),fill:'none',stroke:'var(--blue)','stroke-width':2,'stroke-dasharray':dash},s);
+    for(const [p,f] of P){const g=Math.sqrt(f*(1-f)/r.runs);el('line',{x1:x(p),x2:x(p),y1:y(Math.max(f-g,1e-4)),y2:y(Math.min(1,f+g)),stroke:'var(--ink)'},s);el('circle',{cx:x(p),cy:y(f),r:3,fill:'var(--ink)'},s)}
+    ends.push([y(P.at(-1)[1]),m,x(P.at(-1)[0])])});
+  ends.sort((a,b)=>a[0]-b[0]);let last=-99;for(const [h,m,X] of ends){last=Math.max(h+5,last+16);el('text',{x:X+10,y:last,'font-size':14},s,`${m} people`)}
+  const least=Math.min(...stat.map(r=>r.runs));
+  $('flipCap').textContent=`Random starts, each changed in a random direction. At least ${least} starts for each group size${least<MAX?', and counting':''}. Bars show one standard error. Points with fewer than five changed endings are left out.`;
+  s.setAttribute('aria-label',SIZES.map((m,i)=>`${m} people: `+STEPS.map((p,k)=>`${(100*stat[i].hit[k]/Math.max(1,stat[i].runs)).toFixed(1)}% at ${(10**p).toFixed(3)}`).join(', ')).join('; '));
+}
+for(const b of document.querySelectorAll('[data-kind]'))b.onclick=()=>choose(b.dataset.kind);
+$('slice').onclick=slice;
+$('n').oninput=e=>{n=+e.target.value;choose(kind)};
+$('e').oninput=e=>{eps=10**+e.target.value;run()};
+$('map').onclick=e=>{const b=$('map').getBoundingClientRect(),H=Math.min(b.width,500),s=VIEW*eps*2/H,x=(e.clientX-b.left-b.width/2)*s,y=-(e.clientY-b.top-H/2)*s;if(Math.max(Math.abs(x),Math.abs(y))>VIEW*eps)return;
+  C=near(x,y);kind='';// keep nearly the same plane, made tangent at the new start
+  const fix=(z,L)=>{for(const q of L){let d=0;z.forEach((v,i)=>d+=v*q[i]);z=z.map((v,i)=>v-d*q[i])}return scaled(z,1/norm(z))};U=fix(U,[C]);V=fix(V,[C,U]);run()};
+let tick=0,busy=true;
+function frame(){tick++;
+  if(map.pass>=1){refine(12);paint();busy=true}
+  else if(sample(10)){if(tick%20===0)flips()}else if(busy){flips();busy=false}
+  if(head<fan[0].length-1){head=Math.min(fan[0].length-1,head+Math.ceil(fan[0].length/240));apart()}
+  requestAnimationFrame(frame)}
+repaint=()=>{if(map)paint()};
+page('spread');choose('rest');flips();new ResizeObserver(paint).observe($('map'));requestAnimationFrame(frame);
+window.demo={choose,set(a,e){n=a;eps=e},finish(){while(refine(1e9));head=fan[0].length-1;paint();apart()},sample(k){while(stat[0].runs<k)sample(50);flips();return stat},split(){return copies.filter(c=>c.end[0]!==ref[0]).length},
+ // Lock: after decision the pattern never changes; compare with the slower general integrator.
+ check(N,m){let keep=0,agree=0;for(let i=0;i<N;i++){const Z=randomZ(m),z=flat(Z),[c,t]=decide(z,m);for(let k=0;k*DT<t+30;k++)step(z,m);if(camps(z,m)===c)keep++;
+   const Y=powerFlow(Z,2,t+30).Z;if(camps(flat(Y),m)===c)agree++}return keep+'/'+agree+'/'+N}};
+}
+</script>
+</body>
+</html>

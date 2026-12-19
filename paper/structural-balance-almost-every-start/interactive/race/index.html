@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four people as two triads in a race</title>
+<link rel="stylesheet" href="../../../../assets/fonts.css"><link rel="stylesheet" href="../atlas.css">
+<style>
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:.6em}
+.cases div{border-top:3px solid var(--rule);padding-top:.4em;font-size:16px;line-height:1.35}
+.cases .won{border-color:var(--rust)}.cases b{display:block;font-size:18px}
+</style>
+</head>
+<body>
+<main>
+<header id="head"></header>
+<h1>Four people are two triads in a race</h1>
+<p class="lead">Pair each tie with the opposite one. Three sums <i>p</i> and three differences <i>q</i> each follow the rule for three people, and neither affects the other. The triad that diverges first decides the camps.</p>
+<div class="controls">
+ <button id="run" class="go" type="button">Run</button>
+ <button id="fresh" type="button">New random start</button>
+ <button id="heat" type="button">Dead heat</button>
+ <label for="c">Head start <i>p</i> <input id="c" type="range" min="-1" max="1" step="0.01" value="-0.3" aria-label="Head start, from the sums p to the differences q"> <i>q</i></label>
+ <label for="t">Time <input id="t" type="range" min="0" max="1" step="0.001" value="0"><output id="tOut" style="min-width:3.2em"></output></label>
+</div>
+<p id="status" role="status"></p>
+<div class="spread">
+<figure>
+ <div class="head"><h2>The six ties</h2><i>numerical evidence</i></div>
+ <svg id="net" viewBox="0 0 520 330" role="group" aria-label="Four people and their six ties"></svg>
+ <figcaption>Solid blue ties are friendly, dashed red ones hostile. Width shows size relative to the whole. Select a tie to reverse its sign at the start.</figcaption>
+</figure>
+<figure>
+ <div class="head"><h2>Which triad reaches zero first?</h2><i>numerical evidence</i></div>
+ <svg id="race" viewBox="0 0 520 270" role="img"></svg>
+ <p class="cap">Each curve is one divided by the largest entry of its triad, so a curve reaches zero when its triad diverges. Near the end it falls in a straight line of slope −1.</p>
+ <div class="cases" id="cases"></div>
+</figure>
+</div>
+<div class="spread why">
+<section>
+ <div class="head"><h2>Sums and differences separate</h2><i>visual proof</i></div>
+ <p class="math"><i>x</i><sub>12</sub>′ + <i>x</i><sub>34</sub>′ = (<i>x</i><sub>13</sub> + <i>x</i><sub>24</sub>)(<i>x</i><sub>14</sub> + <i>x</i><sub>23</sub>)</p>
+ <p>The left side is the change of one sum. The right side is the product of the other two sums. The differences obey the same rule among themselves. Fairlie and Ueno found this split in 1998.</p>
+</section>
+<section>
+ <div class="head"><h2>The winner fixes the camps</h2><i>from the paper</i></div>
+ <p>If the sums win, opposite ties become equal. The group ends as one camp, or two against two. If the differences win, opposite ties become opposite, and one person stands against three. In a dead heat one tie of each pair survives. The limit is a balanced triad with the fourth person isolated.</p>
+</section>
+</div>
+<p class="note">From Proposition 8 of the paper. The times are computed in floating point in this page.</p>
+</main>
+<script src="../flow.js"></script>
+<script>
+'use strict';
+{
+// Opposite ties: pair i holds (first, second) with p = first + second and q = second - first.
+const PAIRS=[[[0,1],[2,3]],[[0,2],[1,3]],[[0,3],[1,2]]],AT=[[150,60],[370,60],[370,270],[150,270]];
+const rate=v=>[v[1]*v[2],v[2]*v[0],v[0]*v[1]],big=v=>Math.max(...v.map(Math.abs)),small=v=>Math.min(...v.map(Math.abs));
+// Follow a triad until it has nearly diverged. The last part takes 1/w(1+O(w^-2)).
+function solve(v){
+  const path=[[0,v]];let t=0;
+  for(let k=0;k<40000&&big(v)<1e5;k++){
+    const h=.02/big(v),add=(a,b,s)=>a.map((x,i)=>x+s*b[i]),a=rate(v),b=rate(add(v,a,h/2)),c=rate(add(v,b,h/2)),d=rate(add(v,c,h));
+    v=v.map((x,i)=>x+h/6*(a[i]+2*b[i]+2*c[i]+d[i]));t+=h;path.push([t,v]);
+  }
+  return {path,T:big(v)<1e5?Infinity:t+1/small(v),sign:v.map(Math.sign)};
+}
+function value(run,t){
+  const P=run.path;let a=0,b=P.length-1;
+  if(t>=P[b][0])return P[b][1];
+  while(b-a>1){const m=(a+b)>>1;P[m][0]<=t?a=m:b=m}
+  const s=(t-P[a][0])/(P[b][0]-P[a][0]);return P[a][1].map((x,i)=>x+s*(P[b][1][i]-x));
+}
+let p,q,c=-.3,P,Q,when=0,playing=false,focus=null;
+// Keep q scaled so that a head start of zero is a dead heat.
+function setTriads(a,b,start=null){
+  const A=solve(a),B=solve(b);if(!isFinite(A.T)||!isFinite(B.T))return false;
+  p=a.map(x=>x*A.T);q=b.map(x=>x*B.T);          // both now diverge at time one
+  if(start!==null)c=Math.max(-1,Math.min(1,start(A.T,B.T)));
+  race();return true;
+}
+function race(){
+  // The head start speeds up one triad and slows the other by the same factor.
+  const f=Math.exp(c/2);P=solve(p.map(x=>x/f));Q=solve(q.map(x=>x*f));$('c').value=c;draw();
+}
+const last=()=>Math.min(P.T,Q.T),now=()=>last()*(1-(1-when)**2*1)*.99999;
+function ties(t){const u=value(P,t),v=value(Q,t);return PAIRS.map((_,i)=>[(u[i]-v[i])/2,(u[i]+v[i])/2])}
+// Camps when one triad wins: the signs toward person 1.
+function campsOf(sign,first){const s=[1,0,0,0];PAIRS.forEach(([[a,b]],i)=>{s[b]=first*sign[i]});const a=[],b=[];s.forEach((x,i)=>(x>0?a:b).push(i+1));return [a.join(' '),b.join(' ')].filter(Boolean).join(' | ')}
+function draw(){
+  const t=now(),X=ties(t),norm=Math.sqrt(2*X.flat().reduce((s,x)=>s+x*x,0)),N=$('net');N.replaceChildren();
+  PAIRS.forEach((pair,i)=>pair.forEach(([a,b],j)=>{
+    const z=X[i][j]/norm,g=el('g',{class:'tie',tabindex:0,role:'button','aria-label':`Tie between ${a+1} and ${b+1}, ${z<0?'hostile':'friendly'}. Reverse its sign at the start.`},N);
+    const ends={x1:AT[a][0],y1:AT[a][1],x2:AT[b][0],y2:AT[b][1]};
+    el('line',{class:'seen',...ends,stroke:z<0?'var(--rust)':'var(--blue)','stroke-width':Math.min(11,.4+22*Math.abs(z)),'stroke-dasharray':z<0?'9 6':'none'},g);
+    el('line',{...ends,stroke:'transparent','stroke-width':18},g);
+    const flip=()=>{const S=ties(0);S[i][j]*=-1;when=0;playing=false;focus=`${i}${j}`;setTriads(S.map(s=>s[0]+s[1]),S.map(s=>s[1]-s[0]),(A,B)=>Math.log(A/B))};
+    g.onclick=flip;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
+    if(focus===`${i}${j}`){g.focus({preventScroll:true});focus=null}
+  }));
+  AT.forEach(([x,y],i)=>{const g=el('g',{'pointer-events':'none'},N);el('circle',{cx:x,cy:y,r:17,fill:'var(--paper)',stroke:'var(--ink)','stroke-width':1.5},g);el('text',{x,y:y+6,'text-anchor':'middle'},g,i+1)});
+  plot(t);words(t);
+}
+function plot(t){
+  const s=$('race');s.replaceChildren();const L=Math.max(P.T,Q.T),top=Math.max(...[P,Q].flatMap(run=>run.path.map(([,v])=>1/big(v)))),x=u=>52+u/L*420,y=v=>222-v/top*190;
+  el('line',{x1:52,x2:490,y1:y(0),y2:y(0),stroke:'var(--muted)'},s);el('line',{x1:52,x2:52,y1:24,y2:y(0),stroke:'var(--muted)'},s);
+  for(const [run,col,dash,name,i] of [[P,'var(--blue)','none','sums p',0],[Q,'var(--rust)','8 5','differences q',1]]){
+    const step=Math.ceil(run.path.length/240),pts=run.path.filter((_,k)=>k%step===0).map(([u,v])=>[u,1/big(v)]);pts.push([run.T,0]);
+    el('path',{d:'M'+pts.map(([u,v])=>x(u).toFixed(1)+' '+y(v).toFixed(1)).join('L'),fill:'none',stroke:col,'stroke-width':2.6,'stroke-dasharray':dash},s);
+    el('circle',{cx:x(run.T),cy:y(0),r:5,fill:run.T<=last()?col:'var(--paper)',stroke:col,'stroke-width':2},s);
+    el('line',{x1:70,x2:102,y1:178+i*20,y2:178+i*20,stroke:col,'stroke-width':2.6,'stroke-dasharray':dash},s);el('text',{x:110,y:183+i*20,'font-size':16},s,name);
+    el('circle',{cx:x(t),cy:y(1/big(value(run,t))),r:4,fill:'var(--ink)'},s);
+  }
+  el('line',{x1:x(t),x2:x(t),y1:24,y2:y(0),stroke:'var(--ochre)','stroke-width':1.5},s);
+  el('text',{x:490,y:246,'text-anchor':'end','font-size':15},s,'time');el('text',{x:44,y:y(0)+5,'text-anchor':'end','font-size':14},s,0);
+  s.setAttribute('aria-label',`The sums diverge at time ${P.T.toFixed(3)} and the differences at ${Q.T.toFixed(3)}`);
+}
+const tied=()=>Math.abs(c)<.005;
+function words(t){
+  const sum=campsOf(P.sign,1),dif=campsOf(Q.sign,-1),alone=isolated();
+  const rows=[['If p wins',sum],['If q wins',dif],['Dead heat',`triad ${alone.triad}, ${alone.one} isolated`]],win=tied()?2:P.T<Q.T?0:1;
+  $('cases').replaceChildren(...rows.map(([a,b],i)=>{const d=document.createElement('div'),h=document.createElement('b');h.textContent=a;d.append(h,b);if(i===win)d.className='won';return d}));
+  $('t').value=when;$('tOut').textContent=(100*when).toFixed(0)+'%';
+  $('status').textContent=win===2?'Both triads diverge together. No balanced state is reached.':`The ${win?'differences q':'sums p'} diverge first: ${[sum,dif][win]}.`;
+  $('run').textContent=playing?'Pause':'Run';
+}
+// In a dead heat the second tie of a pair survives when the signs agree, otherwise the first.
+function isolated(){const deg=[0,0,0,0];PAIRS.forEach((pair,i)=>{for(const v of pair[P.sign[i]===Q.sign[i]?1:0])deg[v]++});const one=deg.indexOf(0)+1;return {one,triad:[1,2,3,4].filter(v=>v!==one).join(' ')}}
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
+function fresh(){when=0;let ok=false;while(!ok)ok=setTriads([gauss(),gauss(),gauss()],[gauss(),gauss(),gauss()],(A,B)=>Math.log(A/B))}
+$('fresh').onclick=()=>{fresh();playing=!calm;words(now())};
+$('heat').onclick=()=>{c=0;when=0;playing=!calm;race()};
+$('c').oninput=e=>{c=+e.target.value;if(tied())c=0;race()};
+$('t').oninput=e=>{when=+e.target.value;playing=false;draw()};
+$('run').onclick=()=>{if(!playing&&when>=1)when=0;playing=!playing;words(now())};
+function frame(){if(playing){when=Math.min(1,when+.006);if(when===1)playing=false;draw()}requestAnimationFrame(frame)}
+page('race');
+setTriads([1.1,-.7,.5],[.6,.9,-.45],()=>-.3);when=.35;draw();requestAnimationFrame(frame);
+// Compare the forecast with the six ties run by the general integrator.
+window.demo={fresh,test(N){let good=0;for(let k=0;k<N;k++){fresh();if(Math.abs(c)<.02){good++;continue}const X=ties(0),Z=zeros(4);PAIRS.forEach((pair,i)=>pair.forEach(([a,b],j)=>{Z[a][b]=Z[b][a]=X[i][j]}));
+  const Y=powerFlow(unit(Z),2,90).Z,s=Y[0].map((z,i)=>i===0||z>0),a=[],b=[];s.forEach((v,i)=>(v?a:b).push(i+1));const got=[a.join(' '),b.join(' ')].filter(Boolean).join(' | ');if(ending(Y)===1&&got===(P.T<Q.T?campsOf(P.sign,1):campsOf(Q.sign,-1)))good++}return good+'/'+N},
+ heat(N){let good=0;for(let k=0;k<N;k++){fresh();c=0;race();const X=ties(last()*.9999).flat().map(Math.abs).sort((a,b)=>a-b);if(X[2]/X[3]<.1)good++}return good+'/'+N}};
+}
+</script>
+</body>
+</html>

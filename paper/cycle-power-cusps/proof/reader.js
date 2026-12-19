@@ -1,6 +1,11 @@
 'use strict';
 function createGuide($,element,jump,root){
-  let key,budget=16;
+  let key,budget=16,frame=null,printed=false;
+  // An embedded plate reports its own height.
+  window.addEventListener('message',event=>{
+    if(frame&&event.source===frame.contentWindow&&event.origin===location.origin&&event.data?.plateHeight>0)
+      frame.style.height=event.data.plateHeight+'px';
+  });
   const steps=profile.visuals, keys=Object.keys(steps);
   function sample(){
     let p=2,b=1;
@@ -27,10 +32,20 @@ function createGuide($,element,jump,root){
     link.href=doc+'visual_proof/pages/page-'+(profile.guidePages?.[page-1] ?? page)+'.png';
     link.setAttribute('aria-haspopup','dialog');
     img.alt=step.alt;img.src=link.href;link.append(img);
+    frame=null;
     $('model').replaceChildren(link);
     $('plate').href=doc+'visual_proof/'+(profile.guidePDF ?? 'guide.pdf')+'#page='+page;
     $('plate').textContent='Visual guide · plate '+step.plate;
     $('choices').replaceChildren();$('caption').replaceChildren();
+    if(step.interactive){
+      if(!printed){
+        frame=element('iframe','');frame.src=step.interactive+'?embed';frame.title=step.title;
+        $('model').replaceChildren(frame);$('figtitle').textContent='Interactive figure';$('kind').textContent='';
+      }
+      const toggle=element('button',printed?'Use the interactive figure':'Show the printed plate'),full=element('a','Open full page →');
+      toggle.type='button';toggle.onclick=()=>{printed=!printed;show(id,claim,node)};
+      full.href=step.interactive;$('choices').append(toggle,full);
+    }
     if(step.budget){
       const label=element('label','Point budget '),slider=element('input','');
       slider.type='range';slider.min=5;slider.max=32;slider.value=budget;
@@ -41,7 +56,8 @@ function createGuide($,element,jump,root){
     $('text').replaceChildren(element('h3',step.title),element('p',step.intro),
       element('p',step.lesson),jump(next,steps[next].title+' →'));
   }
-  return {show,identify(){},save:()=>({budget}),restore(state){
+  return {show,identify(){},save:()=>({budget,printed}),restore(state){
+    if(state&&steps[key]?.interactive&&Boolean(state.printed)!==printed)$('choices').querySelector('button').click();
     if(!state||!steps[key]?.budget)return;
     budget=state.budget;$('choices').querySelector('input').value=budget;sample();
   }};

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entropy sorts correlations into two camps</title>
+<link rel="stylesheet" href="../../../../assets/fonts.css"><link rel="stylesheet" href="../atlas.css">
+</head>
+<body>
+<main>
+<header id="head"></header>
+<h1 id="title"></h1>
+<p class="lead" id="lead"></p>
+
+<div class="controls">
+ <button id="run" class="go" type="button">Pause</button>
+ <button id="up" type="button" aria-pressed="true">Raise entropy</button>
+ <button id="down" type="button" aria-pressed="false">Lower entropy</button>
+ <button id="fresh" type="button">New random start</button>
+ <button id="stall" type="button">Start at an unstable rest point</button>
+ <button id="nudge" type="button">Nudge</button>
+ <label for="n">Variables <input id="n" type="range" min="3" max="12" step="1" value="8"><output id="nOut" for="n"></output></label>
+ <label for="r">Strength <i>κ</i> <input id="r" type="range" min="0.1" max="1" step="0.05" value="0.8"><output id="rOut" for="r"></output></label>
+</div>
+
+<p id="status" role="status"></p>
+
+<div class="spread">
+<figure>
+ <div class="head"><h2>The correlation between each pair</h2><i>numerical evidence</i></div>
+ <svg id="net" viewBox="0 0 520 430" role="group" aria-label="Network of variables. Each line is a correlation."></svg>
+ <figcaption>Solid blue is a positive correlation, dashed red a negative one. Thicker lines are stronger. Select a line to reverse its sign. Variables drift apart as their signs begin to agree on two camps.</figcaption>
+</figure>
+<figure>
+ <div class="head"><h2>Entropy along the flow</h2><i>numerical evidence</i></div>
+ <svg id="trace" viewBox="0 0 520 250" role="img" aria-label="Entropy over time"></svg>
+ <div class="head" style="margin-top:14px"><h2>Eigenvalues of the correlation matrix</h2><i>numerical evidence</i></div>
+ <svg id="eig" viewBox="0 0 520 96" role="img" aria-label="Eigenvalues of the correlation matrix"></svg>
+ <p class="cap" id="eigCap"></p>
+</figure>
+</div>
+
+<div class="spread why">
+<section>
+ <div class="head"><h2>Triads with product plus raise the entropy</h2><i>local argument</i></div>
+ <p>Give every variable variance one. Write the correlations as <i>κ z<sub>ij</sub></i>, with the sum of <i>z<sub>ij</sub></i>² over ordered pairs fixed at one. When <i>κ</i> is small, the entropy is</p>
+ <p class="math">½ ln det <i>C</i> = −<i>κ</i>²/4 + <i>κ</i>³ ∑ <i>z<sub>ij</sub> z<sub>jk</sub> z<sub>ki</sub></i> + …</p>
+ <p>up to the constant for independent variables. The sum runs over triads. The first term is the same for every arrangement. The second is the first to see the signs: a triad whose three signs multiply to plus raises the entropy, and one whose signs multiply to minus lowers it. If every triad multiplies to plus, the variables form at most two camps, positive inside and negative across.</p>
+</section>
+<section>
+ <div class="head"><h2>Every other rest point is unstable</h2><i>from the paper</i></div>
+ <p>The flow has many other points of rest. Every one except the two-camp states has a direction in which the entropy can still rise, so almost every start misses them. This holds at each strength up to <i>κ</i> = 1. It is Theorem 4 of the paper, applied to the entropy.</p>
+ <p>To see one, select “Start at an unstable rest point”. Six variables rest with half of their triads of each kind. Then nudge them.</p>
+ <p>Lowering the entropy reverses every sign in the answer. The final correlations again have equal strength, but every triad multiplies to minus.</p>
+</section>
+</div>
+<p class="note">From Section 3 of the paper. The flow is computed in floating point in this page.</p>
+</main>
+<script src="../flow.js"></script>
+<script>
+'use strict';
+{
+// State
+let n=8,r=.8,dir=1,Z,h,time,hist,running=true,settled=false,step=.02,size=1,pos,lines,nodes,epoch=0;
+function reset(next){Z=next;n=Z.length;h=factor(Z,r).h;time=0;hist=[[0,h]];settled=false;step=.02;size=1;epoch++;
+  $('n').value=n;if(!pos||pos.length!==n){pos=null;build()}draw()}
+function keepGoing(){hist=[[0,h=factor(Z,r).h]];time=0;settled=false;step=.02;draw()}
+
+function advance(limit){
+  // Backtracking ascent (or descent): a step is kept only if the entropy moves the chosen way.
+  for(let moved=0,k=0;moved<limit&&k<40;k++){
+    const g=gradient(Z,r,dir,factor(Z,r).L);size=g.size;
+    if(size<1e-5){settled=true;break}
+    let d=Math.min(step,.02/size),Y,f;
+    for(;;){Y=unit(Z.map((a,i)=>a.map((x,j)=>x+d*g.G[i][j])));f=factor(Y,r);
+      if(f&&dir*(f.h-h)>=-1e-15)break;d/=2;if(d<1e-12){settled=true;return}}
+    Z=Y;h=f.h;time+=d;moved+=d;step=Math.min(1.3*d,.05);
+  }
+  hist.push([time,h]);if(hist.length>1600)hist=hist.filter((_,i)=>i%2===0||i===hist.length-1);
+}
+
+// Network
+function build(){
+  const s=$('net');s.replaceChildren();lines=[];nodes=[];
+  for(let i=0;i<n;i++)for(let j=0;j<i;j++){
+    const g=el('g',{class:'tie',tabindex:0,role:'button'},s);
+    const seen=el('line',{class:'seen','stroke-linecap':'butt'},g),hit=el('line',{stroke:'transparent','stroke-width':14},g);
+    const flip=()=>{Z=Z.map(a=>a.slice());Z[i][j]=Z[j][i]=-Z[i][j];keepGoing()};
+    g.addEventListener('click',flip);
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+    lines.push({i,j,g,seen,hit});
+  }
+  for(let i=0;i<n;i++){const g=el('g',{'pointer-events':'none'},s);el('circle',{r:14,fill:'var(--paper)',stroke:'var(--ink)','stroke-width':1.5},g);el('text',{'text-anchor':'middle',y:5.5},g,i+1);nodes.push(g)}
+}
+function layout(ev){
+  // The eigenvector that the flow selects gives a sign to each variable.
+  const v=(dir>0?ev[n-1]:ev[0]).vector,s=v.map(x=>x<0?-1:1),flip=s[0];let c=0;
+  for(let i=0;i<n;i++){s[i]*=flip;}
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++)c+=s[i]*Z[i][j]*s[j];
+  const g=Math.max(0,dir*c/Math.sqrt(n*(n-1)))**3,two=s.some(x=>x<0)?1:0;
+  // Blend from one circle to a separate ring for each camp.
+  const camp=[1,-1].map(x=>s.flatMap((y,i)=>y===x?[i]:[])),b=g*two;
+  const target=s.map((x,i)=>{const t=-Math.PI/2+2*Math.PI*i/n,own=camp[x>0?0:1],m=own.length,
+    u=(x>0?Math.PI:0)+2*Math.PI*own.indexOf(i)/m,R=m===1?0:m===2?80:105;
+    return [(1-b)*(260+200*Math.cos(t))+b*(260-x*130+R*(m===2?0:Math.cos(u))),
+            (1-b)*(215+175*Math.sin(t))+b*(215+R*(m===2?(own[0]===i?-1:1):1.3*Math.sin(u)))]});
+  const ease=pos&&!matchMedia('(prefers-reduced-motion:reduce)').matches?.12:1;
+  let drift=0;
+  pos=target.map((p,i)=>{if(ease===1)return p;const q=pos[i],a=[q[0]+ease*(p[0]-q[0]),q[1]+ease*(p[1]-q[1])];drift=Math.max(drift,Math.hypot(p[0]-a[0],p[1]-a[1]));return a});
+  return drift;
+}
+function draw(){
+  const ev=eigen(Z),drift=layout(ev),scale=Math.sqrt(n*(n-1));
+  for(const {i,j,g,seen,hit} of lines){
+    const z=Z[i][j],ends={x1:pos[i][0],y1:pos[i][1],x2:pos[j][0],y2:pos[j][1]},w=Math.min(8,.3+2.3*Math.abs(z)*scale);
+    set(seen,{...ends,stroke:z<0?'var(--rust)':'var(--blue)','stroke-width':w.toFixed(2),'stroke-dasharray':z<0?'7 5':'none'});set(hit,ends);
+    g.setAttribute('aria-label',`Variables ${j+1} and ${i+1}, correlation ${(r*z).toFixed(2)}. Reverse the sign.`);
+  }
+  nodes.forEach((g,i)=>g.setAttribute('transform',`translate(${pos[i]})`));
+  drawTrace();drawEigen(ev);words();
+  return drift;
+}
+function drawTrace(){
+  const s=$('trace');s.replaceChildren();
+  const hi=bound(n,r,1),lo=bound(n,r,-1),y=e=>42+(hi-e)/(hi-lo)*150,T=Math.max(time,.5),x=t=>66+t/T*444;
+  for(const [e,t,dy] of [[hi,'greatest: every triad multiplies to plus',-9],[lo,'least: every triad multiplies to minus',21]]){
+    el('line',{x1:66,x2:510,y1:y(e),y2:y(e),stroke:'var(--ochre)','stroke-dasharray':'2 4'},s);
+    el('text',{x:510,y:y(e)+dy,'text-anchor':'end','font-size':15},s,t);
+    el('text',{x:58,y:y(e)+5,'text-anchor':'end','font-size':14},s,e.toFixed(Math.abs(hi-lo)<.02?4:2).replace('-','−'));
+  }
+  el('path',{d:'M'+hist.map(([t,e])=>x(t).toFixed(1)+' '+y(e).toFixed(1)).join('L'),fill:'none',stroke:'var(--ink)','stroke-width':2},s);
+  el('circle',{cx:x(time),cy:y(h),r:4.5,fill:'var(--rust)'},s);
+  el('text',{x:66,y:244,'font-size':14,fill:'var(--muted)'},s,'start');
+  el('text',{x:510,y:244,'text-anchor':'end','font-size':14,fill:'var(--muted)'},s,'flow time →');
+  s.setAttribute('aria-label',`Entropy now ${h.toFixed(4)}, between ${lo.toFixed(4)} and ${hi.toFixed(4)}`);
+}
+function drawEigen(ev){
+  const s=$('eig');s.replaceChildren();const x=t=>20+t*240;
+  el('line',{x1:x(0),x2:x(2),y1:60,y2:60,stroke:'var(--muted)'},s);
+  for(const t of [0,1,2]){el('line',{x1:x(t),x2:x(t),y1:56,y2:64,stroke:'var(--muted)'},s);el('text',{x:x(t),y:84,'text-anchor':'middle','font-size':14},s,t)}
+  for(const {value} of ev)el('circle',{cx:x(1+r*value),cy:60,r:7,fill:'var(--blue)','fill-opacity':.3,stroke:'var(--blue)','stroke-width':1.5},s);
+  const groups=[];for(const {value} of ev){const v=1+r*value,g=groups.at(-1);if(g&&v-g.v<.004)g.m++;else groups.push({v,m:1})}
+  for(const g of groups)if(g.m>1)el('text',{x:x(g.v),y:40,'text-anchor':'middle','font-size':15},s,'× '+g.m);
+  s.setAttribute('aria-label','Eigenvalues '+ev.map(e=>(1+r*e.value).toFixed(2)).join(', '));
+  $('eigCap').textContent=`Values of the entropy are ½ ln det C, in nats, so independent variables have 0. The eigenvalues always add up to ${n}. At the end one stands alone ${dir>0?'above':'below'} 1 and the other ${n-1} coincide.`;
+}
+function words(){
+  const {bad,all}=triads(Z),goal=dir>0?bad===0:bad===all;let t;
+  if(settled&&goal){
+    const a=Z[0].reduce((k,z)=>k+(dir*z>0?1:0),1),b=n-a;
+    t=dir>0?(b?`Settled: camps of ${a} and ${b}, every correlation ${(r/Math.sqrt(n*(n-1))).toFixed(3)} in size.`:`Settled: one camp, every correlation ${(r/Math.sqrt(n*(n-1))).toFixed(3)}.`)
+      :`Settled: all ${all} triads multiply to minus.`;
+  }else t=`${bad} of ${all} triads multiply to minus.${settled?' The flow is at rest here. Nudge it.':''}`;
+  if($('status').textContent!==t)$('status').textContent=t;
+  $('run').textContent=running&&!settled?'Pause':'Run';$('run').disabled=settled;
+  $('nOut').textContent=n;$('rOut').textContent=r.toFixed(2);
+  const title=dir>0?'Raising the entropy sorts correlations into two camps':'Lowering the entropy makes every triad multiply to minus';
+  if($('title').textContent!==title){$('title').textContent=title;
+    $('lead').textContent=dir>0?'Take Gaussian variables and hold the sum of their squared correlations fixed. Let the entropy rise as steeply as it can. Watch the signs: from almost every start they agree on at most two camps.'
+     :'Take Gaussian variables and hold the sum of their squared correlations fixed. Let the entropy fall as steeply as it can. From almost every start, the three signs in every triad end up multiplying to minus.'}
+}
+
+// Controls
+function heading(d){dir=d;$('up').setAttribute('aria-pressed',d>0);$('down').setAttribute('aria-pressed',d<0);keepGoing()}
+$('up').onclick=()=>{running=true;heading(1)};
+$('down').onclick=()=>{running=true;heading(-1)};
+$('run').onclick=()=>{running=!running;words()};
+$('fresh').onclick=()=>{running=true;reset(randomZ(n))};
+$('stall').onclick=()=>{ // five friends in a ring, all other pairs negative: S² = 5I
+  const S=zeros(6);for(let i=0;i<6;i++)for(let j=0;j<i;j++)S[i][j]=S[j][i]=i<5&&(i-j===1||i-j===4)?1:-1;
+  running=true;reset(unit(S))};
+$('nudge').onclick=()=>{const e=randomZ(n);Z=unit(Z.map((a,i)=>a.map((x,j)=>x+.03*e[i][j])));running=true;keepGoing()};
+$('n').oninput=e=>{running=true;reset(randomZ(+e.target.value))};
+$('r').oninput=e=>{r=+e.target.value;keepGoing()};
+page('entropy');
+
+let drift=0;
+function frame(){
+  const live=running&&!settled;
+  if(live)advance(.03);
+  if(live||drift>.3)drift=draw();
+  requestAnimationFrame(frame);
+}
+reset(randomZ(n));
+// Test hook: run to rest without animation.
+window.demo={finish(){for(let i=0;i<20000&&!settled;i++)advance(1);for(let i=0;i<80;i++)draw();return $('status').textContent},reset,randomZ,state:()=>({n,r,dir,h,settled,...triads(Z),hi:bound(n,r,1),lo:bound(n,r,-1)})};
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
