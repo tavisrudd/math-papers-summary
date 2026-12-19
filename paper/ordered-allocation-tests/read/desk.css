@@ -62,6 +62,7 @@
 #paperText figure{margin:1.6em auto;overflow:auto}
 :root[data-theme=atlas]{color-scheme:light}
 #paperText .drawing{display:block;margin:0 auto 1em;height:auto}
+#paperText .drawing a:is(:hover,:focus-visible) rect{stroke:var(--rust);stroke-width:1.2;outline:none}
 #paperText img,.citation-copy img{max-width:100%;height:auto;display:block;color-scheme:inherit}
 #paperText figcaption{max-width:none;font-size:.88em;color:var(--muted)}
 #paperText table,.citation-copy table{border-collapse:collapse;font-size:.86em}
@@ -70,6 +71,9 @@
 #paperText li{margin-bottom:.5em}
 #paperText li:has(>p:first-child>strong:first-child){list-style:none}
 #paperText .bibliography{font-size:.9em}
+#paperText .series-verse{margin:1em auto;font-size:var(--fs)}
+#paperText .series-verse td{border:0;padding:.1em .5em;vertical-align:baseline}
+#paperText .series-verse td:first-child{font-size:var(--fs-small)}
 #paperText a:hover{text-decoration:underline}
 #compScroll{padding:.55em var(--edge) 1em}
 .current{justify-content:space-between;align-items:baseline}

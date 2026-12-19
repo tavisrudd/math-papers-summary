@@ -88,7 +88,6 @@ function directory() {
     a.style.setProperty('--pos', -(sprite.offset + sprite.step * i) + 'px');
     const meta = make('span', '', 'meta');
     meta.append(make('span', label), make('span', range, 'number'));
-    if (key === 'CL') meta.append(make('small', 'Clebsch and conference matrices'));
     a.append(make('i'), meta);
     notes.append(a);
   });
@@ -162,7 +161,7 @@ function journey(prefix, i) {
     const stop = make('li', '', 'stop');
     const heading = make('h3');
     heading.append(make('span', letter, 'letter'), make('span', label),
-      link(fieldId(p.area), p.subject || fields[p.area].label, 'subject'));
+      link(fieldId(p.area), fields[p.area].label, 'subject'));
     const source = link(id, p.title, 'source');
     const detail = make('details');
     const summary = make('summary', (id === 'ERG' ? 'Software' : 'Paper '+p.n) + ' · headline');
@@ -178,7 +177,8 @@ function journey(prefix, i) {
   notes.append(link(prefix+next,'Next · '+items[next].title+' →','jump'));
 }
 function render() {
-  const hash = location.hash.slice(1);
+  // The former series region; its series now has its own page.
+  const hash = location.hash.slice(1).replace(/^fieldCL(-continued)?$/, 'fieldFG');
   const id = Object.hasOwn(links,hash) ? hash : 'papers';
   const mode = id[0] === 'q' ? 2 : id[0] === 'r' ? 1 : 0;
   if (el('paper-dialog').open) el('paper-dialog').close();

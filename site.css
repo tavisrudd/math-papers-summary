@@ -272,6 +272,8 @@ nav a {white-space:nowrap}
 .paper-group summary:hover span {text-decoration:underline}
 .paper-group small {float:right;margin-left:.75rem}
 .paper-group .listing {margin:0 0 1em clamp(2.4rem,4vw,3.5rem)}
+.row[data-part] {justify-content:flex-start}
+.row[data-part]::before {content:attr(data-part);flex:0 0 1.6em;color:var(--muted)}
 .reader-entry {position:relative}
 .reader-sigil {
   position:absolute;right:calc(100% + .12em);top:.75em;

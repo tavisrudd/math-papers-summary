@@ -13,7 +13,7 @@ quoted from the owning paper's ledger.
 - [Grid Enumeration and Data Structures](#grid-enumeration-and-data-structures)
 - [Approximation and Simulation](#approximation-and-simulation)
 - [Exact Sampling Distributions](#exact-sampling-distributions)
-- [The Clebsch and Conference-Matrix Series](#the-clebsch-and-conference-matrix-series)
+- [Dynamical Systems on Networks](#dynamical-systems-on-networks)
 - [Finite Geometry, Arcs, and Reed–Solomon Codes](#finite-geometry-arcs-and-reedsolomon-codes)
 - [Quantum Information and Linear Recovery](#quantum-information-and-linear-recovery)
 
@@ -74,6 +74,40 @@ Universal `CH₀`-triviality is necessary for stable rationality, yet here it co
 Identifies the five-sheet packet of stable principal gluing kernels on the nonstandard `A₅`-invariant cubic pencil with the root and discriminant resolvents of the ordered two-torsion torsor on its elliptic norm axis, with the level-six modular diagram, exact monodromy, and chordal boundary geometry.
 
 > **Abstract.** The nonstandard A₅-invariant pencil of cubic threefolds carries a five-sheet packet of stable principal gluing kernels: three rational and two golden. We identify it with the two proper quotients of the ordered E[2]-torsor on the actual elliptic norm axis: the rational triple is the root cover, and the golden pair is its sign, or discriminant, cover. For the signed cubic parameter t, put T = 81t². The norm-axis period is j = (T + 27)(T + 3)³/T; the root and sign resolvents are X₀(6) and r² = T, and their common Galois closure belongs to Γ₀(3) ∩ Γ(2). Pullback to the signed cubic line splits the sign cover and turns the root cover into a cyclic A₃-splitting cover, ramified exactly over the fibres with five A₂-points. We separate the modular cusps from the other cubic degenerations and identify the chordal hyperelliptic limit with an elliptic fifth power at the same modular value.
+
+---
+
+### The Clebsch Cubic: Hitchin's Icosahedral Double Cover and Conference-Matrix Rigidity
+
+[PDF](https://tavisrudd.github.io/clebsch-passages/clebsch_passages.pdf) · [Repository](https://github.com/tavisrudd/clebsch-passages) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682515-blue.svg)](https://doi.org/10.5281/zenodo.21682515) · First public deposit 2026-07-29 ([10.5281/zenodo.21682516](https://doi.org/10.5281/zenodo.21682516))
+
+Determines the exact arithmetic equation `z² = 5J₀` of Hitchin's icosahedral incidence cover, tracks the resulting conference cubic through four equivalent operator descriptions and degree-six harmonics, and independently proves exchange-spectrum rigidity and sharp two-graph reconstruction from aligned four-sets.
+
+> **Abstract.** Let H be the rational seven-space of harmonic cubics. Hitchin's icosahedral incidence variety is generically a degree-two cover of P(H). We prove three groups of results. First, its function field is Q(P(H))(√(5J₀)), where J₀ is the rational equation of the reduced branch sextic normalized by ιₜ*J₀ = 16σ₃² on the Clebsch chart. The complete reduced fibre over [xyz] has residue algebra Q(√5) and determines the twist; the finite Stein algebra is O ⊕ O(−3) with multiplication z² = 5J₀.
+>
+> Second, after an ordering, chart lift, outer labels, and Petersen labels are fixed as a marking datum, the two sheets correspond to the marked conference pairs (C,Z) and (−C,−Z); the sheet alone supplies none of that marking. The triangle-product cubic and its six outer translates admit four equivalent descriptions—triangle-product formula, middle-exterior diagonal, commutator Pfaffian, and oriented spectral-block determinant—giving the signed Joubert–Segre–Igusa–Clebsch chain. For a real symmetric zero-diagonal matrix with nonzero off-diagonal entries, nonzero proportionality of its commutator Pfaffian to its triangle cubic forces n = 6 and A² = λI. In the equal-modulus case this identifies the pentagon conference class up to scale, switching, and relabelling. Under the marked Petersen pair-sum comparison, the degree-six zonal-harmonic cubic restricts exactly to −784000σ₃/1247103: a relative sign comparison between cubics on different spaces, not an identification of their ambient harmonic representations.
+>
+> Third, independently of Hitchin's cover, cut-independence of the balanced exchange spectrum singles out order six. For n ≥ 7, the single bit recording whether each four-set is aligned reconstructs every two-graph up to complement, and the bound is sharp; hence the determinant-(−3) four-blocks recover every symmetric conference signing of order at least ten up to switching and global negation. The characteristic-zero incidence theorem is independent of the unresolved problem of determining the exact finite set of primes over which the geometric incidence comparison spreads out.
+
+---
+
+### Chordal and Conference Cubics: Golden Frame Determinants of the Icosahedral Pencil
+
+[PDF](https://tavisrudd.github.io/chordal-conference-reconstruction/chordal_conference_reconstruction.pdf) · [Repository](https://github.com/tavisrudd/chordal-conference-reconstruction) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21895530-blue.svg)](https://doi.org/10.5281/zenodo.21895530) · First public deposit 2026-08-12 ([10.5281/zenodo.21895531](https://doi.org/10.5281/zenodo.21895531))
+
+Identifies the `A₅`-invariant cubic pencil on six points in every characteristic other than 2, 3 and 5: it is spanned by the Segre cubic and the six-nodal conference cubic, its two chordal members are `5s ± 3√5·c`, and each is the determinant of the frame of the six icosahedral axes in an eigenspace of the conference matrix. The conference cubic or the chordal pair reconstructs the six points and the group; the choice of one chordal cubic is a residual `C₂`-torsor, a square root of 5 twisted by the sign of the two-graph. In characteristic zero a Gröbner-basis computation shows that the only other singular members are two `5A₂`-cubics, and gives the orders of the discriminant on the pencil.
+
+> **Abstract.** Let A₅ act transitively on a six-element set Ω, and let A be the five-dimensional module of vectors of coordinate sum zero over a field of characteristic other than 2, 3 and 5. We prove that the invariant cubic forms on A are spanned by the Segre cubic s = Σ x_ω³ and the triangle cubic c of the invariant conference two-graph, and that the chordal members of this pencil, the cubics singular along a rational normal quartic found over ℂ by Pinardin and Zhang, are exactly 5s ± 3√5·c. The mechanism is the golden idempotent (I + S/√5)/2 of the conference matrix S: the chordal cubics are the determinants of the frame operators of the six icosahedral axes in the two eigenspaces of S, and c is the determinant of the cross frame between them. The conference cubic, whose singular points are six nodes, has automorphism group S₅ and determines the six points, the group and the pencil; so does the pair of chordal cubics, but not a single one, and the choice between the two is a choice of √5 twisted by the sign of the two-graph, a residual C₂-torsor. In characteristic zero the singular members of the pencil are s, c, the two chordal members and two members with five A₂-singularities; this last statement rests on a Gröbner-basis computation.
+
+---
+
+### Equivariant Pfaffian Presentations of the Icosahedral Cubic Pencil
+
+[PDF](https://tavisrudd.github.io/icosahedral-cubic-pencil/icosahedral_cubic_pencil.pdf) · [Repository](https://github.com/tavisrudd/icosahedral-cubic-pencil) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25031479-blue.svg)](https://doi.org/10.5281/zenodo.25031479) · First public deposit 2026-12-10 ([10.5281/zenodo.25031480](https://doi.org/10.5281/zenodo.25031480))
+
+The sixth paper of the Clebsch series: the pencil that carries the earlier papers' cubics, with its equivariant Pfaffian presentations counted by a torsor of order three and placed on the modular curve `X₀(3)`.
+
+> **Abstract.** The cubic threefolds invariant under the icosahedral group A₅, acting irreducibly on ℙ⁴, form a pencil, spanned by the Segre cubic and the six-nodal conference cubic and containing the Fermat and Klein cubics. We prove that every member is the Pfaffian of a skew matrix of linear forms equivariant for the binary icosahedral group, as Ballard, Duncan and Zhang expected; this gives a second proof that the smooth members are A₅-unirational. A smooth member has exactly three such presentations, and the number three is arithmetic: the presentations form a torsor under the A₅-fixed part of the intermediate Jacobian, a group of order three with the Galois structure of the kernel of a three-isogeny of elliptic curves parametrized by the modular curve X₀(3). The intermediate Jacobian is isogenous to the fifth power of one of these curves. We locate the Fermat and Klein cubics at two Galois orbits of CM points. For any finite list of nonzero rational parameters t up to sign, we prove that one suitably chosen prime distinguishes all the corresponding members by point count.
 
 ---
 
@@ -549,89 +583,7 @@ The positive weights are relative precisions normalized to sum to one. After cen
 
 ---
 
-## The Clebsch and Conference-Matrix Series
-
-### Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus
-
-[PDF](https://tavisrudd.github.io/clebsch-rigidity/clebsch_rigidity.pdf) · [Repository](https://github.com/tavisrudd/clebsch-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21652792-blue.svg)](https://doi.org/10.5281/zenodo.21652792) · First public deposit 2026-07-28 ([10.5281/zenodo.21652793](https://doi.org/10.5281/zenodo.21652793))
-
-Draw six points in `PG(2,11)`, no three in a line. Draw all fifteen lines through pairs of them, then erase everything except the points the lines missed. Can we recognize the code those six points defined? If the points left over lie on a conic, they fill it, and the six original points must form a Clebsch hexagon up to projective equivalence. The counting argument is a special case of the identity in *Secant Defects with Prescribed Holes*.
-
-> **Abstract.** Let A be a six-arc in PG(2,11) and let U(A) be the projective points on no chord of A: the projective deep-hole syndrome locus of its [6,3,4]₁₁ MDS code. We prove that U(A) lies on a conic if and only if A is projectively equivalent to the Clebsch hexagon, and then U(A) is exactly a nonsingular conic. The deep-hole locus is thus a recognition invariant for the non-GRS Clebsch code up to monomial equivalence: from this locus we recover the parity-check geometry, the conic then determines its polarity, and Dye's theorem identifies the stabilizer as A₅. From the decoder multiplicities we recover the Brianchon points, the self-polar triangles, and an intrinsic bipartition of the three-coordinate supports.
->
-> From nearest-codeword ambiguity we reconstruct a complementary pair of conference two-graphs, equivalently a conference matrix up to switching and global negation. Either signed orbital representative satisfies B² = 5I, and the switching-invariant triangle products cᵢⱼₖ = BᵢⱼBⱼₖBₖᵢ give the support cubic, the sole nonsymmetric term in the diagonal determinant pencil of B. The decoder data thus yield incidence, symmetry, the conference structure, and the integral quadratic order Z[B] ≃ Z[√5].
->
-> We prove rigidity from a universal chord-defect identity and a partial-cover bound, and deduce one uniform consequence: any k-arc whose uncovered locus is a nonsingular conic has q odd and 2k − 3 ≤ q ≤ (k(k − 1) + 3)/3, so for each fixed k the all-field conic-filling existence problem reduces to finitely many field orders.
-
-#### Computational Strengthenings of Clebsch Syndrome Rigidity *(companion)*
-
-[PDF](https://tavisrudd.github.io/clebsch-rigidity/clebsch_rigidity_computational_companion.pdf) · [Repository](https://github.com/tavisrudd/clebsch-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21652792-blue.svg)](https://doi.org/10.5281/zenodo.21652792) · First public deposit 2026-07-28 ([10.5281/zenodo.21652793](https://doi.org/10.5281/zenodo.21652793))
-
-Housed in `clebsch-rigidity`, this computational companion separates exhaustive finite checks from the conceptual proof and shows that `q = 11` is the unique field order admitting a conic-filling six-arc.
-
-> **Abstract.** For a projective arc A ⊂ PG(2,q), let U(A) be the points on no chord of A. The geometric paper proves, without an exhaustive classification of six-arcs over F₁₁, that a six-arc in PG(2,11) whose uncovered locus lies on a conic is the Clebsch hexagon. Here exact finite computation sharpens and extends that result. There are fifteen projective classes of six-arcs over F₁₁; the Clebsch class is the unique one whose uncovered locus is contained in a cubic, and it is separated from every other class by a four-point gap in uncovered-set size. A Sylvester-graph obstruction shows that q = 11 is the only field order admitting a conic-filling six-arc. Exhaustive orbit searches then classify all conic-filling arcs through eight points: only the projective four-frame over F₅ and the Clebsch six-arc over F₁₁ occur. The companion also preserves the original q = 13 computations underlying *Reconstructing PG(2,13), Its Conic, and Polarity from the Minimum Words of a Binary Conic Code*, which gives the passant-code reconstruction theorem a standalone structural and reproducible account. The finite claims are accompanied by exact replay routes and a claim-by-claim trust ledger.
-
----
-
-### Quadratic Trade Rigidity and Cubic Orientation in Conic Matching Quotients
-
-[PDF](https://tavisrudd.github.io/clebsch-factorization/clebsch_factorization.pdf) · [Repository](https://github.com/tavisrudd/clebsch-factorization) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682217-blue.svg)](https://doi.org/10.5281/zenodo.21682217) · First public deposit 2026-07-29 ([10.5281/zenodo.21682218](https://doi.org/10.5281/zenodo.21682218))
-
-Pair up the marked points on a conic and draw a chord for each pair. On the conic itself we see the same endpoints however we pair them. What trace of the pairing survives off the conic? In two exceptional orbits over odd finite fields there is a way to assign two weights to the matchings so that every signed moment through degree two vanishes. A cubic moment finally tells the two groups apart.
-
-> **Abstract.** A perfect matching of marked points on a conic determines a product of secant lines; restricting that product to the conic forgets the pairing. Among full PGL₂(q)-orbits of such matchings over odd finite fields, we classify those whose conic-quotient evaluation space has a one-dimensional strength-two trade—a signed relation annihilating all quadratic coordinate products—generated by a two-valued vector: exactly two such orbits occur, the balanced B₃/F₇ and H₃/F₁₁ orbits. Targeted modular detectors, made exhaustive by Faber's tame subgroup theorem, exclude every other orbit without a field census. From the trade we reconstruct the two complementary sheets up to interchange, assuming neither self-association nor Gorensteinness, and we orient them by the first nonzero signed moment: the signed moments vanish through degree two, and that first survivor is an anti-invariant cubic.
->
-> We prove the matching hypothesis sharp. For either surviving stabilizer the fixed locus in the ambient conic-product fiber is an affine line of q pairwise nonconjugate rational points: q − 2 of them are nonmatching orbits satisfying the same trade condition, one is the coalescence parameter, and only the matching point splits completely into linear factors. The exceptional one-factorizations are classical; the boundary we isolate is that fixed line and its unique completely split point.
->
-> The 14- and 22-point homogenizations are self-associated and arithmetically Gorenstein, with the cubic as the Macaulay inverse system of an Artinian reduction—a consequence of general self-dual-code criteria for the Schur square, not a hypothesis.
-
----
-
-### The Clebsch Cubic: Hitchin's Icosahedral Double Cover and Conference-Matrix Rigidity
-
-[PDF](https://tavisrudd.github.io/clebsch-passages/clebsch_passages.pdf) · [Repository](https://github.com/tavisrudd/clebsch-passages) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682515-blue.svg)](https://doi.org/10.5281/zenodo.21682515) · First public deposit 2026-07-29 ([10.5281/zenodo.21682516](https://doi.org/10.5281/zenodo.21682516))
-
-Determines the exact arithmetic equation `z² = 5J₀` of Hitchin's icosahedral incidence cover, tracks the resulting conference cubic through four equivalent operator descriptions and degree-six harmonics, and independently proves exchange-spectrum rigidity and sharp two-graph reconstruction from aligned four-sets.
-
-> **Abstract.** Let H be the rational seven-space of harmonic cubics. Hitchin's icosahedral incidence variety is generically a degree-two cover of P(H). We prove three groups of results. First, its function field is Q(P(H))(√(5J₀)), where J₀ is the rational equation of the reduced branch sextic normalized by ιₜ*J₀ = 16σ₃² on the Clebsch chart. The complete reduced fibre over [xyz] has residue algebra Q(√5) and determines the twist; the finite Stein algebra is O ⊕ O(−3) with multiplication z² = 5J₀.
->
-> Second, after an ordering, chart lift, outer labels, and Petersen labels are fixed as a marking datum, the two sheets correspond to the marked conference pairs (C,Z) and (−C,−Z); the sheet alone supplies none of that marking. The triangle-product cubic and its six outer translates admit four equivalent descriptions—triangle-product formula, middle-exterior diagonal, commutator Pfaffian, and oriented spectral-block determinant—giving the signed Joubert–Segre–Igusa–Clebsch chain. For a real symmetric zero-diagonal matrix with nonzero off-diagonal entries, nonzero proportionality of its commutator Pfaffian to its triangle cubic forces n = 6 and A² = λI. In the equal-modulus case this identifies the pentagon conference class up to scale, switching, and relabelling. Under the marked Petersen pair-sum comparison, the degree-six zonal-harmonic cubic restricts exactly to −784000σ₃/1247103: a relative sign comparison between cubics on different spaces, not an identification of their ambient harmonic representations.
->
-> Third, independently of Hitchin's cover, cut-independence of the balanced exchange spectrum singles out order six. For n ≥ 7, the single bit recording whether each four-set is aligned reconstructs every two-graph up to complement, and the bound is sharp; hence the determinant-(−3) four-blocks recover every symmetric conference signing of order at least ten up to switching and global negation. The characteristic-zero incidence theorem is independent of the unresolved problem of determining the exact finite set of primes over which the geometric incidence comparison spreads out.
-
----
-
-### Chordal and Conference Cubics: Golden Frame Determinants of the Icosahedral Pencil
-
-[PDF](https://tavisrudd.github.io/chordal-conference-reconstruction/chordal_conference_reconstruction.pdf) · [Repository](https://github.com/tavisrudd/chordal-conference-reconstruction) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21895530-blue.svg)](https://doi.org/10.5281/zenodo.21895530) · First public deposit 2026-08-12 ([10.5281/zenodo.21895531](https://doi.org/10.5281/zenodo.21895531))
-
-Identifies the `A₅`-invariant cubic pencil on six points in every characteristic other than 2, 3 and 5: it is spanned by the Segre cubic and the six-nodal conference cubic, its two chordal members are `5s ± 3√5·c`, and each is the determinant of the frame of the six icosahedral axes in an eigenspace of the conference matrix. The conference cubic or the chordal pair reconstructs the six points and the group; the choice of one chordal cubic is a residual `C₂`-torsor, a square root of 5 twisted by the sign of the two-graph. In characteristic zero a Gröbner-basis computation shows that the only other singular members are two `5A₂`-cubics, and gives the orders of the discriminant on the pencil.
-
-> **Abstract.** Let A₅ act transitively on a six-element set Ω, and let A be the five-dimensional module of vectors of coordinate sum zero over a field of characteristic other than 2, 3 and 5. We prove that the invariant cubic forms on A are spanned by the Segre cubic s = Σ x_ω³ and the triangle cubic c of the invariant conference two-graph, and that the chordal members of this pencil, the cubics singular along a rational normal quartic found over ℂ by Pinardin and Zhang, are exactly 5s ± 3√5·c. The mechanism is the golden idempotent (I + S/√5)/2 of the conference matrix S: the chordal cubics are the determinants of the frame operators of the six icosahedral axes in the two eigenspaces of S, and c is the determinant of the cross frame between them. The conference cubic, whose singular points are six nodes, has automorphism group S₅ and determines the six points, the group and the pencil; so does the pair of chordal cubics, but not a single one, and the choice between the two is a choice of √5 twisted by the sign of the two-graph, a residual C₂-torsor. In characteristic zero the singular members of the pencil are s, c, the two chordal members and two members with five A₂-singularities; this last statement rests on a Gröbner-basis computation.
-
----
-
-### Equivariant Pfaffian Presentations of the Icosahedral Cubic Pencil
-
-[PDF](https://tavisrudd.github.io/icosahedral-cubic-pencil/icosahedral_cubic_pencil.pdf) · [Repository](https://github.com/tavisrudd/icosahedral-cubic-pencil) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25031479-blue.svg)](https://doi.org/10.5281/zenodo.25031479) · First public deposit 2026-12-10 ([10.5281/zenodo.25031480](https://doi.org/10.5281/zenodo.25031480))
-
-The sixth paper of the Clebsch series: the pencil that carries the earlier papers' cubics, with its equivariant Pfaffian presentations counted by a torsor of order three and placed on the modular curve `X₀(3)`.
-
-> **Abstract.** The cubic threefolds invariant under the icosahedral group A₅, acting irreducibly on ℙ⁴, form a pencil, spanned by the Segre cubic and the six-nodal conference cubic and containing the Fermat and Klein cubics. We prove that every member is the Pfaffian of a skew matrix of linear forms equivariant for the binary icosahedral group, as Ballard, Duncan and Zhang expected; this gives a second proof that the smooth members are A₅-unirational. A smooth member has exactly three such presentations, and the number three is arithmetic: the presentations form a torsor under the A₅-fixed part of the intermediate Jacobian, a group of order three with the Galois structure of the kernel of a three-isogeny of elliptic curves parametrized by the modular curve X₀(3). The intermediate Jacobian is isogenous to the fifth power of one of these curves. We locate the Fermat and Klein cubics at two Galois orbits of CM points. For any finite list of nonzero rational parameters t up to sign, we prove that one suitably chosen prime distinguishes all the corresponding members by point count.
-
----
-
-### Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy
-
-[PDF](https://tavisrudd.github.io/conference-cut-spectra/conference_cut_spectra.pdf) · [Repository](https://github.com/tavisrudd/conference-cut-spectra) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21766747-blue.svg)](https://doi.org/10.5281/zenodo.21766747) · First public deposit 2026-08-03 ([10.5281/zenodo.21766748](https://doi.org/10.5281/zenodo.21766748))
-
-Split six positions into two teams of three. What changes in the exchange spectrum if we swap players? For a real symmetric conference matrix all ten splits give `1/5, 4/5, 4/5`. To see why, take two rows from one team. Their inner product across the other team has to cancel the contribution from their one remaining teammate. Among real symmetric conference matrices, six is the only nontrivial order with this property.
-
-> **Abstract.** Let C be a symmetric conference matrix of order 2d, put q = 2d − 1, and for a balanced half Y write R = C[Y,Yᶜ]. We study the exchange spectrum spec(RRᵀ/q) and prove that it is independent of Y exactly when d ≤ 3. Since the order-two case is trivial and no symmetric conference matrix of order four exists, order six is the unique nontrivial case; its spectrum is {1/5, 4/5, 4/5}. For the associated diagonal-control transfer, the twenty balanced sign vectors in {±1}⁶ are exactly the maximizers of each degree-three Schur sector over [−1,1]⁶.
->
-> For Hermitian conference matrices of order six, the conference identities fix the first two exchange moments, while squared real triangle holonomy parametrizes the complete Pareto frontier of the three degree-three sectors. Cutwise constancy of any one sector holds exactly for matrices equivalent, under switching and permutation, to a real symmetric conference matrix. An averaged squared-holonomy defect bounds the Frobenius distance from that class globally from below and locally from above. We interpret the order-six transfer through a conference interferometer, separating intrinsic, oriented, and calibrated observables and identifying the external resource required for direct three-fermion emulation; this is a theory and design-limit analysis, not a report of a built device. In arbitrary real dimension, singular values classify unframed port transfers; for invertible transfers, orientation adds exactly the determinant sign, and the determinant is, up to scale, the unique minimal-degree orientation-covariant polynomial.
-
----
+## Dynamical Systems on Networks
 
 ### Noise Chooses Six States: Barrierless Switching of Ten Kuramoto Oscillators
 
@@ -660,16 +612,6 @@ In the split square, escaping to lower energy and reaching synchrony cost the sa
 When friends of friends influence one another, almost every symmetric group ends in at most two camps. Every other resting state has a direction in which small changes grow.
 
 > **Abstract.** In the pure-influence model of structural balance, appraisals evolve by Ẋ = X² with the diagonal deleted, so that nobody appraises themselves. We prove that from Lebesgue-almost every symmetric start the group ends as one friendly faction, or as two that are friendly inside and hostile to each other. This is the symmetric case of a conjecture of Cisneros-Velarde, Friedkin, Proskurnikov and Bullo. The appraisals diverge in finite time, and the ratios of their magnitudes tend to one. The reason is convexity of the square, which gives every unbalanced equilibrium of the normalized gradient flow an unstable direction. For random starts whose law has a density and is unchanged when one individual's appraisals all reverse sign, the 2ⁿ⁻¹ balanced states are equally likely. The asymmetric case remains open.
-
----
-
-### Strength-Two Trades and Transversal Cubic Gates: The Clebsch Cubic-Phase Codes and Their Magic
-
-[PDF](https://tavisrudd.github.io/clebsch-cubic-phase/clebsch-cubic-phase.pdf) · [Repository](https://github.com/tavisrudd/clebsch-cubic-phase) · [![Concept DOI](https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.22666172-blue.svg)](https://doi.org/10.5281/zenodo.22666172) · First public deposit 2026-09-08 ([10.5281/zenodo.22666173](https://doi.org/10.5281/zenodo.22666173))
-
-Turns strength-two signed trades into high-rate error-detecting qudit codes whose surviving third moment is a transversal logical cubic phase, certifying genuine multipartite non-product magic for `[[22,10,2]]₁₁` and a direct-preparation advantage for `[[14,6,2]]₇` under a declared noise and distillation menu.
-
-> **Abstract.** Can a symmetric point configuration define a multiqudit phase resource whose structure and preparation cost can both be certified? We study this question through strength-two signed trades: cancellation of their quadratic moments makes the third moment a transversal logical phase. Conic matchings give error-detecting codes with binary-invariant logical cubics, while an elementary translation trade supplies the same [[2p,p−1,2]]_p parameters at every prime p ≥ 5. Exact Hessian-rank censuses identify the conic resources through their Pauli spectra. The ten-qudit example over F₁₁ is not Clifford-equivalent to a product across any bipartition. For the six-qudit example over F₇, joint preparation beats a specified independent primitive-distillation menu at the same target block infidelity: fewer than 16.116 raw inputs versus a lower bound of 54, or 36 when all weighted cubic types have unit cost. This comparison assumes independent uniform Z noise, ideal Clifford operations, and input error at most 1%. A chordal restriction of the logical phase explains how geometric sign choices act as gate inversion and changes of logical frame.
 
 ---
 
@@ -718,6 +660,42 @@ Distributes the overlap loss of a complete cap in `PG(d,q)` over its hyperplane 
 How much difference can a fraction of a line make? Count the maximal secants through each point, keeping separate tallies on and off the arc. Suppose the average in one tally is halfway between two and three. A point with two lines gives one pair and a point with three gives three pairs. Substituting 2.5 in the formula for counting pairs gives less than their average of two. Across the plane, such discrepancies can raise the lower bound on the size of a complete arc by an amount proportional to the order of the plane.
 
 > **Abstract.** We study complete (k,n)-arcs through the numbers of maximal secants incident with each point. Splitting the exact block-pair count between the arc and its complement gives sharp integer bounds for both degree sequences; their real relaxation recovers the classical incidence bound. On every rational equality family with integral limiting degrees, the integer remainders give a positive linear improvement. For each factorization λ = uv, we make this improvement explicit when every external point lies on at least λ maximal secants. On characteristic-compatible families, near equality forces bounded modular repair, and completeness converts each repair point into further linear excess. In characteristic three, exact moment identities produce a small-weight word in the projective-plane line code. Its short line representation excludes a fixed linear neighborhood of the modular-repair bound and proves t_{2q/3+1}(2,q) ≥ q²/3 + 5q/3 − o(q) for q = 3^h. At the exact linear endpoint, the three-line equality cases reduce to two triangular cores, and both are impossible for all sufficiently large fields. An analogous parity argument improves the characteristic-two bound under double maximal-secant coverage. The integer theorem also applies to selected blocks of symmetric designs and to minimal multiple blocking sets and nonextendible projective codes.
+
+---
+
+### Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus
+
+[PDF](https://tavisrudd.github.io/clebsch-rigidity/clebsch_rigidity.pdf) · [Repository](https://github.com/tavisrudd/clebsch-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21652792-blue.svg)](https://doi.org/10.5281/zenodo.21652792) · First public deposit 2026-07-28 ([10.5281/zenodo.21652793](https://doi.org/10.5281/zenodo.21652793))
+
+Draw six points in `PG(2,11)`, no three in a line. Draw all fifteen lines through pairs of them, then erase everything except the points the lines missed. Can we recognize the code those six points defined? If the points left over lie on a conic, they fill it, and the six original points must form a Clebsch hexagon up to projective equivalence. The counting argument is a special case of the identity in *Secant Defects with Prescribed Holes*.
+
+> **Abstract.** Let A be a six-arc in PG(2,11) and let U(A) be the projective points on no chord of A: the projective deep-hole syndrome locus of its [6,3,4]₁₁ MDS code. We prove that U(A) lies on a conic if and only if A is projectively equivalent to the Clebsch hexagon, and then U(A) is exactly a nonsingular conic. The deep-hole locus is thus a recognition invariant for the non-GRS Clebsch code up to monomial equivalence: from this locus we recover the parity-check geometry, the conic then determines its polarity, and Dye's theorem identifies the stabilizer as A₅. From the decoder multiplicities we recover the Brianchon points, the self-polar triangles, and an intrinsic bipartition of the three-coordinate supports.
+>
+> From nearest-codeword ambiguity we reconstruct a complementary pair of conference two-graphs, equivalently a conference matrix up to switching and global negation. Either signed orbital representative satisfies B² = 5I, and the switching-invariant triangle products cᵢⱼₖ = BᵢⱼBⱼₖBₖᵢ give the support cubic, the sole nonsymmetric term in the diagonal determinant pencil of B. The decoder data thus yield incidence, symmetry, the conference structure, and the integral quadratic order Z[B] ≃ Z[√5].
+>
+> We prove rigidity from a universal chord-defect identity and a partial-cover bound, and deduce one uniform consequence: any k-arc whose uncovered locus is a nonsingular conic has q odd and 2k − 3 ≤ q ≤ (k(k − 1) + 3)/3, so for each fixed k the all-field conic-filling existence problem reduces to finitely many field orders.
+
+#### Computational Strengthenings of Clebsch Syndrome Rigidity *(companion)*
+
+[PDF](https://tavisrudd.github.io/clebsch-rigidity/clebsch_rigidity_computational_companion.pdf) · [Repository](https://github.com/tavisrudd/clebsch-rigidity) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21652792-blue.svg)](https://doi.org/10.5281/zenodo.21652792) · First public deposit 2026-07-28 ([10.5281/zenodo.21652793](https://doi.org/10.5281/zenodo.21652793))
+
+Housed in `clebsch-rigidity`, this computational companion separates exhaustive finite checks from the conceptual proof and shows that `q = 11` is the unique field order admitting a conic-filling six-arc.
+
+> **Abstract.** For a projective arc A ⊂ PG(2,q), let U(A) be the points on no chord of A. The geometric paper proves, without an exhaustive classification of six-arcs over F₁₁, that a six-arc in PG(2,11) whose uncovered locus lies on a conic is the Clebsch hexagon. Here exact finite computation sharpens and extends that result. There are fifteen projective classes of six-arcs over F₁₁; the Clebsch class is the unique one whose uncovered locus is contained in a cubic, and it is separated from every other class by a four-point gap in uncovered-set size. A Sylvester-graph obstruction shows that q = 11 is the only field order admitting a conic-filling six-arc. Exhaustive orbit searches then classify all conic-filling arcs through eight points: only the projective four-frame over F₅ and the Clebsch six-arc over F₁₁ occur. The companion also preserves the original q = 13 computations underlying *Reconstructing PG(2,13), Its Conic, and Polarity from the Minimum Words of a Binary Conic Code*, which gives the passant-code reconstruction theorem a standalone structural and reproducible account. The finite claims are accompanied by exact replay routes and a claim-by-claim trust ledger.
+
+---
+
+### Quadratic Trade Rigidity and Cubic Orientation in Conic Matching Quotients
+
+[PDF](https://tavisrudd.github.io/clebsch-factorization/clebsch_factorization.pdf) · [Repository](https://github.com/tavisrudd/clebsch-factorization) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682217-blue.svg)](https://doi.org/10.5281/zenodo.21682217) · First public deposit 2026-07-29 ([10.5281/zenodo.21682218](https://doi.org/10.5281/zenodo.21682218))
+
+Pair up the marked points on a conic and draw a chord for each pair. On the conic itself we see the same endpoints however we pair them. What trace of the pairing survives off the conic? In two exceptional orbits over odd finite fields there is a way to assign two weights to the matchings so that every signed moment through degree two vanishes. A cubic moment finally tells the two groups apart.
+
+> **Abstract.** A perfect matching of marked points on a conic determines a product of secant lines; restricting that product to the conic forgets the pairing. Among full PGL₂(q)-orbits of such matchings over odd finite fields, we classify those whose conic-quotient evaluation space has a one-dimensional strength-two trade—a signed relation annihilating all quadratic coordinate products—generated by a two-valued vector: exactly two such orbits occur, the balanced B₃/F₇ and H₃/F₁₁ orbits. Targeted modular detectors, made exhaustive by Faber's tame subgroup theorem, exclude every other orbit without a field census. From the trade we reconstruct the two complementary sheets up to interchange, assuming neither self-association nor Gorensteinness, and we orient them by the first nonzero signed moment: the signed moments vanish through degree two, and that first survivor is an anti-invariant cubic.
+>
+> We prove the matching hypothesis sharp. For either surviving stabilizer the fixed locus in the ambient conic-product fiber is an affine line of q pairwise nonconjugate rational points: q − 2 of them are nonmatching orbits satisfying the same trade condition, one is the coalescence parameter, and only the matching point splits completely into linear factors. The exceptional one-factorizations are classical; the boundary we isolate is that fixed line and its unique completely split point.
+>
+> The 14- and 22-point homogenizations are self-associated and arithmetically Gorenstein, with the cubic as the Macaulay inverse system of an Artinian reduction—a consequence of general self-dual-code criteria for the Schur square, not a hypothesis.
 
 ---
 
@@ -798,6 +776,18 @@ Seven points carry the seven nonzero binary triples. Draw the edges of their pun
 A few damaged lines can make a local prediction ambiguous. If two lines each see most of the allowed damage, their neighborhoods must overlap. The first uncertain line tells the reader where to spend the second batch, even when later digits have yet to be decoded.
 
 > **Abstract.** We study the number of records needed to recover a whole message from a corrupted array indexed by the lines of a finite projective space. Each record measures how the lifted points on one line depart from linearity. For a fixed field and $U$ points, we prove that two batches of randomized reads suffice with $O(U)$ probes at the full unique decoding radius. Both fixed randomized lists and deterministic adaptive strategies require $\Omega(U^2)$ probes for the same success probability of two thirds. With probability at least two thirds, the first inconclusive local vote, if any, identifies enough lines to cover every later request for data. The bounds hold at every finite precision when a probe returns the complete record. Deciding whether the input meets the fault promise requires order $U^2$ probes even with randomized adaptation.
+
+---
+
+### Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy
+
+[PDF](https://tavisrudd.github.io/conference-cut-spectra/conference_cut_spectra.pdf) · [Repository](https://github.com/tavisrudd/conference-cut-spectra) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21766747-blue.svg)](https://doi.org/10.5281/zenodo.21766747) · First public deposit 2026-08-03 ([10.5281/zenodo.21766748](https://doi.org/10.5281/zenodo.21766748))
+
+Split six positions into two teams of three. What changes in the exchange spectrum if we swap players? For a real symmetric conference matrix all ten splits give `1/5, 4/5, 4/5`. To see why, take two rows from one team. Their inner product across the other team has to cancel the contribution from their one remaining teammate. Among real symmetric conference matrices, six is the only nontrivial order with this property.
+
+> **Abstract.** Let C be a symmetric conference matrix of order 2d, put q = 2d − 1, and for a balanced half Y write R = C[Y,Yᶜ]. We study the exchange spectrum spec(RRᵀ/q) and prove that it is independent of Y exactly when d ≤ 3. Since the order-two case is trivial and no symmetric conference matrix of order four exists, order six is the unique nontrivial case; its spectrum is {1/5, 4/5, 4/5}. For the associated diagonal-control transfer, the twenty balanced sign vectors in {±1}⁶ are exactly the maximizers of each degree-three Schur sector over [−1,1]⁶.
+>
+> For Hermitian conference matrices of order six, the conference identities fix the first two exchange moments, while squared real triangle holonomy parametrizes the complete Pareto frontier of the three degree-three sectors. Cutwise constancy of any one sector holds exactly for matrices equivalent, under switching and permutation, to a real symmetric conference matrix. An averaged squared-holonomy defect bounds the Frobenius distance from that class globally from below and locally from above. We interpret the order-six transfer through a conference interferometer, separating intrinsic, oriented, and calibrated observables and identifying the external resource required for direct three-fermion emulation; this is a theory and design-limit analysis, not a report of a built device. In arbitrary real dimension, singular values classify unframed port transfers; for invertible transfers, orientation adds exactly the determinant sign, and the determinant is, up to scale, the unique minimal-degree orientation-covariant polynomial.
 
 ---
 
@@ -886,6 +876,16 @@ Classifies the exact fixed-coordinate, site-dependent projective transversal log
 > **Abstract.** Transversal gates implement encoded operations by tensor products of single-qudit unitaries. We determine the exact projective transversal logical group for the quantum MDS–CSS codes associated with linear [2m,m,m+1]_q maximum distance separable codes over odd prime fields, allowing the one-qudit gate to depend on the coordinate. The classification reduces to the code conductor Cond(C,C⊥) = {s ∈ F_q²ᵐ : s ⋆ C ⊆ C⊥} = (C^(⋆2))⊥, where ⋆ denotes coordinatewise multiplication and code products are linearly spanned. The half-rate MDS hypotheses force this space to have dimension zero or one. The exact logical group is F_q² ⋊ T in the zero-dimensional case and F_q² ⋊ SL₂(q) in the one-dimensional case, where T = {diag(a,a⁻¹) : a ∈ F_q×} is the diagonal determinant-one subgroup, also called a split torus. Thus the codimension of the Schur square determines all transversal logical unitaries. The corresponding coordinatewise CSS endomorphism algebra is F_q × F_q or M₂(F_q). The construction is explicit, and an imported rigidity theorem for stabilizer absolutely maximally entangled states excludes non-Clifford product implementations. Over F_{p^e}, where local Cliffords act by F_p-linear label maps, the fixed-coordinate label group is a general linear, symplectic, or unitary group over the subfield generated by the code's cross-ratios, and the exact transversal group is its full preimage in the projective Clifford group.
 >
 > A projective tensor of signed complementary Pluecker products classifies fixed-party local-unitary equivalence of these equal-phase CSS states over prime fields, and its Frobenius orbit does so over every prime power. Its fibres are marked configurations and their associates. For length six, the nonzero-conductor branch is equivalent to the six parity-check points lying on a conic. On a stated regular locus of an explicit non-GRS pencil, a degree-eight invariant classifies projective and monomial-code equivalence over odd fields; its Frobenius orbit classifies local-Clifford and local-unitary equivalence over odd prime powers. These geometric applications are independent of the all-length proof.
+
+---
+
+### Strength-Two Trades and Transversal Cubic Gates: The Clebsch Cubic-Phase Codes and Their Magic
+
+[PDF](https://tavisrudd.github.io/clebsch-cubic-phase/clebsch-cubic-phase.pdf) · [Repository](https://github.com/tavisrudd/clebsch-cubic-phase) · [![Concept DOI](https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.22666172-blue.svg)](https://doi.org/10.5281/zenodo.22666172) · First public deposit 2026-09-08 ([10.5281/zenodo.22666173](https://doi.org/10.5281/zenodo.22666173))
+
+Turns strength-two signed trades into high-rate error-detecting qudit codes whose surviving third moment is a transversal logical cubic phase, certifying genuine multipartite non-product magic for `[[22,10,2]]₁₁` and a direct-preparation advantage for `[[14,6,2]]₇` under a declared noise and distillation menu.
+
+> **Abstract.** Can a symmetric point configuration define a multiqudit phase resource whose structure and preparation cost can both be certified? We study this question through strength-two signed trades: cancellation of their quadratic moments makes the third moment a transversal logical phase. Conic matchings give error-detecting codes with binary-invariant logical cubics, while an elementary translation trade supplies the same [[2p,p−1,2]]_p parameters at every prime p ≥ 5. Exact Hessian-rank censuses identify the conic resources through their Pauli spectra. The ten-qudit example over F₁₁ is not Clifford-equivalent to a product across any bipartition. For the six-qudit example over F₇, joint preparation beats a specified independent primitive-distillation menu at the same target block infidelity: fewer than 16.116 raw inputs versus a lower bound of 54, or 36 when all weighted cubic types have unit cost. This comparison assumes independent uniform Z noise, ideal Clifford operations, and input error at most 1%. A chordal restriction of the logical phase explains how geometric sign choices act as gate inversion and changes of logical frame.
 
 ---
 

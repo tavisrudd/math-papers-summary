@@ -3,7 +3,7 @@
 .barrier-guide #text p{margin:.65em 0}
 .barrier-guide #text .math{text-align:center;font-size:1.15em;color:var(--blue)}
 .barrier-guide #model{min-width:0}
-.barrier-guide #model svg{display:block;width:100%;max-width:32em;margin:auto;font:var(--svg) 'STIX Two Text',serif;fill:var(--ink);text-anchor:middle}
+.barrier-guide #model svg{display:block;width:100%;max-width:calc(var(--t)*32);margin:auto;font:var(--svg) 'STIX Two Text',serif;fill:var(--ink);text-anchor:middle}
 .barrier-guide #model :is(.label,label,.toggle){display:flex;gap:.6em;align-items:center;justify-content:space-between}
 .barrier-guide #model .label{font:var(--fs-mono)/1.45 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--blue);padding-bottom:.65em;border-bottom:1px solid var(--rule);flex-wrap:wrap}
 .barrier-guide #model .label i{font:italic var(--fs) 'STIX Two Text',serif;text-transform:none;color:var(--muted);letter-spacing:0}

@@ -1,0 +1,15 @@
+[
+ {
+  "title": "Clebsch: Rigidity from Sparse Shadows",
+  "slug": "clebsch",
+  "guide": "clebsch-series",
+  "papers": [
+   "clebsch-rigidity",
+   "clebsch-factorization",
+   "clebsch-passages",
+   "q13-passant-code",
+   "chordal-conference-reconstruction",
+   "icosahedral-cubic-pencil"
+  ]
+ }
+]

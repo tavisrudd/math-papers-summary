@@ -12,8 +12,8 @@ from a **technique** that works in both settings to a **theorem** the second pro
 
 ## The Six-Point Icosahedral Carrier
 
-One six-element set is the low-dimensional carrier of most of the Clebsch and conference series and
-of the A₅ cubic-threefold and symmetric-fifth-power papers. It is the projective line P¹(𝔽₅) under
+One six-element set is the low-dimensional carrier of most of the Clebsch series, the conference-matrix papers and
+the A₅ cubic-threefold and symmetric-fifth-power papers. It is the projective line P¹(𝔽₅) under
 A₅ ≅ PSL₂(𝔽₅), equivalently the six Sylow-5 subgroups of A₅ or the six axes of the icosahedron. The
 objects on it are classical; what we add is the passage between them. We write S for the conference
 matrix (the papers also write B or C) and call the five-dimensional space of vectors of coordinate
