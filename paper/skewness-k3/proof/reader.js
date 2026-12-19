@@ -228,7 +228,7 @@ function createGuide($,element,jump,root){
     $('text').replaceChildren(element('h3',title),element('p',intro),element('p',lesson));
     if(scene==='nodes'){
       const link=element('a','See the four sign rows in the split square →');
-      link.href='paper/the-energy-barrier-to-synchrony-in-a-split-square-of-kuramoto-oscillators/read/#sec:appendix';
+      link.href='paper/kuramoto-split-square-barrier/read/#sec:appendix';
       const p=element('p');p.append(link);$('text').append(p);
     }
     if(scene==='bounds'){
