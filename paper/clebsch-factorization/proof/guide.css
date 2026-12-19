@@ -1,0 +1,21 @@
+.book .plate-guide #guideTitle,body:not(.book) .plate-guide #text h3{display:none}
+.plate-guide .chapters{gap:.45em 1.45em;flex-wrap:wrap}
+.plate-guide #text h3{margin:.55em 0}
+.plate-guide #text p{margin:.7em 0}
+.plate-guide #model img{display:block;width:100%;height:auto;margin:.65em 0;cursor:zoom-in}
+.plate-guide #choices label{display:flex;align-items:center;gap:1em;flex-wrap:wrap}
+.plate-guide #choices input{min-width:6em;flex:1;accent-color:var(--blue)}
+.plate-guide #caption{font-size:var(--fs-note);margin:.4em 0}
+.plate-guide #choices:empty,.plate-guide #caption:empty{display:none}
+.plate-guide .more{flex-wrap:wrap}
+.plate-guide #model iframe{display:block;width:100%;height:70vh;border:0;margin:.4em 0}
+.plate-guide #choices:has(button){display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2em 1.2em}
+.plate-guide #choices button{padding:.5em 0;min-height:40px;color:var(--blue)}
+.plate-guide #choices a{padding:.5em 0}
+/* Clebsch II: the table of proof modes, the plain tables of the argument and the reading map. */
+#paperText figure.table{margin:1em 0;overflow-x:auto}
+#paperText figure.table table{font-size:var(--fs-note);border-collapse:collapse}
+#paperText figure.table td,#paperText figure.table th{vertical-align:top;padding:.3em .5em;border-top:1px solid var(--rule)}
+#paperText figure.table figcaption{font-size:var(--fs-note);margin-top:.4em}
+#paperText figure#reading-map{margin:1em 0;overflow-x:auto}
+#paperText pre{max-width:100%;overflow-x:auto}
