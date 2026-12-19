@@ -3,6 +3,8 @@
 const desk=$('desk'), paper=$('paperText'), sidebar=$('sidebar');
 const small=matchMedia('(max-width:720px)');
 const headings=[...paper.querySelectorAll('h1,h2')];
+// The contents menu also lists parts and subsections. Notation and panes still go by section.
+const outline=[...paper.querySelectorAll(':scope>:is(h1,h2,h3[id],h4[id]):not(.paragraph)')];
 const contexts=[...paper.querySelectorAll('[data-for],h1,h2')];
 let pending=false;
 const {element,jump}=primaryReader;
@@ -20,8 +22,10 @@ function remember(){
   if(!paper.clientWidth)return;
   const rect=paper.getBoundingClientRect();
   const top=rect.top+Math.min(40,rect.height/3);
-  const el=document.elementFromPoint(rect.left+rect.width*.5,top)?.closest('p,h1,h2,h3,figure,li,.equation,[data-for]');
-  if(el&&paper.contains(el))place={el,delta:el.getBoundingClientRect().top-rect.top};
+  const el=document.elementFromPoint(rect.left+rect.width*.5,top)?.closest('p,h1,h2,h3,h4,figure,li,.equation,[data-for]');
+  // Between two blocks, keep the next one in place.
+  const kept=el&&paper.contains(el)?el:[...paper.children].find(block=>block.getBoundingClientRect().bottom>top);
+  if(kept)place={el:kept,delta:kept.getBoundingClientRect().top-rect.top};
 }
 function restore(){
   if(place&&paper.clientWidth)paper.scrollTop+=place.el.getBoundingClientRect().top-paper.getBoundingClientRect().top-place.delta;
@@ -368,6 +372,7 @@ function createPane(root,api,host){
     const label=sectionId==='paper-start'?'Abstract':$(sectionId).textContent;
     const matches=symbols.filter(entry=>sections.get(paragraphBlock($(entry.scope)))===sectionId);
     box.replaceChildren(element('h2',label));
+    markSymbol(null);
     scroller.scrollTop=0;
     if(!matches.length)box.append(element('p','No notation has been annotated for this section.'));
     for(const entry of matches){
@@ -376,6 +381,10 @@ function createPane(root,api,host){
       heading.append(token,element('span',entry.title));
       row.dataset.entry=symbols.indexOf(entry);
       row.append(heading);
+      row.onpointerenter=e=>{if(e.pointerType==='mouse')markSymbol(entry)};
+      row.onpointerleave=()=>markSymbol(null);
+      row.addEventListener('focusin',()=>{if(heading.matches(':focus-visible'))markSymbol(entry)});
+      row.addEventListener('focusout',()=>markSymbol(null));
       let timer;
       heading.onpointermove=e=>{
         if(!mouse.matches||e.pointerType!=='mouse'||row.open)return;
@@ -524,7 +533,7 @@ function follow(){
   const top=paper.getBoundingClientRect().top+Math.min(125,paper.clientHeight*.29);
   const above=el=>el.getBoundingClientRect().top<=top;
   const h=headings.findLast(above)||headings[0];
-  activeSection(h);
+  activeSection(h,outline.findLast(above)||h);
   const context=contexts.findLast(above)||headings[0];
   let key=context.dataset.for;
   if(!key){
@@ -540,12 +549,16 @@ paper.onscroll=()=>{
   pending=true;requestAnimationFrame(()=>{pending=false;follow()});
 };
 function excerpt(target){
+  const title=target.matches('h1,h2,h3,h4');
   const id=target.id, copy=element('div','','citation-copy');
-  const group=target.matches('h1,h2')?target.nextElementSibling:target;
+  let group=title?target.nextElementSibling:target;
+  // A part opens with the heading of its first section.
+  for(;title&&group?.matches('h1,h2,h3,h4');group=group.nextElementSibling)copy.append(element('h3',group.textContent));
   typeset([paragraphBlock(group)]);
   copy.append(...[...group.childNodes].map(el=>el.cloneNode(true)));
+  for(const el of copy.querySelectorAll('.permalink'))el.remove();
   for(const el of copy.querySelectorAll('[id]'))el.removeAttribute('id');
-  const heading=target.matches('.equation')?'Equation '+target.lastElementChild.textContent:target.matches('h1,h2')?target.textContent:id.startsWith('bib-')?'Reference '+(Array.from(target.parentNode.children).indexOf(target)+1):'From the paper';
+  const heading=target.matches('.equation')?'Equation '+target.lastElementChild.textContent:title?target.textContent:id.startsWith('bib-')?'Reference '+(Array.from(target.parentNode.children).indexOf(target)+1):'From the paper';
   return {copy,heading};
 }
 for(const el of paper.querySelectorAll('.statement')){
@@ -588,7 +601,7 @@ function openMenu(){
   const selected=menu.querySelector('[aria-current]');
   if(selected)menu.scrollTop=selected.offsetTop-menu.clientHeight/3;
 }
-for(const heading of headings){
+for(const heading of outline){
   const anchor=jump(heading.id,'');
   anchor.className='permalink';
   anchor.title='Permalink to '+heading.textContent;
@@ -604,16 +617,20 @@ for(const heading of headings){
       jumpPaper(heading.id);
     });
   };
+  link.className=heading.matches('.part')?'part':heading.matches('h3,h4')?'subsection':heading.matches('.closing')?'section closing':'section';
   menu.append(link);
 }
-function activeSection(h){
-  if(contents.dataset.key===h.id)return;
-  contents.dataset.key=h.id;
+let activeHeading;
+// The bar names the section, or the part while its own heading is at the top. The menu marks the exact place.
+function activeSection(section,heading){
+  if(activeHeading===heading)return;
+  activeHeading=heading;
+  contents.dataset.key=section.id;
+  const shown=heading.matches('.part')?heading:section;
   for(const link of menu.children){
-    if(link.hash.slice(1)===h.id){
-      link.setAttribute('aria-current','location');
-      contents.textContent=link.textContent;
-    }else link.removeAttribute('aria-current');
+    const id=link.hash.slice(1);
+    if(id===heading.id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+    if(id===shown.id)contents.replaceChildren(...link.cloneNode(true).childNodes);
   }
 }
 toc.onpointerenter=e=>{
@@ -670,6 +687,12 @@ for(const target of paper.querySelectorAll('.diagram-symbol')){
 }
 const symbolSelector='[data-symbol]';
 const rawMath=new Map();
+const skipped=new RegExp('^(?:'+[
+  '\\\\begin\\{array\\}(?:\\[[^\\]]*\\])?\\{(?:[^{}]|\\{[^{}]*\\})*\\}', '\\\\(?:begin|end|tag|label|hspace|vspace|phantom|href)\\*?\\{[^{}]*\\}',
+  '\\\\(?:text(?:up|it|bf|rm|sf|tt|normal)?|mbox|operatorname\\*?|math(?:rm|bb|cal|sf|bf|frak|it|tt|scr))(?:\\{(?:[^{}]|\\{[^{}]*\\})*\\}|\\s+[A-Za-z])',
+  '\\\\(?:m?kern|m?skip|hskip|raisebox|rule)\\s*-?[0-9.]+\\s*[a-z]{2}', '\\\\\\\\\\[[^\\]]*\\]', '\\\\rm\\s+[A-Za-z]+', '\\\\[a-zA-Z]+', '\\\\[^a-zA-Z]'
+].join('|')+')');
+const onOperator=/(?:\\(?:otimes|oplus|boxtimes|times|cong|simeq|sim|sum|prod|int|bigoplus)|\||\\operatorname\{[a-z]+\})_$/;
 function markNotation(block,section,context){
   const walker=document.createTreeWalker(block,NodeFilter.SHOW_TEXT);
   for(let node;node=walker.nextNode();){
@@ -689,32 +712,29 @@ function markNotation(block,section,context){
       for(let i=0;i<source.length;){
         const rest=source.slice(i);
         const form=forms.find(f=>{
-          if(!rest.startsWith(f)||source[i-1]==='_')return false;
+          // A subscript belongs to the name before it, unless it stands on an operator as in \\otimes_\\Q or \\sum_d.
+          if(!rest.startsWith(f)||source[i-1]==='_'&&!onOperator.test(source.slice(0,i)))return false;
           const after=rest[f.length]||'';
-          // Juxtaposed matrices such as DC are separate TeX atoms. Only
-          // split a run if every factor has a definition in this scope.
-          if(/^[A-Za-z]$/.test(f)&&/[A-Za-z]/.test(after)){
-            const run=rest.match(/^[A-Za-z]+/)[0];
-            if(profile?.products?.some(product=>product.endsWith(run))&&
-               [...run].every(letter=>scope.has(letter)))return true;
-          }
-          if(/^[A-Z]$/.test(f)&&/^[A-Z]/.test(after)){
-            const run=rest.match(/^[A-Za-z]+/)[0];
-            return [...run].every(letter=>scope.has(letter));
-          }
-          return after!=='_'&&!(/[a-zA-Z]$/.test(f)&&/[a-zA-Z]/.test(after));
+          // The d of a differential such as dx is not a symbol.
+          if(f==='d'&&/[a-zA-Z]/.test(after)&&(source.includes('\\int')||source.slice(0,i).endsWith('\\,')))return false;
+          // A run of letters in a formula is a product, so each letter is a symbol of its own.
+          // Only a control word such as \\tau would swallow the letters after it.
+          return after!=='_'&&!(/\\[a-zA-Z]+$/.test(f)&&/[a-zA-Z]/.test(after));
         });
         if(form){
           const id=scope.get(form);
           // Attach both scripts to the same base in expressions like C_6^2.
           const power=form.includes('_')?rest.slice(form.length).match(/^\^(?:\{[^{}]*\}|[0-9])/)?.[0]:'';
-          const token=form+(power||'');
+          // In a spelling such as f(X) the argument keeps its own definition.
+          const argument=form.match(/^(.+)\(([a-zA-Z]+)\)$/);
+          const token=argument&&[...argument[2]].every(letter=>scope.has(letter))?argument[1]:form+(power||'');
           tex+='{\\htmlData{symbol='+id+',form='+symbols[id].forms.indexOf(form)+'}{'+token+'}}';
           i+=token.length;
         }else{
-          // Skip whole control words and prose, including TeX operator names.
-          const token=rest.match(/^\\(?:text|operatorname|mathrm|mathbb|mathcal|mathsf|mathbf|mathfrak)(?:\{[^{}]*\}|\s+[A-Za-z])|^\\[a-zA-Z]+|^[a-zA-Z]+/)?.[0]||rest[0];
-          tex+=token;i+=token.length;
+          // Skip what is not a symbol: names set upright, control words, environments with their columns, and lengths.
+          const token=rest.match(skipped)?.[0]||rest[0];
+          // Words set inside a formula may hold formulas of their own.
+          tex+=/^\\(?:text|mbox)/.test(token)?token.replace(/(\\\(|\$)([\s\S]*?)(\\\)|\$)/g,(_,open,inner,close)=>open+decorate(inner)+close):token;i+=token.length;
         }
       }
       if(tex!==source)rawMath.set(tex,source);
@@ -723,6 +743,13 @@ function markNotation(block,section,context){
     node.data=node.data.replace(/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g,
       (original,inline,display)=>original.slice(0,2)+decorate(inline??display)+original.slice(-2));
   }
+}
+// Pointing at an entry of the notation list marks the symbol in the text, in every section that uses this definition.
+function markSymbol(entry){
+  for(const el of paper.querySelectorAll('.listed'))el.classList.remove('listed');
+  if(!entry)return;
+  const same=symbols.flatMap((other,id)=>other.title===entry.title&&other.meaning===entry.meaning&&other.source===entry.source?[`.katex-html [data-symbol="${id}"]`]:[]);
+  for(const el of paper.querySelectorAll(same.join()))if(!el.closest('.symbol-notes'))el.classList.add('listed');
 }
 function definitionBox(entry,spelling){
   const box=element('div','','definition');
@@ -734,7 +761,19 @@ function definitionBox(entry,spelling){
   if(spelling)box.append(title);
   box.append(element('p',entry.kind,'kind'),
     element('p',entry.meaning),...(entry.limits?[element('p',entry.limits,'limits')]:[]));
-  const footer=element('small','See '+entry.origin);
+  const footer=element('small',''),see=element('a','See '+entry.origin);
+  see.href='#'+entry.source;
+  see.onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();e.stopPropagation();
+    hidePreview();
+    if(viewer.open)viewer.close();
+    visit(()=>{
+      if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
+      targetPane('ref').showReference(entry.source);
+    });
+  };
+  footer.append(see);
   box.append(footer);
   for(const part of box.querySelectorAll('p'))part.textContent=part.textContent.replace(/\$([^$]+)\$/g,'\\($1\\)');
   renderBlock(box,$(entry.scope));
@@ -976,7 +1015,142 @@ function typeset(requested){
   }
   fit(runs.slice(from));
   if(anchor)paper.scrollTop+=anchor.getBoundingClientRect().top-offset;
+  if(symbolNotes)scheduleNotes();
 }
+// Alt+` switches the symbol check on and off. Letters of the paper that have no definition
+// turn red, and the margin names the defined symbols beside the line where a block first uses them.
+let symbolNotes=null,notesFrame=0;
+// A private preview may list the definitions that still need a review. A published Reader has no such file.
+let unreviewed=new Set();
+async function loadReviews(){
+  try{
+    const reply=await fetch(new URL('unreviewed.json',location.href),{cache:'no-store'});
+    unreviewed=new Set(reply.ok?await reply.json():[]);
+  }catch{unreviewed=new Set()}
+  scheduleNotes();
+}
+const needsReview=id=>unreviewed.has(symbols[id].scope+' '+symbols[id].forms[0]);
+const noteCache=new Map(),checked=new WeakSet();
+const noteSizes=new ResizeObserver(()=>scheduleNotes());
+function scheduleNotes(){
+  cancelAnimationFrame(notesFrame);
+  notesFrame=requestAnimationFrame(placeNotes);
+}
+function markUndefined(block){
+  // The titles of cited works are not part of the notation.
+  if(checked.has(block)||block.closest('#references')||block.matches('#references~*'))return;
+  checked.add(block);
+  for(const el of block.querySelectorAll('.katex-html .mord')){
+    // Upright names, operators, words and accents are not symbols.
+    if(!el.childElementCount&&/^(?!\p{Lm})[\p{L}∇]\p{M}*$/u.test(el.textContent)&&
+      !el.closest('[data-symbol],.mop,.text,.mathrm,.textrm'))el.classList.add('undefined-symbol');
+  }
+}
+function symbolNote(id,form){
+  const key=id+' '+form;
+  if(!noteCache.has(key)){
+    const note=element('span',''),spelling=element('span','');
+    katex.render(symbols[id].forms[form],spelling,{macros,throwOnError:false,strict:false});
+    note.dataset.symbol=id;note.dataset.form=form;
+    note.append(spelling,' '+symbols[id].title);
+    noteCache.set(key,note);
+  }
+  return noteCache.get(key).cloneNode(true);
+}
+function placeNotes(){
+  if(!symbolNotes||!paper.clientWidth)return;
+  const origin=paper.getBoundingClientRect().top-paper.scrollTop;
+  const lines=[];
+  for(const [n,block] of blocks.entries()){
+    if(!ready.has(block))continue;
+    markUndefined(block);
+    const seen=new Set();
+    let line;
+    for(const el of block.querySelectorAll('.katex-html [data-symbol]')){
+      el.classList.toggle('unreviewed',needsReview(el.dataset.symbol));
+      const key=el.dataset.symbol+' '+el.dataset.form;
+      if(seen.has(key))continue;
+      const r=el.getBoundingClientRect();
+      if(!r.width)continue;
+      seen.add(key);
+      const middle=(r.top+r.bottom)/2-origin;
+      // Indices and fractions stay with their line.
+      if(!line||Math.abs(middle-line.middle)>14)lines.push(line={middle,notes:[]});
+      const note=symbolNote(el.dataset.symbol,el.dataset.form);
+      note.dataset.block=n;
+      note.classList.toggle('unreviewed',needsReview(el.dataset.symbol));
+      line.notes.push(note);
+    }
+  }
+  lines.sort((a,b)=>a.middle-b.middle);
+  symbolNotes.style.width=parseFloat(getComputedStyle(paper).paddingRight)-28+'px';
+  const rows=lines.map(line=>{
+    const row=element('div','');
+    line.notes.forEach((note,i)=>row.append(...(i?[' · ']:[]),note));
+    return row;
+  });
+  symbolNotes.replaceChildren(...rows);
+  // A crowded line pushes the notes below it down.
+  const heights=rows.map(row=>row.offsetHeight);
+  let free=0;
+  rows.forEach((row,i)=>{
+    const top=Math.max(free,lines[i].middle-8);
+    row.style.top=top+'px';
+    free=top+heights[i]+1;
+  });
+  matchNote();
+}
+// Pointing at a symbol makes its note stand out, and pointing at a note makes the symbol stand out
+// wherever its paragraph uses it. This holds after the notes are placed again.
+let pointed=null;
+function matchNote(target=pointed){
+  pointed=target;
+  for(const el of paper.querySelectorAll('.matching'))el.classList.remove('matching');
+  if(!symbolNotes||!target)return;
+  const {id,form,n,fromNote}=target;
+  const same=`[data-symbol="${id}"][data-form="${form}"]`;
+  symbolNotes.querySelector(`${same}[data-block="${n}"]`)?.classList.add('matching');
+  if(fromNote)for(const el of blocks[n].querySelectorAll('.katex-html '+same))el.classList.add('matching');
+}
+paper.addEventListener('pointerover',e=>{
+  if(!symbolNotes)return;
+  const note=e.target.closest('.symbol-notes [data-block]'),symbol=note||e.target.closest('.katex-html [data-symbol]');
+  matchNote(symbol&&{id:symbol.dataset.symbol,form:symbol.dataset.form,
+    n:note?+note.dataset.block:blocks.indexOf(paragraphBlock(symbol)),fromNote:!!note});
+});
+paper.addEventListener('pointerleave',()=>matchNote(null));
+function toggleSymbolNotes(){
+  remember();
+  hidePreview();
+  if(symbolNotes){
+    cancelAnimationFrame(notesFrame);
+    noteSizes.disconnect();
+    symbolNotes.remove();
+    symbolNotes=null;
+  }else{
+    symbolNotes=element('div','','symbol-notes');
+    symbolNotes.setAttribute('aria-hidden','true');
+    paper.append(symbolNotes);
+    for(const el of [paper,...blocks])noteSizes.observe(el);
+  }
+  paper.classList.toggle('symbol-check',!!symbolNotes);
+  fit();
+  restore();
+  if(symbolNotes){placeNotes();loadReviews()}
+}
+// The choice holds for every Reader of this site until it is switched off.
+const symbolKey='paper-desk:symbol-check';
+function storedSymbolCheck(){
+  try{return localStorage.getItem(symbolKey)==='on'}catch{return false}
+}
+document.addEventListener('keydown',e=>{
+  if(!e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.code!=='Backquote'&&e.key!=='`')return;
+  e.preventDefault();
+  toggleSymbolNotes();
+  try{
+    if(symbolNotes)localStorage.setItem(symbolKey,'on');else localStorage.removeItem(symbolKey);
+  }catch{}
+});
 function typesetAround(target){
   const idx=blocks.indexOf(paragraphBlock(target));
   if(idx>=0)typeset(blocks.slice(Math.max(0,idx-2),idx+8));
@@ -1070,6 +1244,7 @@ window.addEventListener('popstate',e=>restoreVisit(e.state));
 // Native fragment navigation scrolls after popstate. Align it once that finishes.
 window.addEventListener('hashchange',()=>{if(!history.state?.reader)start()});
 document.addEventListener('DOMContentLoaded',()=>{
+  renderMathInElement(menu,{macros,throwOnError:false,strict:false});
   panels.push(createPane(document,primaryReader,$('companion')));
   refreshStack();
   for(const heading of paper.querySelectorAll('.written h4')){
@@ -1078,6 +1253,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   start();
   loadLayout();
+  if(storedSymbolCheck())toggleSymbolNotes();
   // Capture committed choices, including drags and keyboard resizing.
   for(const type of ['click','pointerup','keyup'])document.addEventListener(type,saveLayout);
   window.addEventListener('popstate',saveLayout);

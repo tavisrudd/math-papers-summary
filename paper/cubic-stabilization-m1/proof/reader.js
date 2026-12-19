@@ -22,14 +22,7 @@ const figureType=(()=>{
 // The guide is instantiated separately for each split. Numbers are one-based
 // plate numbers (the PDF also has a cover). Related plates provide context.
 function createGuide($,element,jump,root){
-  const related={
-    'prop:generic-spectral-connection-splitting':3,'lem:A0preserve':4,
-    'prop:rank2-rigidity':6,'prop:residue-discriminant-exponents':4,
-    'lem:faithful-center-base-change':7,'prop:atomic-lowdim':8,
-    'prop:universal-rank-two-residue':5,'prop:cubic-block-data':3,
-    'thm:marker-ledger':2,'prop:qdm-operation-ledgers':2,'cor:threefold-marker':9,
-    'cor:v14-one-step':10,'cor:voisin-separation':1,'cor:fermat-separation':1,'cor:coprime-separation':1
-  };
+  const related=profile.related;
   const guide=doc+'visual_proof/';
   const model=$('model'),choices=$('choices'),text=$('text');
   let page,step,annotate;
@@ -57,8 +50,6 @@ function createGuide($,element,jump,root){
     model.replaceChildren(link);
     $('caption').textContent=caption;
     $('kind').textContent=n+' / '+profile.plates.length;
-    choices.firstChild.disabled=n===1;
-    choices.lastChild.disabled=n===profile.plates.length;
   }
   const stages=[
     ['X','One block counts',3,
@@ -110,12 +101,9 @@ function createGuide($,element,jump,root){
     }
   }
   function show(key,claim,node){
-    $('guideTitle').textContent=key===firstKey?'One extra coordinate leaves the cubic threefold irrational':node.title;
+    $('guideTitle').textContent=node.title;
     for(const link of root.querySelectorAll('.chapters a:not(#indexLink)')){
       if(link.hash==='#'+key)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
-    }
-    if(key==='prop:atomic-lowdim'){
-      $('scope').append(' The index labels this a fragment. The published caution describes a conditional deduction from supplied center data.');
     }
     $('seeLean').href=url('lean/'+key);
     $('seeLean').textContent=claim.coverage==='fragment'?'Lean fragment ↓':'Conditional deduction in Lean ↓';
@@ -137,11 +125,8 @@ function createGuide($,element,jump,root){
       diagram(1);
     }else{
       $('figtitle').textContent='Related guide plate';
-      button('← Previous',()=>browse(page-1));
-      button('Return to plate',()=>browse(related[key]));
-      button('Next →',()=>browse(page+1));
       browse(related[key]);
-      text.append(element('h3',node.title),element('small','Scope of the formalization'),element('p',claim.scope));
+      text.append(element('h3',node.title));
       for(const ref of node.uses)text.append(jump('node/'+ref,nodes[ref].number+' · '+nodes[ref].title+' →'));
     }
   }
@@ -327,6 +312,13 @@ function declaration(name){
   $('focusNote').textContent=step?'In the argument · '+step[0]:nodes[keyFor(chapter)].number+' · '+nodes[keyFor(chapter)].title;
   terms();
 }
+// The proof page names the result that its Lean block belongs to. The block is open until the reader closes it.
+const leanTitles={complete:'Lean proof of ',fragment:'Lean fragment for ',
+  conditional_deduction:'Conditional deduction in Lean for ','conditional step':'Conditional step in Lean for ','related only':'Related Lean results for '};
+function headLean(node){
+  if(paneTemplate)return;
+  $('leanTitle').textContent=(leanTitles[claim.coverage]||'Lean for ')+node.number;
+}
 let picked;
 function index(){
   const q=$('query').value.trim().toLowerCase();
@@ -349,8 +341,9 @@ function inspect(key){
   const heading=element('div','','result-meta');
   heading.append(element('small',node.number));
   if(node.page){
-    const status=node.statusText||(node.coverage==='absent'?'No Lean coverage':'Lean · '+node.coverage.replaceAll('_',' '));
-    heading.append(element('span',status,'coverage'));
+    // An empty status means that the paper records none. Then nothing is claimed.
+    const status=node.statusText??(node.coverage==='absent'?'No Lean coverage':'Lean · '+node.coverage.replaceAll('_',' '));
+    if(status)heading.append(element('span',status,'coverage'));
   }
   box.replaceChildren(heading,element('h3',node.title));
   if(node.detail)box.append(element('p',node.detail));
@@ -411,6 +404,7 @@ function show(which,renderMath=box=>window.renderMathInElement?.(box,{throwOnErr
   $('page').target='_blank';
   $('status').textContent=node.number+' · '+claim.coverage;
   $('scope').textContent=claim.scope;
+  headLean(node);
   const record=$('record').querySelector('div');
   record.replaceChildren();
   for(const [heading,text] of Object.entries(claim.record)){
@@ -468,6 +462,8 @@ function route(){
   let scroll;
   if(type==='lean'&&claim&&key===chapter){
     $('term').value='';
+    // Open the block first. A closed list cannot scroll to its entry.
+    $('leanBody').open=true;
     declaration(name);scroll='formal';
     const i=steps[chapter]?.findIndex(step=>step[2]===name);
     if(i>=0) $('text').children[i].open=true;

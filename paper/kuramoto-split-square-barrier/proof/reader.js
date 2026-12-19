@@ -508,6 +508,13 @@ function declaration(name){
   $('focusNote').textContent=step?'In the argument · '+step[0]:nodes[keyFor(chapter)].number+' · '+nodes[keyFor(chapter)].title;
   terms();
 }
+// The proof page names the result that its Lean block belongs to. The block is open until the reader closes it.
+const leanTitles={complete:'Lean proof of ',fragment:'Lean fragment for ',
+  conditional_deduction:'Conditional deduction in Lean for ','conditional step':'Conditional step in Lean for ','related only':'Related Lean results for '};
+function headLean(node){
+  if(paneTemplate)return;
+  $('leanTitle').textContent=(leanTitles[claim.coverage]||'Lean for ')+node.number;
+}
 let picked;
 function index(){
   const q=$('query').value.trim().toLowerCase();
@@ -530,8 +537,9 @@ function inspect(key){
   const heading=element('div','','result-meta');
   heading.append(element('small',node.number));
   if(node.page){
-    const status=node.statusText||(node.coverage==='absent'?'No Lean coverage':'Lean · '+node.coverage.replaceAll('_',' '));
-    heading.append(element('span',status,'coverage'));
+    // An empty status means that the paper records none. Then nothing is claimed.
+    const status=node.statusText??(node.coverage==='absent'?'No Lean coverage':'Lean · '+node.coverage.replaceAll('_',' '));
+    if(status)heading.append(element('span',status,'coverage'));
   }
   box.replaceChildren(heading,element('h3',node.title));
   if(node.detail)box.append(element('p',node.detail));
@@ -592,6 +600,7 @@ function show(which,renderMath=box=>window.renderMathInElement?.(box,{throwOnErr
   $('page').target='_blank';
   $('status').textContent=node.number+' · '+claim.coverage;
   $('scope').textContent=claim.scope;
+  headLean(node);
   const record=$('record').querySelector('div');
   record.replaceChildren();
   for(const [heading,text] of Object.entries(claim.record)){
@@ -649,6 +658,8 @@ function route(){
   let scroll;
   if(type==='lean'&&claim&&key===chapter){
     $('term').value='';
+    // Open the block first. A closed list cannot scroll to its entry.
+    $('leanBody').open=true;
     declaration(name);scroll='formal';
     const i=steps[chapter]?.findIndex(step=>step[2]===name);
     if(i>=0) $('text').children[i].open=true;

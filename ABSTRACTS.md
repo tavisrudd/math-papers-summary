@@ -3,8 +3,7 @@
 This companion collects the verbatim abstracts of all papers in the portfolio
 (with local LaTeX macros rendered in plain Markdown notation), grouped into the
 same areas as [README.md](README.md). Each entry opens with a short
-orientation and ends with any claim-level attribution or priority boundary
-quoted from the owning paper's ledger.
+orientation.
 
 - [Algebraic Geometry and Hodge Theory](#algebraic-geometry-and-hodge-theory)
 - [Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions](#arithmetic-geometry-cycles-selmer-groups-and-l-functions)
@@ -31,8 +30,6 @@ quoted from the owning paper's ledger.
 Can one extra parameter make an irrational cubic threefold rational? Multiply by `P¹` and a new difficulty appears. A birational change can now involve blowing up a whole surface. The proof picks out generalized eigenspaces of quantum multiplication to which points, curves and surfaces all contribute zero. The resulting test detects irrationality even after we add the parameter, across all nine irrational families of smooth complex Fano threefolds of Picard rank one.
 
 > **Abstract.** We prove that X × P¹ is irrational for every smooth complex cubic threefold X. More generally, for every smooth complex Fano threefold of Picard rank one, X × P¹ is rational if and only if X is rational. The proof constructs numerical birational invariants of fourfolds from selected generalized eigenspaces of quantum multiplication. The key step is to show that points, curves, and surfaces contribute zero to these invariants in the quantum blowup formula. Weak factorization then gives birational invariance, and quantum product calculations determine the invariants after product with P¹. For the nine irrational families, a refinement retaining Hodge structures shows that birationality of X × P¹ and Y × P¹ forces an isomorphism of their rational third cohomology as Hodge structures. The numerical irrationality proofs are independent of this refinement.
-
-**Attribution boundary.** The paper's claim ledger records “Ordinary irrationality, quantum spectral methods and much of the underlying Fano data are prior work” and “Exact whole-H³ one-stable conservation priority comparison remains open.”
 
 ---
 
@@ -120,8 +117,6 @@ Which divisor products are integral Hodge generators is decided, in every degree
 
 > **Abstract.** Let A be a complex abelian variety with maximal-order real or complex multiplication and the full Hodge group. In codimension k, divided powers of divisors generate the integral Hodge classes. Ordinary divisor products have index divisible by a prime p exactly when k ≥ p and some ramification index of the real field above p is at least p. The proof identifies the local Hodge lattice with a multiplier ring of an exterior power and the product image with a symmetric-group transfer ideal. In top degree, the index is the content of the polarized field norm. We also determine the odd-prime support of the divisor-product index in codimensions two and three on powers of simple sextic CM threefolds. For the Jacobian of y² = x⁷ − 1, a computer-assisted calculation and integral Fourier correspondences prove the integral Hodge conjecture in every degree on its cube.
 
-**Priority boundary.** The claim ledger records: “The divisor intersection form for real multiplication on principally polarized abelian surfaces and the norm formula for divisor self-intersections are classical. This note computes the content of the polarized norm and the resulting ramification threshold. No claim of priority is made for that computation.”
-
 ---
 
 ### The Integral Hodge Conjecture in Codimension at Most Four for Products of Elliptic Curves
@@ -132,8 +127,6 @@ Rational Hodge classes on products of elliptic curves are known to be algebraic;
 
 > **Abstract.** Let A be a product of complex elliptic curves. We prove that every integral Hodge class of codimension at most four on A, and every integral Hodge class of dimension at most four, is algebraic. The integral Hodge conjecture holds on A in every degree when each isogeny class without complex multiplication occurs at most nine times among the factors, and on every power of a product of four elliptic curves. Products of divisors do not suffice. The missing classes are Künneth projections of abelian subvarieties, and a balancing lemma shows that the primitive generator of the rational line of such a projection is again the projection of an abelian subvariety of the same product. The proof in codimension four combines two families of abelian fourfolds, one of them attached to points of a twisted cubic, and reads their divisibility at each prime off the Bruhat–Tits tree. We determine when products of divisors generate locally, in terms of the tree, and we construct products on which the middle Hodge lattice modulo products of lower-degree classes is cyclic of arbitrarily large order at one fixed prime. The first open case is a block of ten factors in one isogeny class without complex multiplication, in codimension five.
 
-**Priority boundary.** The paper's claim ledger records: “To our knowledge, and within literature searches recorded on 2 and 3 December 2026 that did not cover MathSciNet, the integral Hodge conjecture in codimension at most four was previously known on products of elliptic curves only for at most three factors [Grabowski; Beckmann–de Gaay Fortman] and, in the unrefereed preprints [Liu] and [rStation 136], for self-powers and for products whose isogenous factors share an endomorphism ring (CM) or are isomorphic (non-CM). The general question is posed as Question 5.3 of [rStation 136].”
-
 ---
 
 ### Integral Cohomology and Modular Decomposition for the Theta Divisor of a Cubic Threefold
@@ -143,8 +136,6 @@ Rational Hodge classes on products of elliptic curves are known to be algebraic;
 If twice a class lies in the Lefschetz image, must the class itself lie there? In the middle lattice of the theta divisor of a smooth complex cubic threefold, there are ten independent ways for this to fail. A different prime turns up when we resolve the singularity. One map between copies of `Z` multiplies by `−3`, so it vanishes modulo three.
 
 > **Abstract.** Let Θ be the theta divisor of the intermediate Jacobian of a smooth complex cubic threefold, and let σ: M = Bl₀Θ → Θ be its resolution. We compute the integral middle lattice IH³(Θ,Z): it is free of rank 130, and its Lefschetz saturation quotient is (Z/2)¹⁰. The Fano difference map identifies the glue and its dual escape lattice. We determine Rσ_*Z_M[4], split off two point objects over Z and prove that the residual perverse factor has central map Z → Z given by multiplication by −3. It acquires a third point summand after inverting three, but none integrally; modulo three it becomes length-three uniserial. Finally, we lift the local order-three link class to an infinite-order Fano class and prove that ordinary and intersection cohomology agree in degrees at least four. The factor three also forces relative hard Lefschetz to fail modulo three.
-
-**Priority boundary.** The paper's claim ledger records “cubic-theta integral object and central Smith factor retained,” “canonical `δ₀`–`IC`–`δ₀` filtration and both nonsplit extensions retained,” and “explicit multiplier three and failure over `F₃` retained.” The manuscript separately credits the general rational intersection-form, modular rank, and small-extension frameworks on which the example-specific calculation sits.
 
 ---
 
@@ -202,8 +193,6 @@ For 176c2 two algebraic cycles account for the entire rank-two Selmer lattice at
 
 **Seven-primary leading term.** Put `T = Sym⁵T₇(E)(−2)` and `V = T ⊗ Q₇`. With the discrete local conditions on `V/T` defined by image from `V`, the paper proves `Sha^BK_7 = 0`. The real component factor is `c_∞ = 1`. The leading coefficient is L″(3)/2. Assuming the rational motivic comparison isomorphisms and a nondegenerate height pairing, the Bloch–Kato leading-term conjecture predicts that the absolute leading coefficient divided by the period and the height regulator in the cycle basis is a positive rational 7-unit.
 
-**Priority boundary.** The paper’s claim ledger, row N2, records “To our knowledge, no earlier basis by algebraic cycles of a Bloch–Kato Selmer group of rank greater than one of a symmetric power of an elliptic curve has been given [...].” and “The lower-bound half is partially anticipated in method and in rank (two) for Sym^3 by Buhler–Schoen–Top.” Row N1 records “To our knowledge, [...] Fano surfaces of cubic threefolds have not previously been used to produce cycles on powers of an elliptic curve.”
-
 ---
 
 ### Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve
@@ -215,8 +204,6 @@ For 176c2 two algebraic cycles account for the entire rank-two Selmer lattice at
 Draft. The heights of the two Fano cycles on `E⁵` for 176c2, computed independently of the L-value, and a computer-assisted comparison with the second central derivative that agrees with `1/(2¹³·11³)` to 44 digits. At the separate CM fibre `z = 27`, two graph intersections recover `216P` modulo torsion on 4356c2 and give the elliptic part of the self-height.
 
 > **Abstract.** For the elliptic curve 176c2, we prove by interval arithmetic that the ratio q = L″(Sym⁵E,3)/(2ΩR) agrees with q₀ = 1/(2¹³·11³) to relative error below 5.08·10⁻⁴⁵. Here Ω is the primitive period and R the Beilinson–Bloch height determinant of two explicit Fano cycles on E⁵. We compute the heights independently of the L-value by local intersection and continuation of normal functions. The bound requires no central vanishing. The quadratic term is leading precisely when L(Sym⁵E,3) = 0. We read q₀ from the enclosure, which contains no other rational of denominator at most 10⁴⁴. The comparison cannot detect rational rescalings of the cycles or pairing. The Tamagawa factor c₁₁ = 1620/1331 accounts for 11³, while 2¹³ remains unexplained. If H¹_f(Q,V₅) has dimension two, the dual Selmer lattice at five has index five in the primal lattice. Assuming central vanishing and the stated arithmetic hypotheses, the leading-term formula at q = q₀ requires index and group order equalities at odd primes and a volume and index relation at two. Rationality and exact equality remain open.
-
-**Priority boundary.** The paper's claim ledger, row N1, records: “To our knowledge, this is the first numerical test of the Beilinson–Bloch leading-term prediction for a motive whose rational Hodge realization is simple and has level greater than one, in which the predicted complex central leading coefficient and the global height pairing on explicitly constructed homologically trivial cycles of codimension greater than one are evaluated independently.”
 
 ---
 
@@ -370,7 +357,7 @@ Draft. A leading-term comparison for the symmetric cube on Buhler–Schoen–Top
 
 Uniform odd-prime line-field descent for `Sym^(ℓ-2)` and exact 5-adic Selmer bases of rank two (with trivial 5-primary Tate–Shafarevich group under ERH) on three Buhler–Schoen–Top curves.
 
-> **Abstract.** We prove a uniform residual line-field descent bound for the Bloch–Kato Selmer group of `T = Sym^(ℓ−2) T_ℓ(E)(−(ℓ−3)/2)` attached to an elliptic curve E/ℚ and an odd prime ℓ with surjective mod-ℓ Galois representation, and apply it at ℓ = 5 to three elliptic curves from the Buhler–Schoen–Top family: t = 5/2 (Cremona 39a4, conductor 39), t = 4/3 (conductor 312), and t = 2 (conductor 2793). Embedding T/ℓT into a module induced from the stabilizer field K of a line in E[ℓ] reduces the Selmer group to a character eigenspace of units and ideal classes in a cyclic extension M/K of degree ℓ − 1 and absolute degree ℓ² − 1. For all three curves we prove unconditionally that the two Buhler–Schoen–Top 1-cycles on E³ are linearly independent modulo 5 in Sel₅(T)/5 (via a finite-field Frobenius-graph detector reducing the intersection on E³ over 𝔽ₚ to a univariate polynomial of degree 2p + 2) and that dim Sel₅(T)/5 ≤ 2 + dim Cl(M)[5]^(θ). Assuming the Extended Riemann Hypothesis (ERH) for the Hilbert class fields of the three degree-24 character fields M (equivalently, for all unramified Hecke characters of M), we certify via Bach's prime bound `12(log |D_M|)²` that Cl(M) ≅ ℤ/2ℤ, hence Sel₅(Sym³ T₅(E)(−1)) ≅ ℤ₅² with the two Buhler–Schoen–Top cycles as an integral basis, rational Bloch–Kato rank 2, and trivial 5-primary Tate–Shafarevich group in all three cases.
+> **Abstract.** We prove a uniform residual line-field descent bound for the Bloch–Kato Selmer group of `T = Sym^(ℓ−2) T_ℓ(E)(−(ℓ−3)/2)` attached to an elliptic curve E/ℚ and an odd prime ℓ with surjective mod-ℓ Galois representation. Embedding T/ℓT into a module induced from the stabilizer field K of a line in E[ℓ] reduces the Selmer group to a character eigenspace of units and ideal classes in a cyclic extension M/K of degree ℓ − 1, of absolute degree ℓ² − 1. Applying this bound at ℓ = 5 to three elliptic curves from the Buhler–Schoen–Top family—at parameters t = 5/2 (Cremona 39a4, conductor 39), t = 4/3 (conductor 312), and t = 2 (conductor 2793)—we prove unconditionally that the two Buhler–Schoen–Top 1-cycles on E³ are linearly independent modulo 5 in Sel₅(T)/5 and that dim Sel₅(T)/5 ≤ 2 + dim Cl(M)[5]^(θ), with dimensions over 𝔽₅. The lower bound uses a finite-field Frobenius-graph detector that reduces the intersection on E³ over 𝔽ₚ to a univariate polynomial of degree 2p + 2. Assuming the Extended Riemann Hypothesis for the Hilbert class fields of the three degree-24 character fields M (equivalently, for all unramified Hecke characters of M), we certify via Bach's prime bound `12(log |D_M|)²` that Cl(M) ≅ ℤ/2ℤ, hence Sel₅(Sym³ T₅(E)(−1)) ≅ ℤ₅² with the two Buhler–Schoen–Top cycles as an integral basis, rational Bloch–Kato rank 2, and trivial 5-primary Tate–Shafarevich group Ш(Sym³ E)[5^∞] = 0 in all three cases.
 
 ---
 
@@ -665,8 +652,6 @@ Classifies every coset of weight at least `r − 1` for arbitrary-redundancy (`r
 > **Abstract.** Let a redundancy-r generalized Reed–Solomon code have evaluation set S = P¹(F_q) \ A, where |A| = s, with nonzero column multipliers. For r ≥ 6 and q ≥ 6(r+s) − 16 + ⌊2√(6(r+s) − 18)⌋, we classify every coset of weight at least r−1 in every characteristic. If s = 0, the covering radius is r−1, and its maximum-weight directions are the tangent and conjugate-secant points of the normal rational curve. If s > 0, the radius is r: omitted curve points have weight r, while tangents, conjugate secants, and interior points of rational secants incident with A give exactly weight r−1. For r ∈ {6,7} and q an odd power of two, a binary Lucas carrier joins the weight-(r−1) shell. We count the shells and their MDS/NMDS extensions and aggregate enumerators.
 >
 > The proof converts low-weight syndrome representations into split forms in a Hankel kernel. A simultaneous contraction reduces arbitrary redundancy to a cubic terminal problem. An exact genus-one count constructs witnesses outside the rank-two locus of the second catalecticant; above the threshold only the two characteristic-two carriers can obstruct it.
-
-**Literature boundary.** “To our knowledge, no earlier result classifies, for arbitrary redundancy, every projective syndrome direction of a generalized or extended Reed–Solomon code supported on a projective line with finitely many prescribed points deleted that has coset weight at least `r−1`.” This wording is quoted from the paper's claim-specific novelty ledger.
 
 ---
 

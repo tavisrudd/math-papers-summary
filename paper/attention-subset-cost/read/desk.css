@@ -29,11 +29,21 @@
 #lock{margin-left:auto;color:var(--blue)}
 #paperText,#compScroll{overflow:auto;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;overscroll-behavior:contain;outline-offset:-3px}
 #paperText{flex:1;min-height:0;line-height:1.5;padding:1.45em max(clamp(16px,2vw,34px), (100% - 50rem)/2) 0;overflow-wrap:anywhere}
-#paperText h1{font-size:1.75em;line-height:1.15;margin:0 0 .5em}
-#paperText h2{font-size:1.4em;line-height:1.2;border-top:1px solid var(--rule);padding-top:.8em}
-#paperText h3{font-size:1.2em;line-height:1.25;margin-bottom:.55em}
-#paperText h4,.byline{color:var(--blue);font:14px/1.5 var(--mono);margin:1.3em 0 .55em}
-#paperText h4{text-transform:uppercase;letter-spacing:.06em}
+/* The outline of the paper: one face in ink, each level a step smaller. Blue is for links. */
+#paperText :is(h1,h2,h3,h4){color:var(--ink);font-family:'STIX Two Text',Georgia,serif;font-weight:400}
+#paperText h1{font-size:2.1em;line-height:1.15;margin:0 0 .5em}
+#paperText h4.part{font-size:1.85em;line-height:1.15;margin:3.2em 0 1.5em;padding-top:.75em;border-top:3px solid var(--ink)}
+#paperText h4.part span{display:block;margin-bottom:.2em;font-size:.62em;font-style:italic}
+#paperText h2{font-size:1.44em;line-height:1.2;border-top:1px solid var(--rule);padding-top:.8em}
+#paperText h4.part+h2{border-top:0;padding-top:0}
+/* A conclusion after the last part belongs to the whole paper. */
+#paperText h2.closing{margin-top:3.2em;border-top:3px solid var(--ink)}
+#paperText h3{font-size:1.08em;line-height:1.3;margin-bottom:.55em}
+#paperText h4,#paperText>h3{font-size:1.22em;line-height:1.25;margin:1.6em 0 .5em}
+/* A named paragraph runs into its text. */
+#paperText>.paragraph{float:left;clear:left;margin:1rem .45em 0 0;font-size:1em;font-weight:700;line-height:inherit}
+#paperText>.paragraph+p{margin-top:1rem}
+.byline{color:var(--muted);font:14px/1.5 var(--mono);margin:1.3em 0 .55em}
 .reader-feedback{color:var(--muted);font:14px/1.5 var(--mono)}
 .reader-feedback a{white-space:nowrap}
 .book{--math-ink:color-mix(in srgb,var(--blue) 59%,var(--ink))}
@@ -181,6 +191,10 @@ html:has(.book){overflow:hidden}
 #sectionList a{display:block;padding:.47em .9em;font:.9375rem/1.32 'STIX Two Text',serif;white-space:normal;text-decoration:none;border-left:2px solid transparent}
 #sectionList a[aria-current],#sectionList a:hover,#sectionList a:focus-visible{background:var(--rule);color:var(--blue)}
 #sectionList a[aria-current]{border-color:var(--rust)}
+#sectionList a.part{margin-top:.5em;border-top:1px solid var(--ink);padding-top:.6em;font-size:1.125rem}
+#sectionList a.closing{margin-top:.5em;border-top:1px solid var(--ink);padding-top:.6em}
+#sectionList a.subsection{padding:.26em .9em .26em 2.6em;font-size:.84rem}
+#sectionList .katex{font-size:1em}
 #peek{position:fixed;z-index:6;padding:.85em 1em;width:max-content;max-width:min(36em,92vw);max-height:44dvh;overflow:auto;overscroll-behavior:contain;font:.875rem/1.45 'STIX Two Text',Georgia,serif;overflow-wrap:anywhere;scrollbar-width:thin}
 #peek small{display:block;color:var(--blue);margin-bottom:.4em;font-size:.75rem}
 #peek h3{font-size:1rem;margin-bottom:.5em}
@@ -287,10 +301,10 @@ html:has(.book){overflow:hidden}
 #companion #reader #query{flex:1 1 11em;min-width:0}
 #connections #nodes{flex:0 0 100%;min-width:0}
 
-#paperText :is(h1,h2){position:relative}
+#paperText>:is(h1,h2,h3,h4){position:relative}
 #paperText .permalink{position:absolute;right:100%;width:clamp(18px,2vw,32px);height:1.15em;display:grid;align-items:center;opacity:0}
 #paperText .permalink svg{width:78%;max-width:22px}
-#paperText :is(h1,h2):hover .permalink,#paperText .permalink:focus-visible{opacity:1}
+#paperText :is(h1,h2,h3,h4):hover .permalink,#paperText .permalink:focus-visible{opacity:1}
 @media(hover:none){#paperText .permalink{opacity:.65}}
 
 .enlarge{cursor:zoom-in;display:block;width:100%;padding:0}
@@ -333,3 +347,23 @@ html:has(.book){overflow:hidden}
  #companion .tools{padding-inline:3px;column-gap:4px}
  #companion .tools [data-pane]{font-size:11px;letter-spacing:-.02em}
 }
+/* KaTeX lays boxes, roots and the struts of fractions and indices over the letters. The pointer passes through them. */
+.katex-html .vlist,.katex-html .fbox,.katex-html svg{pointer-events:none}
+.katex-html [data-symbol],.katex-html [data-symbol] .vlist{pointer-events:auto}
+
+/* The symbol check, switched with Alt+`. The margin makes room for its notes when it is narrow. */
+#paperText.symbol-check{padding-right:max(min(17rem,34%),(100% - 50rem)/2)}
+.symbol-check .undefined-symbol{color:#e0262f}
+:root{--unreviewed:#b45f06}
+:root[data-theme=carbon]{--unreviewed:#f0a03c}
+#paperText.symbol-check .katex-html .unreviewed{color:var(--unreviewed);text-decoration:underline dotted 1.5px;text-underline-offset:.22em}
+#paperText .symbol-notes .unreviewed{color:var(--unreviewed)}
+.symbol-notes .unreviewed::after{content:' ?';font-weight:700}
+.symbol-notes{position:absolute;top:0;right:8px;font:11px/15px 'STIX Two Text',Georgia,serif;color:var(--muted)}
+.symbol-notes>div{position:absolute;left:0;right:0}
+#paperText .symbol-notes .katex{font-size:1.05em;line-height:1;color:inherit}
+/* The symbol whose entry in the notation list is under the pointer. */
+#paperText .katex-html .listed{-webkit-text-stroke:.6px currentColor;background:color-mix(in srgb,var(--rust) 14%,transparent)}
+/* A stroke instead of a bold font, so the notes keep their line breaks. */
+.symbol-notes .matching{color:var(--ink);-webkit-text-stroke:.45px currentColor}
+#paperText.symbol-check .katex-html .matching{-webkit-text-stroke:.6px currentColor;background:color-mix(in srgb,var(--rust) 14%,transparent)}

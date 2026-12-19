@@ -119,6 +119,10 @@ svg{--svg:16px;--svg-small:calc(var(--svg)*.88)}
 #map .citation{font-style:italic;color:var(--muted);font-size:.93em}
 #map summary{cursor:pointer;color:var(--blue);margin-top:.8em}
 #map details{font-size:.92em}
+#leanBody{margin-top:.7em}
+#leanBody>summary{color:var(--blue);cursor:pointer}
+#leanBody[open]>summary{margin-bottom:.6em}
+#companion #leanBody>summary{display:none}
 #record{margin-top:.55em;max-width:76ch}
 #record summary{cursor:pointer;color:var(--blue)}
 #record small{margin-top:1.2em}
