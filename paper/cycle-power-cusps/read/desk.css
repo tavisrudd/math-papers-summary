@@ -56,7 +56,8 @@
 #paperText .written h4{display:inline;font:italic 1.08em 'STIX Two Text',serif;letter-spacing:0;text-transform:none;color:var(--ink)}
 #paperText .written h4{margin:0}
 #paperText .written .qed{float:right}
-#paperText .jumpbar{display:flex;flex-wrap:wrap;gap:.15em 1em;margin:.55em 0 0}
+#paperText .jumpbar{display:flex;flex-wrap:wrap;gap:.15em .7em;margin:.55em 0 0}
+#paperText .jumpbar:has(+p){margin-bottom:.8em}
 #paperText .jumpbar button{font-size:.8125rem;min-height:36px}
 #paperText .jumpbar button:hover{text-decoration:underline}
 #paperText figure{margin:1.6em auto;overflow:auto}
