@@ -543,7 +543,7 @@ flowchart LR
     hodge_atom_marker_ledger -. formal spine .-> cubic_stabilization_m1__irrationality_after_one_stabilization
     discrepancy_one_flips -. blow-up input .-> cubic_stabilization_m1__irrationality_after_one_stabilization
     elliptic_integral_hodge -. powers of J(X) .-> cubic_stabilization_m1__six_axis_cubic_pencil
-    clebsch_passages["Hitchin Double Cover<br/>(z² = 5J₀ · Gaunt cubic)"]
+    clebsch_passages["Hitchin Double Cover<br/>(z² = 5J₀ · Gaunt cubic)<br/>also in combinatorics"]
     chordal_conference_reconstruction["Chordal vs. Conference Cubics<br/>(golden frame determinants)"]
     icosahedral_cubic_pencil["Icosahedral Pencil (VI)<br/>(Pfaffian torsor · X₀(3))"]
     clebsch_passages --> chordal_conference_reconstruction
@@ -560,18 +560,18 @@ flowchart LR
     sym5_fano_rigidity["Generic Sym⁵ cohomology<br/>(rank two over every L(u))"]
     sym5_fano_family["Sym⁵ Selmer rank in the Fano family<br/>(fixed ℓ ≥ 7 · cofinite rank ≥ 2)"]
     sym5_griffiths_tower["Infinite-dimensional Sym⁵ Griffiths group<br/>(176c2 · depths divisible by 3)"]
-    sym5_griffiths_density["Sym⁵ Griffiths density one<br/>(local certificates at 23 and 47)"]
-    sym5_griffiths_exceptional["Sym⁵ Griffiths cofinite in rational j<br/>(affine torsor + gonality bound)"]
-    sym5_griffiths_certificates["Sym⁵ Griffiths groups for algebraic j<br/>(field criterion via a conic)"]
+    sym5_griffiths_density["Sym⁵ Griffiths density one<br/>(local certificates at 23 and 47)<br/>also in algebraic geometry"]
+    sym5_griffiths_exceptional["Sym⁵ Griffiths cofinite in rational j<br/>(affine torsor + gonality bound)<br/>also in algebraic geometry"]
+    sym5_griffiths_certificates["Sym⁵ Griffiths groups for algebraic j<br/>(field criterion via a conic)<br/>also in algebraic geometry"]
     sym5_griffiths_level3["Level-3 Sym⁵ exceptional curves<br/>(8 → 3 curves · two genus-3 models)"]
     paired_division_fields["Paired branch points<br/>Simultaneous image at exact depth"]
     projective_nine_signs["Square roots over projective 9-division fields<br/>(sharp genus bound · three rational ratios)"]
     sym5_fano_second_fibre["Sym⁵ at u = 3/2<br/>Order two and leading term"]
     sym3_bst_comparison["Sym³ leading-term comparison<br/>(Buhler–Schoen–Top cycles · 1/638976)"]
     sym3_bst_selmer["Uniform line-field descent & Sym³ Selmer bases<br/>(rank 2 & III[5^∞]=0 on 3 BST curves · ERH)"]
-    sym3_griffiths_cofinite["Griffiths groups of E³<br/>(cofinite in every bounded j-degree)"]
+    sym3_griffiths_cofinite["Griffiths groups of E³<br/>(cofinite in every bounded j-degree)<br/>also in algebraic geometry"]
     sym5_griffiths_all_depth["All-depth Sym⁵ Griffiths classes<br/>(every depth n ≥ 1 on 176c2 · conditional)"]
-    optimal_selmer_fields["Optimal Selmer fields<br/>(minimal degree 2ʳ × stabilizer index)"]
+    optimal_selmer_fields["Optimal Selmer fields<br/>(minimal degree 2ʳ × stabilizer index)<br/>also in group theory"]
     sym5_fano_selmer -. same cycles .-> sym5_fano_heights
     sym5_fano_selmer -. same cycles .-> sym5_fano_family
     sym5_fano_family --> sym5_fano_rigidity
@@ -590,15 +590,20 @@ flowchart LR
   subgraph FI["Feynman Integrals and Monodromy"]
     direction TB
     sunset_order["Sunset Picard–Fuchs order<br/>Positive mass multiplicities"]
-    sunset_monodromy__sunset_monodromy["Integral sunset monodromy<br/>Closed periods · n ≥ 3"]
-    sunset_monodromy__sunset_congruence["Congruence images · odd n ≥ 3<br/>Distinct subset sums · level 48 at n = 5"]
-    transvection_paths["Symplectic transvection groups<br/>Dyadic counting and shortest paths"]
-    strand_deletion_images["Strand deletion in braid groups<br/>Common lifts and shortest words"]
+    sunset_monodromy__sunset_monodromy["Integral sunset monodromy<br/>Closed periods · n ≥ 3<br/>also in group theory"]
+    sunset_monodromy__sunset_congruence["Congruence images · odd n ≥ 3<br/>Distinct subset sums · level 48 at n = 5<br/>also in group theory"]
     sunset_order -. same pencil .-> sunset_monodromy__sunset_monodromy
-    strand_deletion_images -. symplectic generators .-> transvection_paths
-    sunset_monodromy__sunset_congruence -. symplectic image tests .-> strand_deletion_images
     sunset_monodromy__sunset_monodromy --> sunset_monodromy__sunset_congruence
   end
+
+  subgraph GT["Group Theory: Braids and Matrix Groups"]
+    direction TB
+    transvection_paths["Symplectic transvection groups<br/>Dyadic counting and shortest paths"]
+    strand_deletion_images["Strand deletion in braid groups<br/>Common lifts and shortest words"]
+    strand_deletion_images -. symplectic generators .-> transvection_paths
+  end
+
+  sunset_monodromy__sunset_congruence -. symplectic image tests .-> strand_deletion_images
 
   subgraph RW["Random Walks and Exact Moments"]
     direction TB
@@ -609,15 +614,15 @@ flowchart LR
     phasor_moments -. squared displacement .-> radial_moment_inversion
   end
 
-  subgraph GRID["Grid Enumeration and Data Structures"]
+  subgraph COMB["Combinatorics: Enumeration, Search, and Graphs"]
     direction TB
     edit_robust_summaries["Grid sets with few predecessors<br/>Exact queries after edits"]
     ordered_allocation_tests["Two-resource allocation<br/>Adaptive and fixed lists"]
+    cycle_power_cusps["Powers of cycles<br/>Two slopes and optimal sampling"]
   end
 
   subgraph ASIM["Approximation and Simulation"]
     direction TB
-    cycle_power_cusps["Powers of cycles<br/>Two slopes and optimal sampling"]
     attention_subset_cost["Softmax attention<br/>Support and streaming limits"]
     ordered_reconstruction["One law<br/>Ordered families in total variation"]
     private_multisampling["Private simulation<br/>Known law or observed sample"]
@@ -651,16 +656,16 @@ flowchart LR
     high_weight_grs_cosets["High-Weight GRS/EGRS Cosets<br/>(r ≥ 6 · every char)"]
     arcs_complete_outside_conic["Secant Defects with Holes<br/>(arcs · PG(3,q) caps · designs)"]
     integral_secant_arcs["Integral Secant (k,n)-Arcs<br/>(q = 3ʰ three-line bound)"]
-    continuation_graph_rigidity["Continuation-Graph Rigidity<br/>(fields with ≥ 9 elements · O(n²) cert)"]
+    continuation_graph_rigidity["Continuation-Graph Rigidity<br/>(fields with ≥ 9 elements · O(n²) cert)<br/>also in combinatorics"]
     equivariant_robust_completion["Frobenius-Equivariant 8-Arcs<br/>(s ≥ 5 · at least four pairs over F₂₅)"]
     secant_hyperplane_defects["Secant–Hyperplane Cap Defects<br/>(PG(d,q) · five sizes excluded)"]
-    m0n_forgetful_rigidity["Forgetful-Map Graphs on M₀,ₙ<br/>(Aut = Sₙ × Aut(F))"]
+    m0n_forgetful_rigidity["Forgetful-Map Graphs on M₀,ₙ<br/>(Aut = Sₙ × Aut(F))<br/>also in combinatorics"]
     q13_passant_code["Binary conic code<br/>364 minimum words recover PG(2,13)"]
-    symplectic_graph_reconstruction["Symplectic graph recognition<br/>Affine fibres · rank ≥ 3"]
+    symplectic_graph_reconstruction["Symplectic graph recognition<br/>Affine fibres · rank ≥ 3<br/>also in combinatorics"]
     punctured_conic_reconstruction["Two punctured cubes<br/>Recovering a labelled conic"]
     projective_block_recovery["Projective line records<br/>Two-batch decoding"]
     projective_block_recovery -. probe complexity .-> balanced_trace_decoding
-    balanced_trace_decoding["Balanced fourth traces<br/>Seven matchings · error correction"]
+    balanced_trace_decoding["Balanced fourth traces<br/>Seven matchings · error correction<br/>also in combinatorics"]
     symplectic_graph_reconstruction -. graph reconstruction .-> balanced_trace_decoding
     q13_passant_code -. conic reconstruction .-> punctured_conic_reconstruction
     continuation_graph_rigidity -. graph reconstruction .-> symplectic_graph_reconstruction
@@ -671,7 +676,7 @@ flowchart LR
     clebsch_rigidity__clebsch_rigidity["Clebsch code from deep holes<br/>Six-arcs in PG(2,11)"]
     clebsch_rigidity__clebsch_rigidity_computational_companion["Computational companion<br/>Conic-filling six-arcs force q = 11"]
     clebsch_factorization["Quadratic Trade Rigidity<br/>(B₃/F₇ & H₃/F₁₁)"]
-    conference_cut_spectra["Conference Cut Spectra<br/>(order 6 unique · holonomy)"]
+    conference_cut_spectra["Conference Cut Spectra<br/>(order 6 unique · holonomy)<br/>also in combinatorics"]
     clebsch_rigidity__clebsch_rigidity --> clebsch_rigidity__clebsch_rigidity_computational_companion
   end
 
@@ -725,8 +730,9 @@ flowchart LR
 [Algebraic Geometry and Hodge Theory](#algebraic-geometry-and-hodge-theory) ·
 [Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions](#arithmetic-geometry-cycles-selmer-groups-and-l-functions) ·
 [Feynman Integrals and Monodromy](#feynman-integrals-and-monodromy) ·
+[Group Theory: Braids and Matrix Groups](#group-theory-braids-and-matrix-groups) ·
 [Random Walks and Exact Moments](#random-walks-and-exact-moments) ·
-[Grid Enumeration and Data Structures](#grid-enumeration-and-data-structures) ·
+[Combinatorics: Enumeration, Search, and Graphs](#combinatorics-enumeration-search-and-graphs) ·
 [Approximation and Simulation](#approximation-and-simulation) ·
 [Exact Sampling Distributions](#exact-sampling-distributions) ·
 [Dynamical Systems on Networks](#dynamical-systems-on-networks) ·
@@ -781,6 +787,17 @@ The [25 August 2026 deposit](https://doi.org/10.5281/zenodo.22088961) contains t
 | **Hodge Atoms as Occurrence-Indexed Marker Ledgers** | Recovers the Hodge-atom chemical formula as the universal fold of an occurrence groupoid; effective quotient gives one-step rank-2 bundle obstruction. | Smooth projective `d`-folds with explicit quantum-cohomological provider records. | [PDF](https://tavisrudd.github.io/hodge-atom-marker-ledger/hodge_atom_marker_ledger.pdf) · [repo](https://github.com/tavisrudd/hodge-atom-marker-ledger) · [DOI](https://doi.org/10.5281/zenodo.22036390) · [first release 2026-08-21](https://doi.org/10.5281/zenodo.22036391) · [abstract](ABSTRACTS.md#hodge-atoms-as-occurrence-indexed-marker-ledgers) |
 | **Framed Formal Monodromy of Cubic Threefolds** | Unconditional counts `ν₆(X) = 2`, `ν₆(X × P¹) = 4`; blow-up and birational invariance conditional on two explicit comparison hypotheses. | Smooth projective varieties of dimension `≤ 4` (conditional invariance). | [PDF](https://tavisrudd.github.io/cubic-stabilization-m1/companions/cubic-framed-monodromy/cubic_framed_monodromy.pdf) · [repo](https://github.com/tavisrudd/cubic-stabilization-m1) · [DOI](https://doi.org/10.5281/zenodo.21909943) · [first release 2026-08-12](https://doi.org/10.5281/zenodo.21909944) · [abstract](ABSTRACTS.md#framed-formal-monodromy-of-cubic-threefolds) |
 
+<!-- guests:start -->
+
+**Also in this field**
+
+- [Infinite-Dimensional Griffiths Groups of E³ for Cofinitely Many Bounded-Degree j-Invariants](ABSTRACTS.md#infinite-dimensional-griffiths-groups-of-e³-for-cofinitely-many-bounded-degree-j-invariants) · Home field: [Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions](#arithmetic-geometry-cycles-selmer-groups-and-l-functions)
+- [Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over Q](ABSTRACTS.md#infinite-dimensional-symmetric-fifth-griffiths-groups-for-almost-all-elliptic-curves-over-q) · Home field: [Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions](#arithmetic-geometry-cycles-selmer-groups-and-l-functions)
+- [Infinite-Dimensional Symmetric-Fifth Griffiths Groups for All but Finitely Many Rational j-Invariants](ABSTRACTS.md#infinite-dimensional-symmetric-fifth-griffiths-groups-for-all-but-finitely-many-rational-j-invariants) · Home field: [Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions](#arithmetic-geometry-cycles-selmer-groups-and-l-functions)
+- [Symmetric-Fifth Griffiths Groups for Algebraic j-Invariants](ABSTRACTS.md#symmetric-fifth-griffiths-groups-for-algebraic-j-invariants) · Home field: [Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions](#arithmetic-geometry-cycles-selmer-groups-and-l-functions)
+
+<!-- guests:end -->
+
 ---
 
 ## Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions
@@ -792,7 +809,7 @@ The [25 August 2026 deposit](https://doi.org/10.5281/zenodo.22088961) contains t
 - **Infinite-dimensional `Sym⁵` Griffiths groups for all but finitely many rational `j`-invariants, with level-three obstructions reduced from eight curves to three.** Starting from Fano-surface cycles along 3-isogeny towers on `X₀(3)` and computer-assisted local certificates at 23 and 47, a mod-`ℓ` Abel–Jacobi torsor with full affine monodromy, a gonality bound, and a Galois-image criterion prove that the `Sym⁵` summand of the rational Griffiths group of `E⁵` is infinite-dimensional over `ℚ̄` and `ℂ` for all but finitely many rational `j` (not effective; tower, density-one, and cofinite papers in draft). Comparing the eight level-three avoiding subgroups against the Rouse–Sutherland–Zureick-Brown 3-adic image classification and a curve of Elkies excludes non-CM rational points on five of the eight curves and maps two of the remaining three to explicit genus-three curves. ([Cofinite PDF](https://tavisrudd.github.io/sym5-griffiths-exceptional/sym5_griffiths_exceptional.pdf) · [Level-3 PDF](https://tavisrudd.github.io/sym5-griffiths-level3/sym5_griffiths_level3.pdf))
 - **Infinite-dimensional `Sym⁵` Griffiths groups over number fields.** Working notes. If `F` has a real place or a place above 3 of odd local degree, the theorem applies to every elliptic curve with `j ∈ F` outside a finite set. A conic detects the obstruction to obtaining certificates at a positive lower density of primes.
 - **Two algebraic cycles give a full Selmer basis for the symmetric fifth power of 176c2.** The cycles come from the Fano surfaces of two cubic threefolds. A computer-assisted proof shows that their Abel–Jacobi classes form a basis of the integral Bloch–Kato Selmer lattice at 7. At 29 one of the cycles forces the central value to vanish by reciprocity. The functional equation and a certified positive second derivative then give a double zero. For each fixed prime ℓ ≥ 7 the cycles give ℓ-adic Selmer rank at least two for all but finitely many rational parameters. After normalization, dividing both classes by ℓ requires and can be achieved in degree ℓ¹². Outside the CM exceptions they also give Griffiths rank at least two on those fibres. ([176c2 PDF](https://tavisrudd.github.io/sym5-fano-selmer/sym5_fano_selmer.pdf) · [Family DOI](https://doi.org/10.5281/zenodo.24882643))
-- **Beilinson–Bloch heights and central second derivatives for `Sym⁵` and `Sym³` (drafts).** For 176c2, independent height and interval `L''` calculations give `|q/q₀ − 1| < 5.08·10⁻⁴⁵` for `q = L''(Sym⁵E,3)/(2ΩR)` and `q₀ = 1/(2¹³·11³)` (rationality and equality remain open). The same pipeline at a second `Sym⁵` fibre (`u = 3/2`) matches `405/29³` to relative `1.13·10⁻⁶`, and for `Sym³` of 39a4 at `t = 5/2` (Buhler–Schoen–Top cycles) matches `1/638976` to thirteen digits, each under stated input hypotheses. ([176c2 Heights DOI](https://doi.org/10.5281/zenodo.24852205) · [u = 3/2 DOI](https://doi.org/10.5281/zenodo.24886283) · [Sym³ DOI](https://doi.org/10.5281/zenodo.24886219))
+- **Beilinson–Bloch heights and central second derivatives for `Sym⁵` and `Sym³` (drafts).** For 176c2, independent height and interval `L''` calculations give `|q/q₀ − 1| < 5.08·10⁻⁴⁵` for `q = L''(Sym⁵E,3)/(2ΩR)` and `q₀ = 1/(2¹³·11³)` (rationality and equality remain open). The same pipeline at a second `Sym⁵` fibre (`u = 3/2`) matches `405/29³` to relative error below `9·10⁻¹⁰`, and for `Sym³` of 39a4 at `t = 5/2` (Buhler–Schoen–Top cycles) matches `1/638976` to thirteen digits, each under stated input hypotheses. ([176c2 Heights DOI](https://doi.org/10.5281/zenodo.24852205) · [u = 3/2 DOI](https://doi.org/10.5281/zenodo.24886283) · [Sym³ DOI](https://doi.org/10.5281/zenodo.24886219))
 
 ### Catalogue
 
@@ -824,17 +841,34 @@ The [25 August 2026 deposit](https://doi.org/10.5281/zenodo.22088961) contains t
 
 How many derivatives does a sunset integral require? The first paper answers this for fixed positive masses. The next two ask what happens to the closed periods when the momentum travels around a loop, down to a test modulo 48 for five edges with distinct subset sums.
 
-The fourth paper asks a related question for braid monodromy. Can a single braid realize a given matrix and come undone whichever designated strand we remove? On five strands, adding the last deletion test keeps the same congruence level but leaves only one coset in 32.
-
-For groups generated by powers of symplectic transvections, knowing the level still leaves a membership question. The fifth paper gives an exact test by shortest paths in the graph of pairings.
-
 | Paper | Main Result | Scope / Quantifier | Links |
 |---|---|---|---|
 | **The Picard–Fuchs Order of the Two-Dimensional Sunset Pencil** | We prove the conjectured closed order d for distinct positive masses and determine it for all multiplicities. The uncut integral has homogeneous order d + 1 and order d with polynomial forcing. Nonlinear polynomial equations over the closed period field still require order d. | **Working notes.** Closed periods and the uncut integral in two dimensions, n ≥ 2 edges with unit propagator powers. | [PDF](https://tavisrudd.github.io/sunset-order/sunset-order.pdf) · [repo](https://github.com/tavisrudd/sunset-order) · [visual companion](https://tavisrudd.github.io/sunset-order/visual_proof/sunset-guide.pdf) · [DOI](https://doi.org/10.5281/zenodo.25128649) · [first release 2026-12-12](https://doi.org/10.5281/zenodo.25128650) · [abstract](ABSTRACTS.md#the-picardfuchs-order-of-the-two-dimensional-sunset-pencil) |
 | **Integral Monodromy of the Two-Dimensional Sunset Pencil** | Momentum loops generate a group of finite index under explicit separation conditions. The complex Zariski closure is the full symplectic or orthogonal group for every positive mass list. | **Working notes.** Closed periods, n ≥ 3. The finite-index hypotheses allow some repeated masses and threshold collisions. | [PDF](https://tavisrudd.github.io/sunset-monodromy/sunset-monodromy.pdf) · [repo](https://github.com/tavisrudd/sunset-monodromy) · [visual companion](https://tavisrudd.github.io/sunset-monodromy/visual_proof/integral-guide.pdf) · [DOI](https://doi.org/10.5281/zenodo.25133022) · [first release 2026-12-12](https://doi.org/10.5281/zenodo.25133023) · [abstract](ABSTRACTS.md#integral-monodromy-of-the-two-dimensional-sunset-pencil) |
 | **Congruence Images of the Fixed-Mass Sunset Group** | A finite test decides which integral symplectic transformations arise from momentum loops. For five edges the least modulus is 48. | **Working notes.** Companion. Odd n ≥ 3 and positive masses with distinct subset sums. | [PDF](https://tavisrudd.github.io/sunset-monodromy/sunset-congruence.pdf) · [repo](https://github.com/tavisrudd/sunset-monodromy) · [visual companion](https://tavisrudd.github.io/sunset-monodromy/visual_proof/level-guide.pdf) · [DOI](https://doi.org/10.5281/zenodo.25133022) · [first release 2026-12-12](https://doi.org/10.5281/zenodo.25133023) · [abstract](ABSTRACTS.md#congruence-images-of-the-fixed-mass-sunset-group) |
+
+---
+
+## Group Theory: Braids and Matrix Groups
+
+Can a single braid realize a given matrix and come undone whichever designated strand we remove? On five strands, adding the last deletion test keeps the same congruence level but leaves only one coset in 32.
+
+For groups generated by powers of symplectic transvections, knowing the level still leaves a membership question. The second paper gives an exact test by shortest paths in the graph of pairings.
+
+| Paper | Main Result | Scope / Quantifier | Links |
+|---|---|---|---|
 | **Symplectic Images of Strand-Deletion Subgroups of Braid Groups** | Membership uses at most three bits per entry. Selecting the labels is NP-complete, and every circuit image in the reduction needs quadratic word length. | Integral Burau representation at −1 on at least five strands. Separate classification on four strands. | [PDF](https://tavisrudd.github.io/strand-deletion-images/strand_deletion_images.pdf) · [repo](https://github.com/tavisrudd/strand-deletion-images) · [visual guide](https://tavisrudd.github.io/strand-deletion-images/visual_proof/guide.pdf) · [DOI](https://doi.org/10.5281/zenodo.25222179) · [first release 2026-12-15](https://doi.org/10.5281/zenodo.25222180) · [abstract](ABSTRACTS.md#symplectic-images-of-strand-deletion-subgroups-of-braid-groups) |
 | **Closed Groups Generated by Powers of Symplectic Transvections** | Shortest paths decide membership for a basis. A binary test counts dependent lists at two, where even identical additive lattices can give different orders. | Unimodular symplectic lattice over the p-adic integers. Every exponent is divisible by p. | [PDF](https://tavisrudd.github.io/transvection-paths/main.pdf) · [repo](https://github.com/tavisrudd/transvection-paths) · [visual guide](https://tavisrudd.github.io/transvection-paths/visual_proof/guide.pdf) · [DOI](https://doi.org/10.5281/zenodo.25219893) · [first release 2026-12-15](https://doi.org/10.5281/zenodo.25219894) · [abstract](ABSTRACTS.md#closed-groups-generated-by-powers-of-symplectic-transvections) |
+
+<!-- guests:start -->
+
+**Also in this field**
+
+- [Optimal Fields for Signed-Permutation Selmer Representations](ABSTRACTS.md#optimal-fields-for-signed-permutation-selmer-representations) · Home field: [Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions](#arithmetic-geometry-cycles-selmer-groups-and-l-functions)
+- [Integral Monodromy of the Two-Dimensional Sunset Pencil](ABSTRACTS.md#integral-monodromy-of-the-two-dimensional-sunset-pencil) · Home field: [Feynman Integrals and Monodromy](#feynman-integrals-and-monodromy)
+- [Congruence Images of the Fixed-Mass Sunset Group](ABSTRACTS.md#congruence-images-of-the-fixed-mass-sunset-group) · Home field: [Feynman Integrals and Monodromy](#feynman-integrals-and-monodromy)
+
+<!-- guests:end -->
 
 ---
 
@@ -850,24 +884,37 @@ Take steps of prescribed positive lengths in independent uniform directions. How
 
 ---
 
-## Grid Enumeration and Data Structures
+## Combinatorics: Enumeration, Search, and Graphs
 
-Which points can we forget if a query must still give the right answer after $k$ edits? Counting the possible sets of points that can affect an answer tells us how many bits a summary needs. A second question asks how many lists of competing jobs reveal a hidden grid of feasible budgets.
+Which points can we forget if a query must still give the right answer after $k$ edits? Counting the possible sets of points that can affect an answer tells us how many bits a summary needs. A second question asks how many lists of competing jobs reveal a hidden grid of feasible budgets. For a graph on the circle, how many points recover its Lovász number to a given accuracy?
 
 | Paper | Main Result | Scope / Quantifier | Links |
 |---|---|---|---|
 | **Counting Grid Sets with Few Predecessors** | The natural logarithm of the number of grid sets in which each point lies above at most $k$ others is asymptotic to $\pi R\sqrt{k/3}$. | Componentwise order on an $R\times R$ grid as $k\to\infty$ with $k=o(R^2)$. | [PDF](https://tavisrudd.github.io/edit-robust-summaries/main.pdf) · [repo](https://github.com/tavisrudd/edit-robust-summaries) · [DOI](https://doi.org/10.5281/zenodo.25258225) · [first release 2026-12-15](https://doi.org/10.5281/zenodo.25258226) · [visual guide](https://tavisrudd.github.io/edit-robust-summaries/visual_proof/grid-guide.pdf) · [abstract](ABSTRACTS.md#counting-grid-sets-with-few-predecessors) |
 | **When Adaptation Saves Lists in Two-Resource Allocation** | Four adaptive lists suffice where fixed designs need at least $n/4$. | Two capacities of $n^2$ each, integer $n\ge 2$, rewards $1+j/n$ for integers $j\ge 0$, and exact optimal values after each append. | [PDF](https://tavisrudd.github.io/ordered-allocation-tests/main.pdf) · [repo](https://github.com/tavisrudd/ordered-allocation-tests) · [DOI](https://doi.org/10.5281/zenodo.25262602) · [first release 2026-12-16](https://doi.org/10.5281/zenodo.25262603) · [visual guide](https://tavisrudd.github.io/ordered-allocation-tests/visual_proof/walk.pdf) · [abstract](ABSTRACTS.md#when-adaptation-saves-lists-in-two-resource-allocation) |
+| **Rational Cusps of Lovász Theta for Powers of Cycles** | At each reduced ratio $a/c>2$, the left and right powers are $1-2/a$ and $1+2/a$. The optimal closed-circle sample improves every $a$ points eventually. | Strict cyclic distance below $b$ on a cycle of length $p$ at ratio $p/b$. | [PDF](https://tavisrudd.github.io/cycle-power-cusps/main.pdf) · [repo](https://github.com/tavisrudd/cycle-power-cusps) · [visual guide](https://tavisrudd.github.io/cycle-power-cusps/visual_proof/guide.pdf) · [DOI](https://doi.org/10.5281/zenodo.25221680) · [first release 2026-12-15](https://doi.org/10.5281/zenodo.25221681) · [abstract](ABSTRACTS.md#rational-cusps-of-lovász-theta-for-powers-of-cycles) |
+
+<!-- guests:start -->
+
+**Also in this field**
+
+- [The Clebsch Cubic: Hitchin's Icosahedral Double Cover and Conference-Matrix Rigidity](ABSTRACTS.md#the-clebsch-cubic-hitchins-icosahedral-double-cover-and-conference-matrix-rigidity) · Home field: [Algebraic Geometry and Hodge Theory](#algebraic-geometry-and-hodge-theory)
+- [Recognizing Symplectic Graphs from Affine Designs](ABSTRACTS.md#recognizing-symplectic-graphs-from-affine-designs) · Home field: [Finite Geometry, Arcs, and Reed–Solomon Codes](#finite-geometry-arcs-and-reedsolomon-codes)
+- [Reconstructing Projective Frames from Their Continuation Graphs](ABSTRACTS.md#reconstructing-projective-frames-from-their-continuation-graphs) · Home field: [Finite Geometry, Arcs, and Reed–Solomon Codes](#finite-geometry-arcs-and-reedsolomon-codes)
+- [Combinatorial Rigidity of Forgetful-Map Graphs on M₀,ₙ(F)](ABSTRACTS.md#combinatorial-rigidity-of-forgetful-map-graphs-on-m₀ₙf) · Home field: [Finite Geometry, Arcs, and Reed–Solomon Codes](#finite-geometry-arcs-and-reedsolomon-codes)
+- [Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy](ABSTRACTS.md#balanced-cuts-of-conference-matrices-squared-spectrum-rigidity-and-hermitian-holonomy) · Home field: [Finite Geometry, Arcs, and Reed–Solomon Codes](#finite-geometry-arcs-and-reedsolomon-codes)
+- [Robust Recovery of Sign Matrices from Balanced Fourth Traces](ABSTRACTS.md#robust-recovery-of-sign-matrices-from-balanced-fourth-traces) · Home field: [Finite Geometry, Arcs, and Reed–Solomon Codes](#finite-geometry-arcs-and-reedsolomon-codes)
+
+<!-- guests:end -->
 
 ---
 
 ## Approximation and Simulation
 
-How much information must survive to reproduce a distribution or an answer? One problem restricts the records a cache can keep. Another loses the parameter. A third limits what the output may reveal about the input. For a graph on the circle, how many points recover its Lovász number to a given accuracy?
+How much information must survive to reproduce a distribution or an answer? One problem restricts the records a cache can keep. Another loses the parameter. A third limits what the output may reveal about the input.
 
 | Paper | Main Result | Scope / Quantifier | Links |
 |---|---|---|---|
-| **Rational Cusps of Lovász Theta for Powers of Cycles** | At each reduced ratio $a/c>2$, the left and right powers are $1-2/a$ and $1+2/a$. The optimal closed-circle sample improves every $a$ points eventually. | Strict cyclic distance below $b$ on a cycle of length $p$ at ratio $p/b$. | [PDF](https://tavisrudd.github.io/cycle-power-cusps/main.pdf) · [repo](https://github.com/tavisrudd/cycle-power-cusps) · [visual guide](https://tavisrudd.github.io/cycle-power-cusps/visual_proof/guide.pdf) · [DOI](https://doi.org/10.5281/zenodo.25221680) · [first release 2026-12-15](https://doi.org/10.5281/zenodo.25221681) · [abstract](ABSTRACTS.md#rational-cusps-of-lovász-theta-for-powers-of-cycles) |
 | **Sharp Support Bounds for Offline and Streaming Softmax Attention** | Keeping original key–value pairs eligible through an unknown ending costs one more block of moments than fitting a completed input. Tying values to keys removes the leading gap. | Uniform error on a query ball, fixed dimensions, positive masses and irreversible deletion. | [PDF](https://tavisrudd.github.io/attention-subset-cost/main.pdf) · [repo](https://github.com/tavisrudd/attention-subset-cost) · [visual guide](https://tavisrudd.github.io/attention-subset-cost/visual_proof/support.pdf) · [DOI](https://doi.org/10.5281/zenodo.25166984) · [first release 2026-12-13](https://doi.org/10.5281/zenodo.25166985) · [abstract](ABSTRACTS.md#sharp-support-bounds-for-offline-and-streaming-softmax-attention) |
 | **Minimax Reconstruction of Ordered Families in Total Variation** | A path of settings certifies the smallest worst-case error of a common distribution. For binomial laws a count partition yields an attaining reconstruction. | Finite outcome space with each probability rising then falling along the parameter. | [PDF](https://tavisrudd.github.io/ordered-reconstruction/main.pdf) · [repo](https://github.com/tavisrudd/ordered-reconstruction) · [visual guide](https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf) · [DOI](https://doi.org/10.5281/zenodo.25166997) · [first release 2026-12-13](https://doi.org/10.5281/zenodo.25166998) · [abstract](ABSTRACTS.md#minimax-reconstruction-of-ordered-families-in-total-variation) |
 | **Private Simulation of Product Laws from a Known Law or an Observed Sample** | The additive privacy cost of learning a law from a sample decreases with the sample-to-release ratio. The optimal local density fills a ball at ratio one and infinitely many shells above one. | Whole-input privacy and fixed joint error on a fixed alphabet, in the proportional limit. | [PDF](https://tavisrudd.github.io/private-multisampling/main.pdf) · [repo](https://github.com/tavisrudd/private-multisampling) · [visual guide](https://tavisrudd.github.io/private-multisampling/visual_proof/simulation.pdf) · [DOI](https://doi.org/10.5281/zenodo.25167005) · [first release 2026-12-13](https://doi.org/10.5281/zenodo.25167006) · [abstract](ABSTRACTS.md#private-simulation-of-product-laws-from-a-known-law-or-an-observed-sample) |

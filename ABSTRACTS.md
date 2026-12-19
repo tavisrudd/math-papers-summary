@@ -9,8 +9,9 @@ quoted from the owning paper's ledger.
 - [Algebraic Geometry and Hodge Theory](#algebraic-geometry-and-hodge-theory)
 - [Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions](#arithmetic-geometry-cycles-selmer-groups-and-l-functions)
 - [Feynman Integrals and Monodromy](#feynman-integrals-and-monodromy)
+- [Group Theory: Braids and Matrix Groups](#group-theory-braids-and-matrix-groups)
 - [Random Walks and Exact Moments](#random-walks-and-exact-moments)
-- [Grid Enumeration and Data Structures](#grid-enumeration-and-data-structures)
+- [Combinatorics: Enumeration, Search, and Graphs](#combinatorics-enumeration-search-and-graphs)
 - [Approximation and Simulation](#approximation-and-simulation)
 - [Exact Sampling Distributions](#exact-sampling-distributions)
 - [Dynamical Systems on Networks](#dynamical-systems-on-networks)
@@ -415,6 +416,8 @@ Part I computes the simultaneous local images. Part II explains why the five-edg
 
 ---
 
+## Group Theory: Braids and Matrix Groups
+
 ### Symplectic Images of Strand-Deletion Subgroups of Braid Groups
 
 [PDF](https://tavisrudd.github.io/strand-deletion-images/strand_deletion_images.pdf) · [repo](https://github.com/tavisrudd/strand-deletion-images) · [visual guide](https://tavisrudd.github.io/strand-deletion-images/visual_proof/guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25222179-blue.svg)](https://doi.org/10.5281/zenodo.25222179) · First public deposit 2026-12-15 ([10.5281/zenodo.25222180](https://doi.org/10.5281/zenodo.25222180))
@@ -467,7 +470,7 @@ A receiver observes power without phase. Five moments can put the weakest of thr
 
 ---
 
-## Grid Enumeration and Data Structures
+## Combinatorics: Enumeration, Search, and Graphs
 
 ### Counting Grid Sets with Few Predecessors
 
@@ -487,8 +490,6 @@ An offer stays on the list even after it fails. How can we use that failure to d
 
 ---
 
-## Approximation and Simulation
-
 ### Rational Cusps of Lovász Theta for Powers of Cycles
 
 [PDF](https://tavisrudd.github.io/cycle-power-cusps/main.pdf) · [repo](https://github.com/tavisrudd/cycle-power-cusps) · [visual guide](https://tavisrudd.github.io/cycle-power-cusps/visual_proof/guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25221680-blue.svg)](https://doi.org/10.5281/zenodo.25221680) · First public deposit 2026-12-15 ([10.5281/zenodo.25221681](https://doi.org/10.5281/zenodo.25221681))
@@ -498,6 +499,8 @@ The pentagon has ratio 5/2. Why does a small decrease in the ratio cost so much 
 > **Abstract.** Join two distinct vertices of a cycle of length $p$ when their cyclic distance is less than $b$. We prove that the Lovász number, as a function of $p/b$, has a vertical left tangent and a horizontal right tangent at every reduced rational $a/c>2$. The changes from the left and right have respective powers $1-2/a$ and $1+2/a$, with explicit positive magnitudes. The two powers come from the displacement of one progression of zeros in the exact formula for theta. On the circle with closed adjacency radius $c/a$, we determine the optimal finite sampling error. The best value eventually stays constant for exactly $a$ consecutive sample sizes at a time.
 
 ---
+
+## Approximation and Simulation
 
 ### Sharp Support Bounds for Offline and Streaming Softmax Attention
 

@@ -148,3 +148,14 @@ body:has(#paper-dialog[open]) {overflow:hidden}
 @media (max-width:1000px) {
   .map-heading nav {display:flex;flex-wrap:wrap}
 }
+/* Guests: an open ring, smaller and quieter than a home landmark. */
+.ring::before { content:""; display:inline-block; width:.6em; height:.6em; margin-right:.4em; border:1.5px solid currentColor; border-radius:50% }
+p.ring { color:var(--muted); font-style:italic }
+.field .number.ring { flex-basis:100%; text-align:right; color:var(--muted); font-weight:normal; white-space:normal }
+.kicker.guests { margin-top:1.2em }
+.guest { border-top:1px solid var(--rule) }
+.guest .paper { border-top:0; padding-bottom:.2em }
+.guest .number { font-weight:normal }
+.guest > p { margin:0 0 .8em 2em; color:var(--muted); font-style:italic }
+#paper-also { margin:.3em 0 0; color:var(--muted); font-style:italic }
+#paper-also:empty { display:none }

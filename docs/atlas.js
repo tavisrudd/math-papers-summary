@@ -40,6 +40,16 @@ function paper(id) {
   a.lastChild.append(make('span',p.headline,'result'));
   return a;
 }
+// Each paper has one home field. It is a guest in any other.
+function fieldLinks(areas) {
+  return areas.flatMap((area,i) => [i ? ' and ' : '', link(fieldId(area), fields[area].label)]);
+}
+function guestPaper(id) {
+  const row = make('div','','guest'), home = make('p','Home field: ');
+  home.append(...fieldLinks([papers[id].area]));
+  row.append(paper(id), home);
+  return row;
+}
 function hide() { tip.hidden = true; }
 function show(a) {
   tip.textContent = a.getAttribute('aria-label');
@@ -63,7 +73,10 @@ function targets(id) {
     const a = link(dest);
     const index = item?.stops.findIndex(stop => stop.id === dest);
     const start = item ? String.fromCharCode(65+index) + ' · ' + item.stops[index].label + ' · ' : '';
-    a.setAttribute('aria-label', start + (papers[dest] ? papers[dest].n + ' · ' : '') + title(dest));
+    const guest = !item && papers[dest] &&
+      (id === 'papers' ? seen.has(dest) : papers[dest].area !== id.slice(5));
+    a.setAttribute('aria-label', start + (papers[dest] ? papers[dest].n + ' · ' : '') + title(dest) +
+      (guest ? ' · Guest, home field: ' + fields[papers[dest].area].label : ''));
     if (item) {
       const mark = on => notes.querySelectorAll('.stop')[index]?.classList.toggle('lit', on);
       for (const event of ['mouseenter','focus']) a.addEventListener(event, () => mark(true));
@@ -81,18 +94,21 @@ function directory() {
   notes.append(make('div','Map key','kicker'), make('h2','Where we’ve been'));
   const sprite = atlas.keySprite || {height: 624, step: 78, offset: 21};
   keys.forEach((key,i) => {
-    const {range,label,color} = fields[key];
+    const {range,label,color,guestRange} = fields[key];
     const id = fieldId(key), a = pair(link(id, '', 'field'), id);
     a.style.setProperty('--shade', color);
     a.style.setProperty('--key-h', sprite.height + 'px');
     a.style.setProperty('--pos', -(sprite.offset + sprite.step * i) + 'px');
     const meta = make('span', '', 'meta');
     meta.append(make('span', label), make('span', range, 'number'));
+    if (guestRange) meta.append(make('span', guestRange, 'number ring'));
     a.append(make('i'), meta);
     notes.append(a);
   });
   notes.append(make('p','Dotted paths join neighbours. For a longer walk, follow the ten ways of splitting six labels into two triples from algebraic geometry into statistics.'),
     link('r0','Follow the ten splits →','jump'));
+  if (keys.some(key => fields[key].guests))
+    notes.querySelector('h2').after(make('p','A ring marks a guest from another home region.','ring'));
 }
 // Fragment links work on touch screens without reopening a native picker.
 const menu = make('details', '', 'map-menu');
@@ -135,8 +151,11 @@ menu.addEventListener('focusout', e => {
 });
 
 function region(key) {
-  const {members,label} = fields[key];
-  const q = questionId(key), question = questions[+q.slice(1)];
+  const {members,label,guests = []} = fields[key];
+  // A region without a question plate asks about one of its papers.
+  const {prompt} = fields[key];
+  const q = prompt ? prompt[0] : questionId(key);
+  const question = prompt ? {refs:[prompt[0]],question:prompt[1]} : questions[+q.slice(1)];
   notes.append(link('papers','‹ All regions','kicker'), make('h2',label));
   syncMenu(fieldId(key), 'Choose another region', keys.map(area => [fieldId(area),fields[area].label]));
   const refs = question.refs.map(id => papers[id].n).join(' & ');
@@ -148,6 +167,7 @@ function region(key) {
       notes.append(related);
     }
   }
+  if (guests.length) notes.append(make('div','Guests','kicker guests'), ...guests.map(guestPaper));
 }
 function journey(prefix, i) {
   const items = prefix === 'q' ? questions : routes;
@@ -260,7 +280,8 @@ async function paperDetails(id, url) {
   const p = papers[id];
   const actions = el('paper-actions'), extra = el('paper-extra');
   const full = action('Paper overview →',url);
-  el('paper-field').textContent = p.n + ' · ' + fields[p.area].label;
+  el('paper-field').textContent = p.n + ' · ' + (p.also ? 'Home field: ' : '') + fields[p.area].label;
+  el('paper-also').replaceChildren(...(p.also ? ['Also in ', ...fieldLinks(p.also)] : []));
   el('paper-title').textContent = p.title;
   el('paper-result').textContent = p.headline;
   actions.replaceChildren(full);

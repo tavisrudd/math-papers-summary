@@ -2,8 +2,8 @@
 const atlas = {
  "home": "../",
  "keySprite": {
-  "height": 671,
-  "step": 61,
+  "height": 672,
+  "step": 56,
   "offset": 13
  },
  "fields": {
@@ -32,7 +32,14 @@ const atlas = {
     5,
     465
    ],
-   "range": "01–11, 33–34, 38"
+   "range": "01–11, 33–34, 38",
+   "guests": [
+    "sym5_griffiths_density",
+    "sym5_griffiths_exceptional",
+    "sym3_griffiths_cofinite",
+    "sym5_griffiths_certificates"
+   ],
+   "guestRange": "16–17, 21, 52"
   },
   "AR": {
    "label": "Arithmetic geometry",
@@ -73,16 +80,39 @@ const atlas = {
    "members": [
     "sunset_order",
     "sunset_monodromy__sunset_monodromy",
-    "sunset_monodromy__sunset_congruence",
-    "strand_deletion_images",
-    "transvection_paths"
+    "sunset_monodromy__sunset_congruence"
    ],
    "window": [
     678,
     534,
     405
    ],
-   "range": "24–26, 72–73"
+   "range": "24–26"
+  },
+  "GT": {
+   "label": "Group theory",
+   "color": "#514F45",
+   "subtitle": "Braids and symplectic matrices",
+   "members": [
+    "strand_deletion_images",
+    "transvection_paths"
+   ],
+   "window": [
+    800,
+    540,
+    300
+   ],
+   "range": "72–73",
+   "guests": [
+    "optimal_selmer_fields",
+    "sunset_monodromy__sunset_monodromy",
+    "sunset_monodromy__sunset_congruence"
+   ],
+   "guestRange": "23, 25–26",
+   "prompt": [
+    "strand_deletion_images",
+    "Can a single braid realize a given matrix and come undone whichever designated strand we remove?"
+   ]
   },
   "RW": {
    "label": "Random walks",
@@ -101,19 +131,29 @@ const atlas = {
    "range": "55–57"
   },
   "GR": {
-   "label": "Grid data structures",
+   "label": "Combinatorics",
    "color": "#7A3548",
-   "subtitle": "Thin grid sets and adaptive lists",
+   "subtitle": "Grids, search and cycles",
    "members": [
     "edit_robust_summaries",
-    "ordered_allocation_tests"
+    "ordered_allocation_tests",
+    "cycle_power_cusps"
    ],
    "window": [
-    760,
+    690,
     0,
-    340
+    410
    ],
-   "range": "74–75"
+   "range": "74–76",
+   "guests": [
+    "clebsch_passages",
+    "conference_cut_spectra",
+    "continuation_graph_rigidity",
+    "m0n_forgetful_rigidity",
+    "symplectic_graph_reconstruction",
+    "balanced_trace_decoding"
+   ],
+   "guestRange": "33, 35, 42, 45, 47, 64"
   },
   "AS": {
    "label": "Approximation & simulation",
@@ -122,15 +162,14 @@ const atlas = {
    "members": [
     "attention_subset_cost",
     "ordered_reconstruction",
-    "private_multisampling",
-    "cycle_power_cusps"
+    "private_multisampling"
    ],
    "window": [
     0,
     42,
     315
    ],
-   "range": "58–60, 76"
+   "range": "58–60"
   },
   "ST": {
    "label": "Sampling distributions",
@@ -348,14 +387,20 @@ const atlas = {
    "url": "../paper/sym5-griffiths-density/",
    "area": "AR",
    "n": "16",
-   "headline": "For almost every elliptic curve over ℚ by naive height, the Sym⁵ part of the Griffiths group is infinite-dimensional."
+   "headline": "For almost every elliptic curve over ℚ by naive height, the Sym⁵ part of the Griffiths group is infinite-dimensional.",
+   "also": [
+    "AG"
+   ]
   },
   "sym5_griffiths_exceptional": {
    "title": "Infinite-Dimensional Symmetric-Fifth Griffiths Groups for All but Finitely Many Rational j-Invariants",
    "url": "../paper/sym5-griffiths-exceptional/",
    "area": "AR",
    "n": "17",
-   "headline": "Outside a finite set of rational j-invariants, the Sym⁵ part of the Griffiths group of E⁵ is infinite-dimensional."
+   "headline": "Outside a finite set of rational j-invariants, the Sym⁵ part of the Griffiths group of E⁵ is infinite-dimensional.",
+   "also": [
+    "AG"
+   ]
   },
   "sym5_griffiths_level3": {
    "title": "Three-Adic Images and the Level-Three Exceptional Curves of the Symmetric-Fifth Griffiths Problem",
@@ -369,7 +414,7 @@ const atlas = {
    "url": "../paper/sym5-fano-second-fibre/",
    "area": "AR",
    "n": "19",
-   "headline": "At u = 3/2, assuming the stated local factors and finite heights, the ratio lies within 1.13 parts per million of 405/29³."
+   "headline": "At u = 3/2, assuming the stated local factors and finite heights, the ratio lies within 0.9 parts per billion of 405/29³."
   },
   "sym3_bst_comparison": {
    "title": "A Symmetric Cube Leading-Term Comparison for the Buhler–Schoen–Top Cycles",
@@ -383,7 +428,10 @@ const atlas = {
    "url": "../paper/sym3-griffiths-cofinite/",
    "area": "AR",
    "n": "21",
-   "headline": "For j of bounded degree, the rational Griffiths group of one-cycles on E³ over the algebraic numbers is infinite-dimensional outside finitely many j."
+   "headline": "For j of bounded degree, the rational Griffiths group of one-cycles on E³ over the algebraic numbers is infinite-dimensional outside finitely many j.",
+   "also": [
+    "AG"
+   ]
   },
   "sym5_griffiths_all_depth": {
    "title": "All-Depth Griffiths Classes and Selmer Growth in a Symmetric Fifth Power",
@@ -397,7 +445,10 @@ const atlas = {
    "url": "../paper/optimal-selmer-fields/",
    "area": "AR",
    "n": "23",
-   "headline": "For full signed permutations, the least extension degree giving r invariant dimensions is 2ʳ times the least index of a pointwise stabilizer of r coordinates."
+   "headline": "For full signed permutations, the least extension degree giving r invariant dimensions is 2ʳ times the least index of a pointwise stabilizer of r coordinates.",
+   "also": [
+    "GT"
+   ]
   },
   "sunset_order": {
    "title": "The Picard–Fuchs Order of the Two-Dimensional Sunset Pencil",
@@ -411,14 +462,20 @@ const atlas = {
    "url": "../paper/sunset-monodromy/",
    "area": "FI",
    "n": "25",
-   "headline": "Working notes find finite-index monodromy for generic positive masses at every loop count from two up."
+   "headline": "Working notes find finite-index monodromy for generic positive masses at every loop count from two up.",
+   "also": [
+    "GT"
+   ]
   },
   "sunset_monodromy__sunset_congruence": {
    "title": "Congruence Images of the Fixed-Mass Sunset Group",
    "url": "../paper/sunset-congruence/",
    "area": "FI",
    "n": "26",
-   "headline": "For five positive masses with distinct subset sums, working notes show that 48 is the least congruence level."
+   "headline": "For five positive masses with distinct subset sums, working notes show that 48 is the least congruence level.",
+   "also": [
+    "GT"
+   ]
   },
   "skewness_distribution": {
    "title": "Reconstructing the Distribution of Sample Skewness at Fixed Sample Size",
@@ -467,7 +524,10 @@ const atlas = {
    "url": "../paper/clebsch-passages/",
    "area": "AG",
    "n": "33",
-   "headline": "The fibre over the cubic xyz reveals the factor of five in the equation of Hitchin’s double cover."
+   "headline": "The fibre over the cubic xyz reveals the factor of five in the equation of Hitchin’s double cover.",
+   "also": [
+    "GR"
+   ]
   },
   "chordal_conference_reconstruction": {
    "title": "Chordal and Conference Cubics: Golden Frame Determinants of the Icosahedral Pencil",
@@ -481,7 +541,10 @@ const atlas = {
    "url": "../paper/conference-cut-spectra/",
    "area": "FG",
    "n": "35",
-   "headline": "Only symmetric conference matrices of orders two and six give the same exchange spectrum for every balanced cut."
+   "headline": "Only symmetric conference matrices of orders two and six give the same exchange spectrum for every balanced cut.",
+   "also": [
+    "GR"
+   ]
   },
   "clebsch_cubic_phase": {
    "title": "Strength-Two Trades and Transversal Cubic Gates: The Clebsch Cubic-Phase Codes and Their Magic",
@@ -530,7 +593,10 @@ const atlas = {
    "url": "../paper/continuation-graph-rigidity/",
    "area": "FG",
    "n": "42",
-   "headline": "For fields with at least nine elements, the graph of incompatible fifth points recovers both frame and field."
+   "headline": "For fields with at least nine elements, the graph of incompatible fifth points recovers both frame and field.",
+   "also": [
+    "GR"
+   ]
   },
   "equivariant_robust_completion": {
    "title": "Frobenius-Equivariant Pair Extension and Robust Repair of Eight-Arcs",
@@ -551,7 +617,10 @@ const atlas = {
    "url": "../paper/m0n-forgetful-rigidity/",
    "area": "FG",
    "n": "45",
-   "headline": "For at least seven labels over a field with at least that many elements, the graph determines the field and all relabellings."
+   "headline": "For at least seven labels over a field with at least that many elements, the graph determines the field and all relabellings.",
+   "also": [
+    "GR"
+   ]
   },
   "q13_passant_code": {
    "title": "Reconstructing PG(2,13), Its Conic, and Polarity from the Minimum Words of a Binary Conic Code",
@@ -565,7 +634,10 @@ const atlas = {
    "url": "../paper/symplectic-graph-reconstruction/",
    "area": "FG",
    "n": "47",
-   "headline": "From rank two up, working notes distinguish the graphs over the dual numbers from those over length-two Witt rings."
+   "headline": "From rank two up, working notes distinguish the graphs over the dual numbers from those over length-two Witt rings.",
+   "also": [
+    "GR"
+   ]
   },
   "punctured_conic_reconstruction": {
    "title": "Reconstructing a Conic from Two Punctured Cubes",
@@ -600,7 +672,10 @@ const atlas = {
    "url": "../paper/sym5-griffiths-certificates/",
    "area": "AR",
    "n": "52",
-   "headline": "Draft. If F has a real place or a place above 3 of odd local degree, the Sym⁵ Griffiths group is infinite-dimensional for all but finitely many j in F."
+   "headline": "Draft. If F has a real place or a place above 3 of odd local degree, the Sym⁵ Griffiths group is infinite-dimensional for all but finitely many j in F.",
+   "also": [
+    "AG"
+   ]
   },
   "projective_nine_signs": {
    "title": "When Do Square Roots over Projective 9-Division Fields Retain Full Degree?",
@@ -684,7 +759,10 @@ const atlas = {
    "url": "../paper/balanced-trace-decoding/",
    "area": "FG",
    "n": "64",
-   "headline": "Seven perfect matchings build a quadratic list of half-size fourth-trace queries that recovers a sign matrix under a fixed fraction of arbitrary errors."
+   "headline": "Seven perfect matchings build a quadratic list of half-size fourth-trace queries that recovers a sign matrix under a fixed fraction of arbitrary errors.",
+   "also": [
+    "GR"
+   ]
   },
   "limited_independence_leakage": {
    "title": "Sharp Product Bounds under Limited Independence and a Distance-Five Threshold for Quantum Codes",
@@ -738,14 +816,14 @@ const atlas = {
   "strand_deletion_images": {
    "title": "Symplectic Images of Strand-Deletion Subgroups of Braid Groups",
    "url": "../paper/strand-deletion-images/",
-   "area": "FI",
+   "area": "GT",
    "n": "72",
    "headline": "For five or more strands, at most three bits per normalized matrix entry recognize symplectic images of pure braids killed by deleting prescribed strands; choosing the labels is NP-complete."
   },
   "transvection_paths": {
    "title": "Closed Groups Generated by Powers of Symplectic Transvections",
    "url": "../paper/transvection-paths/",
-   "area": "FI",
+   "area": "GT",
    "n": "73",
    "headline": "Shortest paths decide membership in p-adic groups generated by p-th-multiple powers of a basis of symplectic transvections, while binary linear algebra gives the exact order correction at 2."
   },
@@ -766,7 +844,7 @@ const atlas = {
   "cycle_power_cusps": {
    "title": "Rational Cusps of Lovász Theta for Powers of Cycles",
    "url": "../paper/cycle-power-cusps/",
-   "area": "AS",
+   "area": "GR",
    "n": "76",
    "headline": "As a function of p/b, the Lovász theta number of a cycle power has left and right cusp powers 1 − 2/a and 1 + 2/a at every reduced rational a/c > 2, and optimal circle sampling improves every a points."
   },
@@ -1955,13 +2033,17 @@ const atlas = {
     {
      "id": "edit_robust_summaries",
      "label": "k-thin sets",
-     "side": "left",
+     "side": "above",
      "text": "Call a subset of an R × R grid k-thin if each member lies above at most k others. Weighting boundary paths shows the logarithm of their count grows like πR times the square root of k/3, fixing the exact bit cost of dominance summaries after k edits."
     },
     {
      "id": "ordered_allocation_tests",
      "label": "Adaptive lists",
      "side": "below",
+     "offset": [
+      -24,
+      0
+     ],
      "text": "On an unknown monotone two-resource completion table, append menus and read only the optimal total reward. Each failed comparison in a staircase search rules out a region of loads, so four adaptive lists suffice where fixed designs need at least n/4."
     }
    ]
@@ -2146,7 +2228,7 @@ const atlas = {
    ],
    [
     "sunset_monodromy__sunset_congruence",
-    898,
+    917,
     682,
     49,
     30
@@ -2370,7 +2452,7 @@ const atlas = {
    ],
    [
     "attention_subset_cost",
-    46,
+    65,
     108,
     49,
     30
@@ -2468,22 +2550,22 @@ const atlas = {
    ],
    [
     "strand_deletion_images",
-    962,
-    696,
+    988,
+    698,
     49,
     30
    ],
    [
     "transvection_paths",
-    951,
-    647,
+    970,
+    644,
     49,
     30
    ],
    [
     "edit_robust_summaries",
-    964,
-    50,
+    967,
+    56,
     49,
     30
    ],
@@ -2496,8 +2578,8 @@ const atlas = {
    ],
    [
     "cycle_power_cusps",
-    98,
-    118,
+    1021,
+    24,
     49,
     30
    ],
@@ -2572,6 +2654,97 @@ const atlas = {
     30
    ],
    [
+    "sym5_griffiths_density",
+    395,
+    189,
+    32,
+    20
+   ],
+   [
+    "sym5_griffiths_exceptional",
+    359,
+    189,
+    32,
+    20
+   ],
+   [
+    "sym3_griffiths_cofinite",
+    323,
+    180,
+    32,
+    20
+   ],
+   [
+    "sym5_griffiths_certificates",
+    329,
+    246,
+    32,
+    20
+   ],
+   [
+    "optimal_selmer_fields",
+    1023,
+    674,
+    32,
+    20
+   ],
+   [
+    "sunset_monodromy__sunset_monodromy",
+    1023,
+    650,
+    32,
+    20
+   ],
+   [
+    "sunset_monodromy__sunset_congruence",
+    1023,
+    626,
+    32,
+    20
+   ],
+   [
+    "clebsch_passages",
+    1029,
+    62,
+    32,
+    20
+   ],
+   [
+    "conference_cut_spectra",
+    984,
+    89,
+    32,
+    20
+   ],
+   [
+    "continuation_graph_rigidity",
+    984,
+    32,
+    32,
+    20
+   ],
+   [
+    "m0n_forgetful_rigidity",
+    1035,
+    143,
+    32,
+    20
+   ],
+   [
+    "symplectic_graph_reconstruction",
+    1047,
+    167,
+    32,
+    20
+   ],
+   [
+    "balanced_trace_decoding",
+    1050,
+    191,
+    32,
+    20
+   ],
+   [
     "fieldAG",
     235.1,
     212,
@@ -2587,10 +2760,17 @@ const atlas = {
    ],
    [
     "fieldFI",
-    793.2,
+    775.2,
     739.5,
     193.7,
     22.5
+   ],
+   [
+    "fieldGT",
+    942.0,
+    594.0,
+    120.1,
+    20.0
    ],
    [
     "fieldRW",
@@ -2601,10 +2781,10 @@ const atlas = {
    ],
    [
     "fieldGR",
-    964.8,
-    127.0,
-    114.4,
-    17.0
+    979.1,
+    121.5,
+    99.8,
+    16.5
    ],
    [
     "fieldAS",
@@ -2747,6 +2927,34 @@ const atlas = {
     334,
     49,
     30
+   ],
+   [
+    "sym5_griffiths_density",
+    395,
+    189,
+    32,
+    20
+   ],
+   [
+    "sym5_griffiths_exceptional",
+    359,
+    189,
+    32,
+    20
+   ],
+   [
+    "sym3_griffiths_cofinite",
+    323,
+    180,
+    32,
+    20
+   ],
+   [
+    "sym5_griffiths_certificates",
+    329,
+    246,
+    32,
+    20
    ]
   ],
   "fieldAR": [
@@ -2901,24 +3109,47 @@ const atlas = {
    ],
    [
     "sunset_monodromy__sunset_congruence",
-    898,
+    917,
     682,
     49,
     30
-   ],
+   ]
+  ],
+  "fieldGT": [
    [
     "strand_deletion_images",
-    962,
-    696,
+    988,
+    698,
     49,
     30
    ],
    [
     "transvection_paths",
-    951,
-    647,
+    970,
+    644,
     49,
     30
+   ],
+   [
+    "optimal_selmer_fields",
+    1023,
+    674,
+    32,
+    20
+   ],
+   [
+    "sunset_monodromy__sunset_monodromy",
+    1023,
+    650,
+    32,
+    20
+   ],
+   [
+    "sunset_monodromy__sunset_congruence",
+    1023,
+    626,
+    32,
+    20
    ]
   ],
   "fieldRW": [
@@ -2947,8 +3178,8 @@ const atlas = {
   "fieldGR": [
    [
     "edit_robust_summaries",
-    964,
-    50,
+    967,
+    56,
     49,
     30
    ],
@@ -2958,12 +3189,61 @@ const atlas = {
     86,
     49,
     30
+   ],
+   [
+    "cycle_power_cusps",
+    1021,
+    24,
+    49,
+    30
+   ],
+   [
+    "clebsch_passages",
+    1029,
+    62,
+    32,
+    20
+   ],
+   [
+    "conference_cut_spectra",
+    984,
+    89,
+    32,
+    20
+   ],
+   [
+    "continuation_graph_rigidity",
+    984,
+    32,
+    32,
+    20
+   ],
+   [
+    "m0n_forgetful_rigidity",
+    1035,
+    143,
+    32,
+    20
+   ],
+   [
+    "symplectic_graph_reconstruction",
+    1047,
+    167,
+    32,
+    20
+   ],
+   [
+    "balanced_trace_decoding",
+    1050,
+    191,
+    32,
+    20
    ]
   ],
   "fieldAS": [
    [
     "attention_subset_cost",
-    46,
+    65,
     108,
     49,
     30
@@ -2979,13 +3259,6 @@ const atlas = {
     "private_multisampling",
     107,
     180,
-    49,
-    30
-   ],
-   [
-    "cycle_power_cusps",
-    98,
-    118,
     49,
     30
    ]
@@ -3812,29 +4085,29 @@ const atlas = {
    ],
    [
     "strand_deletion_images",
-    742.5,
-    423.95,
+    821.94,
+    430.05,
     79.44,
     79.3
    ],
    [
     "strand_deletion_images",
-    660.92,
-    512.4,
+    740.36,
+    518.5,
     242.61,
     57.95
    ],
    [
     "transvection_paths",
-    708.89,
-    274.5,
+    766.94,
+    265.35,
     79.44,
     79.3
    ],
    [
     "transvection_paths",
-    591.25,
-    207.4,
+    649.31,
+    198.25,
     314.72,
     57.95
    ]
@@ -4316,15 +4589,15 @@ const atlas = {
   "q10": [
    [
     "edit_robust_summaries",
-    628.69,
-    239.03,
+    641.38,
+    264.36,
     79.54,
     79.39
    ],
    [
     "edit_robust_summaries",
-    372.73,
-    249.58,
+    556.35,
+    197.22,
     250.04,
     57.86
    ],
@@ -4337,7 +4610,7 @@ const atlas = {
    ],
    [
     "ordered_allocation_tests",
-    753.92,
+    717.12,
     479.74,
     302.92,
     57.86

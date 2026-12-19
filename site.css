@@ -56,7 +56,6 @@ figcaption span {margin-right:.6em}
 .reading h1 {font-size:clamp(1.75rem,2.5vw,2rem)}
 .reading blockquote {margin:1.5em 0;padding:1em 0;border-block:1px solid var(--rule)}
 .reading code {font-size:.82em}
-.listing {margin-top:1em}
 .row {display:flex;justify-content:space-between;gap:1em;border-top:1px solid var(--rule);padding:.75em 0;overflow-wrap:anywhere}
 footer {border-top:1px solid var(--rule)}
 @media(max-width:1000px) {
@@ -127,6 +126,7 @@ nav a {white-space:nowrap}
 .guide-topic {display:flex;align-items:baseline;justify-content:space-between;gap:1em;margin:1.8em 0 1em;padding-top:1em;border-top:1px solid var(--rule)}
 .guide-topic h3 {font-size:1.45rem;scroll-margin-top:1rem}
 .guide-topic a {white-space:nowrap;color:var(--blue)}
+.guide-topic span {display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.2em 1.4em}
 .guide-jumps {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.6em 1.5em;border-block:1px solid var(--rule);padding:1em 0;margin:1em 0;scroll-margin-top:1em}
 .guide-jumps a {color:var(--blue);white-space:normal;display:flex;justify-content:space-between;align-items:baseline;gap:.6em;line-height:1.25}
 .guide-jumps small {color:var(--muted)}
@@ -269,11 +269,27 @@ nav a {white-space:nowrap}
 #paper-query {min-width:0;flex:1 1 15rem;font:inherit;color:inherit;background:transparent;border:1px solid var(--muted);padding:.4rem .6rem}
 #paper-count {font:.875rem var(--mono);color:var(--muted)}
 .paper-group summary {cursor:pointer;color:var(--blue);padding:.75em 0;border-top:1px solid var(--rule)}
-.paper-group summary:hover span {text-decoration:underline}
+/* The page link sits over the space kept free at the right of the summary. */
+.group-row {position:relative;--page-link:8.5rem}
+.group-row[hidden] {display:none}
+.paper-group summary {padding-right:var(--page-link)}
 .paper-group small {float:right;margin-left:.75rem}
-.paper-group .listing {margin:0 0 1em clamp(2.4rem,4vw,3.5rem)}
+.group-page {position:absolute;top:.85em;right:0;font:.875rem/1.45 var(--mono)}
+@media(max-width:700px) {
+    .group-row {--page-link:0rem}
+    .paper-group summary {min-height:4em}
+    .paper-group summary span {display:inline-block;vertical-align:top;max-width:calc(100% - 8rem)}
+    .group-page {top:2.75em}
+}
+/* The left margin holds the Reader sigils, here and on the field and series pages. */
+.listing {margin:0 0 1em clamp(2.4rem,4vw,3.5rem)}
 .row[data-part] {justify-content:flex-start}
 .row[data-part]::before {content:attr(data-part);flex:0 0 1.6em;color:var(--muted)}
+/* A guest entry keeps its home field in view. */
+.guest[hidden] {display:none}
+.guest .row {padding:.75em 0 .15em}
+.guest p {margin:0 0 .75em;font-size:.9375rem;font-style:italic;color:var(--muted)}
+.eyebrow + .also-in {margin:.2em 0 .6em;font-size:.9375rem;font-style:italic;color:var(--muted)}
 .reader-entry {position:relative}
 .reader-sigil {
   position:absolute;right:calc(100% + .12em);top:.75em;
@@ -281,8 +297,12 @@ nav a {white-space:nowrap}
   color:color-mix(in srgb,var(--blue) 26%,#909090);
 }
 .reader-sigil svg {width:1em;height:.9em}
+/* A field or series page has no toggle, so its list starts under the title. */
+main>.listing {margin-left:0}
+main>.listing .reader-sigil {right:0}
+main>.listing .reader-entry .row {padding-right:2.4em}
 .reader-sigil:is(:hover,:focus-visible) {color:var(--blue);background:var(--rule);border-radius:.2em}
-.paper-group .row[hidden],.row[hidden]+.reader-sigil {display:none}
+.row[hidden],.row[hidden]+.reader-sigil {display:none}
 @media (prefers-reduced-motion: no-preference) {
   @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
     .paper-group {interpolate-size:allow-keywords}

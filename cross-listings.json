@@ -1,0 +1,15 @@
+{
+ "clebsch-passages": ["Combinatorics: Enumeration, Search, and Graphs"],
+ "sym3-griffiths-cofinite": ["Algebraic Geometry and Hodge Theory"],
+ "optimal-selmer-fields": ["Group Theory: Braids and Matrix Groups"],
+ "sym5-griffiths-density": ["Algebraic Geometry and Hodge Theory"],
+ "sym5-griffiths-exceptional": ["Algebraic Geometry and Hodge Theory"],
+ "sym5-griffiths-certificates": ["Algebraic Geometry and Hodge Theory"],
+ "sunset-monodromy": ["Group Theory: Braids and Matrix Groups"],
+ "sunset-congruence": ["Group Theory: Braids and Matrix Groups"],
+ "symplectic-graph-reconstruction": ["Combinatorics: Enumeration, Search, and Graphs"],
+ "continuation-graph-rigidity": ["Combinatorics: Enumeration, Search, and Graphs"],
+ "m0n-forgetful-rigidity": ["Combinatorics: Enumeration, Search, and Graphs"],
+ "conference-cut-spectra": ["Combinatorics: Enumeration, Search, and Graphs"],
+ "balanced-trace-decoding": ["Combinatorics: Enumeration, Search, and Graphs"]
+}
