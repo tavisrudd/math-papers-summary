@@ -416,7 +416,7 @@ const atlas = {
    "url": "../paper/sym5-fano-second-fibre/",
    "area": "AR",
    "n": "19",
-   "headline": "At u = 3/2, assuming the stated local factors and finite heights, the ratio lies within 0.9 parts per billion of 405/29³."
+   "headline": "At u = 3/2 the central order is two. With the proved finite heights and stated real enclosures, the ratio lies within 0.9 parts per billion of 405/29³."
   },
   "sym3_bst_comparison": {
    "title": "A Symmetric Cube Leading-Term Comparison for the Buhler–Schoen–Top Cycles",
