@@ -105,9 +105,9 @@ function pentagon(){const S=zeros(6);for(let i=0;i<6;i++)for(let j=0;j<i;j++)S[i
 const minus=(x,d=2)=>x.toFixed(d).replace(/^-(0\.?0*)$/,'$1').replace('-','−');
 
 // Page frame: running label, plate links and theme. The theme is kept across plates.
-// The public copy sets PUBLIC. The ring of neurons is not part of the paper.
+// The public copy sets PUBLIC.
 const PUBLIC=true;
-const PLATES=[['entropy','Entropy'],['three','Three variables'],['rest','Unstable rest points'],['convex','Convexity'],['race','Four people'],['spread','Sensitivity'],['ring','A ring of neurons']].filter(([name])=>!PUBLIC||name!=='ring');
+const PLATES=[['entropy','Entropy'],['three','Three variables'],['rest','Unstable rest points'],['convex','Convexity'],['race','Four people'],['spread','Sensitivity']];
 // Inside a Reader the plate shows only its controls and figures, and follows the Reader's theme.
 const EMBED=parent!==window&&new URLSearchParams(location.search).has('embed');
 let repaint=()=>{};

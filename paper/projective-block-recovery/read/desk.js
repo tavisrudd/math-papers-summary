@@ -7,11 +7,8 @@ const headings=[...paper.querySelectorAll('h1,h2')];
 const outline=[...paper.querySelectorAll(':scope>:is(h1,h2,h3[id],h4[id]):not(.paragraph)')];
 const contexts=[...paper.querySelectorAll('[data-for],h1,h2')];
 let pending=false;
-const {element,jump}=primaryReader;
-const macros=profile?.macros||{'\\R':'\\mathbb{R}','\\C':'\\mathbb{C}','\\Z':'\\mathbb{Z}','\\one':'\\mathbf{1}',
-  '\\diag':'\\operatorname{diag}','\\tr':'\\operatorname{tr}','\\supp':'\\operatorname{supp}',
-  '\\M':'\\mathcal{M}','\\Q':'\\mathcal{Q}','\\D':'\\mathcal{D}','\\E':'\\mathcal{E}',
-  '\\dd':'\\,\\mathrm{d}','\\dvol':'\\,\\mathrm{d}\\mathrm{vol}'};
+const {element,jump,sourceCard}=primaryReader;
+const macros={...createGuide.macros,...profile.macros};
 const layouts=document.querySelectorAll('.layouts [data-layout]');
 const toggleStack=$('toggleStack');
 toggleStack.onclick=()=>layout(desk.dataset.layout==='paper'?'stack':'paper');
@@ -30,9 +27,25 @@ function remember(){
 function restore(){
   if(place&&paper.clientWidth)paper.scrollTop+=place.el.getBoundingClientRect().top-paper.getBoundingClientRect().top-place.delta;
 }
+const widthKey='paper-desk:width';
+let sideWidth,stackSplit;
+const clampSplit=n=>Math.max(25,Math.min(75,Math.round(n)));
+function saveWidth(percent){
+  sideWidth=clampSplit(percent);
+  try{localStorage.setItem(widthKey,String(sideWidth))}catch{}
+}
+function applySplit(){
+  const stacked=desk.dataset.layout==='stack';
+  const reversed=desk.classList.contains('reverse');
+  const value=stacked?stackSplit:sideWidth==null?null:reversed?sideWidth:100-sideWidth;
+  if(value==null)desk.style.removeProperty('--split');
+  else desk.style.setProperty('--split',value+'%');
+  $('divider').setAttribute('aria-valuenow',value??(small.matches?50:55));
+}
 function layout(which){
   remember();
   desk.dataset.layout=small.matches&&which==='side'?'stack':which;
+  applySplit();
   const expanded=desk.dataset.layout!=='paper';
   const toolbar=expanded?$('lock').parentNode:$('paperPDF').parentNode;
   if(toggleStack.parentNode!==toolbar)toolbar.insertBefore(toggleStack,expanded?$('lock'):null);
@@ -45,16 +58,17 @@ function layout(which){
   restore();
 }
 for(const btn of layouts)btn.onclick=()=>layout(btn.dataset.layout);
-$('swap').onclick=()=>desk.classList.toggle('reverse');
+$('swap').onclick=()=>{desk.classList.toggle('reverse');applySplit()};
 small.addEventListener('change',()=>layout(desk.dataset.layout));
 layout(small.matches?'stack':'side');
 const bar=$('divider');
 function divide(n){
   const rewrap=desk.dataset.layout==='side';
   if(rewrap)remember();
-  const value=Math.max(25,Math.min(75,Math.round(n)));
-  desk.style.setProperty('--split',value+'%');
-  bar.setAttribute('aria-valuenow',value);
+  const value=clampSplit(n);
+  if(rewrap)saveWidth(desk.classList.contains('reverse')?value:100-value);
+  else stackSplit=value;
+  applySplit();
   if(rewrap)restore();
 }
 // Measure from the initial contact so grabbing the edge never moves the split.
@@ -139,7 +153,6 @@ function targetPane(type){
 function refreshStack(){
   for(const p of panels){
     p.close.disabled=panels.length===1;
-    p.close.closest('aside').classList.toggle('duplex',panels.length>1);
   }
 }
 function addPane(type,key=panels[0].current){
@@ -199,20 +212,18 @@ function closePane(host){
 }
 function createPane(root,api,host){
   const $=id=>root.getElementById(id)||document.getElementById(id);
-  const {terms,index,show,declaration}=api;
+  const {terms,show,declaration}=api;
   function inspect(id){
     api.inspect(id);
     companion.toggleAttribute('data-featured',hasVisual(id));
   }
   const companion=$('companion'),scroller=$('compScroll');
+  const noLean=element('p','','no-lean');
+  $('formal').after(noLean);
   // Share the interactive controls and their state across both views.
-  const visualHeading=element('h3','Visual');
-  visualHeading.className='visualHeading';
-  // Repeat the toolbar's link to the proof explorer, since that bar is hidden here.
-  const explorer=$('fullProof'),callout=explorer.cloneNode(true);
-  callout.removeAttribute('id');
-  visualHeading.append(callout);
-  $('connections').after(visualHeading,companion.querySelector('.spread'));
+  const explorer=$('fullProof');
+  // The figure belongs to the connections, below the links.
+  $('connections').append(companion.querySelector('.spread'));
   if(root!==document)$('toggleStack').onclick=()=>layout('paper');
   const actions=companion.querySelectorAll('button[data-pane]');
   let pinned=false,current,mode='links',restoreMode='links',reference,symbolRef;
@@ -226,21 +237,14 @@ function createPane(root,api,host){
     btn.before(group);group.append(btn,add);
   }
   if(root!==document)root.addEventListener('click',binding);
-  bindPreviews(companion,symbolSelector);
-  if(profile)api.identifyGuide((el,form,scope='sec:cubic-proof')=>identify(el,scope,form));
-  else api.onDraw(bridge=>{
-    const labels=[...$('scene').querySelectorAll('text')];
-    if(bridge){
-      for(const label of labels.filter(n=>n.textContent.startsWith('λ')))
-        identify(label,'sec:bridge','\\lambda^\\pm');
-    }else{
-      for(const label of labels)identify(label,'sec:intro','s_i');
-    }
-    identify($('energy'),'sec:geometry','E');
-    const pair=$('pair'),[names,angle]=pair.textContent.split('τ');
-    const tau=element('span','τ'+angle);
-    identify(tau,'sec:bridge','\\tau');
-    pair.replaceChildren(names,tau);
+  bindPreviews(companion,symbolSelector+','+nodeSelector+',.source-links a');
+  api.identifyGuide((el,form,scope)=>identify(el,scope,form));
+  // A passage of the paper inside the figure. Its places keep their addresses in the paper itself.
+  api.typesetGuide(({html,scopes},box=element('div','','citation-copy'))=>{
+    box.innerHTML=html;
+    for(const el of box.querySelectorAll('[id]'))el.removeAttribute('id');
+    notation.render(box,()=>scopes);
+    return box;
   });
 
   function pin(on){
@@ -249,6 +253,7 @@ function createPane(root,api,host){
     $('lock').textContent=on?'Unpin':'Pin';
   }
   $('lock').onclick=()=>{pin(!pinned);if(!pinned)follow()};
+  const paneName=which=>[...actions].find(b=>b.dataset.pane===which).textContent;
   function pane(which){
     mode=which;
     if(which!=='ref')restoreMode=which;
@@ -257,89 +262,105 @@ function createPane(root,api,host){
     scroller.scrollTop=0;
     if(which==='notation')glossary();
     if(which==='lean')terms();
-    if(which==='links')index();
   }
   function select(id,which){
     const featured=hasGuide(id);
-    if(featured&&api.chapter!==chapterFor(id))show(chapterFor(id),block=>renderBlock(block,document.getElementById(id)));
+    if(featured&&api.chapter!==id)show(id,block=>renderBlock(block,document.getElementById(id)));
 
     if(current!==id||api.picked!==id){
-      $('query').value='';
       inspect(id);
     }
     current=id;
     if(panels[0]?.host===host)for(const el of contexts)el.classList.toggle('active',el.dataset.for===id);
     const n=nodes[id];
-    $('locate').textContent=n.number+' · '+n.title;
+    $('locate').textContent=nodeName(n);
     $('locate').title='Find this statement in the paper';
-    explorer.hidden=!featured;
-    if(featured)explorer.hash=callout.hash=api.chapter;
-    for(const btn of actions)btn.parentElement.hidden=btn.dataset.pane==='lean'?!claims[id]:btn.dataset.pane==='visual'&&!hasVisual(id);
-    if(which==='lean'&&!claims[id]||which==='visual'&&!hasVisual(id))which='links';
+    explorer.hidden=!hasPage(id);
+    if(hasPage(id))explorer.hash=id;
+    // An added pane that shows Lean stays with it, and says when a result has none.
+    if(which==='visual'||which==='lean'&&!claims[id]&&root===document)which='links';
+    companion.toggleAttribute('data-no-lean',!claims[id]);
+    noLean.textContent='No Lean for '+n.number+'.';
+    for(const btn of actions)btn.parentElement.hidden=btn.dataset.pane==='lean'&&!claims[id]&&which!=='lean';
     if(which==='notation'&&mode==='notation')return;
-    pane(featured||which==='notation'?which:'links');
+    pane(which);
   }
   $('locate').onclick=()=>visit(()=>jumpPaper(current));
-  function bibliography(box,id,heading,copy,go){
-    const sources=Object.entries(nodes).filter(([,n])=>n.bib===id);
-    const cited=new Map();
-    for(const [key,node] of sources){
-      const context=element('section','','source-context');
-      const [pinpoint,use='']=node.detail.split('\n\n');
-      context.append(element('small',heading),element('h3',node.title),
-        element('p',pinpoint));
-      if(use)context.append(element('p',use));
-      if(node===sources[0][1])context.append(copy);
-      context.append(api.sourceNotes(node));
-      renderMathInElement(context,{throwOnError:false});
-      box.append(context);
-      for(const [k,n] of Object.entries(nodes)){
-        if(n.sources.includes(key))cited.set(k,n.number+' · '+n.title);
-      }
+  // Every reference has the same frame: its title, what the paper says there, and rows of links.
+  const action=(text,onclick)=>Object.assign(element('button',text),{onclick});
+  const back=()=>action('← Back to '+paneName(restoreMode),()=>{pane(restoreMode);follow()});
+  // A link to a place in the paper, named like its heading or its result.
+  function placeLink(key){
+    const link=jump(key,'');
+    link.dataset.passage='';
+    if(nodes[key]?.page)link.append(nodeName(nodes[key]));
+    else{
+      const {label,name}=describe(document.getElementById(key),false);
+      link.append(...label?[label+' · ']:[],...name);
     }
-    if(!sources.length){
-      box.append(element('h3',heading),copy);
-    }
-    const places=new Map();
+    return link;
+  }
+  const placeOf=el=>{const block=paragraphBlock(el);return block.dataset.for||sections.get(block)};
+  function citing(id,known=new Set()){
+    const target=$(id),places=new Set();
     for(const link of paper.querySelectorAll('a[data-ref]')){
-      if(link.hash!=='#'+id)continue;
-      const block=paragraphBlock(link);
-      const k=block.dataset.for||sections.get(block);
-      if(cited.has(k)||places.has(k))continue;
-      places.set(k,nodes[k]?nodes[k].number+' · '+nodes[k].title:document.getElementById(k).textContent);
+      if(link.hash!=='#'+id||target.contains(link))continue;
+      const key=placeOf(link);
+      if(key!==id&&!known.has(key))places.add(key);
     }
-    for(const [label,refs] of [['Cited by',cited],['In the paper',places]]){
-      if(!refs.size)continue;
-      const list=element('div','','source-links');
-      list.append(element('small',label));
-      for(const [key,title] of refs){
-        const link=jump(key,title);
-        link.dataset.passage='';
-        list.append(link);
+    return [...places];
+  }
+  // What the paper takes from a source: the place in it, the use, and how the hypotheses match.
+  function sourceUses(sources){
+    return sources.filter(([,node])=>node.detail||node.conventions?.length).map(([,node])=>{
+      const use=element('section','','source-context'),[pinpoint,purpose]=(node.detail||'').split('\n\n');
+      if(purpose){
+        // The record names each use after the source, as in Beauville · quantum products.
+        const topic=node.title.split(' · ').slice(1).join(' · ');
+        if(sources.length>1&&topic)use.append(element('h4',topic[0].toUpperCase()+topic.slice(1)));
+        use.append(element('p',purpose));
       }
-      box.append(list);
+      if(pinpoint)use.append(element('p',pinpoint,'pinpoint'));
+      use.append(api.sourceNotes(node));
+      renderMathInElement(use,{macros,throwOnError:false});
+      return use;
+    });
+  }
+  function referenceRows(target){
+    const id=target.id,rows=[];
+    if(id.startsWith('bib-')){
+      const sources=Object.entries(nodes).filter(([,node])=>node.bib===id),keys=new Set(sources.map(([key])=>key));
+      const cited=Object.keys(nodes).filter(key=>nodes[key].sources.some(source=>keys.has(source)));
+      rows.push(['Used for','What the paper takes from this source',sourceUses(sources)],
+        ['Cited by','Results that rely on this source',cited.map(placeLink)],
+        [cited.length?'Also in':'Cited in','Other places that cite it',citing(id,new Set(cited)).map(placeLink)]);
+      return rows;
     }
-    go.textContent='Go to bibliography →';
-    box.append(go);
+    if(target.matches('h1,h2,h3,h4')){
+      const level=[...paper.children],start=level.indexOf(target),rank=el=>el.matches('.part')?1.5:+el.tagName[1];
+      const end=level.findIndex((el,i)=>i>start&&el.matches('h1,h2,h3,h4')&&!el.matches('.paragraph')&&rank(el)<=rank(target));
+      const inside=level.slice(start+1,end<0?undefined:end).filter(el=>el.matches('.statement')&&nodes[el.id]);
+      rows.push(['Results','Results stated there',inside.map(el=>placeLink(el.id))]);
+    }else{
+      const around=placeOf(target),place=around===id?sections.get(paragraphBlock(target)):around;
+      if(place&&place!==id&&place!=='paper-start')rows.push(['In','Where it stands',[placeLink(place)]]);
+    }
+    rows.push(['Cited in','Places that refer to it',citing(id).map(placeLink)]);
+    return rows;
   }
   function showReference(id){
     const target=$(id);
     if(!target||!paper.contains(target))return;
     symbolRef=null;
     reference=id;
-    const box=$('citation'), {copy,heading}=excerpt(target);
-    const go=element('button','Go to passage →');
-    go.onclick=()=>visit(()=>{pane(restoreMode);jumpPaper(id)});
-    const back=element('button','← Back to companion');
-    back.onclick=()=>{pane(restoreMode);follow()};
-    box.replaceChildren(back);
-    if(id.startsWith('bib-'))bibliography(box,id,heading,copy,go);
-    else box.append(element('h3',heading),copy,go);
-    if(nodes[id]){
-      const links=element('button','See connections →');
-      links.onclick=()=>visit(()=>targetPane('links').select(id,'links'));
-      box.append(links);
-    }
+    const {label,name,copy}=describe(target),source=id.startsWith('bib-');
+    const number=label&&jump(id,label);
+    if(number){number.dataset.passage='';number.title='Find this in the paper'}
+    const actions=[back(),action(source?'Go to bibliography →':'Go to passage →',()=>visit(()=>{pane(restoreMode);jumpPaper(id)}))];
+    if(nodes[id])actions.push(action('See connections →',()=>visit(()=>targetPane('links').select(id,'links'))));
+    const head=api.paneHead(number,source?copy.childNodes:name,actions);
+    head.classList.toggle('entry',source);
+    $('citation').replaceChildren(head,...source?[]:[copy],api.relations(referenceRows(target)));
     pane('ref');
   }
   for(const btn of actions)btn.onclick=()=>visit(()=>{
@@ -367,18 +388,27 @@ function createPane(root,api,host){
   };
   function glossary(sectionId=contents.dataset.key||'paper-start'){
     const box=$('glossary');
-    if(box.dataset.scope===sectionId)return;
+    const sameSection=box.dataset.scope===sectionId;
+    if(sameSection&&box.dataset.debug===String(notation.debug))return;
+    box.dataset.debug=String(notation.debug);
     box.dataset.scope=sectionId;
-    const label=sectionId==='paper-start'?'Abstract':$(sectionId).textContent;
-    const matches=symbols.filter(entry=>sections.get(paragraphBlock($(entry.scope)))===sectionId);
-    box.replaceChildren(element('h2',label));
+    const matches=symbols.filter(entry=>notation.visible(entry)&&sections.get(paragraphBlock($(entry.scope)))===sectionId);
+    if(sameSection){
+      for(const row of [...box.children].slice(1))row.remove();
+    }else{
+      const label=sectionId==='paper-start'?'Abstract':$(sectionId).textContent;
+      const head=element('header','','glossary-head');
+      head.append(element('h2',label),margin.toggle());
+      box.replaceChildren(head);
+      scroller.scrollTop=0;
+    }
     markSymbol(null);
-    scroller.scrollTop=0;
     if(!matches.length)box.append(element('p','No notation has been annotated for this section.'));
     for(const entry of matches){
       const row=element('details',''), heading=element('summary',''), token=element('span','');
       katex.render(entry.forms[0],token,{macros});
       heading.append(token,element('span',entry.title));
+      if(entry.state!=='reviewed')heading.append(element('span',notation.reviewLabel(entry),'notation-status'));
       row.dataset.entry=symbols.indexOf(entry);
       row.append(heading);
       row.onpointerenter=e=>{if(e.pointerType==='mouse')markSymbol(entry)};
@@ -424,15 +454,22 @@ function createPane(root,api,host){
     scrollToElement(scroller,row);
   }
   function symbolCard(id,form){
+    if(!notation.visible(symbols[id]))return showReference(symbols[id]?.source||current);
     hidePreview();
     symbolRef=[id,form];
     const entry=symbols[id];
     reference=entry.source;
-    const back=element('button','← Back to companion');
-    back.onclick=()=>{pane(restoreMode);follow()};
-    const go=element('button','Go to '+entry.origin+' →');
-    go.onclick=()=>visit(()=>{pane(restoreMode);jumpPaper(entry.source)});
-    $('citation').replaceChildren(back,definitionBox(entry,entry.forms[form]),go);
+    const token=element('span',''),body=definitionBox(entry),origin=jump(entry.source,entry.origin);
+    katex.render(entry.forms[form],token,{macros});
+    for(const part of body.querySelectorAll('small'))part.remove();
+    origin.onclick=e=>{
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();e.stopPropagation();
+      visit(()=>showReference(entry.source));
+    };
+    $('citation').replaceChildren(
+      api.paneHead(token,[entry.title],[back(),action('Go to '+entry.origin+' →',()=>visit(()=>{pane(restoreMode);jumpPaper(entry.source)})),margin.toggle()]),
+      body,api.relations([['Defined in','Where the paper introduces it',[origin]],['Scope','Where it has this meaning',[element('span',entry.frame)]]]));
     if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
     pane('ref');
   }
@@ -440,7 +477,7 @@ function createPane(root,api,host){
   function navigateLink(link){
     const id=link.hash.slice(1);
     if($(id)&&paper.contains($(id))){
-      if(link.closest('.statement h3')&&paper.contains(link))openResult(id,defaultPane(id));
+      if(link.closest('.statement h3')&&paper.contains(link))openResult(id,'links');
       else if(link.closest('.equation')&&paper.contains(link))jumpPaper(id);
       else{
         if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
@@ -450,7 +487,7 @@ function createPane(root,api,host){
     }
     const [type,key,name]=id.split('/');
     if(type==='lean'&&claims[keyFor(key)]){
-      if(key!==api.chapter)openResult(keyFor(key),'lean');
+      if(keyFor(key)!==current)openResult(keyFor(key),'lean');
       $('term').value='';
       pane('lean');declaration(name);
       scrollToElement(scroller,$('signature'));
@@ -463,14 +500,18 @@ function createPane(root,api,host){
     }else if(type==='node'){
       if(nodes[key].page)openResult(key,'links');
       else {inspect(key);pane('links')}
-      scrollToElement(scroller,$('map'));
-    }else if(hasGuide(keyFor(type)))openResult(keyFor(type),defaultPane(keyFor(type)));
+      scroller.scrollTop=0;
+    }else if(hasGuide(keyFor(type)))openResult(keyFor(type),'links');
   }
 
   function sync(key){
     if(pinned)return;
     if(mode==='notation')glossary();
     if(mode!=='ref'&&key&&key!==current)select(key,mode);
+  }
+  function refreshNotation(){
+    if(mode==='notation')glossary($('glossary').dataset.scope);
+    if(mode==='ref'&&symbolRef&&!notation.visible(symbols[symbolRef[0]]))showReference(reference);
   }
   function configure(item,id){
     if(Number(item.weight)>0)host.style.flexGrow=item.weight;
@@ -489,7 +530,7 @@ function createPane(root,api,host){
       mode, current, picked:api.picked, pinned, restoreMode, reference, symbolRef,
       scope:$('glossary').dataset.scope, opened:[...$('glossary').children].flatMap((el,i)=>el.open&&!el.hasAttribute('data-preview')?[i]:[]),
       declaration:api.selection?.name, scroll:scroller.scrollTop,
-      visual:api.visualState(),weight:host.style.flexGrow,query:$('query').value,term:$('term').value
+      visual:api.visualState(),weight:host.style.flexGrow,term:$('term').value
     };
   }
   function restore(state){
@@ -514,9 +555,7 @@ function createPane(root,api,host){
 
     scroller.scrollTop=state.scroll;
 
-    $('query').value=state.query;
     $('term').value=state.term;
-    if(mode==='links')index();
     if(mode==='lean')terms();
   }
   function leanStep(key,name,paragraph){
@@ -524,7 +563,7 @@ function createPane(root,api,host){
     highlight(paragraph);scrollToElement(paper,paragraph);
   }
   if(root===document)select(firstKey,'links');
-  return {host,close,configure,save,restore,sync,select,openResult,navigateLink,symbolCard,revealSymbol,showReference,leanStep,
+  return {host,close,configure,save,restore,sync,select,openResult,navigateLink,symbolCard,revealSymbol,showReference,leanStep,refreshNotation,
     get mode(){return mode},get pinned(){return pinned},get current(){return current}};
 }
 
@@ -537,9 +576,7 @@ function follow(){
   const context=contexts.findLast(above)||headings[0];
   let key=context.dataset.for;
   if(!key){
-    if(profile)key=profile.sections[context.id];
-    else if(['paper-start','sec:intro','sec:geometry'].includes(context.id))key='thm:graph';
-    else if(context.id==='sec:bridge')key='thm:bridge';
+    key=createGuide.sections?.[context.id]??profile.sections[context.id];
     if(!key)key=contexts.slice(contexts.indexOf(context)+1).find(el=>el.dataset.for)?.dataset.for;
   }
   for(const p of panels)p.sync(key);
@@ -548,26 +585,64 @@ paper.onscroll=()=>{
   if(pending)return;
   pending=true;requestAnimationFrame(()=>{pending=false;follow()});
 };
-function excerpt(target){
-  const title=target.matches('h1,h2,h3,h4');
-  const id=target.id, copy=element('div','','citation-copy');
-  let group=title?target.nextElementSibling:target;
-  // A part opens with the heading of its first section.
-  for(;title&&group?.matches('h1,h2,h3,h4');group=group.nextElementSibling)copy.append(element('h3',group.textContent));
-  typeset([paragraphBlock(group)]);
-  copy.append(...[...group.childNodes].map(el=>el.cloneNode(true)));
-  for(const el of copy.querySelectorAll('.permalink'))el.remove();
+// The number of a place in the paper, its name, and a copy of what stands there.
+function describe(target,full=true){
+  const id=target.id,title=target.matches('h1,h2,h3,h4'),copy=element('div','','citation-copy');
+  const clone=el=>{
+    const box=el.cloneNode(true);
+    for(const extra of box.querySelectorAll('.permalink,.jumpbar,.lean-step'))extra.remove();
+    return box;
+  };
+  typeset([paragraphBlock(target)]);
+  let label='',name=[];
+  if(title){
+    const heading=clone(target),part=heading.querySelector(':scope>span:not(.math)'),first=heading.firstChild;
+    if(target.matches('.part')&&part){label=part.textContent.trim();part.remove()}
+    else if(first?.nodeType===3){
+      const [,number,rest]=first.data.match(/^\s*([A-Z]|[A-Z]?\.?\d[\d.]*)[\s\u2002]+(.*)$/s)||[];
+      if(number){label=(/^[A-Z]/.test(number)?'Appendix ':'Section ')+number.replace(/\.$/,'');first.data=rest}
+    }
+    name=[...heading.childNodes];
+    if(!full)return {label,name,copy};
+    // A part opens with the heading of its first section.
+    let group=target.nextElementSibling;
+    for(;group?.matches('h1,h2,h3,h4');group=group.nextElementSibling)copy.append(element('h3',group.textContent));
+    if(group){typeset([paragraphBlock(group)]);copy.append(...clone(group).childNodes)}
+  }else{
+    copy.append(...clone(target).childNodes);
+    // The paper's own links print the number of a figure, a table or an entry.
+    const printed=[...paper.querySelectorAll('a[data-ref]')].find(link=>link.hash==='#'+id&&!target.contains(link))?.textContent;
+    const heading=target.matches('.statement')&&copy.querySelector('h3');
+    if(heading){
+      const number=heading.querySelector('a');
+      label=number.textContent;number.remove();
+      if(heading.firstChild?.nodeType===3)heading.firstChild.data=heading.firstChild.data.trimStart();
+      name=[...heading.childNodes];heading.remove();
+    }else if(id.startsWith('bib-')){
+      label='['+(printed||[...target.parentNode.children].indexOf(target)+1)+']';
+      // Some bibliographies print the label in the entry too.
+      const text=document.createTreeWalker(copy,NodeFilter.SHOW_TEXT).nextNode();
+      if(text)text.data=text.data.replace(/^\s*\[[^\]]+\]\s*/,'');
+      for(const p of copy.querySelectorAll('p'))p.replaceWith(...p.childNodes);
+    }else if(target.matches('.equation')){
+      label=(id.startsWith('tab:')?'Table ':'Equation ')+target.lastElementChild.textContent;
+      copy.lastElementChild.remove();
+    }
+    else{
+      const kind={fig:'Figure',tab:'Table'}[id.split(':')[0]];
+      label=kind&&printed?kind+' '+printed:printed||'From the paper';
+    }
+  }
   for(const el of copy.querySelectorAll('[id]'))el.removeAttribute('id');
-  const heading=target.matches('.equation')?'Equation '+target.lastElementChild.textContent:title?target.textContent:id.startsWith('bib-')?'Reference '+(Array.from(target.parentNode.children).indexOf(target)+1):'From the paper';
-  return {copy,heading};
+  return {label,name,copy};
 }
 for(const el of paper.querySelectorAll('.statement')){
   const key=el.id;
   if(!nodes[key])continue;
   const row=element('div','','jumpbar');
-  const opts=['visual','lean','links'].filter(t=>t==='links'||(t==='visual'?hasVisual(key):claims[key]));
+  const opts=claims[key]?['links','lean']:['links'];
   for(const type of opts){
-    const title={visual:'Explore visually',lean:'Lean · '+nodes[key].coverage.replaceAll('_',' '),links:'Connections'}[type];
+    const title={lean:'Lean · '+nodes[key].coverage.replaceAll('_',' '),links:'Connections'}[type];
     const btn=element('button',title);
     btn.onclick=()=>visit(()=>targetPane(type).openResult(key,type));
     row.append(btn);
@@ -579,7 +654,7 @@ for(const el of paper.querySelectorAll('.statement')){
     proof.onclick=()=>visit(()=>jumpPaper(passage.id));
     row.append(proof);
   }
-  if(profile&&claims[key]&&$('proof-'+key)){
+  if(claims[key]&&$('proof-'+key)&&!createGuide.proofLinks?.[key]){
     const formal=element('button','Lean · '+nodes[key].coverage.replaceAll('_',' '),'lean-step');
     formal.onclick=()=>visit(()=>targetPane('lean').select(key,'lean'));
     $('proof-'+key).append(formal);
@@ -588,19 +663,7 @@ for(const el of paper.querySelectorAll('.statement')){
 }
 const toc=$('toc'),contents=$('contents'),menu=$('sectionList'),peek=$('peek');
 const mouse=matchMedia('(hover:hover) and (pointer:fine)');
-let closeTimer,hoverTimer,previewTimer,previewLink;
-function closeMenu(){
-  clearTimeout(hoverTimer);clearTimeout(closeTimer);
-  menu.hidden=true;
-  contents.setAttribute('aria-expanded','false');
-}
-function openMenu(){
-  clearTimeout(closeTimer);clearTimeout(hoverTimer);hidePreview();
-  menu.hidden=false;
-  contents.setAttribute('aria-expanded','true');
-  const selected=menu.querySelector('[aria-current]');
-  if(selected)menu.scrollTop=selected.offsetTop-menu.clientHeight/3;
-}
+const sectionLinks=$('sectionLinks');
 for(const heading of outline){
   const anchor=jump(heading.id,'');
   anchor.className='permalink';
@@ -608,7 +671,12 @@ for(const heading of outline){
   anchor.setAttribute('aria-label',anchor.title);
   anchor.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg>';
   heading.prepend(anchor);
-  const link=jump(heading.id,heading.id==='paper-start'?'Title & abstract':heading.textContent);
+}
+for(const heading of paper.querySelectorAll(':scope>:is(h1,h2,h3[id],h4[id]):not(.paragraph),.statement[id]')){
+  const result=heading.matches('.statement'),node=nodes[heading.id];
+  const label=result?(node?nodeName(node):heading.querySelector('h3').textContent):heading.textContent;
+  const link=jump(heading.id,heading.id==='paper-start'?'Title & abstract':label);
+  link.dataset.id=heading.id;
   link.onclick=e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey)return;
     e.preventDefault();e.stopPropagation();closeMenu();
@@ -617,8 +685,8 @@ for(const heading of outline){
       jumpPaper(heading.id);
     });
   };
-  link.className=heading.matches('.part')?'part':heading.matches('h3,h4')?'subsection':heading.matches('.closing')?'section closing':'section';
-  menu.append(link);
+  link.className=result?'result':heading.matches('.part')?'part':heading.matches('h3,h4')?'subsection':heading.matches('.closing')?'section closing':'section';
+  sectionLinks.append(link);
 }
 let activeHeading;
 // The bar names the section, or the part while its own heading is at the top. The menu marks the exact place.
@@ -627,210 +695,57 @@ function activeSection(section,heading){
   activeHeading=heading;
   contents.dataset.key=section.id;
   const shown=heading.matches('.part')?heading:section;
-  for(const link of menu.children){
+  for(const link of sectionLinks.querySelectorAll('a')){
     const id=link.hash.slice(1);
     if(id===heading.id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
     if(id===shown.id)contents.replaceChildren(...link.cloneNode(true).childNodes);
   }
 }
-toc.onpointerenter=e=>{
-  clearTimeout(closeTimer);
-  if(mouse.matches&&e.pointerType==='mouse'&&menu.hidden)hoverTimer=setTimeout(openMenu,120);
-};
-toc.onpointerleave=e=>{
-  clearTimeout(hoverTimer);
-  if(e.pointerType==='mouse'&&!menu.contains(document.activeElement))closeTimer=setTimeout(closeMenu,550);
-};
-contents.onclick=()=>menu.hidden?openMenu():closeMenu();
-toc.onkeydown=e=>{
-  if(!['ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
-  e.preventDefault();
-  if(menu.hidden)openMenu();
-  const links=[...menu.children],i=links.indexOf(document.activeElement);
-  const next=e.key==='Home'?links[0]:e.key==='End'?links.at(-1):i<0?menu.querySelector('[aria-current]'):links[(i+(e.key==='ArrowDown'?1:-1)+links.length)%links.length];
-  next?.focus();
-};
-toc.onfocusout=e=>{if(!toc.contains(e.relatedTarget))closeMenu()};
-document.addEventListener('pointerdown',e=>{
-  if(!toc.contains(e.target))closeMenu();
-  if(!peek.contains(e.target))hidePreview();
-});
-document.addEventListener('keydown',e=>{
-  if(e.key!=='Escape')return;
-  hidePreview();
-  if(!menu.hidden){closeMenu();contents.focus({preventScroll:true})}
-});
-function hidePreview(){
-  clearTimeout(previewTimer);
-  previewLink?.removeAttribute('aria-describedby');
-  previewLink=null;
-  peek.hidden=true;
-}
+const {close:closeMenu}=searchableMenu({bar:toc,button:contents,menu,filter:$('sectionFilter'),list:sectionLinks,
+  pane:$('manuscript'),hover:[toc],hidePreview:()=>hidePreview()});
+document.addEventListener('pointerdown',e=>{if(!peek.contains(e.target))hidePreview()});
 // Match authored spellings only in math, with the innermost scope winning.
-const symbols=JSON.parse($('notation').textContent);
-const definitions=new Map();
-symbols.forEach((entry,i)=>{
-  if(!definitions.has(entry.scope))definitions.set(entry.scope,new Map());
-  for(const form of entry.forms)definitions.get(entry.scope).set(form,i);
-});
-function identify(target,scope,spelling){
-  const id=definitions.get(scope)?.get(spelling);
-  if(id===undefined)return false;
-  const entry=symbols[id];
-  target.dataset.symbol=id;
-  target.dataset.form=entry.forms.indexOf(spelling);
-  target.setAttribute('aria-label',entry.title);
-  return true;
-}
+const notation=createNotation(JSON.parse($('notation').textContent),macros);
+const {symbols,identify}=notation;
 for(const target of paper.querySelectorAll('.diagram-symbol')){
   if(!identify(target,target.dataset.scope,target.dataset.spelling))target.remove();
-}
-const symbolSelector='[data-symbol]';
-const rawMath=new Map();
-const skipped=new RegExp('^(?:'+[
-  '\\\\begin\\{array\\}(?:\\[[^\\]]*\\])?\\{(?:[^{}]|\\{[^{}]*\\})*\\}', '\\\\(?:begin|end|tag|label|hspace|vspace|phantom|href)\\*?\\{[^{}]*\\}',
-  '\\\\(?:text(?:up|it|bf|rm|sf|tt|normal)?|mbox|operatorname\\*?|math(?:rm|bb|cal|sf|bf|frak|it|tt|scr))(?:\\{(?:[^{}]|\\{[^{}]*\\})*\\}|\\s+[A-Za-z])',
-  '\\\\(?:m?kern|m?skip|hskip|raisebox|rule)\\s*-?[0-9.]+\\s*[a-z]{2}', '\\\\\\\\\\[[^\\]]*\\]', '\\\\rm\\s+[A-Za-z]+', '\\\\[a-zA-Z]+', '\\\\[^a-zA-Z]'
-].join('|')+')');
-const onOperator=/(?:\\(?:otimes|oplus|boxtimes|times|cong|simeq|sim|sum|prod|int|bigoplus)|\||\\operatorname\{[a-z]+\})_$/;
-function markNotation(block,section,context){
-  const walker=document.createTreeWalker(block,NodeFilter.SHOW_TEXT);
-  for(let node;node=walker.nextNode();){
-    if(!node.data.includes('\\(')&&!node.data.includes('\\['))continue;
-    const scope=new Map(definitions.get(section));
-    const local=paragraphScopes.get(paragraphBlock(context||block));
-    for(const [form,i] of definitions.get(local)||[])scope.set(form,i);
-    const ancestors=[];
-    for(let el=context||node.parentElement;el&&el!==paper;el=el.parentElement)ancestors.unshift(el);
-    for(const el of ancestors){
-      for(const [form,i] of definitions.get(el.id)||[])scope.set(form,i);
-    }
-    if(!scope.size)continue;
-    const forms=[...scope.keys()].sort((a,b)=>b.length-a.length);
-    function decorate(source){
-      let tex='';
-      for(let i=0;i<source.length;){
-        const rest=source.slice(i);
-        const form=forms.find(f=>{
-          // A subscript belongs to the name before it, unless it stands on an operator as in \\otimes_\\Q or \\sum_d.
-          if(!rest.startsWith(f)||source[i-1]==='_'&&!onOperator.test(source.slice(0,i)))return false;
-          const after=rest[f.length]||'';
-          // The d of a differential such as dx is not a symbol.
-          if(f==='d'&&/[a-zA-Z]/.test(after)&&(source.includes('\\int')||source.slice(0,i).endsWith('\\,')))return false;
-          // A run of letters in a formula is a product, so each letter is a symbol of its own.
-          // Only a control word such as \\tau would swallow the letters after it.
-          return after!=='_'&&!(/\\[a-zA-Z]+$/.test(f)&&/[a-zA-Z]/.test(after));
-        });
-        if(form){
-          const id=scope.get(form);
-          // Attach both scripts to the same base in expressions like C_6^2.
-          const power=form.includes('_')?rest.slice(form.length).match(/^\^(?:\{[^{}]*\}|[0-9])/)?.[0]:'';
-          // In a spelling such as f(X) the argument keeps its own definition.
-          const argument=form.match(/^(.+)\(([a-zA-Z]+)\)$/);
-          const token=argument&&[...argument[2]].every(letter=>scope.has(letter))?argument[1]:form+(power||'');
-          tex+='{\\htmlData{symbol='+id+',form='+symbols[id].forms.indexOf(form)+'}{'+token+'}}';
-          i+=token.length;
-        }else{
-          // Skip what is not a symbol: names set upright, control words, environments with their columns, and lengths.
-          const token=rest.match(skipped)?.[0]||rest[0];
-          // Words set inside a formula may hold formulas of their own.
-          tex+=/^\\(?:text|mbox)/.test(token)?token.replace(/(\\\(|\$)([\s\S]*?)(\\\)|\$)/g,(_,open,inner,close)=>open+decorate(inner)+close):token;i+=token.length;
-        }
-      }
-      if(tex!==source)rawMath.set(tex,source);
-      return tex;
-    }
-    node.data=node.data.replace(/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g,
-      (original,inline,display)=>original.slice(0,2)+decorate(inline??display)+original.slice(-2));
-  }
 }
 // Pointing at an entry of the notation list marks the symbol in the text, in every section that uses this definition.
 function markSymbol(entry){
   for(const el of paper.querySelectorAll('.listed'))el.classList.remove('listed');
   if(!entry)return;
-  const same=symbols.flatMap((other,id)=>other.title===entry.title&&other.meaning===entry.meaning&&other.source===entry.source?[`.katex-html [data-symbol="${id}"]`]:[]);
+  const same=symbols.flatMap((other,id)=>notation.visible(other)&&other.title===entry.title&&other.meaning===entry.meaning&&other.source===entry.source?[`.katex-html [data-symbol="${id}"]`]:[]);
   for(const el of paper.querySelectorAll(same.join()))if(!el.closest('.symbol-notes'))el.classList.add('listed');
 }
-function definitionBox(entry,spelling){
-  const box=element('div','','definition');
-  const title=element('h3',entry.title);
-  const notation=element('span','');
-  if(spelling)katex.render(spelling,notation,{macros});
-  title.prepend(notation,' ');
-  box.append(element('small',entry.frame+(spelling?' · Notation':'')));
-  if(spelling)box.append(title);
-  box.append(element('p',entry.kind,'kind'),
-    element('p',entry.meaning),...(entry.limits?[element('p',entry.limits,'limits')]:[]));
-  const footer=element('small',''),see=element('a','See '+entry.origin);
-  see.href='#'+entry.source;
-  see.onclick=e=>{
-    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-    e.preventDefault();e.stopPropagation();
-    hidePreview();
-    if(viewer.open)viewer.close();
-    visit(()=>{
-      if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
-      targetPane('ref').showReference(entry.source);
-    });
-  };
-  footer.append(see);
-  box.append(footer);
-  for(const part of box.querySelectorAll('p'))part.textContent=part.textContent.replace(/\$([^$]+)\$/g,'\\($1\\)');
-  renderBlock(box,$(entry.scope));
-  return box;
-}
-function preview(link){
-  if(!menu.hidden)return;
-  if(link.matches(symbolSelector)){
-    hidePreview();
-    const entry=symbols[link.dataset.symbol];
-    peek.replaceChildren(definitionBox(entry,entry.forms[link.dataset.form]));
-    positionPreview(link);
-    return;
-  }
-  const target=$(link.hash.slice(1));
-  if(!target||!paper.contains(target)||target.contains(link)||!menu.hidden)return;
+const definitionBox=(entry,spelling)=>notation.definitionBox(entry,spelling,'#'+entry.source,()=>{
   hidePreview();
-  const {copy,heading}=excerpt(target);
+  if(viewer.open)viewer.close();
+  visit(()=>{
+    if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
+    targetPane('ref').showReference(entry.source);
+  });
+},scopesAt($(entry.scope)));
+const {preview,hidePreview,bindPreviews}=createPeek(peek,link=>{
+  if(!menu.hidden)return;
+  if(link.hasAttribute('data-notation-symbol')&&!link.matches(symbolSelector))return;
+  if(link.matches(symbolSelector)){
+    const entry=symbols[link.dataset.symbol];
+    return [definitionBox(entry,entry.forms[link.dataset.form])];
+  }
+  const id=link.hash.slice(1).replace(/^node\//,''),target=$(id);
+  if(nodes[id]&&!nodes[id].page)return sourceCard(nodes[id]);
+  if(!target||!paper.contains(target)||target.contains(link))return;
+  const {label,name,copy}=describe(target),heading=element('small','');
+  heading.append(label,...name.length&&label?[' · ']:[],...name);
   copy.inert=true;
-  peek.replaceChildren(element('small',heading),copy);
-  positionPreview(link);
-}
-function positionPreview(link){
-  peek.hidden=false;peek.scrollTop=0;
-  const r=link.getBoundingClientRect(),w=peek.offsetWidth,h=peek.offsetHeight;
-  peek.style.left=Math.max(10,Math.min(r.left-22,innerWidth-w-10))+'px';
-  peek.style.top=(r.bottom+h+18<innerHeight?r.bottom+8:Math.max(10,r.top-h-8))+'px';
-  link.setAttribute('aria-describedby','peek');
-  previewLink=link;
-}
-function leavePreview(){
-  clearTimeout(previewTimer);
-  previewTimer=setTimeout(hidePreview,240);
-}
-function bindPreviews(container,selector){
-  container.addEventListener('pointerover',e=>{
-    if(!mouse.matches||e.pointerType!=='mouse')return;
-    const link=e.target.closest(selector);
-    if(!link||link===previewLink)return;
-    clearTimeout(previewTimer);
-    previewTimer=setTimeout(()=>{if(link.isConnected)preview(link)},170);
-  });
-  container.addEventListener('pointerout',e=>{
-    const old=e.target.closest(selector);
-    if(old&&!old.contains(e.relatedTarget))leavePreview();
-  });
-  container.addEventListener('scroll',hidePreview,true);
-}
+  return [heading,copy];
+});
 bindPreviews(paper,'a[data-ref],[data-symbol]');
-peek.onpointerenter=()=>clearTimeout(previewTimer);
-peek.onpointerleave=leavePreview;
 paper.addEventListener('focusin',e=>{
   if(e.target.matches('a[data-ref]:focus-visible')&&mouse.matches)preview(e.target);
 });
 paper.addEventListener('focusout',hidePreview);
 sidebar.addEventListener('scroll',hidePreview);
-window.addEventListener('resize',hidePreview);
 const viewer=$('figureViewer'), viewport=$('figureViewport');
 let scale=1;
 function zoomFigure(factor,x=viewport.clientWidth/2,y=viewport.clientHeight/2){
@@ -881,7 +796,7 @@ function enlarge(button){
 bindPreviews(viewport,symbolSelector);
 viewer.onclose=()=>{hidePreview();desk.before(peek);viewport.replaceChildren()};
 function diagramPreview(e){
-  const token=e.target.closest('.diagram-symbol');
+  const token=e.target.closest('.diagram-symbol'+symbolSelector);
   if(token)preview(token);
 }
 for(const container of [desk,viewer]){
@@ -910,11 +825,6 @@ function binding(e){
   if(!link.hash||link.origin!==location.origin||link.pathname!==location.pathname)return;
   e.preventDefault();
   const id=link.hash.slice(1);
-  if(link.dataset.explore){
-    const mode=defaultPane(link.dataset.explore);
-    visit(()=>targetPane(mode).openResult(link.dataset.explore,mode));
-    return;
-  }
   if(link.hasAttribute('data-passage')||link.classList.contains('permalink')){
     visit(()=>jumpPaper(id));
     return;
@@ -925,7 +835,7 @@ function binding(e){
     return;
   }
   const type=id.startsWith('lean/')?'lean':id.startsWith('node/')?'links':
-    hasGuide(keyFor(id))?defaultPane(keyFor(id)):link.closest('.statement h3')?(defaultPane(id)):'ref';
+    hasGuide(keyFor(id))||link.closest('.statement h3')?'links':'ref';
   visit(()=>targetPane(type).navigateLink(link));
 }
 desk.addEventListener('click',binding);
@@ -945,23 +855,23 @@ function highlight(p){
   paper.querySelector('.focused')?.classList.remove('focused');
   p?.classList.add('focused');
 }
-if(!profile){
-connect('thm:graph',0,'Energy along the circle','phaseEnergy_quadratureCircle');
-connect('thm:graph',1,'The rectangle argument','rectangleGroundState_onCircle');
-connect('thm:bridge',0,'Squared coupling identity','switchedCoupling_cos_two_mul_sq');
+for(const [key,links] of Object.entries(createGuide.proofLinks??{})){
+  for(const [position,title,name] of links)connect(key,position,title,name);
 }
 // Use the paper's existing paragraphs, figures and proof blocks as units.
 // This keeps all prose and anchors available to browser search on first paint.
 const blocks=[...paper.children].filter(el=>!el.matches('script'));
 // A paragraph can introduce a new use of a section symbol until the next heading.
 const sections=new Map(),paragraphScopes=new Map();
+const notationHeadings=new Set(symbols.map(entry=>entry.scope));
 let paragraphScope;
 let section,observer;
 for(const block of blocks){
   if(block.matches('h1,h2'))section=block.id;
   sections.set(block,section);
   if(block.matches('h1,h2,h3,h4'))paragraphScope=undefined;
-  if(profile?.notationScopes?.includes(block.id))paragraphScope=block.id;
+  if(profile?.notationScopes?.includes(block.id)||
+     block.matches('h3,h4')&&notationHeadings.has(block.id))paragraphScope=block.id;
   if(paragraphScope)paragraphScopes.set(block,paragraphScope);
 }
 const ready=new WeakSet(), runs=[];
@@ -969,22 +879,15 @@ function paragraphBlock(el){
   while(el&&el.parentElement!==paper)el=el.parentElement;
   return el;
 }
+// The definitions that hold at a node of the paper: its section, its paragraph scope, then every element around it.
+function scopesAt(node){
+  const block=paragraphBlock(node),around=[];
+  for(let el=node;el&&el!==paper;el=el.parentElement)if(el.id)around.unshift(el.id);
+  return ()=>[sections.get(block),paragraphScopes.get(block),...around];
+}
+// Sidebar math inherits the original paper passage, including local overrides.
 function renderBlock(block,context){
-  // Sidebar math inherits the original paper passage, including local overrides.
-  markNotation(block,sections.get(context?paragraphBlock(context):block),context);
-  renderMathInElement(block,{macros,throwOnError:false,strict:false,
-    trust:ctx=>ctx.command==='\\htmlData'&&Object.keys(ctx.attributes).length===2&&
-      /^\d+$/.test(ctx.attributes['data-symbol'])&&/^\d+$/.test(ctx.attributes['data-form'])&&
-      !!symbols[ctx.attributes['data-symbol']]?.forms[ctx.attributes['data-form']]});
-  // Preserve the author's TeX when readers copy a formula.
-  for(const el of block.querySelectorAll('annotation[encoding="application/x-tex"]')){
-    const original=rawMath.get(el.textContent);
-    if(original)el.textContent=original;
-  }
-  rawMath.clear();
-  for(const el of block.querySelectorAll(symbolSelector)){
-    el.setAttribute('aria-label',symbols[el.dataset.symbol].title);
-  }
+  notation.render(block,context?scopesAt(context):node=>scopesAt(node)());
 }
 function fit(ranges=runs){
   const limits=ranges.map(({el})=>el.parentElement.clientWidth || el.closest('[data-for],li,figure')?.clientWidth);
@@ -1015,142 +918,12 @@ function typeset(requested){
   }
   fit(runs.slice(from));
   if(anchor)paper.scrollTop+=anchor.getBoundingClientRect().top-offset;
-  if(symbolNotes)scheduleNotes();
+  margin.schedule();
 }
-// Alt+` switches the symbol check on and off. Letters of the paper that have no definition
-// turn red, and the margin names the defined symbols beside the line where a block first uses them.
-let symbolNotes=null,notesFrame=0;
-// A private preview may list the definitions that still need a review. A published Reader has no such file.
-let unreviewed=new Set();
-async function loadReviews(){
-  try{
-    const reply=await fetch(new URL('unreviewed.json',location.href),{cache:'no-store'});
-    unreviewed=new Set(reply.ok?await reply.json():[]);
-  }catch{unreviewed=new Set()}
-  scheduleNotes();
-}
-const needsReview=id=>unreviewed.has(symbols[id].scope+' '+symbols[id].forms[0]);
-const noteCache=new Map(),checked=new WeakSet();
-const noteSizes=new ResizeObserver(()=>scheduleNotes());
-function scheduleNotes(){
-  cancelAnimationFrame(notesFrame);
-  notesFrame=requestAnimationFrame(placeNotes);
-}
-function markUndefined(block){
-  // The titles of cited works are not part of the notation.
-  if(checked.has(block)||block.closest('#references')||block.matches('#references~*'))return;
-  checked.add(block);
-  for(const el of block.querySelectorAll('.katex-html .mord')){
-    // Upright names, operators, words and accents are not symbols.
-    if(!el.childElementCount&&/^(?!\p{Lm})[\p{L}∇]\p{M}*$/u.test(el.textContent)&&
-      !el.closest('[data-symbol],.mop,.text,.mathrm,.textrm'))el.classList.add('undefined-symbol');
-  }
-}
-function symbolNote(id,form){
-  const key=id+' '+form;
-  if(!noteCache.has(key)){
-    const note=element('span',''),spelling=element('span','');
-    katex.render(symbols[id].forms[form],spelling,{macros,throwOnError:false,strict:false});
-    note.dataset.symbol=id;note.dataset.form=form;
-    note.append(spelling,' '+symbols[id].title);
-    noteCache.set(key,note);
-  }
-  return noteCache.get(key).cloneNode(true);
-}
-function placeNotes(){
-  if(!symbolNotes||!paper.clientWidth)return;
-  const origin=paper.getBoundingClientRect().top-paper.scrollTop;
-  const lines=[];
-  for(const [n,block] of blocks.entries()){
-    if(!ready.has(block))continue;
-    markUndefined(block);
-    const seen=new Set();
-    let line;
-    for(const el of block.querySelectorAll('.katex-html [data-symbol]')){
-      el.classList.toggle('unreviewed',needsReview(el.dataset.symbol));
-      const key=el.dataset.symbol+' '+el.dataset.form;
-      if(seen.has(key))continue;
-      const r=el.getBoundingClientRect();
-      if(!r.width)continue;
-      seen.add(key);
-      const middle=(r.top+r.bottom)/2-origin;
-      // Indices and fractions stay with their line.
-      if(!line||Math.abs(middle-line.middle)>14)lines.push(line={middle,notes:[]});
-      const note=symbolNote(el.dataset.symbol,el.dataset.form);
-      note.dataset.block=n;
-      note.classList.toggle('unreviewed',needsReview(el.dataset.symbol));
-      line.notes.push(note);
-    }
-  }
-  lines.sort((a,b)=>a.middle-b.middle);
-  symbolNotes.style.width=parseFloat(getComputedStyle(paper).paddingRight)-28+'px';
-  const rows=lines.map(line=>{
-    const row=element('div','');
-    line.notes.forEach((note,i)=>row.append(...(i?[' · ']:[]),note));
-    return row;
-  });
-  symbolNotes.replaceChildren(...rows);
-  // A crowded line pushes the notes below it down.
-  const heights=rows.map(row=>row.offsetHeight);
-  let free=0;
-  rows.forEach((row,i)=>{
-    const top=Math.max(free,lines[i].middle-8);
-    row.style.top=top+'px';
-    free=top+heights[i]+1;
-  });
-  matchNote();
-}
-// Pointing at a symbol makes its note stand out, and pointing at a note makes the symbol stand out
-// wherever its paragraph uses it. This holds after the notes are placed again.
-let pointed=null;
-function matchNote(target=pointed){
-  pointed=target;
-  for(const el of paper.querySelectorAll('.matching'))el.classList.remove('matching');
-  if(!symbolNotes||!target)return;
-  const {id,form,n,fromNote}=target;
-  const same=`[data-symbol="${id}"][data-form="${form}"]`;
-  symbolNotes.querySelector(`${same}[data-block="${n}"]`)?.classList.add('matching');
-  if(fromNote)for(const el of blocks[n].querySelectorAll('.katex-html '+same))el.classList.add('matching');
-}
-paper.addEventListener('pointerover',e=>{
-  if(!symbolNotes)return;
-  const note=e.target.closest('.symbol-notes [data-block]'),symbol=note||e.target.closest('.katex-html [data-symbol]');
-  matchNote(symbol&&{id:symbol.dataset.symbol,form:symbol.dataset.form,
-    n:note?+note.dataset.block:blocks.indexOf(paragraphBlock(symbol)),fromNote:!!note});
-});
-paper.addEventListener('pointerleave',()=>matchNote(null));
-function toggleSymbolNotes(){
-  remember();
-  hidePreview();
-  if(symbolNotes){
-    cancelAnimationFrame(notesFrame);
-    noteSizes.disconnect();
-    symbolNotes.remove();
-    symbolNotes=null;
-  }else{
-    symbolNotes=element('div','','symbol-notes');
-    symbolNotes.setAttribute('aria-hidden','true');
-    paper.append(symbolNotes);
-    for(const el of [paper,...blocks])noteSizes.observe(el);
-  }
-  paper.classList.toggle('symbol-check',!!symbolNotes);
-  fit();
-  restore();
-  if(symbolNotes){placeNotes();loadReviews()}
-}
-// The choice holds for every Reader of this site until it is switched off.
-const symbolKey='paper-desk:symbol-check';
-function storedSymbolCheck(){
-  try{return localStorage.getItem(symbolKey)==='on'}catch{return false}
-}
-document.addEventListener('keydown',e=>{
-  if(!e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.code!=='Backquote'&&e.key!=='`')return;
-  e.preventDefault();
-  toggleSymbolNotes();
-  try{
-    if(symbolNotes)localStorage.setItem(symbolKey,'on');else localStorage.removeItem(symbolKey);
-  }catch{}
-});
+// The notes in the margin, shared with the proof explorer.
+const margin=createMargin({container:paper,blocks:()=>blocks,isReady:block=>ready.has(block),notation,macros,
+  onDebug:()=>panels.forEach(pane=>pane.refreshNotation()),
+  before(){remember();hidePreview()},after(){fit();restore()}});
 function typesetAround(target){
   const idx=blocks.indexOf(paragraphBlock(target));
   if(idx>=0)typeset(blocks.slice(Math.max(0,idx-2),idx+8));
@@ -1208,15 +981,27 @@ function saveLayout(){
   try{
     localStorage.setItem(storageKey,JSON.stringify({
       layout:desk.dataset.layout,reverse:desk.classList.contains('reverse'),
-      split:+bar.getAttribute('aria-valuenow'),panes
+      stackSplit,panes
     }));
   }catch{} // Storage can be unavailable in private browsing.
 }
 function loadLayout(){
   let saved;
   try{saved=JSON.parse(localStorage.getItem(storageKey))}catch{}
+  // Only a side-by-side split measures width. Keep the stacked height local.
+  let width;
+  try{width=JSON.parse(localStorage.getItem(widthKey))}catch{}
+  if(Number.isFinite(width))sideWidth=clampSplit(width);
+  else if(Number.isFinite(saved?.split)&&saved.layout!=='stack'){
+    saveWidth(saved.reverse?saved.split:100-saved.split);
+  }
+  const height=saved?.stackSplit??(saved?.layout==='stack'?saved.split:null);
+  if(Number.isFinite(height))stackSplit=clampSplit(height);
+  applySplit();
+  // The figure used to have a pane of its own. It is part of the connections.
+  for(const p of saved?.panes||[])if(p?.mode==='visual')p.mode='links';
   if(!saved||!Array.isArray(saved.panes)||!saved.panes.length||
-     !saved.panes.every(p=>p&&['visual','lean','notation','links','ref'].includes(p.mode))){
+     !saved.panes.every(p=>p&&['lean','notation','links','ref'].includes(p.mode))){
     // Leave at least the 155px pane minimum after the 11px divider.
     if(innerWidth<1100||sidebar.clientWidth<420||sidebar.clientHeight<5*155+11)return;
     saved={panes:[{mode:'links',weight:4},{mode:'notation',weight:1}]};
@@ -1235,7 +1020,7 @@ function loadLayout(){
   });
   sidebar.scrollTop=0;
   desk.classList.toggle('reverse',!!saved.reverse);
-  if(Number.isFinite(saved.split))divide(saved.split);
+  applySplit();
   if(['side','stack','paper','notes'].includes(saved.layout))layout(saved.layout);
   refreshStack();
 }
@@ -1253,7 +1038,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   start();
   loadLayout();
-  if(storedSymbolCheck())toggleSymbolNotes();
+  margin.start();
   // Capture committed choices, including drags and keyboard resizing.
   for(const type of ['click','pointerup','keyup'])document.addEventListener(type,saveLayout);
   window.addEventListener('popstate',saveLayout);

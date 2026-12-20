@@ -53,3 +53,15 @@ figure:has(.recovery-flow){container-type:inline-size}
  .pipeline>div+div::before{content:'↓';top:-1.42em;left:50%;transform:translateX(-50%)}
  .hierarchy{--lower:9em;font-size:var(--fs-note)}
 }
+/* What converter.py writes: tables and their captions, lists with marks of their own, and diagrams that are not figures. */
+#paperText figure.reading-map{margin:1em 0;overflow-x:auto}
+#paperText figure.reading-map svg{min-width:560px}
+#paperText figure.table{margin:1em 0;overflow-x:auto}
+#paperText figure.table table{font-size:var(--fs-note);border-collapse:collapse}
+#paperText figure.table td,#paperText figure.table th{vertical-align:top;padding:.3em .5em;border-top:1px solid var(--rule)}
+#paperText figure.table figcaption{font-size:var(--fs-note);margin-top:.4em}
+#paperText figure.table figcaption.above{margin:0 0 .4em}
+#paperText ol.imports{list-style:none;padding-left:0;margin:.8em 0}
+#paperText ol.imports>li{padding-left:2.6em;position:relative;margin:.4em 0}
+#paperText ol.imports>li::before{content:"(" attr(data-mark) ")";position:absolute;left:0}
+#paperText pre{max-width:100%;overflow-x:auto}

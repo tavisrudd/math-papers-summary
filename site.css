@@ -327,6 +327,46 @@ main>.listing .reader-entry .row {padding-right:2.4em}
   font:600 1rem/1.25 'STIX Two Text',Georgia,serif;
   color:var(--blue);letter-spacing:normal;text-transform:none;overflow-wrap:anywhere
 }
+
+/* Papers with a published abstract: a quiet entry, then the same text in the hover box on a large screen. */
+.entry {border-top:1px solid var(--rule)}
+.entry .row {border-top:0;padding-block:.75em .1em}
+.entry .guest .row {padding-bottom:.15em}
+.entry-line {margin:0 0 .35em;font-size:.9375rem;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.paper-more {margin:0 0 .85em}
+.paper-more summary {display:inline-block;font:.875rem/1.45 var(--mono);color:var(--blue);cursor:pointer}
+.paper-more summary:focus-visible,.entry a:focus-visible {outline:2px solid var(--blue);outline-offset:3px}
+.more-body {max-width:36rem;padding-top:.5em;overflow-wrap:anywhere}
+.abstract p {font-size:1rem;line-height:1.55;hyphens:manual}
+.abstract p+p {margin-top:.8em}
+.abstract .katex,#paper-preview .abstract .katex {font-size:1em}
+.abstract .katex-display {margin:.8em 0;overflow-x:auto;overflow-y:hidden}
+.abstract,.meta,.links {min-width:0}
+.meta {margin-top:.55em;font-size:.9375rem;line-height:1.4;color:var(--muted)}
+.meta+.meta {margin-top:.2em}
+.links {margin-top:.8em;display:flex;flex-wrap:wrap;gap:.2em 1.3em;font-size:.9375rem}
+.entry:target .row {text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:.24em}
+@media (hover:hover) and (pointer:fine) and (min-width:800px) and (min-height:540px) {
+  .js .paper-more {display:none}
+}
+#paper-preview.has-abstract:not([hidden]) {
+  display:block;width:min(36rem,calc(100vw - 32px));max-width:none;max-height:70vh;overflow-y:auto;
+  overscroll-behavior:contain;padding:18px 22px 20px
+}
+#paper-preview.has-abstract > div {max-width:none}
+#paper-preview.has-abstract > div:first-child p,#paper-preview.has-abstract img {display:none}
+#paper-preview.has-abstract .eyebrow {margin-bottom:.15em;color:var(--ink)}
+#paper-preview .entry-line {font-size:.9375rem;margin-bottom:.6em}
+#paper-preview .abstract p {font-size:1rem;line-height:1.55}
+#paper-preview .meta,#paper-preview .links {font-size:.9375rem;line-height:1.4}
+#paper-preview a:focus-visible {outline:2px solid var(--blue);outline-offset:3px}
+@media print {
+  .js .paper-more {display:block}
+  .paper-more:not([open])::details-content {content-visibility:visible}
+  .paper-more summary {display:none}
+  .entry {break-inside:avoid}
+  #paper-preview {display:none !important}
+}
 .brand {
   display:inline-grid;text-align:center;white-space:nowrap;color:var(--ink);
   font:400 clamp(1.125rem,1.6vw,1.375rem)/1 'STIX Two Text',Georgia,serif;

@@ -1,0 +1,37 @@
+#title-graph>p,#title-bridge>p{max-width:78ch;font-size:calc(var(--fs)*1.1)}
+.picture{position:relative;margin:.9em auto}
+#scene text{fill:var(--ink);font-size:var(--svg);text-anchor:middle}
+.edge,.chosen,.dial{stroke:var(--muted);stroke-width:1.3;fill:none}
+.edge{opacity:.32}
+.chosen{stroke:var(--blue);stroke-width:3;stroke-dasharray:5 4}
+.chosen.active{stroke:var(--rust);stroke-width:5;stroke-dasharray:none}
+.vertices{position:absolute;inset:0}
+.vertices button{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%}
+.vertices button:hover,.vertices button:focus-visible{outline:2px solid var(--blue)}
+.measure{font-size:var(--fs);align-items:center}
+#reader .track{align-items:center;gap:.65em;font:inherit;color:var(--ink);text-transform:none}
+.track input{width:100%;min-width:0;accent-color:var(--rust);height:36px;cursor:pointer}
+.track span{white-space:nowrap;flex:none}
+@media(max-width:640px){
+  .vertices button{width:36px;height:36px}
+}
+#companion .vertices{pointer-events:none}
+#companion .vertices button{pointer-events:auto}
+#companion #scene text[data-symbol]:hover{fill:var(--rust)}
+.book #reader :is(#title-graph,#title-bridge){display:none}
+@container side (max-width:550px){
+ .book #reader .measure{font-size:var(--fs)}
+ .book #reader .vertices button{width:34px;height:34px}
+}
+/* What converter.py writes: tables and their captions, lists with marks of their own, and diagrams that are not figures. */
+#paperText figure.reading-map{margin:1em 0;overflow-x:auto}
+#paperText figure.reading-map svg{min-width:560px}
+#paperText figure.table{margin:1em 0;overflow-x:auto}
+#paperText figure.table table{font-size:var(--fs-note);border-collapse:collapse}
+#paperText figure.table td,#paperText figure.table th{vertical-align:top;padding:.3em .5em;border-top:1px solid var(--rule)}
+#paperText figure.table figcaption{font-size:var(--fs-note);margin-top:.4em}
+#paperText figure.table figcaption.above{margin:0 0 .4em}
+#paperText ol.imports{list-style:none;padding-left:0;margin:.8em 0}
+#paperText ol.imports>li{padding-left:2.6em;position:relative;margin:.4em 0}
+#paperText ol.imports>li::before{content:"(" attr(data-mark) ")";position:absolute;left:0}
+#paperText pre{max-width:100%;overflow-x:auto}

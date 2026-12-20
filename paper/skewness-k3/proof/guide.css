@@ -3,7 +3,7 @@
 .skew-guide #text h3{margin:.55em 0}
 .skew-guide #text p{margin:.7em 0}
 .skew-guide #model svg{display:block;width:100%;max-width:26rem;margin:.35em auto;fill:var(--ink);text-anchor:middle;font:var(--svg) 'STIX Two Text',serif}
-.skew-guide #model text[data-symbol]:hover{fill:var(--rust);text-decoration:underline}
+.skew-guide #model text[data-symbol]:hover{fill:var(--rust)}
 .skew-guide #choices{display:flex;flex-wrap:wrap;gap:.25em .9em;justify-content:center;align-items:center}
 .skew-guide #choices button{padding:.35em .15em;min-width:2em;min-height:40px;color:var(--blue);border-bottom:2px solid transparent}
 .skew-guide #choices button[aria-pressed=true]{border-color:var(--rust);color:var(--ink)}
@@ -13,3 +13,15 @@
 .skew-guide #caption{font-size:var(--fs-note);line-height:1.45;min-height:3.5em}
 .skew-guide #model [role=button]{cursor:pointer}
 .skew-guide #model [role=button]:hover .rim,.skew-guide #model [role=button]:focus-visible .rim{stroke:var(--blue)}
+/* What converter.py writes: tables and their captions, lists with marks of their own, and diagrams that are not figures. */
+#paperText figure.reading-map{margin:1em 0;overflow-x:auto}
+#paperText figure.reading-map svg{min-width:560px}
+#paperText figure.table{margin:1em 0;overflow-x:auto}
+#paperText figure.table table{font-size:var(--fs-note);border-collapse:collapse}
+#paperText figure.table td,#paperText figure.table th{vertical-align:top;padding:.3em .5em;border-top:1px solid var(--rule)}
+#paperText figure.table figcaption{font-size:var(--fs-note);margin-top:.4em}
+#paperText figure.table figcaption.above{margin:0 0 .4em}
+#paperText ol.imports{list-style:none;padding-left:0;margin:.8em 0}
+#paperText ol.imports>li{padding-left:2.6em;position:relative;margin:.4em 0}
+#paperText ol.imports>li::before{content:"(" attr(data-mark) ")";position:absolute;left:0}
+#paperText pre{max-width:100%;overflow-x:auto}

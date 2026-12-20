@@ -19,31 +19,762 @@ const figureType=(()=>{
   };
 })();
 'use strict';
+// Symbols in formulas, the cards that define them, and the popup. The Reader and the proof explorer share this.
+// scopesOf(node) lists the places whose definitions hold at a node, from the widest to the innermost.
+const symbolSelector='[data-symbol]';
+// Links to a result or a source among the connections.
+const nodeSelector='a[href*="#node/"]';
+// A menu may grow to the bottom of the window, or of the pane that clips it. It scrolls only beyond that.
+function fitMenu(box,pane,margin=12){
+  const clipped=pane&&getComputedStyle(pane).overflowY!=='visible';
+  const bottom=Math.min(innerHeight,clipped?pane.getBoundingClientRect().bottom:innerHeight);
+  box.style.maxHeight=Math.max(160,bottom-box.getBoundingClientRect().top-margin)+'px';
+}
+function createNotation(symbols,macros){
+const element=(tag,text,cls)=>Object.assign(document.createElement(tag),{textContent:text},cls&&{className:cls});
+const debugKey='paper-desk:symbol-check';
+let debug=false;
+try{debug=localStorage.getItem(debugKey)==='on'}catch{}
+const visible=entry=>entry?.state==='reviewed'||(debug&&!!entry);
+const reviewLabel=entry=>entry.state+(entry.fault?' · '+entry.fault:'');
+function syncTarget(target){
+  const id=target.dataset.notationSymbol;
+  const entry=symbols[id];
+  const active=visible(entry);
+  if(active){
+    target.dataset.symbol=id;
+    target.setAttribute('aria-label',entry.title+(entry.state==='reviewed'?'':' · '+reviewLabel(entry)));
+  }else{
+    delete target.dataset.symbol;
+    target.removeAttribute('aria-label');
+    target.classList.remove('matching','listed');
+  }
+  target.classList.toggle('notation-pending',active&&entry.state!=='reviewed');
+  if(target.classList.contains('diagram-symbol'))target.hidden=!active;
+}
+function setDebug(on){
+  debug=on;
+  try{if(on)localStorage.setItem(debugKey,'on');else localStorage.removeItem(debugKey)}catch{}
+  for(const target of document.querySelectorAll('[data-notation-symbol]'))syncTarget(target);
+}
+const definitions=new Map();
+symbols.forEach((entry,i)=>{
+  if(!definitions.has(entry.scope))definitions.set(entry.scope,new Map());
+  for(const form of entry.forms)definitions.get(entry.scope).set(form,i);
+});
+function identify(target,scope,spelling){
+  const id=definitions.get(scope)?.get(spelling);
+  if(id===undefined)return false;
+  const entry=symbols[id];
+  target.dataset.notationSymbol=id;
+  target.dataset.form=entry.forms.indexOf(spelling);
+  syncTarget(target);
+  return true;
+}
+const rawMath=new Map();
+const skipped=new RegExp('^(?:'+[
+  '\\\\begin\\{array\\}(?:\\[[^\\]]*\\])?\\{(?:[^{}]|\\{[^{}]*\\})*\\}', '\\\\(?:begin|end|tag|label|hspace|vspace|phantom|href)\\*?\\{[^{}]*\\}',
+  '\\\\(?:text(?:up|it|bf|rm|sf|tt|normal)?|mbox|operatorname\\*?|math(?:rm|bb|cal|sf|bf|frak|it|tt|scr))(?:\\{(?:[^{}]|\\{[^{}]*\\})*\\}|\\s+[A-Za-z])',
+  '\\\\(?:m?kern|m?skip|hskip|raisebox|rule)\\s*-?[0-9.]+\\s*[a-z]{2}', '\\\\\\\\\\[[^\\]]*\\]', '\\\\rm\\s+[A-Za-z]+', '\\\\[a-zA-Z]+', '\\\\[^a-zA-Z]'
+].join('|')+')');
+const onOperator=/(?:\\(?:otimes|oplus|boxtimes|times|cong|simeq|sim|sum|prod|int|bigoplus)|\||\\operatorname\{[a-zA-Z]+\}(?:\^(?:[0-9]|\{[0-9]+\}))?)_$/;
+function markNotation(block,scopesOf){
+  const walker=document.createTreeWalker(block,NodeFilter.SHOW_TEXT);
+  for(let node;node=walker.nextNode();){
+    if(!node.data.includes('\\(')&&!node.data.includes('\\['))continue;
+    const scope=new Map();
+    for(const place of scopesOf(node))for(const [form,i] of definitions.get(place)||[])scope.set(form,i);
+    if(!scope.size)continue;
+    const forms=[...scope.keys()].sort((a,b)=>b.length-a.length);
+    function decorate(source){
+      let tex='';
+      for(let i=0;i<source.length;){
+        const rest=source.slice(i);
+        const form=forms.find(f=>{
+          // A subscript belongs to the name before it, unless it stands on an operator as in \\otimes_\\Q or \\sum_d.
+          if(!rest.startsWith(f)||source[i-1]==='_'&&!onOperator.test(source.slice(0,i)))return false;
+          const after=rest[f.length]||'';
+          // The d of a differential such as dx is not a symbol.
+          if(f==='d'&&/[a-zA-Z]/.test(after)&&(source.includes('\\int')||source.slice(0,i).endsWith('\\,')))return false;
+          // A run of letters in a formula is a product, so each letter is a symbol of its own.
+          // Only a control word such as \\tau would swallow the letters after it.
+          return after!=='_'&&!(/\\[a-zA-Z]+$/.test(f)&&/[a-zA-Z]/.test(after));
+        });
+        if(form){
+          const id=scope.get(form);
+          // Attach both scripts to the same base in expressions like C_6^2.
+          const power=form.includes('_')?rest.slice(form.length).match(/^\^(?:\{[^{}]*\}|[0-9])/)?.[0]:'';
+          // In a spelling such as f(X) the argument keeps its own definition.
+          const argument=form.match(/^(.+)\(([a-zA-Z]+)\)$/);
+          const token=argument&&[...argument[2]].every(letter=>scope.has(letter))?argument[1]:form+(power||'');
+          tex+='{\\htmlData{symbol='+id+',form='+symbols[id].forms.indexOf(form)+'}{'+token+'}}';
+          i+=token.length;
+        }else{
+          // Skip what is not a symbol: names set upright, control words, environments with their columns, and lengths.
+          const token=rest.match(skipped)?.[0]||rest[0];
+          // Words set inside a formula may hold formulas of their own.
+          tex+=/^\\(?:text|mbox)/.test(token)?token.replace(/(\\\(|\$)([\s\S]*?)(\\\)|\$)/g,(_,open,inner,close)=>open+decorate(inner)+close):token;i+=token.length;
+        }
+      }
+      if(tex!==source)rawMath.set(tex,source);
+      return tex;
+    }
+    node.data=node.data.replace(/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g,
+      (original,inline,display)=>original.slice(0,2)+decorate(inline??display)+original.slice(-2));
+  }
+}
+function render(block,scopesOf){
+  markNotation(block,scopesOf);
+  renderMathInElement(block,{macros,throwOnError:false,strict:false,
+    trust:ctx=>ctx.command==='\\htmlData'&&Object.keys(ctx.attributes).length===2&&
+      /^\d+$/.test(ctx.attributes['data-symbol'])&&/^\d+$/.test(ctx.attributes['data-form'])&&
+      !!symbols[ctx.attributes['data-symbol']]?.forms[ctx.attributes['data-form']]});
+  // Preserve the author's TeX when readers copy a formula.
+  for(const el of block.querySelectorAll('annotation[encoding="application/x-tex"]')){
+    const original=rawMath.get(el.textContent);
+    if(original)el.textContent=original;
+  }
+  rawMath.clear();
+  for(const el of block.querySelectorAll(symbolSelector)){
+    el.dataset.notationSymbol=el.dataset.symbol;
+    syncTarget(el);
+  }
+}
+// The card of a definition. follow(entry) opens its source.
+function definitionBox(entry,spelling,href,follow,scopesOf){
+  const box=element('div','','definition');
+  const title=element('h3',entry.title);
+  const notation=element('span','');
+  if(spelling)katex.render(spelling,notation,{macros});
+  title.prepend(notation,' ');
+  box.append(element('small',entry.frame+(spelling?' · Notation':'')));
+  if(spelling)box.append(title);
+  if(entry.state!=='reviewed')box.append(element('p',reviewLabel(entry),'notation-status'));
+  box.append(element('p',entry.kind,'kind'),
+    element('p',entry.meaning),...(entry.limits?[element('p',entry.limits,'limits')]:[]));
+  const footer=element('small',''),see=element('a','See '+entry.origin);
+  see.href=href;
+  see.onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();e.stopPropagation();
+    follow(entry);
+  };
+  footer.append(see);
+  box.append(footer);
+  for(const part of box.querySelectorAll('p'))part.textContent=part.textContent.replace(/\$([^$]+)\$/g,'\\($1\\)');
+  render(box,scopesOf);
+  return box;
+}
+return {symbols,identify,render,definitionBox,visible,reviewLabel,setDebug,get debug(){return debug}};
+}
+// One popup beside a link or a symbol. fill(target) returns its content, or nothing when there is none to show.
+function createPeek(peek,fill){
+const mouse=matchMedia('(hover:hover) and (pointer:fine)');
+let previewTimer,previewLink;
+function preview(link){
+  const content=fill(link);
+  if(!content)return;
+  hidePreview();
+  peek.replaceChildren(...content);
+  positionPreview(link);
+}
+function hidePreview(){
+  clearTimeout(previewTimer);
+  previewLink?.removeAttribute('aria-describedby');
+  previewLink=null;
+  peek.hidden=true;
+}
+function positionPreview(link){
+  peek.hidden=false;peek.scrollTop=0;
+  const r=link.getBoundingClientRect(),w=peek.offsetWidth,h=peek.offsetHeight;
+  peek.style.left=Math.max(10,Math.min(r.left-22,innerWidth-w-10))+'px';
+  // Leave the next line free where there is room, so the pointer can move down to the links on it.
+  const line=Math.max(20,parseFloat(getComputedStyle(link).lineHeight)||0),room=innerHeight-r.bottom-h-18;
+  peek.style.top=(room>line?r.bottom+line+12:room>0?r.bottom+8:Math.max(10,r.top-h-8))+'px';
+  link.setAttribute('aria-describedby','peek');
+  previewLink=link;
+}
+function leavePreview(){
+  clearTimeout(previewTimer);
+  previewTimer=setTimeout(hidePreview,240);
+}
+function bindPreviews(container,selector){
+  container.addEventListener('pointerover',e=>{
+    if(!mouse.matches||e.pointerType!=='mouse')return;
+    const link=e.target.closest(selector);
+    if(!link||link===previewLink)return;
+    clearTimeout(previewTimer);
+    previewTimer=setTimeout(()=>{if(link.isConnected&&link.matches(selector))preview(link)},170);
+  });
+  container.addEventListener('pointerout',e=>{
+    const old=e.target.closest(selector);
+    if(old&&!old.contains(e.relatedTarget))leavePreview();
+  });
+  container.addEventListener('scroll',hidePreview,true);
+}
+peek.onpointerenter=()=>clearTimeout(previewTimer);
+peek.onpointerleave=leavePreview;
+window.addEventListener('resize',hidePreview);
+return {preview,hidePreview,bindPreviews};
+}
+// Names the symbols of a text in its margin, beside the line where each block first uses them. The reader switches
+// it on with a box that says so. Symbol debug also checks for letters without a definition. Each choice holds for
+// every Reader and explorer of the site until it is switched off.
+function createMargin({container,blocks,isReady=()=>true,notation,macros,before=()=>{},after=()=>{},onDebug=()=>{}}){
+const {symbols}=notation;
+const element=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
+const marginKey='paper-desk:margin-notation';
+const boxes=new Set();
+let notes=null,notesFrame=0,wanted=false;
+const noteCache=new Map();
+let checked=new WeakSet();
+const noteSizes=new ResizeObserver(()=>scheduleNotes());
+function scheduleNotes(){
+  if(!notes)return;
+  cancelAnimationFrame(notesFrame);
+  notesFrame=requestAnimationFrame(placeNotes);
+}
+function markUndefined(block){
+  // The titles of cited works are not part of the notation.
+  if(checked.has(block)||block.closest('#references')||block.matches('#references~*'))return;
+  checked.add(block);
+  for(const el of block.querySelectorAll('.katex-html .mord')){
+    // Upright names, operators, words and accents are not symbols.
+    if(!el.childElementCount&&/^(?!\p{Lm})[\p{L}∇]\p{M}*$/u.test(el.textContent)&&
+      !el.closest('[data-notation-symbol],.mop,.text,.mathrm,.textrm'))el.classList.add('undefined-symbol');
+  }
+}
+function symbolNote(id,form){
+  const key=id+' '+form;
+  if(!noteCache.has(key)){
+    const note=element('span',''),spelling=element('span','');
+    katex.render(symbols[id].forms[form],spelling,{macros,throwOnError:false,strict:false});
+    note.dataset.symbol=id;note.dataset.form=form;
+    note.append(spelling,' '+symbols[id].title);
+    if(symbols[id].state!=='reviewed'){
+      note.classList.add('notation-pending');
+      note.append(' · '+notation.reviewLabel(symbols[id]));
+    }
+    noteCache.set(key,note);
+  }
+  return noteCache.get(key).cloneNode(true);
+}
+function placeNotes(){
+  if(!notes||!container.clientWidth)return;
+  const origin=container.getBoundingClientRect().top-container.scrollTop;
+  const lines=[];
+  for(const [n,block] of blocks().entries()){
+    if(!isReady(block))continue;
+    if(notation.debug)markUndefined(block);
+    const seen=new Set();
+    let line;
+    for(const el of block.querySelectorAll('.katex-html [data-symbol]')){
+      const key=el.dataset.symbol+' '+el.dataset.form;
+      if(seen.has(key))continue;
+      const r=el.getBoundingClientRect();
+      if(!r.width)continue;
+      seen.add(key);
+      const middle=(r.top+r.bottom)/2-origin;
+      // Indices and fractions stay with their line.
+      if(!line||Math.abs(middle-line.middle)>14)lines.push(line={middle,notes:[]});
+      const note=symbolNote(el.dataset.symbol,el.dataset.form);
+      note.dataset.block=n;
+      line.notes.push(note);
+    }
+  }
+  lines.sort((a,b)=>a.middle-b.middle);
+  notes.style.width=parseFloat(getComputedStyle(container).paddingRight)-28+'px';
+  const rows=lines.map(line=>{
+    const row=element('div','');
+    line.notes.forEach((note,i)=>row.append(...(i?[' · ']:[]),note));
+    return row;
+  });
+  notes.replaceChildren(...rows);
+  // A crowded line pushes the notes below it down.
+  const heights=rows.map(row=>row.offsetHeight);
+  let free=0;
+  rows.forEach((row,i)=>{
+    const top=Math.max(free,lines[i].middle-8);
+    row.style.top=top+'px';
+    free=top+heights[i]+1;
+  });
+  matchNote();
+}
+// Pointing at a symbol makes its note stand out, and pointing at a note makes the symbol stand out
+// wherever its paragraph uses it. This holds after the notes are placed again.
+let pointed=null;
+function matchNote(target=pointed){
+  pointed=target;
+  for(const el of container.querySelectorAll('.matching'))el.classList.remove('matching');
+  if(!notes||!target)return;
+  const {id,form,n,fromNote}=target;
+  const same=`[data-symbol="${id}"][data-form="${form}"]`;
+  notes.querySelector(`${same}[data-block="${n}"]`)?.classList.add('matching');
+  if(fromNote)for(const el of blocks()[n]?.querySelectorAll('.katex-html '+same)||[])el.classList.add('matching');
+}
+container.addEventListener('pointerover',e=>{
+  if(!notes)return;
+  const note=e.target.closest('.symbol-notes [data-block]'),symbol=note||e.target.closest('.katex-html [data-symbol]');
+  matchNote(symbol&&{id:symbol.dataset.symbol,form:symbol.dataset.form,
+    n:note?+note.dataset.block:blocks().findIndex(block=>block.contains(symbol)),fromNote:!!note});
+});
+container.addEventListener('pointerleave',()=>matchNote(null));
+function refresh(){
+  if(!notes)return;
+  checked=new WeakSet();
+  noteSizes.disconnect();
+  for(const el of [container,...blocks()])noteSizes.observe(el);
+  placeNotes();
+}
+function apply(){
+  const on=wanted||notation.debug;
+  before();
+  if(on&&!notes){
+    notes=element('div','');
+    notes.className='symbol-notes';
+    notes.setAttribute('aria-hidden','true');
+    container.append(notes);
+  }else if(!on&&notes){
+    cancelAnimationFrame(notesFrame);
+    noteSizes.disconnect();
+    notes.remove();
+    notes=null;
+    matchNote(null);
+  }
+  container.classList.toggle('margin-notes',on);
+  container.classList.toggle('symbol-check',notation.debug);
+  after();
+  if(on)refresh();
+  for(const [box,isDebug] of boxes){
+    if(box.isConnected)box.checked=isDebug?notation.debug:wanted;else boxes.delete(box);
+  }
+}
+function choose(margin,debug){
+  const changed=debug!==notation.debug;
+  wanted=margin;
+  try{if(wanted)localStorage.setItem(marginKey,'on');else localStorage.removeItem(marginKey)}catch{}
+  if(changed)notation.setDebug(debug);
+  apply();
+  if(changed)onDebug();
+}
+document.addEventListener('keydown',e=>{
+  if(!e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.code!=='Backquote'&&e.key!=='`')return;
+  e.preventDefault();
+  choose(wanted,!notation.debug);
+});
+return {
+  schedule:scheduleNotes,refresh,
+  start(){
+    try{wanted=localStorage.getItem(marginKey)==='on'}catch{}
+    apply();
+    if(notation.debug)onDebug();
+  },
+  toggle(){
+    const controls=element('span','');
+    controls.className='notation-controls';
+    for(const [isDebug,title] of [[false,'Notation in margins'],[true,'Symbol debug']]){
+      // The public site does not offer it. Alt+` still switches it there.
+      if(isDebug&&/(^|\.)github\.io$/.test(location.hostname))continue;
+      const label=element('label',''),box=element('input','');
+      label.className='margin-toggle';
+      box.type='checkbox';
+      box.checked=isDebug?notation.debug:wanted;
+      box.onchange=()=>isDebug?choose(wanted,box.checked):choose(box.checked,notation.debug);
+      boxes.add([box,isDebug]);
+      label.append(box,element('span',title));
+      controls.append(label);
+    }
+    return controls;
+  }
+};
+}
+'use strict';
+// The page of one result: its statement and proof as printed, what the proof uses, what depends on it, and its sources.
+// explorer.py takes the passages from the finished Reader. api comes from createReader in reader.js.
+function createExplorer($,api){
+  const {element,jump,sourceCard,relations}=api;
+  const {results,outline,references,reading,scopes,anchors}=JSON.parse($('passages').textContent);
+  const notation=createNotation(JSON.parse($('notation').textContent),profile?.macros||{});
+  const {symbols}=notation;
+  const subsectionScopes=new Map();
+  for(const {scope,members=[]} of symbols){
+    for(const member of members)subsectionScopes.set(member,scope);
+  }
+  function notationScopes(places){
+    return places.flatMap(place=>{
+      const subsection=subsectionScopes.get(place);
+      return subsection&&!places.includes(subsection)?[subsection,place]:[place];
+    });
+  }
+  const order=Object.keys(results),sources=Object.keys(nodes).filter(id=>!nodes[id].page);
+  const isResult=id=>Object.hasOwn(results,id);
+  const label=id=>nodeName(nodes[id]);
+  const button=$('allResults'),menu=$('resultMenu'),filter=$('resultFilter'),list=$('resultList');
+  const mouse=matchMedia('(hover:hover) and (pointer:fine)');
+
+  // A passage keeps the names of its places for the lookup of symbols, without taking over the address of the page.
+  function passage({html,scopes:base},box=element('div','','citation-copy')){
+    box.innerHTML=html;
+    for(const el of box.querySelectorAll('[id]')){el.dataset.place=el.id;el.removeAttribute('id')}
+    for(const link of box.querySelectorAll('a[data-ref]')){
+      const id=link.hash.slice(1);
+      link.dataset.target=id;
+      if(isResult(id))link.href=url(id);
+    }
+    notation.render(box,node=>{
+      const around=[];
+      for(let el=node.parentElement;el&&el!==box;el=el.parentElement)if(el.dataset.place)around.unshift(el.dataset.place);
+      return notationScopes([...base,...around]);
+    });
+    return box;
+  }
+  function definition({dataset:{symbol,form}}){
+    const entry=symbols[symbol],href=isResult(entry.source)?url(entry.source):reading+'#'+entry.source;
+    return notation.definitionBox(entry,entry.forms[form],href,()=>{hidePreview();location.assign(new URL(href,document.baseURI))},()=>notationScopes(scopes[entry.scope]));
+  }
+  const {preview,hidePreview,bindPreviews}=createPeek($('peek'),target=>{
+    if(target.hasAttribute('data-notation-symbol')&&!target.matches(symbolSelector))return;
+    if(target.matches(symbolSelector))return [definition(target)];
+    const id=target.dataset.target||target.hash.slice('#node/'.length);
+    if(sources.includes(id))return sourceCard(nodes[id]);
+    if(id===api.current)return;
+    const found=results[id]||references[id];
+    if(!found)return;
+    const copy=passage(found);
+    copy.inert=true;
+    return [element('small',isResult(id)?label(id):found.title),copy];
+  });
+  // The statement and each open proof have their symbols named in the margin.
+  const margin=createMargin({container:$('resultText'),notation,macros:profile?.macros||{},
+    // A browser keeps the layout of a folded proof, so a proof counts only while it is open.
+    blocks:()=>[...$('resultText').querySelectorAll('.citation-copy')].filter(el=>el.closest('details')?.open??true),
+    before:()=>hidePreview()});
+  const previewed='[data-symbol],[data-target],'+nodeSelector;
+  for(const id of ['resultPage','connections','model'])bindPreviews($(id),previewed);
+  $('reader').addEventListener('focusin',e=>{if(mouse.matches&&e.target.matches('[data-target]:focus-visible'))preview(e.target)});
+  $('reader').addEventListener('focusout',hidePreview);
+  // A tap shows the definition where there is no pointer to rest on the symbol.
+  $('reader').addEventListener('click',e=>{
+    const symbol=e.target.closest(symbolSelector);
+    if(symbol&&!getSelection().toString())preview(symbol);
+  });
+
+  const isInteractive=id=>!!(profile.interactive?.includes(id)||profile.visuals?.[id]?.interactive);
+  function marks(id){
+    const box=element('span','','marks');
+    if(hasVisual(id))box.append(element('i',isInteractive(id)?'Interactive':'Figure'));
+    if(claims[id]){
+      const lean=element('i','Lean');
+      lean.title='Lean · '+claims[id].coverage.replaceAll('_',' ');
+      box.append(lean);
+    }
+    return box;
+  }
+  function entry(id,marked){
+    const link=jump(isResult(id)?id:'node/'+id,'');
+    // A section or a display has no page here. It opens in the paper.
+    if(nodes[id].page&&!isResult(id)){link.href=reading+'#'+id;link.dataset.target=id}
+    link.dataset.id=id;
+    link.append(element('span',label(id)));
+    if(marked&&isResult(id))link.append(marks(id));
+    return link;
+  }
+  function fillMenu(){
+    let part;
+    for(const group of [...outline,{title:'Sources and evidence',results:sources}]){
+      if(group.part)part=group;
+      const keys=group.results;
+      if(!keys.length)continue;
+      if(part){list.append(element('h2',part.title));part=null}
+      if(!group.part)list.append(element('h3',group.title));
+      list.append(...keys.map(id=>entry(id,true)));
+    }
+    if(!list.children.length)list.append(element('p','No matches.'));
+    mark();
+  }
+  function mark(){
+    for(const link of list.querySelectorAll('a')){
+      if(link.dataset.id===api.current)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+    }
+  }
+  fillMenu();
+  const {open}=searchableMenu({bar:$('walk'),button,menu,filter,list,hidePreview});
+  // Left and right move between results unless the search field owns the caret.
+  document.addEventListener('keydown',e=>{
+    if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]'))return;
+    if(e.target.closest?.('input,textarea,select,[contenteditable]'))return;
+    const step={ArrowLeft:$('previousResult'),ArrowRight:$('nextResult')}[e.key];
+    if(!step||e.shiftKey||!menu.hidden||step.hidden)return;
+    e.preventDefault();
+    location.assign(step.href);
+  });
+  document.addEventListener('pointerdown',e=>{
+    if(!$('peek').contains(e.target))hidePreview();
+  });
+
+  // Each result can be unfolded to what it uses in turn, or to what depends on it in turn.
+  function tree(keys,next,verb,top=true){
+    const box=element('ul','');
+    // In the order of the paper.
+    for(const id of [...keys].sort((a,b)=>order.indexOf(a)-order.indexOf(b))){
+      const item=element('li',''),link=entry(id),below=next(id);
+      link.dataset.target=id;
+      if(below.length){
+        const toggle=element('button','');
+        toggle.setAttribute('aria-expanded','false');
+        toggle.setAttribute('aria-label','Show what '+nodes[id].number+' '+verb);
+        toggle.title=toggle.getAttribute('aria-label');
+        toggle.onclick=()=>{
+          const shown=toggle.getAttribute('aria-expanded')==='true';
+          toggle.setAttribute('aria-expanded',String(!shown));
+          if(shown){item.lastElementChild.remove();return}
+          const inner=tree(below,next,verb,false);
+          item.append(inner);
+          // At the top level the results below unfold too, so one click shows two steps of the proof.
+          if(top)for(const child of inner.querySelectorAll(':scope>li>button'))child.click();
+        };
+        item.append(toggle);
+      }
+      item.append(link);
+      box.append(item);
+    }
+    return box;
+  }
+  function related(node,id){
+    const uses=k=>nodes[k].uses,users=k=>order.filter(r=>nodes[r].uses.includes(k));
+    const none=()=>[];
+    const rows=[
+      ['Uses','Results that the proof uses',node.uses,uses,'uses'],
+      ['Used by','Results whose proofs use this',users(id),users,'is used for'],
+      ['Context','Results that the statement refers to',node.context,none],
+      ['Context for','Results whose statements refer to this',order.filter(k=>nodes[k].context.includes(id)),none]]
+      .map(([name,about,keys,next,verb])=>[name,about,keys.length?[tree(keys,next,verb)]:[]]);
+    const cited=element('ul','');
+    for(const k of node.sources){
+      const row=element('li',''),pinpoint=nodes[k].detail?.split('\n\n')[0];
+      row.append(entry(k));
+      if(pinpoint)row.append(element('p',pinpoint));
+      window.renderMathInElement?.(row,{macros:profile.macros,throwOnError:false});
+      cited.append(row);
+    }
+    return relations([...rows,['Sources','Works and evidence that this relies on',node.sources.length?[cited]:[]]]);
+  }
+  function walk(id){
+    // A phone shows the number alone here. The title follows just below.
+    const {number,title}=nodes[id],named=isResult(id)&&title!==number;
+    button.replaceChildren(element('span',named?number:label(id)),...named?[element('span',' · '+title,'wide')]:[]);
+    document.title=label(id)+' · '+baseTitle;
+    const at=order.indexOf(id);
+    for(const [box,key] of [[$('previousResult'),order[at-1]],[$('nextResult'),at<0?undefined:order[at+1]]]){
+      box.hidden=!key;
+      if(!key)continue;
+      const back=box.id==='previousResult';
+      box.href=url(key);
+      box.title=label(key)+(back?' (←)':' (→)');
+      box.setAttribute('aria-label',(back?'Previous: ':'Next: ')+label(key));
+      const name=element('span',back?' '+nodes[key].number:nodes[key].number+' ','wide');
+      box.replaceChildren(...back?['←',name]:[name,'→']);
+    }
+    mark();
+  }
+  const baseTitle=document.title;
+  // An open proof stays open on the next result and after a reload, in every explorer of the site.
+  const proofKey='proof-explorer:proof';
+  let proofsShown=false; // Storage can be unavailable in private browsing.
+  try{proofsShown=localStorage.getItem(proofKey)==='open'}catch{}
+  function keepProofs(on){
+    proofsShown=on;
+    try{if(on)localStorage.setItem(proofKey,'open');else localStorage.removeItem(proofKey)}catch{}
+  }
+  function show(id){
+    const node=nodes[id],{proofs}=results[id];
+    hidePreview();
+    $('resultPage').hidden=false;$('connections').hidden=true;
+    $('resultTitle').replaceChildren(...node.title===node.number?[]:[element('span',node.number,'number'),' '],node.title);
+    const actions=$('resultActions'),read=element('a',''),page=element('a','PDF · p. '+node.page+' ↗');
+    read.append(element('span','Read in the paper','wide'),element('span','Paper','narrow'),' →');
+    read.href=reading+'#'+id;
+    page.href=pdf(node.page);page.target='_blank';page.rel='noopener';
+    actions.replaceChildren(read,page);
+    for(const [name,target,shown] of [['Figure ↓','figure',hasVisual(id)],['Lean ↓','formal',claims[id]]]){
+      if(!shown)continue;
+      const to=element('button',name);
+      if(target==='figure'&&isInteractive(id))to.replaceChildren(element('span','Interactive figure ↓','wide'),element('span',name,'narrow'));
+      to.onclick=()=>(target==='figure'?$('reader').querySelector('.spread'):$('formal')).scrollIntoView({block:'start'});
+      actions.append(to);
+    }
+    actions.append(margin.toggle());
+    passage(results[id],$('resultStatement'));
+    // A result that sections prove names them where its proof would stand.
+    const routes=[...$('resultStatement').querySelectorAll('.jumpbar')];
+    $('resultProofs').replaceChildren(...routes,...proofs.map(proof=>{
+      const box=element('details',''),body=element('div','','citation-copy');
+      box.append(element('summary',proof.title),body);
+      // A proof is set when it is first opened.
+      const set=()=>{if(box.open&&!body.childNodes.length)passage(proof,body)};
+      box.open=proofsShown;
+      set();
+      box.ontoggle=()=>{set();margin.refresh();keepProofs(box.open)};
+      return box;
+    }));
+    margin.refresh();
+    $('resultLinks').replaceChildren(related(node,id));
+    walk(id);
+  }
+  function showSource(id){
+    hidePreview();
+    $('resultPage').hidden=true;$('connections').hidden=false;
+    walk(id);
+  }
+  margin.start();
+  return {show,showSource,isResult,isSource:id=>sources.includes(id),placeURL:id=>(nodes[id]?.page||anchors.includes(id))&&!isResult(id)?new URL(reading+'#'+id,document.baseURI).href:null,open,identify:notation.identify,passage};
+}
+'use strict';
+// A heading groups the links that follow it. In the Reader it is also a destination.
+function searchableMenu({bar,button,menu,filter,list,pane,hidePreview,hover=[button,menu]}){
+  const mouse=matchMedia('(hover:hover) and (pointer:fine)');
+  const empty=document.createElement('p');
+  empty.textContent='No matches.';
+  empty.hidden=true;
+  const rows=[...list.children].map(el=>{
+    const id=el.dataset.id,node=nodes[id];
+    return {el,words:[el.textContent,id,node?.number,node?.title,node?.detail].join(' ').toLowerCase(),
+            level:el.matches('h2,.part')?0:el.matches('h3,.section')?1:el.matches('.subsection')?2:3};
+  });
+  list.append(empty);
+  const visible=()=>[...list.querySelectorAll('a:not([hidden])')];
+  let matches=[];
+  function search(){
+    const query=filter.value.trim().toLowerCase();
+    matches=[];
+    const parents=[];
+    for(const {el,words,level} of rows){
+      parents.length=level;
+      el.hidden=!!query&&(!el.matches('a')||!words.includes(query));
+      if(!el.hidden){
+        parents.forEach(parent=>parent.hidden=false);
+        if(el.matches('a'))matches.push(el);
+      }
+      if(level<3)parents[level]=el;
+    }
+    empty.hidden=!!visible().length;
+    list.scrollTop=0;
+  }
+  filter.oninput=search;
+  let hoverTimer,closeTimer,hovered=false;
+  // Include a phone turned sideways even when its long edge exceeds 720px.
+  const phone=matchMedia('(max-width:720px), (max-width:960px) and (max-height:480px)');
+  const dismiss=document.createElement('button');
+  dismiss.type='button';
+  dismiss.className='dismissMenu';
+  dismiss.textContent='×';
+  dismiss.setAttribute('aria-label','Close menu');
+  dismiss.onclick=()=>{close();button.focus({preventScroll:true})};
+  filter.after(dismiss);
+  const viewport=window.visualViewport;
+  function fit(){
+    if(menu.hidden)return;
+    document.documentElement.classList.toggle('menuOpen',phone.matches);
+    if(!phone.matches){fitMenu(list,pane,26);return}
+    list.style.removeProperty('max-height');
+    // On-screen keyboards can shrink or pan the visual viewport independently.
+    if(viewport){
+      menu.style.setProperty('--menu-top',viewport.offsetTop+'px');
+      menu.style.setProperty('--menu-height',viewport.height*.9+'px');
+    }
+  }
+  viewport?.addEventListener('resize',fit);
+  viewport?.addEventListener('scroll',fit);
+  window.addEventListener('scroll',fit,{passive:true});
+  window.addEventListener('resize',fit);
+  function open(typing=false){
+    clearTimeout(hoverTimer);clearTimeout(closeTimer);
+    hovered=false;
+    hidePreview();
+    menu.hidden=false;
+    button.setAttribute('aria-expanded','true');
+    fit();
+    const current=list.querySelector('[aria-current]:not([hidden])');
+    list.scrollTop=current?current.offsetTop-list.clientHeight/3:0;
+    if(typing)filter.focus({preventScroll:true});
+  }
+  function close(){
+    clearTimeout(hoverTimer);clearTimeout(closeTimer);
+    menu.hidden=true;
+    document.documentElement.classList.remove('menuOpen');
+    button.setAttribute('aria-expanded','false');
+    if(filter.value){filter.value='';search()}
+  }
+  button.onclick=e=>{
+    if(menu.hidden||hovered)open(e.pointerType!=='touch'&&mouse.matches&&!phone.matches);
+    else close();
+  };
+  for(const area of hover){
+    area.onpointerenter=e=>{
+      clearTimeout(closeTimer);
+      if(!phone.matches&&mouse.matches&&e.pointerType==='mouse'&&menu.hidden)hoverTimer=setTimeout(()=>{open();hovered=true},120);
+    };
+    area.onpointerleave=e=>{
+      clearTimeout(hoverTimer);
+      if(!phone.matches&&e.pointerType==='mouse'&&!menu.contains(document.activeElement))closeTimer=setTimeout(close,550);
+    };
+  }
+  list.addEventListener('click',e=>{if(e.target.closest('a')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey)close()});
+  bar.addEventListener('focusout',e=>{if(e.relatedTarget&&!bar.contains(e.relatedTarget))close()});
+  document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target)&&!button.contains(e.target)&&(!bar.contains(e.target)||phone.matches))close()});
+  document.addEventListener('keydown',e=>{
+    if(e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]'))return;
+    if(e.key==='Escape'){
+      hidePreview();
+      if(!menu.hidden){e.preventDefault();close();button.focus({preventScroll:true})}
+      return;
+    }
+    if(!e.shiftKey&&(e.key==='/'||e.key==='t')&&!e.target.closest?.('input,textarea,select,[contenteditable]')){
+      e.preventDefault();open(true);return;
+    }
+    if(!bar.contains(e.target))return;
+    const selected=()=>list.querySelector('a[aria-current]:not([hidden])');
+    if(e.target===filter&&e.key==='Enter'){
+      e.preventDefault();
+      (filter.value.trim()?matches[0]:selected()||visible()[0])?.click();
+      return;
+    }
+    if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key)||e.target===filter&&['Home','End'].includes(e.key))return;
+    e.preventDefault();
+    if(menu.hidden)open();
+    const links=visible(),i=links.indexOf(document.activeElement),step=e.key==='ArrowDown'?1:-1;
+    const first=filter.value.trim()?matches[0]:selected();
+    const next=e.key==='Home'?links[0]:e.key==='End'?links.at(-1):i<0?first||links[0]:links[(i+step+links.length)%links.length];
+    next?.focus();
+  });
+  return {open,close};
+}
+'use strict';
 // Each pane owns a separate model. Only update the output while dragging.
 function createGuide($,element,jump,root){
   const model=$('model'),choices=$('choices'),text=$('text');
   let scene,state,annotate,update;
   const lessons={
-    round:[3,'Within distance ¼, an exact Clifford conversion exists','One rotated qutrit','exact example',
+    round:['Within distance ¼, an exact Clifford conversion exists','One rotated qutrit','exact example',
       'Give the first level of one qutrit a phase θ. Its marginal is maximally mixed, so the overlap with the original state has magnitude |2 + exp(iθ)| / 3.',
       'Here the identity is an exact Clifford correction at every angle. The theorem goes further. Within distance ¼ it guarantees an exact conversion even for two different stabilizer AME states, regardless of dimension or party count.'],
-    cut:[1,'Every pair of sites is maximally mixed','Four qutrits','exact state',
+    cut:['Every pair of sites is maximally mixed','Four qutrits','exact state',
       'Each of the nine terms has amplitude ⅓ and labels (x, y, x + y, x + 2y) modulo three. Choose a pair of sites. Each possible pair of values selects exactly one term.',
       'The complementary pair also distinguishes all nine terms. Tracing it out kills every cross term, leaving equal weights of 1/9. This verifies maximal mixing. The proposition then uses the stabilizer structure to recover all nine Weyl labels at each site of a triple.'],
-    match:[2,'The two largest atoms must pair up','Independent labels','probability model',
+    match:['The two largest atoms must pair up','Independent labels','probability model',
       'Each cell is a product of the row and column probabilities. The outlined cells form the graph of a bijection. Its mass cannot exceed the largest probability in either margin.',
       'The proof gives graph mass at least 49/64. Both largest atoms must exceed ¾, so their joint mass exceeds 9/16. It cannot fit outside the graph. The example isolates this probability argument using three bins.'],
-    encoder:[4,'Small average leakage bounds the error on every input','Error on every input','upper bound',
+    encoder:['Small average leakage bounds the error on every input','Error on every input','upper bound',
       'Average leakage measures how much of the maximally mixed input misses the target code. The polar factor converts this average into a bound on the distance between Choi states.',
       'For stabilizer AME encoders, leakage at most 1/32 puts that distance within ¼. After Clifford rounding, the compression argument bounds the operator error on every encoded input. The estimate is stronger from five outputs onward.'],
-    path:[5,'Paths between distinct exact physical rays must leak','Two competing rates','analytic bound',
+    path:['Paths between distinct exact physical rays must leak','Two competing rates','analytic bound',
       'Translate the first endpoint to the identity. The mean trace defect starts at zero and ends at least at m/(2m−1), above ½. Continuity forces the path to cross every value in between.',
       'At radius two, the two lines meet at a = ⅕. Their common value is ⅘, giving the exponential base 16/25 after squaring. The peak bound also uses a separate radius for m = 2. It applies to any AME Choi state.'],
-    components:[6,'Low-leakage paths preserve the rounded physical ray','Two rounded gates','logical alternatives',
+    components:['Low-leakage paths preserve the rounded physical ray','Two rounded gates','logical alternatives',
       'For stabilizer AME encoders, round each endpoint of leakage at most 1/32 to an exact physical conversion. The two short rounding paths stay below ¼.',
       'With the same physical ray the paths can meet. With different rays, a low-leakage connection would join distinct exact endpoints below their compulsory peak. Agreement on the logical action alone does not suffice.']
   };
-  const keys=Object.keys(profile.visuals);
+  const keys=Object.keys(lessons).map(name=>Object.keys(profile.visuals).find(key=>profile.visuals[key].scene===name));
   function symbol(label,form,scope){
     const el=element('span',label);annotate?.(el,form,scope);return el;
   }
@@ -206,7 +937,13 @@ function createGuide($,element,jump,root){
     };
   }
   function show(key,claim,node){
-    scene=profile.visuals[key];
+    const step=profile.visuals[key];
+    scene=step?.scene;
+    if(!step)return;
+    if(!scene)return showPlate($,element,step,node);
+    const page=step.plate;
+    $('number').textContent=node.number;
+    $('page').href=pdf(node.page);$('page').textContent='Paper · p. '+node.page+' ↗';
     model.replaceChildren();choices.replaceChildren();text.replaceChildren();
     $('seeLean').hidden=!claim;
     if(claim){
@@ -219,22 +956,16 @@ function createGuide($,element,jump,root){
     }
     state={angle:25,sites:[0,1],cell:1,mass:90,shift:0,leak:32,cross:20,half:4,same:false};
     const plate=$('plate');
-    plate.hidden=!scene;
-    $('model').closest('figure').hidden=!scene;
-    if(!scene){
-      $('guideTitle').textContent=node.title;
-      text.append(element('h3',node.title),element('p',claim.scope));
-      update=()=>{};return;
-    }
-    const [page,title,figtitle,kind,intro,lesson]=lessons[scene];
+    plate.hidden=!page;
+    const [title,figtitle,kind,intro,lesson]=lessons[scene];
     $('guideTitle').textContent=title;$('figtitle').textContent=figtitle;$('kind').textContent=kind;
     plate.href=doc+'visual_proof/guide.pdf#page='+(page+1);
     plate.textContent='Visual guide · plate '+page;
     const next=keys[(keys.indexOf(key)+1)%keys.length];
-    text.append(element('h3',title),element('p',intro),element('p',lesson),jump(next,lessons[profile.visuals[next]][1]+' →'));
+    text.append(element('h3',title),element('p',intro),element('p',lesson),jump(next,lessons[profile.visuals[next].scene][0]+' →'));
     ({round,cut,match,encoder,path,components})[scene]();update();
   }
-  return {show,identify(fn){annotate=fn},save:()=>({...state}),restore(s){Object.assign(state,s);update()}};
+  return {show,identify(fn){annotate=fn},save:()=>({scene,state:{...state}}),restore(s){if(scene&&s?.scene===scene){Object.assign(state,s.state);update()}}};
 }
 'use strict';
 const $ = id => document.getElementById(id);
@@ -242,116 +973,54 @@ const {claims,nodes,profile,plateCaptions} = JSON.parse($('sources').textContent
 // A paper can illustrate more results than its formal companion covers.
 const hasVisual = id => Object.hasOwn(profile?.visuals ?? claims,id);
 const hasGuide = id => Object.hasOwn(claims,id) || hasVisual(id);
-const defaultPane = id => hasVisual(id)?'visual':claims[id]?'lean':'links';
-const chapterFor = id => profile ? id : id.slice(4);
-const keyFor = chapter => profile ? chapter : 'thm:'+chapter;
-const firstKey = profile?.start || 'thm:graph';
-const doc = profile?.directory || '../conference-noise-metastability/';
+// A paper with the full proof explorer has a page there for every result.
+const hasPage = id => profile.results.includes(id);
+const keyFor = id => createGuide.aliases?.[id] ?? id;
+const firstKey = profile.start;
+// A result without a title of its own is named by its number alone, and a source by its title.
+const nodeName = ({number,title}) => title===number||number==='Source'?title:number+' · '+title;
+const doc = profile.directory;
 const pdf = page => doc+(profile?.pdf||'main.pdf')+'#page='+page;
 const url = hash => location.pathname+'#'+hash;
 const entries = Object.keys(nodes);
+// Printed plates use the same guide links in the standard viewer and in a paper's own figure.
+function showPlate($,element,step,node){
+  const plated=step.plate>0,page=step.plate+1;
+  $('number').textContent=node.number;
+  $('page').href=pdf(node.page);$('page').textContent='Paper · p. '+node.page+' ↗';
+  $('guideTitle').textContent=step.title;
+  if($('figtitle'))$('figtitle').textContent=plated?'Plate '+step.plate:'Interactive figure';
+  if($('kind'))$('kind').textContent=plated?'Enlarge plate':'';
+  $('choices')?.replaceChildren();
+  $('caption')?.replaceChildren();
+  $('model').replaceChildren();
+  if($('seeLean'))$('seeLean').hidden=true;
+  $('plate').hidden=!plated;
+  if(plated){
+    const link=element('a',''),img=element('img','');
+    link.href=doc+'visual_proof/pages/page-'+(profile.guidePages?.[page-1] ?? page)+'.png';
+    link.setAttribute('aria-haspopup','dialog');
+    img.alt=step.alt;img.src=link.href;img.style.width='100%';link.append(img);
+    $('model').append(link);
+    $('plate').href=doc+'visual_proof/'+(profile.guidePDF ?? 'guide.pdf')+'#page='+page;
+    $('plate').textContent='Visual guide · plate '+step.plate;
+  }
+  $('text').replaceChildren(element('h3',step.title));
+  if(step.lesson)$('text').append(element('p',step.intro),element('p',step.lesson));
+  else if($('caption'))$('caption').textContent=step.intro;
+  else $('text').append(element('p',step.intro));
+}
 // Each companion owns its controls and selection, sharing immutable paper data.
 const paneTemplate = document.getElementById('companion')?.cloneNode(true);
 function createReader(root){
 const $ = id => root.getElementById(id);
 const paperLink = !paneTemplate && root.querySelector('.trail span a');
 const passage = key => paperLink.getAttribute('href').split('#')[0]+'#'+key;
-const fmt = n => String(n).replace('-', '−');
-const names = ['r₁','r₂','r₃','−c₁','−c₂','−c₃'];
-const steps = {
-  graph: [
-    ['Find the floor','Nine clocks sit on a grid. Neighbours in a common row or column attract, the rest repel. The tenth attracts all nine. Their signed matrix satisfies \\(C^2=9I\\). A vector of ten unit phases has squared length 10, so \\(E=-z^*Cz/2\\) is at least −15. Equality means \\(Cz=3z\\).','phaseEnergy_eq_neg_fifteen_iff'],
-    ['Stay on the floor','Reverse one row (rᵢ) or column (cⱼ). Flipping every sign gives the same state up to rotation, so we use −cⱼ for columns. Any two such sign vectors \\(s_a,s_b\\) lie in the +3 eigenspace. Combine them a quarter turn apart.','phaseEnergy_quadratureCircle'],
-    ['Account for every path','The converse uses the grid. Every +3 eigenvector has cell entries of the form \\(a_i+b_j\\). If both lists vary, their differences are perpendicular. The four possible sums form a rectangle on the unit circle, giving a row sign and a column sign. If only one list varies, two of its three values are opposite after fixing the apex.','groundState_onCircle'],
-    ['Count the arcs','Any five sign vectors are independent. Two distinct pair spans can therefore meet away from zero only on a shared sign line. Each of the 15 circles splits at its two binary states. That leaves 30 open arcs.','groundStateLocus_decomposition']
-  ],
-  bridge: [
-    ['Split the ten clocks','Write rᵢ for a reversed row and −cⱼ for a reversed column with every sign flipped. The two oriented signs agree at four clocks and disagree at six. Reverse the negative entries of the first sign. The two groups now rotate in opposite directions, with relative angle \\(2τ\\).','agreementSet_card'],
-    ['Square the coupling','Only the cross terms between groups acquire the factor \\(c=\\cos(2τ)\\). The diagonal and off-diagonal parts anticommute, so the mixed terms vanish when we square the switched coupling. With \\(G\\) the square of its unscaled off-diagonal part,','switchedCoupling_cos_two_mul_sq'],
-    ['Read off the rates','The paper reduces three coupled pairs of directions to two-dimensional blocks. The normal rates are \\(3±\\sqrt{1+8\\cos^2(2τ)}\\), three of each, and 6 twice. Common rotation and motion along the arc account for the other two directions.','Halmos:two-subspaces'],
-    ['Approach a junction','At the midpoint the three slow rates are 2. At either end they fall to zero. The arc alone no longer describes the soft directions. The next step is to measure the quartic energy near the junction.','lem:comparison']
-  ]
-};
-let a=0, b=1, side=1, next=0, chapter, claim, selection;
-const angles = Array.from({length:6},(_,i)=>Math.PI*i/3-Math.PI/2);
-const points = angles.map(t=>[148+109*Math.cos(t),150+109*Math.sin(t)]);
-function arc(i,j,s) {
-  const [x,y]=points[i], [u,v]=points[j], scale=s*24/Math.hypot(u-x,v-y);
-  const h=(x+u)/2-(v-y)*scale, k=(y+v)/2+(u-x)*scale;
-  return {path:'M'+x+' '+y+' Q'+h+' '+k+' '+u+' '+v,
-    at:t=>[(1-t)**2*x+2*t*(1-t)*h+t*t*u,(1-t)**2*y+2*t*(1-t)*k+t*t*v]};
-}
-function sign(i,j) {
-  const reverse = j>0 && (i<3 ? Math.floor((j-1)/3)===i : (j-1)%3===i-3);
-  return (reverse?-1:1)*(i<3?1:-1);
-}
-let afterDraw;
-function draw() {
-  const bridge=chapter==='bridge', deg=+$('travel').value, t=deg/180, tau=side*t*Math.PI/2;
-  let svg='';
-  if(!bridge){
-    for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)for(const s of [1,-1])
-      svg+='<path class="edge" d="'+arc(i,j,s).path+'"/>';
-    for(const s of [-side,side]) svg+='<path class="chosen '+(s===side?'active':'')+'" d="'+arc(a,b,s).path+'"/>';
-    const [x,y]=arc(a,b,side).at(t);
-    points.forEach(([u,v],i)=>{
-      const tx=148+136*Math.cos(angles[i]),ty=150+136*Math.sin(angles[i])+7+(i===5?-7:i===4?7:0);
-      svg+='<circle cx="'+u+'" cy="'+v+'" r="9" fill="var(--blue)"/><text x="'+tx+'" y="'+ty+'">'+names[i]+'</text>';
-    });
-    svg+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="var(--rust)" stroke="var(--paper)" stroke-width="2"/>';
-  }else{
-    const gap=Math.sqrt(1+8*Math.cos(2*tau)**2);
-    [3-gap,3+gap,6].forEach((v,i)=>{
-      const y=29+94*i;
-      svg+='<text x="12" y="'+y+'" style="text-anchor:start">'+['λ− × 3','λ+ × 3','6 × 2'][i]+'</text><text x="251" y="'+y+'">'+v.toFixed(2)+'</text>';
-      for(let j=0;j<(i===2?2:3);j++)svg+='<path d="M12 '+(y+17+j*15)+'h260" stroke="var(--rule)" stroke-width="8"/><path d="M12 '+(y+17+j*15)+'h'+260*v/6+'" stroke="var(--'+(i?'blue':'rust')+')" stroke-width="8"/>';
-    });
-  }
-  // Nine cells and the apex. Display z itself, without removing a common rotation.
-  for(let j=0;j<10;j++){
-    const x=j?372+(j-1)%3*86:458, y=j?115+Math.floor((j-1)/3)*78:37;
-    const p=sign(a,j),q=sign(b,j),color=p===q?'blue':'rust';
-    const turn=Math.atan2(q*Math.sin(tau),p*Math.cos(tau))*180/Math.PI;
-    svg+='<g transform="translate('+x+' '+y+')"><circle r="32" class="dial"/><path d="M0 -32v5M0 32v-5M32 0h-5M-32 0h5" stroke="var(--muted)"/><g transform="rotate('+turn+')" fill="var(--'+color+')"><path d="M-2 0V-16H-6L0-26L6-16H2V0Z"/><circle r="4"/></g></g>';
-  }
-  $('scene').innerHTML=svg;
-  $('scene').setAttribute('aria-label',(bridge?'Eight restoring rates':'A schematic of the doubled complete graph')+' and ten phases from '+names[a]+' to '+names[b]);
-  $('pair').textContent=names[a]+' → '+names[b]+'   ·   τ = '+fmt(side*deg/2)+'°';
-  $('energy').textContent='E = −15';
-  $('start').textContent=names[a]; $('end').textContent=names[b];
-  $('travel').setAttribute('aria-valuetext',fmt(side*deg/2)+' degrees');
-  $('caption').innerHTML=bridge ? (t===0||t===1?'At the junction, three rates reach zero. These bars show the limits from the open arc.':'The eight bars share a scale from 0 to 6. Move toward either end to see the three slow rates fall together.') :
-    'Choose two vertices in turn. The <b>four blue hands</b> agree in the two sign vectors. The <strong>six red hands</strong> disagree and turn the other way. Crossings in the drawing are not junctions.';
-  afterDraw?.(bridge);
-}
-function choose(i) {
-  if(!next){
-    if(i===b)b=a;
-    a=i;
-    next=1;
-  }else if(i!==a){b=i;next=0}
-  $('figtitle').textContent=next?'Choose the second state':'The graph & the ten phases';
-  draw();
-}
+let chapter, claim, selection;
+let picked;
+const explorer=!paneTemplate&&createExplorer($,{element,jump,sourceCard,relations,get current(){return picked}});
 figureType($('argument').parentElement);
-const visual=profile && createGuide($,element,jump,root);
-const selectors=document.createElement('div');
-selectors.className='vertices';
-if(!visual){
-$('scene').after(selectors);
-points.forEach(([x,y],i)=>{
-  const btn=document.createElement('button');
-  btn.style.left=x/6+'%';btn.style.top=y/3.1+'%';
-  btn.setAttribute('aria-label','Select vertex '+names[i]);
-  btn.onclick=()=>choose(i);
-  selectors.append(btn);
-});
-$('travel').oninput=draw;
-$('middle').onclick=()=>{$('travel').value=90;draw()};
-$('flip').onclick=()=>{side*=-1;draw()};
-$('reset').onclick=()=>{a=0;b=1;side=1;next=0;if(chapter==='graph')$('figtitle').textContent='The graph & the ten phases';$('travel').value=64;draw()};
-
-}
+const visual=createGuide($,element,jump,root);
 function element(tag,text,cls){
   const el=document.createElement(tag);
   el.textContent=text;
@@ -376,7 +1045,7 @@ function list(id,items,current,make){
   if(active)box.scrollTop=Math.max(0,active.offsetTop-box.clientHeight/3);
 }
 const chaptersByName=new Map(Object.entries(claims).flatMap(([id,c])=>
-  c.declarations.map(d=>[d.name,chapterFor(id)])));
+  c.declarations.map(d=>[d.name,id])));
 function sourceText(tokens){
   return tokens.map(t=>typeof t==='string'?t:t[1]).join('');
 }
@@ -398,6 +1067,7 @@ function setIndex(open){
 }
 toggleIndex.onclick=()=>setIndex(toggleIndex.getAttribute('aria-expanded')!=='true');
 function terms(){
+  if(!claim)return;
   const q=$('term').value.trim().toLowerCase();
   list('declarations',claim.declarations.filter(d=>sourceText(d.signature).toLowerCase().includes(q)||d.name.toLowerCase().includes(q)),selection,
        d=>{
@@ -412,8 +1082,8 @@ function declaration(name){
   $('backStep').href=url(chapter);
   renderLean($('proofCode'),selection.proof);
   renderLean(root.querySelector('#signature code'),selection.signature);
-  const step=steps[chapter]?.find(s=>s[2]===selection.name);
-  $('focusNote').textContent=step?'In the argument · '+step[0]:nodes[keyFor(chapter)].number+' · '+nodes[keyFor(chapter)].title;
+  const step=visual.stepTitle?.(selection.name);
+  $('focusNote').textContent=step?'In the argument · '+step:nodes[chapter].number+' · '+nodes[chapter].title;
   terms();
 }
 // The proof page names the result that its Lean block belongs to. The block is open until the reader closes it.
@@ -423,11 +1093,21 @@ function headLean(node){
   if(paneTemplate)return;
   $('leanTitle').textContent=(leanTitles[claim.coverage]||'Lean for ')+node.number;
 }
-let picked;
-function index(){
-  const q=$('query').value.trim().toLowerCase();
-  list('nodes',entries.filter(k=>[k,nodes[k].number,nodes[k].title,nodes[k].detail].join(' ').toLowerCase().includes(q)),picked,
-       k=>jump('node/'+k,nodes[k].number+' · '+nodes[k].title));
+// The links that stand around the argument, and the connections of the result.
+function connections(key){
+  if(explorer){picked=key;explorer.show(key);return}
+  $('return').href=url(chapter);
+  if($('indexLink'))$('indexLink').href=url('node/'+key);
+  inspect(key);
+}
+// What the paper takes from a source, for the popup beside its link.
+function sourceCard(node){
+  const box=element('div','','source-card');
+  box.append(element('h3',node.title));
+  for(const text of (node.detail||'').split('\n\n'))if(text)box.append(element('p',text));
+  if(node.citation)box.append(element('p',node.citation,'citation'));
+  window.renderMathInElement?.(box,{throwOnError:false});
+  return [element('small',node.number),box];
 }
 function sourceNotes(node){
   if(!node.conventions?.length)return document.createDocumentFragment();
@@ -438,18 +1118,37 @@ function sourceNotes(node){
   }
   return notes;
 }
+// Rows of a pane: a label, what it means, and the links or texts beside it. Empty rows are left out.
+function relations(rows){
+  const list=element('dl','','relations');
+  for(const [name,about,items] of rows){
+    if(!items.length)continue;
+    const term=element('dt',name),box=element('dd','');
+    term.title=about;
+    box.append(...items);
+    list.append(term,box);
+  }
+  return list.children.length?list:document.createDocumentFragment();
+}
+// The title of a pane names what everything below it is about. Its number leads to the place in the paper.
+function paneHead(number,name,actions){
+  const head=element('header','','result-head'),title=element('h3',''),line=element('div','','result-actions');
+  const text=element('span','','name');
+  text.append(...name);
+  if(number){number.classList.add('number');title.append(number,' ')}
+  title.append(text);
+  line.append(...actions);
+  head.append(title,line);
+  return head;
+}
 function inspect(key){
   if(!Object.hasOwn(nodes,key))return;
   picked=key;
   const node=nodes[key], box=$('map');
-  const heading=element('div','','result-meta');
-  heading.append(element('small',node.number));
-  if(node.page){
-    // An empty status means that the paper records none. Then nothing is claimed.
-    const status=node.statusText??(node.coverage==='absent'?'No Lean coverage':'Lean · '+node.coverage.replaceAll('_',' '));
-    if(status)heading.append(element('span',status,'coverage'));
-  }
-  box.replaceChildren(heading,element('h3',node.title));
+  const number=paneTemplate&&node.page?jump(key,node.number):element('span',node.number);
+  if(paneTemplate&&node.page){number.dataset.passage='';number.title='Find this in the paper'}
+  const heading=paneHead(number,node.title===node.number?[]:[node.title],[]),actions=heading.lastElementChild;
+  box.replaceChildren(heading);
   if(node.detail)box.append(element('p',node.detail));
   if(node.citation){
     box.append(element('p',node.citation,'citation'));
@@ -461,46 +1160,42 @@ function inspect(key){
     window.renderMathInElement?.(box,{throwOnError:false});
   }
   if(node.page){
-    const links=element('div','','result-actions');
-    if(hasGuide(key)){
-      if(claims[key]&&claims[key].scope!==node.detail)box.append(element('p',claims[key].scope,'result-scope'));
-      const explore=jump(chapterFor(key),'Explore proof →');
-      explore.dataset.explore=key;
-      links.append(explore);
+    if(claims[key]?.scope&&claims[key].scope!==node.detail)box.append(element('p',claims[key].scope,'result-scope'));
+    if(hasPage(key)){
+      const explore=jump(key,'Explore proof →'),page=$('fullProof')?.getAttribute('href').split('#')[0];
+      if(page)explore.href=page+'#'+key;
+      actions.append(explore);
     }
     if(paperLink){
       const read=element('a','Read in context →','passage');
       read.href=passage(key);
-      links.append(read);
+      actions.append(read);
     }
     const page=element('a','PDF · p. '+node.page+' ↗');
     page.href=pdf(node.page);page.target='_blank';page.rel='noopener';
-    links.append(page);
-    box.append(links);
+    actions.append(page);
+    // An empty status means that the paper records none. Then nothing is claimed.
+    const status=node.statusText??(node.coverage==='absent'?'No Lean coverage':'Lean · '+node.coverage.replaceAll('_',' '));
+    if(status)actions.append(element('span',status,'coverage'));
   }
   const leadsTo=type=>entries.filter(k=>nodes[k][type].includes(key));
-  for(const [title,keys] of [['Uses in the proof',node.uses],['Sources & evidence',node.sources],
-      ['Used in proofs',leadsTo('uses')],['Cited by',leadsTo('sources')],['Context for this statement',node.context],
-      ['Provides context for',leadsTo('context')]]){
-    if(!keys.length)continue;
-    box.append(element('small',title));
-    for(const k of keys)box.append(jump('node/'+k,nodes[k].number+' · '+nodes[k].title));
-  }
-  index();
+  const rows=[['Uses','Results that the proof uses',node.uses],['Sources','Works and evidence that this relies on',node.sources],
+      ['Context','Results that the statement refers to',node.context],['Used by','Results whose proofs use this',leadsTo('uses')],
+      ['Cited by','Results that rely on this source',leadsTo('sources')],['Context for','Results whose statements refer to this',leadsTo('context')]];
+  box.append(relations(rows.map(([name,about,keys])=>
+    [name,about,keys.map(k=>jump('node/'+k,nodeName(nodes[k])))])));
 }
 function show(which,renderMath=box=>window.renderMathInElement?.(box,{throwOnError:false})){
   chapter=which;
-  const key=keyFor(which), node=nodes[key], bridge=which==='bridge';
+  const key=chapter, node=nodes[key];
   if(paperLink)paperLink.setAttribute('href',passage(key));
   claim=claims[key];
   $('formal').hidden=!claim;
+  if(explorer)root.querySelector('.spread').hidden=!hasVisual(key);
   if(!claim){
     selection=undefined;
-    $('return').href=url(chapter);
-    $('indexLink').href=url('node/'+key);
-    visual.show(key,null,node,renderMath);
-    $('query').value='';
-    inspect(key);
+    if(hasVisual(key))visual.show(key,null,node,renderMath);
+    connections(key);
     return;
   }
   $('number').textContent=node.number;
@@ -526,55 +1221,39 @@ function show(which,renderMath=box=>window.renderMathInElement?.(box,{throwOnErr
     record.append(element('small',heading),paragraph);
   }
   renderMath(record);
-  $('return').href=url(chapter);
-  $('indexLink').href=url('node/'+key);
-  if(visual)visual.show(key,claim,node,renderMath);
-  else{
-    for(const a of root.querySelectorAll('[data-step]')){
-      const active=a.dataset.step===which;
-      $('title-'+a.dataset.step).hidden=!active;
-      if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
-    }
-    selectors.hidden=bridge;
-    $('figtitle').textContent=bridge?'Normal rates & phases':'The graph & the ten phases';
-    $('plate').href=doc+'visual_proof/noise_visual_proof.pdf#page='+(bridge?3:2);
-    $('plate').textContent='Visual guide · plate '+(bridge?'2':'1');
-    $('seeLean').href=url('lean/'+chapter);
-    $('seeLean').textContent=bridge?'Lean fragment ↓':'Lean proof ↓';
-    $('text').replaceChildren();
-    steps[chapter].forEach(([title,body,ref],i)=>{
-      const block=element('details','');
-      block.open=i===1;
-      block.append(element('summary','0'+(i+1)+'   '+title),element('p',body));
-      if(i===1)block.append(element('div',bridge?'\\[W^2=9I-\\sin^2(2τ)G\\]':'\\[z=s_a\\cos τ+i\\,s_b\\sin τ\\]'),
-        element('p',bridge?'This squared identity is where the Lean fragment ends.':'Each clock has squared length cos² τ + sin² τ = 1. The combination stays in the +3 eigenspace, so it stays at the minimum.'));
-      block.append(Object.hasOwn(nodes,ref)?jump('node/'+ref,nodes[ref].title+' ↓'):jump('lean/'+chapter+'/'+ref,'See this step in Lean ↓'));
-      $('text').append(block);
-    });
-    renderMath($('text'));
-    draw();
-  }
-  $('query').value=$('term').value='';
-  declaration();inspect(key);
+  visual.show(key,claim,node,renderMath);
+  $('term').value='';
+  declaration();connections(key);
 }
 function route(){
-  const [type,key,name]=location.hash.slice(1).split('/');
-  const which=type==='lean'?key:type;
-  if(hasGuide(keyFor(which))){
+  const [type,id,name]=location.hash.slice(1).split('/');
+  const key=type==='lean'?keyFor(id):id;
+  const place=type==='node'&&explorer.placeURL(key);
+  if(place){location.replace(place);return}
+  if(explorer.isSource(key)){
+    // The page of a source: what the paper uses from it, and where.
+    chapter=undefined;
+    $('formal').hidden=root.querySelector('.spread').hidden=true;
+    inspect(key);explorer.showSource(key);
+    window.scrollTo(0,0);
+    return;
+  }
+  const which=type==='lean'?key:keyFor(type);
+  if(hasPage(which)){
     if(which!==chapter)show(which);
-  }else if(!chapter)show(chapterFor(hasGuide(key)?key:firstKey));
+  }else if(hasPage(key)){if(key!==chapter)show(key)}
+  else if(!chapter)show(hasPage(key)?key:firstKey);
   let scroll;
   if(type==='lean'&&claim&&key===chapter){
     $('term').value='';
     // Open the block first. A closed list cannot scroll to its entry.
     $('leanBody').open=true;
     declaration(name);scroll='formal';
-    const i=steps[chapter]?.findIndex(step=>step[2]===name);
-    if(i>=0) $('text').children[i].open=true;
-  }else if(type==='node'){
-    $('query').value='';
-    inspect(key);scroll='connections';
-  }else if(hasGuide(keyFor(type)))scroll='reader';
+    visual.reveal?.(name);
+  }else{
+    if(type)window.scrollTo(0,0);
+    if(type==='connections')explorer.open();
+  }
   if(scroll){
     const target = matchMedia('(max-width:940px)').matches && name ? 'signature' : scroll;
     $(target).scrollIntoView({block:'start'});
@@ -584,7 +1263,6 @@ function route(){
     }
   }
 }
-$('query').oninput=index;
 $('term').oninput=terms;
 if(!paneTemplate){
   window.addEventListener('hashchange',route);
@@ -592,20 +1270,17 @@ if(!paneTemplate){
     const link=e.target.closest('a');
     if(link?.href===location.href){e.preventDefault();route()}
   });
-  route();
+  // The explorer sets formulas itself, so it waits for KaTeX.
+  visual.identify((el,form,scope)=>explorer.identify(el,scope,form));
+  visual.typeset?.(explorer.passage);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',route);else route();
 }
 
-return {element,jump,terms,index,show,inspect,declaration,sourceNotes,
-  onDraw(callback){afterDraw=callback},
+return {element,jump,sourceCard,relations,paneHead,terms,show,inspect,declaration,sourceNotes,
   identifyGuide(fn){visual?.identify(fn)},
-  visualState(){return visual?visual.save():{a,b,side,next,angle:$('travel').value}},
-  restoreVisual(state){
-    if(visual)return visual.restore(state);
-    ({a,b,side,next}=state);
-    $('travel').value=state.angle;
-    if(chapter==='graph')$('figtitle').textContent=next?'Choose the second state':'The graph & the ten phases';
-    draw();
-  },
+  typesetGuide(fn){visual?.typeset?.(fn)},
+  visualState(){return visual.save()},
+  restoreVisual(state){visual.restore(state)},
   get chapter(){return chapter},get picked(){return picked},get selection(){return selection}};
 }
 const primaryReader=createReader(document);
