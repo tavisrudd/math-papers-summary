@@ -217,6 +217,16 @@ Dividing one primitive class by ℓ costs degree ℓ⁶. Dividing both normalize
 
 ---
 
+### Split Cubics and the Zeros of Symmetric Powers
+
+[PDF](https://tavisrudd.github.io/split-witness-traces/main.pdf) · [Repository](https://github.com/tavisrudd/split-witness-traces)
+
+A count of split cubics at each prime determines how far the zeros can lie to the right of the critical line. Two corrections explain how to recover the central order when all zeros lie on the line.
+
+> **Abstract.** We prove that the number of members of a fixed cubic pencil with three distinct projective roots over each prime field determines the rightmost extent of the zeros of every odd symmetric power of an associated elliptic curve. We use the growth of the positive part of a triangular prime sum. If the zeros of the completed function lie on the critical line, the normalized sum tends to the central order minus 7/2. Ramified fibres account for three units of this shift and prime squares for the remaining half.
+
+---
+
 ### Universal Continuation of Nonvanishing for Odd Symmetric Power L-Functions
 
 [PDF](https://tavisrudd.github.io/odd-symmetric-nonvanishing/odd_symmetric_nonvanishing.pdf) · [Repository](https://github.com/tavisrudd/odd-symmetric-nonvanishing) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25253629-blue.svg)](https://doi.org/10.5281/zenodo.25253629) · First public deposit 2026-12-15 ([10.5281/zenodo.25253630](https://doi.org/10.5281/zenodo.25253630))

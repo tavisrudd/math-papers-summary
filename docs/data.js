@@ -64,14 +64,15 @@ const atlas = {
     "odd_symmetric_nonvanishing",
     "sym5_fano_rigidity",
     "paired_division_fields",
-    "sym3_bst_selmer"
+    "sym3_bst_selmer",
+    "split_witness_traces"
    ],
    "window": [
     558,
     14,
     460
    ],
-   "range": "12–23, 52–54, 69–71, 83"
+   "range": "12–23, 52–54, 69–71, 83, 86"
   },
   "FI": {
    "label": "Feynman integrals",
@@ -905,6 +906,13 @@ const atlas = {
    "area": "DN",
    "n": "85",
    "headline": "When friends of friends influence one another, almost every symmetric group ends in at most two camps. Every other resting state has a direction in which small changes grow."
+  },
+  "split_witness_traces": {
+   "title": "Split Cubics and the Zeros of Symmetric Powers",
+   "url": "../paper/split-witness-traces/",
+   "area": "AR",
+   "n": "86",
+   "headline": "A triangular sum of splitting counts detects the rightmost extent of the zeros."
   },
   "ERG": {
    "title": "Ergodis",
@@ -2174,14 +2182,14 @@ const atlas = {
    ],
    [
     "sym5_fano_second_fibre",
-    668,
+    649,
     104,
     49,
     30
    ],
    [
     "sym3_bst_comparison",
-    729,
+    748,
     86,
     49,
     30
@@ -2538,7 +2546,7 @@ const atlas = {
    ],
    [
     "paired_division_fields",
-    770,
+    789,
     126,
     49,
     30
@@ -2638,6 +2646,13 @@ const atlas = {
     "structural_balance_almost_every_start",
     497,
     458,
+    49,
+    30
+   ],
+   [
+    "split_witness_traces",
+    701,
+    123,
     49,
     30
    ],
@@ -2990,14 +3005,14 @@ const atlas = {
    ],
    [
     "sym5_fano_second_fibre",
-    668,
+    649,
     104,
     49,
     30
    ],
    [
     "sym3_bst_comparison",
-    729,
+    748,
     86,
     49,
     30
@@ -3060,7 +3075,7 @@ const atlas = {
    ],
    [
     "paired_division_fields",
-    770,
+    789,
     126,
     49,
     30
@@ -3069,6 +3084,13 @@ const atlas = {
     "sym3_bst_selmer",
     813,
     60,
+    49,
+    30
+   ],
+   [
+    "split_witness_traces",
+    701,
+    123,
     49,
     30
    ]
