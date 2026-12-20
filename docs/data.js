@@ -368,7 +368,7 @@ const atlas = {
    "url": "../paper/sym5-fano-heights/",
    "area": "AR",
    "n": "13",
-   "headline": "Draft. For 176c2, interval arithmetic certifies that L″(Sym⁵E, 3)/(2ΩR) agrees with 1/(2¹³ × 11³) to 44 digits without assuming central vanishing."
+   "headline": "Draft. For 176c2, interval arithmetic certifies that L″(Sym⁵E, 3)/(2ΩR) agrees with 1/(2¹³ × 11³) to relative error below 3.208 × 10⁻⁴⁹ using the proved double zero."
   },
   "sym5_fano_family": {
    "title": "Selmer Rank in a Symmetric Fifth-Power Family",
