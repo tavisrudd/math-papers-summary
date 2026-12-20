@@ -219,7 +219,7 @@ Dividing one primitive class by ℓ costs degree ℓ⁶. Dividing both normalize
 
 ### Split Cubics and the Zeros of Symmetric Powers
 
-[PDF](https://tavisrudd.github.io/split-witness-traces/main.pdf) · [Repository](https://github.com/tavisrudd/split-witness-traces)
+[PDF](https://tavisrudd.github.io/split-witness-traces/main.pdf) · [Repository](https://github.com/tavisrudd/split-witness-traces) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25436129-blue.svg)](https://doi.org/10.5281/zenodo.25436129) · First public deposit 2026-12-20 ([10.5281/zenodo.25436130](https://doi.org/10.5281/zenodo.25436130))
 
 A count of split cubics at each prime determines how far the zeros can lie to the right of the critical line. Two corrections explain how to recover the central order when all zeros lie on the line.
 
