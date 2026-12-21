@@ -123,7 +123,7 @@ addEventListener('DOMContentLoaded', () => {
     diagrams.replaceChildren();
     diagrams.hidden = !diagram;
     if (diagram) diagrams.append(document.getElementById(diagram).content.cloneNode(true));
-    const paperRow = link.matches('a.row[href^="paper/"]');
+    const paperRow = link.matches('a.row[href^="paper/"], #paper-table a[data-headline]');
     // A paper with a published abstract shows it, with its details and links, from the page itself.
     const entry = link.closest('.entry');
     const more = entry?.querySelector('.more-body');
@@ -199,7 +199,7 @@ addEventListener('DOMContentLoaded', () => {
     clearTimeout(timer);
     timer = setTimeout(close, 250);
   }
-  for (const link of links) {
+  function bindPreview(link) {
     link.addEventListener('pointerenter', e => {
       if (e.pointerType === 'mouse') { pointerNow = e.clientX; schedule(link, e.clientX); }
     });
@@ -215,6 +215,17 @@ addEventListener('DOMContentLoaded', () => {
     link.addEventListener('blur', e => {
       if (current === link && !link.closest('.entry')?.contains(e.relatedTarget)) close();
     });
+  }
+  links.forEach(bindPreview);
+  const table = document.querySelector('#paper-table');
+  if (table) {
+    // Table links are created on first use and reused across sorts and searches.
+    table.addEventListener('paper-view-change', () => {
+      table.querySelectorAll('a[data-headline]').forEach(bindPreview);
+    }, {once: true});
+    table.addEventListener('paper-view-change', close);
+    table.addEventListener('scroll', close, {passive: true});
+    table.querySelector('thead').addEventListener('click', close);
   }
   for (const entry of document.querySelectorAll('.entry')) {
     entry.addEventListener('pointerleave', e => {

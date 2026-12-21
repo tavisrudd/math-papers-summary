@@ -49,9 +49,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const path = link.getAttribute("href");
         const row = body.insertRow();
         rows.set(path, row);
-        const title = document.createElement("a");
-        title.href = link.href;
-        title.textContent = link.textContent;
+        // Keep the preview metadata even if the home entry is filtered out.
+        const title = link.cloneNode(true);
+        title.classList.remove("row");
+        title.hidden = false;
+        title.removeAttribute("aria-describedby");
+        delete title.dataset.match;
         row.insertCell().append(title);
         row.insertCell().textContent = path.split("/")[1];
         const reader = link.closest(".reader-entry")?.querySelector(".reader-sigil");
@@ -96,6 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
     filterTable();
     grouped.hidden = toggle.hidden = !grouped.hidden;
     table.hidden = !grouped.hidden;
+    table.dispatchEvent(new Event("paper-view-change"));
     document.querySelector("main h1").textContent = table.hidden ? "Fields of research" : "All papers";
     if (document.activeElement !== input) {
       (table.hidden ? toggle : table.querySelector("[aria-sort] button")).focus();
