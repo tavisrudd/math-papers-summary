@@ -6,6 +6,9 @@ const desk=$('desk'), paper=$('paperText'), sidebar=$('sidebar');
 function linkURL(link){
   return link instanceof SVGAElement?new URL(link.getAttribute('href'),link.baseURI):link;
 }
+function displayLabel(target){
+  return (target.id.startsWith('tab:')?'Table ':'Equation ')+target.lastElementChild.textContent;
+}
 for(const link of paper.querySelectorAll('svg.drawing a[href]')){
   const url=linkURL(link);
   if(url.origin!==location.origin||url.pathname!==location.pathname||url.search!==location.search||
@@ -13,7 +16,8 @@ for(const link of paper.querySelectorAll('svg.drawing a[href]')){
   link.dataset.ref='';
   const title=link.querySelector('title');
   if(title){
-    link.setAttribute('aria-label',title.textContent);
+    const target=$(url.hash.slice(1));
+    link.setAttribute('aria-label',target.matches('.equation')?displayLabel(target):title.textContent);
     title.remove(); // The Reader's reference popup replaces the browser tooltip.
   }
 }
@@ -364,12 +368,12 @@ function createPane(root,api,host){
     rows.push(['Cited in','Places that refer to it',citing(id).map(placeLink)]);
     return rows;
   }
-  function showReference(id){
+  function showReference(id,link){
     const target=$(id);
     if(!target||!paper.contains(target))return;
     symbolRef=null;
     reference=id;
-    const {label,name,copy}=describe(target),source=id.startsWith('bib-');
+    const {label,name,copy}=describe(target,true,link),source=id.startsWith('bib-');
     const number=label&&jump(id,label);
     if(number){number.dataset.passage='';number.title='Find this in the paper'}
     const actions=[back(),action(source?'Go to bibliography →':'Go to passage →',()=>visit(()=>{pane(restoreMode);jumpPaper(id)}))];
@@ -502,7 +506,7 @@ function createPane(root,api,host){
       else if(link.closest('.equation')&&paper.contains(link))jumpPaper(id);
       else{
         if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
-        showReference(id);
+        showReference(id,link);
       }
       return;
     }
@@ -607,7 +611,7 @@ paper.onscroll=()=>{
   pending=true;requestAnimationFrame(()=>{pending=false;follow()});
 };
 // The number of a place in the paper, its name, and a copy of what stands there.
-function describe(target,full=true){
+function describe(target,full=true,link){
   const id=target.id,title=target.matches('h1,h2,h3,h4'),copy=element('div','','citation-copy');
   const clone=el=>{
     const box=el.cloneNode(true);
@@ -646,7 +650,7 @@ function describe(target,full=true){
       if(text)text.data=text.data.replace(/^\s*\[[^\]]+\]\s*/,'');
       for(const p of copy.querySelectorAll('p'))p.replaceWith(...p.childNodes);
     }else if(target.matches('.equation')){
-      label=(id.startsWith('tab:')?'Table ':'Equation ')+target.lastElementChild.textContent;
+      label=displayLabel(target);
       copy.lastElementChild.remove();
     }
     else{
@@ -655,6 +659,9 @@ function describe(target,full=true){
     }
   }
   for(const el of copy.querySelectorAll('[id]'))el.removeAttribute('id');
+  // Several areas can cite distinct parts of the same numbered result.
+  const citation=link instanceof SVGAElement&&link.getAttribute('aria-label');
+  if(label&&citation&&citation.startsWith(label+','))label=citation;
   return {label,name,copy};
 }
 for(const el of paper.querySelectorAll('.statement')){
@@ -840,7 +847,7 @@ const {preview,hidePreview,bindPreviews}=createPeek(peek,link=>{
   const id=linkURL(link).hash.slice(1).replace(/^node\//,''),target=$(id);
   if(nodes[id]&&!nodes[id].page)return sourceCard(nodes[id]);
   if(!target||!paper.contains(target)||target.contains(link))return;
-  const {label,name,copy}=describe(target),heading=element('small','');
+  const {label,name,copy}=describe(target,true,link),heading=element('small','');
   heading.append(label,...name.length&&label?[' · ']:[],...name);
   copy.inert=true;
   return [heading,copy];
