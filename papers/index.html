@@ -24,8 +24,8 @@
 <th scope="col"><button type="button">Paper alias</button></th>
 <th scope="col" data-desc><button type="button">Reader support</button></th>
 <th scope="col"><button type="button">Field</button></th>
-<th scope="col" data-desc id="last-updated"><button type="button" title="Latest tagged commit">Last updated</button></th>
-<th scope="col" data-desc><button type="button" title="First public deposit">First released</button></th>
+<th scope="col" data-desc><button type="button" title="Latest tagged commit">Last updated</button></th>
+<th scope="col" data-desc id="first-released"><button type="button" title="First public deposit">First released</button></th>
 </tr></thead><tbody></tbody></table>
 </div>
 <script>
@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
         for (const date of dates[path] ?? [null, null]) row.insertCell().textContent = date ?? "—";
       }
     }
-    sortTable(table.querySelector("#last-updated"));
+    sortTable(table.querySelector("#first-released"));
   }
   const collator = new Intl.Collator("en");
   function sortTable(header) {
