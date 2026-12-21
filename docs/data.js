@@ -163,14 +163,15 @@ const atlas = {
    "members": [
     "attention_subset_cost",
     "ordered_reconstruction",
-    "private_multisampling"
+    "private_multisampling",
+    "editable_softmax_attention"
    ],
    "window": [
     0,
     42,
     315
    ],
-   "range": "58–60"
+   "range": "58–60, 87"
   },
   "ST": {
    "label": "Sampling distributions",
@@ -913,6 +914,13 @@ const atlas = {
    "area": "AR",
    "n": "86",
    "headline": "A triangular sum of splitting counts detects the rightmost extent of the zeros."
+  },
+  "editable_softmax_attention": {
+   "title": "Sharp State Complexity of Editable Softmax Attention",
+   "url": "../paper/editable-softmax-attention/",
+   "area": "AS",
+   "n": "87",
+   "headline": "Above the capacity threshold, the leading bit costs of counts and precision add. For scalar keys the leading cost is determined at every capacity."
   },
   "ERG": {
    "title": "Ergodis",
@@ -2455,7 +2463,7 @@ const atlas = {
    ],
    [
     "attention_subset_cost",
-    65,
+    46,
     108,
     49,
     30
@@ -2653,6 +2661,13 @@ const atlas = {
     "split_witness_traces",
     701,
     123,
+    49,
+    30
+   ],
+   [
+    "editable_softmax_attention",
+    121,
+    121,
     49,
     30
    ],
@@ -3246,7 +3261,7 @@ const atlas = {
   "fieldAS": [
    [
     "attention_subset_cost",
-    65,
+    46,
     108,
     49,
     30
@@ -3262,6 +3277,13 @@ const atlas = {
     "private_multisampling",
     107,
     180,
+    49,
+    30
+   ],
+   [
+    "editable_softmax_attention",
+    121,
+    121,
     49,
     30
    ]

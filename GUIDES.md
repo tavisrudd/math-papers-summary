@@ -1,6 +1,6 @@
 # Visual guides
 
-*61 visual guides · 51 distinct papers linked · 86 preprints in the portfolio*
+*62 visual guides · 52 distinct papers linked · 87 preprints in the portfolio*
 
 [Back to the portfolio](README.md) · [Abstracts](ABSTRACTS.md) · [Common Threads](THREADS.md)
 
@@ -63,6 +63,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 ## Approximation and Simulation
 
 - [Original pairs for softmax attention offline and in a stream](https://tavisrudd.github.io/attention-subset-cost/visual_proof/support.pdf) · [Paper](https://tavisrudd.github.io/attention-subset-cost/main.pdf)
+- [What must survive a deletion?](https://tavisrudd.github.io/editable-softmax-attention/visual_proof/editable-guide.pdf) · [Paper](https://tavisrudd.github.io/editable-softmax-attention/main.pdf)
 - [The best approximation to an ordered family by one distribution](https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf) · [Paper](https://tavisrudd.github.io/ordered-reconstruction/main.pdf)
 - [Extra observations change the optimal noise for private simulation](https://tavisrudd.github.io/private-multisampling/visual_proof/simulation.pdf) · [Paper](https://tavisrudd.github.io/private-multisampling/main.pdf)
 

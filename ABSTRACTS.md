@@ -545,6 +545,16 @@ If five pairs suffice to explain a finished answer, why might the cache need six
 
 ---
 
+### Sharp State Complexity of Editable Softmax Attention
+
+[PDF](https://tavisrudd.github.io/editable-softmax-attention/main.pdf) · [repo](https://github.com/tavisrudd/editable-softmax-attention) · [visual guide](https://tavisrudd.github.io/editable-softmax-attention/visual_proof/editable-guide.pdf)
+
+Two stores can give the same answer to every query. Replace one record they share and the answers can separate. How much must a streaming algorithm remember about records that seem interchangeable today? The answer depends on whether the store has room for one more record before anything is deleted.
+
+> **Abstract.** How much information must a stream retain if any live key–value pair can be supplied again for deletion? We prove sharp bounds for deterministic softmax attention with bounded inputs, fixed dimensions and uniform additive error. For key dimension $h$ and log inverse error $L$, the capacity threshold is asymptotic to $(L/\ln L)^h/h!$. Above it, the leading cost in bits is the sum of a precision cost and a count cost. We encode both choices in the same history and separate them by deleting common records. For sparse histories a full store can omit one absolute key, even under repeated edits. For scalar keys we determine the leading cost at every capacity.
+
+---
+
 ### Minimax Reconstruction of Ordered Families in Total Variation
 
 [PDF](https://tavisrudd.github.io/ordered-reconstruction/main.pdf) · [repo](https://github.com/tavisrudd/ordered-reconstruction) · [visual guide](https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25166997-blue.svg)](https://doi.org/10.5281/zenodo.25166997) · First public deposit 2026-12-13 ([10.5281/zenodo.25166998](https://doi.org/10.5281/zenodo.25166998))
