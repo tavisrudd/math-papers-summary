@@ -166,14 +166,15 @@ const atlas = {
     "ordered_reconstruction",
     "private_multisampling",
     "editable_softmax_attention",
-    "tropical_missing_information"
+    "tropical_missing_information",
+    "rare_overlap_sketches"
    ],
    "window": [
     0,
     42,
     315
    ],
-   "range": "58–60, 87–88"
+   "range": "58–60, 87–88, 90"
   },
   "ST": {
    "label": "Sampling distributions",
@@ -937,6 +938,13 @@ const atlas = {
    "area": "GR",
    "n": "89",
    "headline": "Independent sets characterize the attainable counts by type across failures. On a three-color graph with one failure, three scans evaluate an order, but choosing the best order is NP-hard."
+  },
+  "rare_overlap_sketches": {
+   "title": "Detecting Rare Overlap with Paired Maximum Registers",
+   "url": "../paper/rare-overlap-sketches/",
+   "area": "AS",
+   "n": "90",
+   "headline": "Weighting ties by their values detects rare overlap with the optimal worst-case number of bucket pairs."
   },
   "ERG": {
    "title": "Ergodis",
@@ -2702,6 +2710,13 @@ const atlas = {
     30
    ],
    [
+    "rare_overlap_sketches",
+    115,
+    83,
+    49,
+    30
+   ],
+   [
     "ERG",
     135,
     696,
@@ -3328,6 +3343,13 @@ const atlas = {
     "tropical_missing_information",
     46,
     139,
+    49,
+    30
+   ],
+   [
+    "rare_overlap_sketches",
+    115,
+    83,
     49,
     30
    ]

@@ -565,6 +565,16 @@ Two stores can give the same answer to every query. Replace one record they shar
 
 ---
 
+### Detecting Rare Overlap with Paired Maximum Registers
+
+[PDF](https://tavisrudd.github.io/rare-overlap-sketches/main.pdf) · [repo](https://github.com/tavisrudd/rare-overlap-sketches)
+
+Two sites record the keys they see. When they compare notes, they need to distinguish one shared key in sixteen from one in eight. Each site kept just the largest random mark in every bucket. Which marks should six bits represent?
+
+> **Abstract.** Two streams share a small fraction of their keys. Each stream reports only the largest random mark in each of $m$ buckets, with a common hash on shared keys. How should one spend $M$ possible nonempty register values when the mean load lies between $1$ and $2^L$? For $M\ge4L$, distinguishing overlap $r$ from $2r$ at fixed error has optimal worst-case bucket count of order $\frac{1}{r^2\min\{M,(M/L)\log(1+L/(Mr))\}}$. One mark law, common to all buckets and chosen before the load, works for all $0<r\le1/4$. The test estimates the load and weights ties by their observed values. We prove matching bounds for independent Poisson buckets and for two sets of equal fixed size $n$, where $mr\ge1$ and the intersection sizes are $\lfloor nr\rfloor$ and $2\lfloor nr\rfloor$. Two layouts using the same space can differ even in whether their full arrays permit consistent testing.
+
+---
+
 ### How Many Labels Keep EM Fast When Follow-Up Fails?
 
 [PDF](https://tavisrudd.github.io/tropical-missing-information/main.pdf) · [repo](https://github.com/tavisrudd/tropical-missing-information) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25473335-blue.svg)](https://doi.org/10.5281/zenodo.25473335) · First public deposit 2026-12-21 ([10.5281/zenodo.25473336](https://doi.org/10.5281/zenodo.25473336))
