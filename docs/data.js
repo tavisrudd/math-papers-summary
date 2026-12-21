@@ -167,14 +167,15 @@ const atlas = {
     "private_multisampling",
     "editable_softmax_attention",
     "tropical_missing_information",
-    "rare_overlap_sketches"
+    "rare_overlap_sketches",
+    "random_circle_quadrature"
    ],
    "window": [
     0,
     42,
     315
    ],
-   "range": "58–60, 87–88, 90"
+   "range": "58–60, 87–88, 90–91"
   },
   "ST": {
    "label": "Sampling distributions",
@@ -945,6 +946,13 @@ const atlas = {
    "area": "AS",
    "n": "90",
    "headline": "Weighting ties by their values detects rare overlap with the optimal worst-case number of bucket pairs."
+  },
+  "random_circle_quadrature": {
+   "title": "Sharp Thresholds for Positive Quadrature on the Circle After Random Sampling and Adversarial Erasures",
+   "url": "../paper/random-circle-quadrature/",
+   "area": "AS",
+   "n": "91",
+   "headline": "The spacing threshold also suffices for exact integration with comparable weights on every survivor."
   },
   "ERG": {
    "title": "Ergodis",
@@ -2717,6 +2725,13 @@ const atlas = {
     30
    ],
    [
+    "random_circle_quadrature",
+    54,
+    77,
+    49,
+    30
+   ],
+   [
     "ERG",
     135,
     696,
@@ -3350,6 +3365,13 @@ const atlas = {
     "rare_overlap_sketches",
     115,
     83,
+    49,
+    30
+   ],
+   [
+    "random_circle_quadrature",
+    54,
+    77,
     49,
     30
    ]

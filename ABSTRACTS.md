@@ -585,6 +585,16 @@ Suppose two laboratories can resolve the same missing distinction. One tests a r
 
 ---
 
+### Sharp Thresholds for Positive Quadrature on the Circle After Random Sampling and Adversarial Erasures
+
+[PDF](https://tavisrudd.github.io/random-circle-quadrature/main.pdf) · [repo](https://github.com/tavisrudd/random-circle-quadrature)
+
+Moving one of five equally spaced points can defeat every choice of weights. Why does the longest gap nevertheless predict success for random points?
+
+> **Abstract.** How many independent uniform points on the circle suffice to integrate all trigonometric polynomials of degree at most $k$ exactly, even if an adversary can erase $h$ points after seeing the sample? We prove that the leading threshold is the classical spacing threshold for preventing an empty arc longer than $1/(k+1)$ after erasures. It is $k\log k$ when $h=o(\log k)$ and $kh$ when $h/\log k$ tends to infinity. Both conclusions below hold with probability tending to one. A fixed fraction above the threshold, after every allowed deletion all surviving points can receive weights comparable to the reciprocal of the original sample size. A fixed fraction below it, some deletion defeats every nonnegative rule. A largest gap alone cannot certify exactness. We control the combined length of long gaps in short arcs and rotate a regular grid separately in each arc.
+
+---
+
 ### Minimax Reconstruction of Ordered Families in Total Variation
 
 [PDF](https://tavisrudd.github.io/ordered-reconstruction/main.pdf) · [repo](https://github.com/tavisrudd/ordered-reconstruction) · [visual guide](https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25166997-blue.svg)](https://doi.org/10.5281/zenodo.25166997) · First public deposit 2026-12-13 ([10.5281/zenodo.25166998](https://doi.org/10.5281/zenodo.25166998))
