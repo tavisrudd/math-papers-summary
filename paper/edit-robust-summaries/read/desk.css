@@ -44,8 +44,28 @@
 #paperText>.paragraph{float:left;clear:left;margin:1rem .45em 0 0;font-size:1em;font-weight:700;line-height:inherit}
 #paperText>.paragraph+p{margin-top:1rem}
 .byline{color:var(--muted);font:14px/1.5 var(--mono);margin:1.3em 0 .55em}
-.reader-feedback{color:var(--muted);font:14px/1.5 var(--mono)}
-.reader-feedback a{white-space:nowrap}
+.reader-feedback{color:var(--muted);font:14px/1.5 var(--mono);margin:0 0 .55em}
+/* The byline names open the author, the release history and the reader note. */
+.meta-target{all:unset;cursor:pointer;color:inherit;text-decoration:underline dotted;text-underline-offset:.22em;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent)}
+.meta-target:hover,.meta-target:focus-visible{color:var(--blue);text-decoration-style:solid}
+.meta-target:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.paper-meta p{margin:.35em 0}
+.paper-meta .meta-role{font-style:italic}
+.paper-meta>a{display:inline-block;margin-top:.3em}
+.meta-priority{border-left:3px solid var(--blue);padding:.1em 0 .2em .75em;margin:.4em 0 .7em}
+.meta-priority>a{display:inline-block;margin-top:.35em}
+.meta-timeline{list-style:none;margin:.6em 0 .2em;padding:0 0 0 1.1em;border-left:1px solid var(--rule)}
+.meta-timeline li{position:relative;margin:0 0 .6em}
+.meta-timeline li::before{content:'';position:absolute;left:calc(-1.1em - 5px);top:.45em;width:7px;height:7px;border:1.5px solid var(--blue);border-radius:50%;background:var(--paper)}
+.meta-timeline li.key .when{font-weight:700}
+.meta-timeline .who{display:block}
+.meta-timeline .what{display:block;color:var(--muted)}
+.meta-versions{margin-top:.8em}
+.meta-versions summary{cursor:pointer}
+.meta-versions ol{list-style:none;padding:0;margin:.4em 0 0;max-height:22em;overflow:auto}
+.meta-versions li{display:flex;gap:.8em;margin:.15em 0}
+.meta-versions .when{color:var(--muted)}
+#peek .meta-timeline{display:none}
 .book figcaption span{margin-right:0}
 #paperText [id]{scroll-margin:1.5em 0}
 #paperText .statement{margin:1.6em 0 1em;padding:1em 0;border-block:1px solid var(--rule)}
@@ -310,3 +330,6 @@ html:has(.book){overflow:hidden}
 #citation figcaption{max-width:none;margin:.4em 0 0}
 #citation figcaption>p:first-of-type{display:inline}
 #citation figure{margin:0}
+.meta-priority .meta-before{font-weight:600}
+#peek:has(.meta-priority){max-width:min(46em,92vw)}
+.meta-before a,.meta-before .when{white-space:nowrap}

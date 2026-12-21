@@ -751,7 +751,7 @@ function searchableMenu({bar,button,menu,filter,list,pane,hidePreview,hover=[but
 }
 'use strict';
 function createGuide($,element,jump,root){
-  let key,frame=null,printed=false;
+  let key,frame=null,printed=false,selected={};
   // An embedded plate reports its own height.
   window.addEventListener('message',event=>{
     if(frame&&event.source===frame.contentWindow&&event.origin===location.origin&&event.data?.plateHeight>0)
@@ -770,6 +770,13 @@ function createGuide($,element,jump,root){
       else a.removeAttribute('aria-current');
     }
     frame=null;
+    $('choices').classList.toggle('controls',!!step.diagram);
+    if(step.diagram){
+      const name=step.diagram;
+      diagramControls($,element,profile.diagrams[name],selected[name]??0,i=>{selected[name]=i});
+      $('figtitle').textContent='Interactive figure';
+      $('kind').textContent='';
+    }
     if(step.interactive){
       if(!printed||!plated){
         frame=element('iframe','');frame.src=step.interactive+'?embed';frame.title=plated?step.title:(step.alt||step.title);
@@ -788,10 +795,85 @@ function createGuide($,element,jump,root){
     const next=keys[(keys.indexOf(key)+1)%keys.length];
     $('text').append(jump(next,steps[next].title+' →'));
   }
-  return {show,identify(){},save:()=>({controls:controls?.save(),printed}),restore(state){
+  return {show,identify(){},save:()=>({controls:controls?.save(),printed,selected:{...selected}}),restore(state){
+    if(state?.selected&&steps[key]?.diagram){
+      selected={...state.selected};
+      show(key,null,nodes[key]);
+    }
     if(state&&steps[key]?.interactive&&steps[key].plate>0&&Boolean(state.printed)!==printed)$('choices').querySelector('button').click();
     if(state)controls?.restore(steps[key]?.scene,state.controls);
   }};
+}
+
+// Reuse the typeset vector drawing. Overlays use percentages of its viewBox.
+let diagramSerial=0;
+function diagramControls($,element,spec,index,save){
+  const template=document.createElement('template');
+  template.innerHTML=spec.svg;
+  const svg=template.content.firstElementChild;
+  const prefix='plate-'+(++diagramSerial)+'-';
+  for(const el of svg.querySelectorAll('[id]'))el.id=prefix+el.id;
+  for(const el of svg.querySelectorAll('*')){
+    for(const attr of el.attributes){
+      if(attr.localName==='href'&&attr.value.startsWith('#'))attr.value='#'+prefix+attr.value.slice(1);
+      else if(attr.value.includes('url(#'))attr.value=attr.value.replaceAll('url(#','url(#'+prefix);
+    }
+  }
+  svg.setAttribute('role','img');
+  $('model').replaceChildren(svg);
+  const overlay=document.createElementNS(svg.namespaceURI,'g');
+  const drawing=document.createElementNS(svg.namespaceURI,'g');
+  drawing.id=prefix+'source';
+  drawing.append(...Array.from(svg.children).filter(el=>el.localName!=='defs'));
+  const defs=document.createElementNS(svg.namespaceURI,'defs');
+  defs.append(drawing);
+  svg.append(defs,overlay);
+  const buttons=spec.states.map((state,i)=>{
+    const button=element('button',state.label);
+    button.type='button';
+    button.onclick=()=>select(i);
+    $('choices').append(button);
+    return button;
+  });
+  function select(i){
+    const state=spec.states[i];
+    save(i);
+    overlay.replaceChildren();
+    // Crop the same vector drawing in viewBox coordinates. A fifth value
+    // places a piece at a different horizontal position in this state.
+    const box=svg.viewBox.baseVal;
+    for(const [x,y,w,h,left=x] of state.pieces||[[0,0,100,100]]){
+      const part=document.createElementNS(svg.namespaceURI,'svg');
+      const use=document.createElementNS(svg.namespaceURI,'use');
+      use.setAttribute('href','#'+drawing.id);
+      part.setAttribute('viewBox',[box.x+x*box.width/100,box.y+y*box.height/100,
+        w*box.width/100,h*box.height/100].join(' '));
+      for(const [key,value] of Object.entries({x:left,y,width:w,height:h}))part.setAttribute(key,value+'%');
+      part.setAttribute('overflow','hidden');
+      part.append(use);
+      overlay.append(part);
+    }
+    for(const [x,y,width,height] of state.focus||[]){
+      const rect=document.createElementNS(svg.namespaceURI,'rect');
+      for(const [key,value] of Object.entries({x,y,width,height}))rect.setAttribute(key,value+'%');
+      rect.setAttribute('fill','var(--blue)');
+      rect.setAttribute('stroke','var(--blue)');
+      overlay.append(rect);
+    }
+    if(state.point){
+      const marker=document.createElementNS(svg.namespaceURI,'circle');
+      marker.setAttribute('cx',state.point[0]+'%');
+      marker.setAttribute('cy',state.point[1]+'%');
+      marker.setAttribute('r','5');
+      marker.setAttribute('fill','var(--rust)');
+      marker.setAttribute('stroke','var(--paper)');
+      marker.setAttribute('stroke-width','1.5');
+      overlay.append(marker);
+    }
+    $('caption').textContent=state.text;
+    buttons.forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
+  }
+  select(index);
 }
 'use strict';
 const $ = id => document.getElementById(id);

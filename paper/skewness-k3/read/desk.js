@@ -1,6 +1,26 @@
 'use strict';
 (()=>{
 const desk=$('desk'), paper=$('paperText'), sidebar=$('sidebar');
+// SVG anchors expose an animated href, without HTMLAnchorElement.hash.
+// Use the document base just as the browser would for native navigation.
+function linkURL(link){
+  return link instanceof SVGAElement?new URL(link.getAttribute('href'),link.baseURI):link;
+}
+function displayLabel(target){
+  return (target.id.startsWith('tab:')?'Table ':'Equation ')+target.lastElementChild.textContent;
+}
+for(const link of paper.querySelectorAll('svg.drawing a[href]')){
+  const url=linkURL(link);
+  if(url.origin!==location.origin||url.pathname!==location.pathname||url.search!==location.search||
+     !url.hash||!paper.contains($(url.hash.slice(1))))continue;
+  link.dataset.ref='';
+  const title=link.querySelector('title');
+  if(title){
+    const target=$(url.hash.slice(1));
+    link.setAttribute('aria-label',target.matches('.equation')?displayLabel(target):title.textContent);
+    title.remove(); // The Reader's reference popup replaces the browser tooltip.
+  }
+}
 const small=matchMedia('(max-width:720px)');
 const headings=[...paper.querySelectorAll('h1,h2')];
 // The contents menu also lists parts and subsections. Notation and panes still go by section.
@@ -304,7 +324,7 @@ function createPane(root,api,host){
   function citing(id,known=new Set()){
     const target=$(id),places=new Set();
     for(const link of paper.querySelectorAll('a[data-ref]')){
-      if(link.hash!=='#'+id||target.contains(link))continue;
+      if(linkURL(link).hash!=='#'+id||target.contains(link))continue;
       const key=placeOf(link);
       if(key!==id&&!known.has(key))places.add(key);
     }
@@ -348,12 +368,12 @@ function createPane(root,api,host){
     rows.push(['Cited in','Places that refer to it',citing(id).map(placeLink)]);
     return rows;
   }
-  function showReference(id){
+  function showReference(id,link){
     const target=$(id);
     if(!target||!paper.contains(target))return;
     symbolRef=null;
     reference=id;
-    const {label,name,copy}=describe(target),source=id.startsWith('bib-');
+    const {label,name,copy}=describe(target,true,link),source=id.startsWith('bib-');
     const number=label&&jump(id,label);
     if(number){number.dataset.passage='';number.title='Find this in the paper'}
     const actions=[back(),action(source?'Go to bibliography →':'Go to passage →',()=>visit(()=>{pane(restoreMode);jumpPaper(id)}))];
@@ -361,6 +381,12 @@ function createPane(root,api,host){
     const head=api.paneHead(number,source?copy.childNodes:name,actions);
     head.classList.toggle('entry',source);
     $('citation').replaceChildren(head,...source?[]:[copy],api.relations(referenceRows(target)));
+    pane('ref');
+  }
+  function showMeta(kind){
+    symbolRef=null;
+    const [title,box]=metaCard(kind,true);
+    $('citation').replaceChildren(api.paneHead(null,[title],[back()]),box);
     pane('ref');
   }
   for(const btn of actions)btn.onclick=()=>visit(()=>{
@@ -474,14 +500,13 @@ function createPane(root,api,host){
     pane('ref');
   }
 
-  function navigateLink(link){
-    const id=link.hash.slice(1);
+  function navigateLink(link,id){
     if($(id)&&paper.contains($(id))){
       if(link.closest('.statement h3')&&paper.contains(link))openResult(id,'links');
       else if(link.closest('.equation')&&paper.contains(link))jumpPaper(id);
       else{
         if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
-        showReference(id);
+        showReference(id,link);
       }
       return;
     }
@@ -563,7 +588,7 @@ function createPane(root,api,host){
     highlight(paragraph);scrollToElement(paper,paragraph);
   }
   if(root===document)select(firstKey,'links');
-  return {host,close,configure,save,restore,sync,select,openResult,navigateLink,symbolCard,revealSymbol,showReference,leanStep,refreshNotation,
+  return {host,close,configure,save,restore,sync,select,openResult,navigateLink,symbolCard,revealSymbol,showReference,showMeta,leanStep,refreshNotation,
     get mode(){return mode},get pinned(){return pinned},get current(){return current}};
 }
 
@@ -586,7 +611,7 @@ paper.onscroll=()=>{
   pending=true;requestAnimationFrame(()=>{pending=false;follow()});
 };
 // The number of a place in the paper, its name, and a copy of what stands there.
-function describe(target,full=true){
+function describe(target,full=true,link){
   const id=target.id,title=target.matches('h1,h2,h3,h4'),copy=element('div','','citation-copy');
   const clone=el=>{
     const box=el.cloneNode(true);
@@ -611,7 +636,7 @@ function describe(target,full=true){
   }else{
     copy.append(...clone(target).childNodes);
     // The paper's own links print the number of a figure, a table or an entry.
-    const printed=[...paper.querySelectorAll('a[data-ref]')].find(link=>link.hash==='#'+id&&!target.contains(link))?.textContent;
+    const printed=[...paper.querySelectorAll('a[data-ref]')].find(link=>linkURL(link).hash==='#'+id&&!target.contains(link))?.textContent;
     const heading=target.matches('.statement')&&copy.querySelector('h3');
     if(heading){
       const number=heading.querySelector('a');
@@ -625,7 +650,7 @@ function describe(target,full=true){
       if(text)text.data=text.data.replace(/^\s*\[[^\]]+\]\s*/,'');
       for(const p of copy.querySelectorAll('p'))p.replaceWith(...p.childNodes);
     }else if(target.matches('.equation')){
-      label=(id.startsWith('tab:')?'Table ':'Equation ')+target.lastElementChild.textContent;
+      label=displayLabel(target);
       copy.lastElementChild.remove();
     }
     else{
@@ -634,6 +659,9 @@ function describe(target,full=true){
     }
   }
   for(const el of copy.querySelectorAll('[id]'))el.removeAttribute('id');
+  // Several areas can cite distinct parts of the same numbered result.
+  const citation=link instanceof SVGAElement&&link.getAttribute('aria-label');
+  if(label&&citation&&citation.startsWith(label+','))label=citation;
   return {label,name,copy};
 }
 for(const el of paper.querySelectorAll('.statement')){
@@ -725,24 +753,108 @@ const definitionBox=(entry,spelling)=>notation.definitionBox(entry,spelling,'#'+
     targetPane('ref').showReference(entry.source);
   });
 },scopesAt($(entry.scope)));
+// The byline: the author, the release history of the paper and a note on this Reader. The facts come from the paper's records.
+const paperMeta=JSON.parse(document.getElementById('paperMeta')?.textContent||'{}');
+const longDate=day=>new Date(day+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+function outLink(text,href){
+  const a=element('a',text);
+  a.href=href;
+  if(!href.startsWith('mailto:')){a.target='_blank';a.rel='noopener'}
+  return a;
+}
+const doiLink=(text,doi)=>outLink(text,'https://doi.org/'+doi);
+function priorityBox(priority,versions,full){
+  const box=element('section','','meta-priority'),claim=element('p','');
+  const byVersion=Object.fromEntries(versions.map(v=>[v.version,v]));
+  const surname=(paperMeta.author?.name||'').split(' ').at(-1);
+  claim.append(element('strong',priority.claim));
+  if(priority.detail)claim.append(' '+priority.detail);
+  box.append(claim);
+  // How long the claimed version came before each later work of others that the record names.
+  const key=byVersion[priority.version],day=d=>Date.parse(d+'T00:00:00Z');
+  for(const event of priority.events||[]){
+    if(event.version||day(event.date)<=day(key.date))continue;
+    const gap=Math.round((day(event.date)-day(key.date))/864e5),line=element('p','','meta-before');
+    line.append(`${priority.version} was public ${gap} day${gap===1?'':'s'} before `,outLink(event.who,event.url),
+      ' (',element('span',longDate(event.date),'when'),').');
+    box.append(line);
+  }
+  if(full){
+    const list=element('ol','','meta-timeline');
+    for(const event of priority.events||[]){
+      const own=byVersion[event.version],item=element('li','');
+      item.classList.toggle('key',event.version===priority.version);
+      const when=own?doiLink(longDate(own.date),own.doi):outLink(longDate(event.date),event.url);
+      when.className='when';
+      item.append(when,element('span',own?`${surname}, ${own.version}`:event.who,'who'),element('span',event.what,'what'));
+      list.append(item);
+    }
+    box.append(list);
+  }
+  if(priority.guide)box.append(outLink(priority.guide.text+' ↗',priority.guide.url));
+  return box;
+}
+// [title, body] for a byline target; the full form is the one in the companion pane.
+function metaCard(kind,full){
+  const box=element('div','','paper-meta');
+  if(kind==='author'){
+    const {name,role,email,github,site}=paperMeta.author;
+    box.append(element('p',role,'meta-role'),primaryReader.relations([
+      ['Email','Write to the author',email?[outLink(email,'mailto:'+email)]:[]],
+      ['GitHub','Repositories of the papers and their proofs',github?[outLink(github.replace('https://',''),github)]:[]],
+      ['Research','More about this research',site?[outLink('Papers and guides',site)]:[]]]));
+    return [name,box];
+  }
+  if(kind==='feedback'){
+    box.append(element('p','This interactive Reader is experimental. Reports of errors and suggestions are welcome.'),
+      outLink('Email feedback',paperMeta.feedback));
+    return ['Experimental reader',box];
+  }
+  const {concept,versions,priority}=paperMeta.history,first=versions[0],last=versions.at(-1);
+  const stamp=v=>`${longDate(v.date)} · ${v.version}`;
+  if(priority)box.append(priorityBox(priority,versions,full));
+  box.append(primaryReader.relations([
+    ['First','First published',[doiLink(stamp(first),first.doi)]],
+    ['Latest','The most recent version',last===first?[]:[doiLink(stamp(last),last.doi)]],
+    ['DOI','Always resolves to the latest version',[doiLink(concept,concept)]]]));
+  if(full&&versions.length>1){
+    const all=element('details','','meta-versions'),list=element('ol','');
+    all.append(element('summary',`Version history (${versions.length})`),list);
+    for(const v of [...versions].reverse()){
+      const item=element('li','');
+      item.append(doiLink(v.version,v.doi),' ',element('span',longDate(v.date),'when'));
+      list.append(item);
+    }
+    box.append(all);
+  }
+  return ['Versions',box];
+}
+function showMetaPane(kind){
+  if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
+  targetPane('ref').showMeta(kind);
+}
 const {preview,hidePreview,bindPreviews}=createPeek(peek,link=>{
+  if(link.dataset.meta){
+    const [title,box]=metaCard(link.dataset.meta,false);
+    return [element('small',title),box];
+  }
   if(!menu.hidden)return;
   if(link.hasAttribute('data-notation-symbol')&&!link.matches(symbolSelector))return;
   if(link.matches(symbolSelector)){
     const entry=symbols[link.dataset.symbol];
     return [definitionBox(entry,entry.forms[link.dataset.form])];
   }
-  const id=link.hash.slice(1).replace(/^node\//,''),target=$(id);
+  const id=linkURL(link).hash.slice(1).replace(/^node\//,''),target=$(id);
   if(nodes[id]&&!nodes[id].page)return sourceCard(nodes[id]);
   if(!target||!paper.contains(target)||target.contains(link))return;
-  const {label,name,copy}=describe(target),heading=element('small','');
+  const {label,name,copy}=describe(target,true,link),heading=element('small','');
   heading.append(label,...name.length&&label?[' · ']:[],...name);
   copy.inert=true;
   return [heading,copy];
 });
-bindPreviews(paper,'a[data-ref],[data-symbol]');
+bindPreviews(paper,'a[data-ref],[data-symbol],[data-meta]');
 paper.addEventListener('focusin',e=>{
-  if(e.target.matches('a[data-ref]:focus-visible')&&mouse.matches)preview(e.target);
+  if(e.target.matches(':is(a[data-ref],[data-meta]):focus-visible')&&mouse.matches)preview(e.target);
 });
 paper.addEventListener('focusout',hidePreview);
 sidebar.addEventListener('scroll',hidePreview);
@@ -810,6 +922,8 @@ function binding(e){
   if(e.target.closest('.diagram-symbol')){diagramPreview(e);return}
   const figure=e.target.closest('.enlarge');
   if(figure){enlarge(figure);return}
+  const meta=e.target.closest('[data-meta]');
+  if(meta&&paper.contains(meta)){hidePreview();visit(()=>showMetaPane(meta.dataset.meta));return}
   const symbol=e.target.closest(symbolSelector);
   if(symbol&&paper.contains(symbol)&&!window.getSelection().toString()){
     visit(()=>{
@@ -822,9 +936,11 @@ function binding(e){
   const link=e.target.closest('a');
   if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
   hidePreview();
-  if(!link.hash||link.origin!==location.origin||link.pathname!==location.pathname)return;
+  const url=linkURL(link);
+  if(!url.hash||url.origin!==location.origin||url.pathname!==location.pathname)return;
+  if(link instanceof SVGAElement&&!link.hasAttribute('data-ref'))return;
   e.preventDefault();
-  const id=link.hash.slice(1);
+  const id=url.hash.slice(1);
   if(link.hasAttribute('data-passage')||link.classList.contains('permalink')){
     visit(()=>jumpPaper(id));
     return;
@@ -834,9 +950,9 @@ function binding(e){
     visit(()=>targetPane('ref').showReference(bib));
     return;
   }
-  const type=id.startsWith('lean/')?'lean':id.startsWith('node/')?'links':
+  const type=link instanceof SVGAElement?'ref':id.startsWith('lean/')?'lean':id.startsWith('node/')?'links':
     hasGuide(keyFor(id))||link.closest('.statement h3')?'links':'ref';
-  visit(()=>targetPane(type).navigateLink(link));
+  visit(()=>targetPane(type).navigateLink(link,id));
 }
 desk.addEventListener('click',binding);
 // These are editorial correspondences with individual proof passages.
