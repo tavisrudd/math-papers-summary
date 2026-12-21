@@ -168,14 +168,15 @@ const atlas = {
     "editable_softmax_attention",
     "tropical_missing_information",
     "rare_overlap_sketches",
-    "random_circle_quadrature"
+    "random_circle_quadrature",
+    "attention_observability"
    ],
    "window": [
     0,
     42,
     315
    ],
-   "range": "58–60, 87–88, 90–91"
+   "range": "58–60, 87–88, 90–92"
   },
   "ST": {
    "label": "Sampling distributions",
@@ -953,6 +954,13 @@ const atlas = {
    "area": "AS",
    "n": "91",
    "headline": "The spacing threshold also suffices for exact integration with comparable weights on every survivor."
+  },
+  "attention_observability": {
+   "title": "The Information Revealed by Future Attention Queries",
+   "url": "../paper/attention-observability/",
+   "area": "AS",
+   "n": "92",
+   "headline": "Old values cancel from a paired probe but still affect how accurately it can recover the total weight."
   },
   "ERG": {
    "title": "Ergodis",
@@ -2495,7 +2503,7 @@ const atlas = {
    ],
    [
     "attention_subset_cost",
-    46,
+    65,
     108,
     49,
     30
@@ -2728,6 +2736,13 @@ const atlas = {
     "random_circle_quadrature",
     54,
     77,
+    49,
+    30
+   ],
+   [
+    "attention_observability",
+    0,
+    105,
     49,
     30
    ],
@@ -3328,7 +3343,7 @@ const atlas = {
   "fieldAS": [
    [
     "attention_subset_cost",
-    46,
+    65,
     108,
     49,
     30
@@ -3372,6 +3387,13 @@ const atlas = {
     "random_circle_quadrature",
     54,
     77,
+    49,
+    30
+   ],
+   [
+    "attention_observability",
+    0,
+    105,
     49,
     30
    ]
