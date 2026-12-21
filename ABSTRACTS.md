@@ -471,7 +471,7 @@ A receiver observes power without phase. Five moments can put the weakest of thr
 
 ### Exact Profiles of Greedy Bases under Shared Failures
 
-[PDF](https://tavisrudd.github.io/shared-failure-bases/main.pdf) · [repo](https://github.com/tavisrudd/shared-failure-bases)
+[PDF](https://tavisrudd.github.io/shared-failure-bases/main.pdf) · [repo](https://github.com/tavisrudd/shared-failure-bases) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25474850-blue.svg)](https://doi.org/10.5281/zenodo.25474850) · First public deposit 2026-12-21 ([10.5281/zenodo.25474851](https://doi.org/10.5281/zenodo.25474851))
 
 An edge rejected today may enter tomorrow if a failure removes the edges that blocked it. On four vertices a forest has at most three edges, yet seven different records can appear across the possible failures. Which combinations can occur under one common priority order?
 
