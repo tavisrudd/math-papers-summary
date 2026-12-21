@@ -1,6 +1,15 @@
 'use strict';
 (()=>{
 const desk=$('desk'), paper=$('paperText'), sidebar=$('sidebar');
+// The enlarged view clones the image, so update both copies on each switch.
+function syncDiagramTheme(){
+  const mode=document.documentElement.dataset.theme==='carbon'?'carbon':'atlas';
+  for(const img of document.querySelectorAll('.diagram img[data-atlas][data-carbon]')){
+    if(img.getAttribute('src')!==img.dataset[mode])img.src=img.dataset[mode];
+  }
+}
+syncDiagramTheme();
+new MutationObserver(syncDiagramTheme).observe(document.documentElement,{attributeFilter:['data-theme']});
 // SVG anchors expose an animated href, without HTMLAnchorElement.hash.
 // Use the document base just as the browser would for native navigation.
 function linkURL(link){
