@@ -471,7 +471,7 @@ A receiver observes power without phase. Five moments can put the weakest of thr
 
 ### Polynomial Tests for Albanese Solutions of Regular Matroids
 
-[PDF](https://tavisrudd.github.io/matroid-albanese-lifting/matroid_albanese_lifting.pdf) · [repo](https://github.com/tavisrudd/matroid-albanese-lifting)
+[PDF](https://tavisrudd.github.io/matroid-albanese-lifting/matroid_albanese_lifting.pdf) · [repo](https://github.com/tavisrudd/matroid-albanese-lifting) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25503349-blue.svg)](https://doi.org/10.5281/zenodo.25503349) · First public deposit 2026-12-21 ([10.5281/zenodo.25503350](https://doi.org/10.5281/zenodo.25503350))
 
 Can we decide which color totals are possible without writing down exponentially many edge weights? A sum over trees turns the answer from a short list of tests into a balanced weighting.
 
@@ -577,7 +577,7 @@ Two stores can give the same answer to every query. Replace one record they shar
 
 ### The Information Revealed by Future Attention Queries
 
-[PDF](https://tavisrudd.github.io/attention-observability/main.pdf) · [repo](https://github.com/tavisrudd/attention-observability)
+[PDF](https://tavisrudd.github.io/attention-observability/main.pdf) · [repo](https://github.com/tavisrudd/attention-observability) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25503335-blue.svg)](https://doi.org/10.5281/zenodo.25503335) · First public deposit 2026-12-21 ([10.5281/zenodo.25503336](https://doi.org/10.5281/zenodo.25503336))
 
 A weighted average hides the total weight. Append a new record and the distance the average moves gives a clue to that total. How much can we learn if the answers are noisy? Take 4096 old records and 64 appends per copy with squared radius bound R = 1. Under a Euclidean tolerance the factor in the error bound rises from eight to sixty-four when the old values can have full norm instead of zero. These factors describe the rate up to constants before saturation.
 
@@ -607,7 +607,7 @@ Suppose two laboratories can resolve the same missing distinction. One tests a r
 
 ### Sharp Thresholds for Positive Quadrature on the Circle After Random Sampling and Adversarial Erasures
 
-[PDF](https://tavisrudd.github.io/random-circle-quadrature/main.pdf) · [repo](https://github.com/tavisrudd/random-circle-quadrature)
+[PDF](https://tavisrudd.github.io/random-circle-quadrature/main.pdf) · [repo](https://github.com/tavisrudd/random-circle-quadrature) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25503343-blue.svg)](https://doi.org/10.5281/zenodo.25503343) · First public deposit 2026-12-21 ([10.5281/zenodo.25503344](https://doi.org/10.5281/zenodo.25503344))
 
 Moving one of five equally spaced points can defeat every choice of weights. Why does the longest gap nevertheless predict success for random points?
 
@@ -1013,7 +1013,7 @@ Two errors favor spreading the tests across three registers. Three errors favor 
 
 ### Linear Broadcasts from Quantum Circuits with Odd Prime-Power Phases
 
-[PDF](https://tavisrudd.github.io/phase-deletion/main.pdf) · [Repository](https://github.com/tavisrudd/phase-deletion)
+[PDF](https://tavisrudd.github.io/phase-deletion/main.pdf) · [Repository](https://github.com/tavisrudd/phase-deletion) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25503347-blue.svg)](https://doi.org/10.5281/zenodo.25503347) · First public deposit 2026-12-21 ([10.5281/zenodo.25503348](https://doi.org/10.5281/zenodo.25503348))
 
 Can a sender choose one classical message before learning what each receiver knows or wants to compute?
 
