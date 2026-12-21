@@ -547,7 +547,7 @@ If five pairs suffice to explain a finished answer, why might the cache need six
 
 ### Sharp State Complexity of Editable Softmax Attention
 
-[PDF](https://tavisrudd.github.io/editable-softmax-attention/main.pdf) · [repo](https://github.com/tavisrudd/editable-softmax-attention) · [visual guide](https://tavisrudd.github.io/editable-softmax-attention/visual_proof/editable-guide.pdf)
+[PDF](https://tavisrudd.github.io/editable-softmax-attention/main.pdf) · [repo](https://github.com/tavisrudd/editable-softmax-attention) · [visual guide](https://tavisrudd.github.io/editable-softmax-attention/visual_proof/editable-guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25467633-blue.svg)](https://doi.org/10.5281/zenodo.25467633) · First public deposit 2026-12-21 ([10.5281/zenodo.25467634](https://doi.org/10.5281/zenodo.25467634))
 
 Two stores can give the same answer to every query. Replace one record they share and the answers can separate. How much must a streaming algorithm remember about records that seem interchangeable today? The answer depends on whether the store has room for one more record before anything is deleted.
 
