@@ -9,9 +9,9 @@
 #reader.fano #choices{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.25fr) auto minmax(0,1fr);align-items:center;gap:0 .7em;margin:.5em 0 .7em}
 #reader.fano #choices:empty{display:none}
 .fano #choices button{display:grid;justify-items:center;gap:.15em;min-width:1.6em;padding:.45em .3em;border:1px solid var(--rule);color:var(--blue)}
-.fano #choices b{font-size:1.1em;line-height:1.1;color:var(--ink)}
-.fano #choices span:is(.doubling,.comparison){color:var(--muted);font-size:.9em;font-style:italic;text-align:center}
-.fano #choices span.comparison{color:var(--rust);font-size:1.1em;font-weight:600;font-style:normal}
+.fano #choices b{font-size:var(--fs);line-height:1.1;color:var(--ink)}
+.fano #choices span:is(.doubling,.comparison){color:var(--muted);font-size:var(--fs-note);font-style:italic;text-align:center}
+.fano #choices span.comparison{color:var(--rust);font-size:var(--fs);font-weight:600;font-style:normal}
 .fano #choices [aria-pressed=true]{box-shadow:0 2px var(--rust);color:var(--ink)}
 .fano #choices :disabled{opacity:.5}
 .fano #text>a{display:block;margin:.35em 0;font-size:.92em}
@@ -31,5 +31,5 @@
 #reader.fano .fano-verdict p{margin:0}
 #reader.fano .fano-verdict .sum{margin:.35em 0;text-align:center;color:var(--rust)}
 #reader.fano figcaption span{margin:0}
-.fano :is(.fano-verdict,figcaption) .katex{font-size:1.04em}
+.fano :is(.fano-verdict,figcaption) .katex{font-size:var(--fs)}
 .fano #text:has(>details)::before{content:'In the paper';display:block;margin:.4em 0 .1em;color:var(--muted);font-style:italic}

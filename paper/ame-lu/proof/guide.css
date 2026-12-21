@@ -35,8 +35,7 @@
 .ame-mass span{padding:.9em 0;color:var(--muted);text-align:center}
 .ame-mass :is(.hit,.miss){background:color-mix(in srgb,var(--blue) calc(var(--mass) * .33),transparent);color:var(--ink)}
 .ame-mass .hit{outline:1px solid var(--rust)}
-:root[data-theme=carbon] #paperText img[src*="/ame-"]{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
-:root[data-theme=atlas] #paperText img[src*="/ame-"]{mix-blend-mode:multiply}
+#paperText figure .diagram{max-width:34em;margin-inline:auto}
 /* What converter.py writes: tables and their captions, lists with marks of their own, and diagrams that are not figures. */
 #paperText figure.reading-map{margin:1em 0;overflow-x:auto}
 #paperText figure.reading-map svg{min-width:560px}

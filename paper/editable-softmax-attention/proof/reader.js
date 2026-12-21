@@ -759,7 +759,7 @@ function createGuide($,element,jump,root){
   });
   const steps=profile.visuals, keys=Object.keys(steps);
   const controls=typeof createPlateControls==='function'?createPlateControls($,element):null;
-  function show(id,claim,node){
+  function show(id,claim,node,renderMath){
     key=id;
     const step=steps[key];
     if(!step)return;
@@ -770,11 +770,11 @@ function createGuide($,element,jump,root){
       else a.removeAttribute('aria-current');
     }
     frame=null;
-    $('choices').classList.toggle('controls',!!step.diagram);
+    $('choices').classList.toggle('controls',!!profile.diagrams?.[step.diagram]?.states);
     if(step.diagram){
       const name=step.diagram;
       diagramControls($,element,profile.diagrams[name],selected[name]??0,i=>{selected[name]=i});
-      $('figtitle').textContent='Interactive figure';
+      $('figtitle').textContent=profile.diagrams[name].states?'Interactive figure':'Figure';
       $('kind').textContent='';
     }
     if(step.interactive){
@@ -782,16 +782,15 @@ function createGuide($,element,jump,root){
         frame=element('iframe','');frame.src=step.interactive+'?embed';frame.title=plated?step.title:(step.alt||step.title);
         $('model').replaceChildren(frame);$('figtitle').textContent='Interactive figure';$('kind').textContent='';
       }
-      const full=element('a','Open full page →');
-      full.href=step.interactive;
       if(plated){
         const toggle=element('button',printed?'Use the interactive figure':'Show the printed plate');
-        toggle.type='button';toggle.onclick=()=>{printed=!printed;show(id,claim,node)};
+        toggle.type='button';toggle.onclick=()=>{printed=!printed;show(id,claim,node,renderMath)};
         $('choices').append(toggle);
       }
-      $('choices').append(full);
     }
     controls?.show(step.scene);
+    // Captions may contain TeX from either the statement or the native figure.
+    if($('caption')?.textContent)renderMath?.($('caption'));
     const next=keys[(keys.indexOf(key)+1)%keys.length];
     $('text').append(jump(next,steps[next].title+' →'));
   }
@@ -821,6 +820,10 @@ function diagramControls($,element,spec,index,save){
   }
   svg.setAttribute('role','img');
   $('model').replaceChildren(svg);
+  if(!spec.states){
+    $('caption').textContent=spec.caption;
+    return;
+  }
   const overlay=document.createElementNS(svg.namespaceURI,'g');
   const drawing=document.createElementNS(svg.namespaceURI,'g');
   drawing.id=prefix+'source';
@@ -828,6 +831,8 @@ function diagramControls($,element,spec,index,save){
   const defs=document.createElementNS(svg.namespaceURI,'defs');
   defs.append(drawing);
   svg.append(defs,overlay);
+  const projection=spec.projection;
+  if(projection)$('choices').append(element('span',projection.prompt));
   const buttons=spec.states.map((state,i)=>{
     const button=element('button',state.label);
     button.type='button';
@@ -870,7 +875,31 @@ function diagramControls($,element,spec,index,save){
       marker.setAttribute('stroke-width','1.5');
       overlay.append(marker);
     }
+    for(const [x,y] of state.rings||[]){
+      const ring=document.createElementNS(svg.namespaceURI,'circle');
+      ring.setAttribute('cx',x+'%');
+      ring.setAttribute('cy',y+'%');
+      ring.setAttribute('r','3%');
+      ring.setAttribute('fill','none');
+      ring.setAttribute('stroke','var(--rust)');
+      ring.setAttribute('stroke-width','2');
+      overlay.append(ring);
+    }
     $('caption').textContent=state.text;
+    if(projection){
+      const tuple=row=>row.length===1?String(row[0]):'('+row.join(', ')+')';
+      const table=element('table','');
+      table.className='projection';
+      const head=table.createTHead().insertRow();
+      for(const label of [projection.request,projection.witness])head.append(element('th',label));
+      const body=table.createTBody();
+      projection.tests.forEach(({label,indices},n)=>{
+        const row=body.insertRow();
+        row.append(element('th',label+' '+tuple(indices.map(i=>state.values[i]))));
+        row.insertCell().textContent=state.matches[n].map(tuple).join(', ')||projection.missing;
+      });
+      $('caption').prepend(table);
+    }
     buttons.forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
   }
   select(index);

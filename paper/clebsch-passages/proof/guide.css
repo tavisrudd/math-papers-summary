@@ -15,6 +15,11 @@
 .plate-guide #model svg.drawing{display:block;max-width:100%;height:auto;margin:1em auto}
 .plate-guide .controls{flex-wrap:wrap}
 .plate-guide .controls button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.plate-guide #choices.controls>span{flex-basis:100%}
+.plate-guide #caption .projection{width:100%;border-collapse:collapse;margin:.8em 0}
+.plate-guide #caption .projection :is(th,td){padding:.22em 0;text-align:left;border-bottom:1px solid var(--rule);font-weight:normal}
+.plate-guide #caption .projection thead th{color:var(--blue)}
+.plate-guide #caption .projection th:first-child{padding-right:.6em}
 /* What converter.py writes: tables and their captions, lists with marks of their own, and diagrams that are not figures. */
 #paperText figure.reading-map{margin:1em 0;overflow-x:auto}
 #paperText figure.reading-map svg{min-width:560px}

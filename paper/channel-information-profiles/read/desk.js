@@ -1294,7 +1294,11 @@ function loadLayout(){
   if(['side','stack','paper','notes'].includes(saved.layout))layout(saved.layout);
   refreshStack();
 }
-const start=()=>jumpPaper(location.hash.slice(1)||'paper-start');
+const start=()=>{
+  const id=location.hash.slice(1);
+  // Overview links copied into a new tab retain their node/ prefix.
+  jumpPaper(id.startsWith('node/')?id.slice(5):id||'paper-start');
+};
 window.addEventListener('popstate',e=>restoreVisit(e.state));
 // Native fragment navigation scrolls after popstate. Align it once that finishes.
 window.addEventListener('hashchange',()=>{if(!history.state?.reader)start()});
