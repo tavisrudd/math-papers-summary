@@ -164,14 +164,15 @@ const atlas = {
     "attention_subset_cost",
     "ordered_reconstruction",
     "private_multisampling",
-    "editable_softmax_attention"
+    "editable_softmax_attention",
+    "tropical_missing_information"
    ],
    "window": [
     0,
     42,
     315
    ],
-   "range": "58–60, 87"
+   "range": "58–60, 87–88"
   },
   "ST": {
    "label": "Sampling distributions",
@@ -921,6 +922,13 @@ const atlas = {
    "area": "AS",
    "n": "87",
    "headline": "Above the capacity threshold, the leading bit costs of counts and precision add. For scalar keys the leading cost is determined at every capacity."
+  },
+  "tropical_missing_information": {
+   "title": "How Many Labels Keep EM Fast When Follow-Up Fails?",
+   "url": "../paper/tropical-missing-information/",
+   "area": "AS",
+   "n": "88",
+   "headline": "A finite test identifies a worst failure and gives the optimal exponent of expected labeling cost for a target local EM rate."
   },
   "ERG": {
    "title": "Ergodis",
@@ -2672,6 +2680,13 @@ const atlas = {
     30
    ],
    [
+    "tropical_missing_information",
+    46,
+    139,
+    49,
+    30
+   ],
+   [
     "ERG",
     135,
     696,
@@ -3284,6 +3299,13 @@ const atlas = {
     "editable_softmax_attention",
     121,
     121,
+    49,
+    30
+   ],
+   [
+    "tropical_missing_information",
+    46,
+    139,
     49,
     30
    ]

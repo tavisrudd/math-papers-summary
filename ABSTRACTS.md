@@ -555,6 +555,16 @@ Two stores can give the same answer to every query. Replace one record they shar
 
 ---
 
+### How Many Labels Keep EM Fast When Follow-Up Fails?
+
+[PDF](https://tavisrudd.github.io/tropical-missing-information/main.pdf) · [repo](https://github.com/tavisrudd/tropical-missing-information)
+
+Suppose two laboratories can resolve the same missing distinction. One tests a rare category. The other has to screen a much larger group. How many extra tests must a study budget for if it needs to keep working when either laboratory closes?
+
+> **Abstract.** A study records a category for everyone and obtains exact labels by random follow-up within categories. Which categories should it sample if whole follow-up channels can fail? We study local population expectation–maximization in finite exponential families whose record weights are real powers of a rarity parameter t times positive constants. We give a finite test for the number of modes meeting a prescribed gap threshold after every allowed failure. One row of the test identifies a worst failure. The same rows give the optimal exponent of expected labeling cost. In a three-channel study, allowing one failure raises the minimum setup price from 2 to 5 and changes the label cost from order t³ to order t². With full follow-up, minimum-price selection for a constant gap is fixed-parameter tractable in the dimension and failure budget. Allowing any fixed positive rational power of slowdown makes the decision problem W[1]-hard in the dimension even without failures.
+
+---
+
 ### Minimax Reconstruction of Ordered Families in Total Variation
 
 [PDF](https://tavisrudd.github.io/ordered-reconstruction/main.pdf) · [repo](https://github.com/tavisrudd/ordered-reconstruction) · [visual guide](https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25166997-blue.svg)](https://doi.org/10.5281/zenodo.25166997) · First public deposit 2026-12-13 ([10.5281/zenodo.25166998](https://doi.org/10.5281/zenodo.25166998))
