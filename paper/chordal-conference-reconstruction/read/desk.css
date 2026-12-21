@@ -299,7 +299,7 @@ html:has(.book){overflow:hidden}
 #citation .source-notes summary{color:var(--blue);cursor:pointer}
 #citation .source-notes small{border-top:1px solid var(--rule);padding-top:.55em;margin-top:.65em}
 #citation .source-notes p:last-child{padding-left:.75em;border-left:2px solid var(--rule)}
-:is(#citation .source-context,#map,.paper-overview) .katex{font-size:1.04em;color:var(--math-ink)}
+:is(#citation .source-context,#map,.paper-overview,.term-card) .katex{font-size:1.04em;color:var(--math-ink)}
 
 /* End space must scroll with the paper. Padding forces a minimum pane height. */
 #paperText::after{content:"";display:block;height:40vh}
@@ -333,14 +333,33 @@ html:has(.book){overflow:hidden}
 /* Beside the title: the connections of the whole paper, in place of those of the first result. */
 #companion:not([data-overview]) .paper-overview,#companion[data-overview] #connections #map{display:none}
 .paper-overview .context{line-height:1.45;max-width:62ch}
-.paper-overview .context a{white-space:nowrap}
+.paper-overview>.context a{white-space:nowrap}
 .paper-overview .relations{grid-template-columns:max-content minmax(0,1fr)}
 .paper-overview dd p{margin:0}
 .paper-overview dd p a{display:inline}
 .paper-overview dd button{margin-top:.18em;padding:0;font:inherit;color:var(--blue);text-align:left}
+.paper-overview dd .context{max-width:none}
+.paper-overview dd .context+.context{margin-top:.45em}
 .paper-overview .related{margin:0 0 .4em}
 .paper-overview .related>span{display:block;color:var(--muted)}
 .paper-overview .figure-intro{border-top:1px solid var(--rule);margin-top:1.1em;padding-top:.9em}
 #companion .paper-overview .figure-intro h3{font-size:1.1em;line-height:1.2;margin:0 0 .3em}
 #companion:not([data-featured]) .figure-intro{display:none}
 #companion[data-overview] #connections .spread{border-top:none;margin-top:.2em}
+/* A definition with its pictures, in the hover box and below the figure of the overview. */
+.book .term{padding:0;font:inherit;color:var(--blue);text-decoration:underline dotted;text-underline-offset:.2em}
+#companion:not([data-overview]) .overview-terms{display:none}
+.term-section{border-top:1px solid var(--rule);margin-top:1.4em;padding-top:.9em}
+#companion .term-section h3{font-size:1.1em;line-height:1.2;margin:0 0 .3em}
+.term-card>.context{line-height:1.45;max-width:62ch}
+.term-card .pictures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4em;margin-top:.9em;align-items:start}
+.term-card .context a{white-space:nowrap}
+:is(#peek,.book #connections) .term-card .pictures figure{margin:0;padding:0;background:none;align-self:start}
+.term-card img{display:block;height:12.5em;max-width:100%;object-fit:contain;margin:0 auto}
+.term-card .note{margin:.6em 0 0;font-size:.85em;line-height:1.4;color:var(--muted)}
+#peek:has(.term-card){width:min(36em,92vw);max-height:72dvh}
+#peek .term-card img{height:9.5em}
+/* The card of another paper. */
+#peek:has(.other-paper){width:min(36em,92vw);max-height:60dvh}
+#peek .other-paper h3{font-size:1.1rem;line-height:1.25}
+#peek .other-paper .abstract p{font-size:.95rem;line-height:1.5}

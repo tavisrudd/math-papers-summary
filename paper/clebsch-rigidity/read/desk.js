@@ -161,6 +161,18 @@ function jumpPaper(id){
   destination=id;
   follow();
 }
+// A link to another of our papers shows its title, date and abstract, as the lists of papers do.
+const otherPaper='a[href*="paper/"][href$="/"]',papers=JSON.parse(document.getElementById('papers')?.textContent||'{}');
+function paperCard(link){
+  const record=papers[link.pathname.match(/\/paper\/([\w-]+)\/$/)?.[1]];
+  if(!record)return;
+  const box=element('div','','other-paper'),text=element('div','','abstract');
+  // Both are HTML that the site build made from the paper.
+  text.innerHTML=record.abstract;
+  box.append(Object.assign(element('h3',''),{innerHTML:record.title}),text);
+  window.renderMathInElement?.(box,{throwOnError:false});
+  return [element('small',`${longDate(record.released)} · ${record.pages} pages`),box];
+}
 const panels=[];
 function targetPane(type){
   const match=panels.find(p=>p.mode===type&&!p.pinned)||panels.find(p=>p.mode===type);
@@ -250,10 +262,21 @@ function createPane(root,api,host){
   // Beside the title the connections can be those of the whole paper (overview.py).
   const overview=element('div','','paper-overview');
   $('map').before(overview);
+  // Below the figure: the definitions that its texts use.
+  const definitions=element('div','','overview-terms');
   function showOverview(on){
     on=on&&!!profile.overview;
     if(companion.hasAttribute('data-overview')===on)return;
-    if(on&&!overview.firstChild)fillOverview(overview,api);
+    if(on&&!overview.firstChild){
+      fillOverview(overview,api);
+      for(const name of Object.keys(profile.overview.terms)){
+        const [title,card]=metaCard('term:'+name,true),section=element('div','','term-section');
+        section.dataset.term='term:'+name;
+        section.append(element('h3',title),card);
+        definitions.append(section);
+      }
+      $('connections').append(definitions);
+    }
     companion.toggleAttribute('data-overview',on);
     if(mode==='links')scroller.scrollTop=0;
   }
@@ -268,7 +291,7 @@ function createPane(root,api,host){
     btn.before(group);group.append(btn,add);
   }
   if(root!==document)root.addEventListener('click',binding);
-  bindPreviews(companion,symbolSelector+','+nodeSelector+',.source-links a');
+  bindPreviews(companion,symbolSelector+','+nodeSelector+',.source-links a,.term,[data-source],'+otherPaper);
   api.identifyGuide((el,form,scope)=>identify(el,scope,form));
   // A passage of the paper inside the figure. Its places keep their addresses in the paper itself.
   api.typesetGuide(({html,scopes},box=element('div','','citation-copy'))=>{
@@ -826,6 +849,21 @@ function metaCard(kind,full){
       ['Research','More about this research',site?[outLink('Papers and guides',site)]:[]]]));
     return [name,box];
   }
+  if(kind.startsWith('term:')){
+    const {title,text,pictures,more}=profile.overview.terms[kind.slice(5)],row=element('div','','pictures');
+    for(const {image,alt,caption} of pictures){
+      const figure=element('figure',''),img=element('img',''),note=prose(caption);
+      img.src=image;img.alt=alt;
+      note.className='note';
+      figure.append(img,note);
+      row.append(figure);
+    }
+    const about=prose(text);
+    about.append(' ',outLink(more.text+' ↗',more.url));
+    box.classList.add('term-card');
+    box.append(about,row);
+    return [title,box];
+  }
   if(kind==='feedback'){
     box.append(element('p','This interactive Reader is experimental. Reports of errors and suggestions are welcome.'),
       outLink('Email feedback',paperMeta.feedback));
@@ -850,22 +888,36 @@ function metaCard(kind,full){
   }
   return ['Versions',box];
 }
+// A text of the overview. [words](address) is a link and [words](term:name) opens a definition.
+// The symbols are those of the paper: as at the title, unless the first result gives them a closer meaning.
+function prose(text){
+  const p=element('p','','context');
+  text.split(/\[([^\]]+)\]\((https:\/\/[^\s)]+|term:[\w-]+|(?:result|source):[\w:-]+)\)/).forEach((part,i,parts)=>{
+    if(i%3===0)p.append(part);
+    if(i%3!==1)return;
+    if(parts[i+1].startsWith('result:')){p.append(jump('node/'+parts[i+1].slice(7),part));return}
+    if(parts[i+1].startsWith('source:')){
+      const name=parts[i+1].slice(7),link=outLink(part,profile.overview.sources[name].url);
+      link.dataset.source=name;p.append(link);return;
+    }
+    if(!parts[i+1].startsWith('term:')){p.append(outLink(part,parts[i+1]));return}
+    const term=element('button',part,'term');
+    term.dataset.meta=parts[i+1];
+    term.onclick=()=>{
+      hidePreview();
+      const pane=term.closest('#companion');
+      if(pane)scrollToElement(pane.querySelector('#compScroll'),[...pane.querySelectorAll('.term-section')].find(s=>s.dataset.term===term.dataset.meta));
+    };
+    p.append(term);
+  });
+  notation.render(p,()=>['paper-start',firstKey]);
+  return p;
+}
 // The main results of the paper, its priority, and what stands around it.
 function fillOverview(box,api){
-  const {context,figure,results,priority,guides,related}=profile.overview;
+  const {context,figure,matters,results,priority,guides,related}=profile.overview;
   const result=key=>jump('node/'+key,nodeName(nodes[key]));
   box.append(api.paneHead(null,['Overview'],[]));
-  // The symbols are those of the paper: as at the title, unless the first result gives them a closer meaning.
-  const prose=text=>{
-    const p=element('p','','context');
-    // [words](address) is a link.
-    text.split(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/).forEach((part,i,parts)=>{
-      if(i%3===0)p.append(part);
-      else if(i%3===1)p.append(outLink(part,parts[i+1]));
-    });
-    notation.render(p,()=>['paper-start',firstKey]);
-    return p;
-  };
   if(context)box.append(prose(context));
   // One line here. The claim and its timeline are in the release history.
   const claim=priority&&paperMeta.history.priority,dates=[];
@@ -884,6 +936,7 @@ function fillOverview(box,api){
   box.append(api.relations([
     [results.length>1?'Main results':'Main result','What the paper proves',results.map(result)],
     ['Guides','Illustrated accounts of the proof',reading],
+    ['Why it matters','What the result changes or can be used for',matters.map(prose)],
     ['Priority','When the result was public',dates],
     ['Related','Other papers',related.map(({title,href,relation})=>{
       const item=element('p','','related'),link=element('a','');
@@ -909,6 +962,12 @@ const {preview,hidePreview,bindPreviews}=createPeek(peek,link=>{
     return [element('small',title),box];
   }
   if(!menu.hidden)return;
+  if(link.matches(otherPaper))return paperCard(link);
+  if(link.dataset.source){
+    const {title,citation,text}=profile.overview.sources[link.dataset.source],box=element('div','','source-card');
+    box.append(element('h3',title),element('p',citation,'citation'),prose(text));
+    return [element('small','Source'),box];
+  }
   if(link.hasAttribute('data-notation-symbol')&&!link.matches(symbolSelector))return;
   if(link.matches(symbolSelector)){
     const entry=symbols[link.dataset.symbol];
@@ -922,9 +981,9 @@ const {preview,hidePreview,bindPreviews}=createPeek(peek,link=>{
   copy.inert=true;
   return [heading,copy];
 });
-bindPreviews(paper,'a[data-ref],[data-symbol],[data-meta]');
+bindPreviews(paper,'a[data-ref],[data-symbol],[data-meta],'+otherPaper);
 paper.addEventListener('focusin',e=>{
-  if(e.target.matches(':is(a[data-ref],[data-meta]):focus-visible')&&mouse.matches)preview(e.target);
+  if(e.target.matches(':is(a[data-ref],[data-meta],'+otherPaper+'):focus-visible')&&mouse.matches)preview(e.target);
 });
 paper.addEventListener('focusout',hidePreview);
 sidebar.addEventListener('scroll',hidePreview);
