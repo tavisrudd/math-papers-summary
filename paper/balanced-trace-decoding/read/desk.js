@@ -210,6 +210,7 @@ function addPane(type,key=panels[0].current){
   panels.push(pane);
   if(type==='ref'){pane.select(key,'links');pane.showReference(key)}
   else pane.select(key,type);
+  if(profile.overview)follow();
   refreshStack();
   sidebar.scrollTop=sidebar.scrollHeight;
 }
@@ -246,6 +247,16 @@ function createPane(root,api,host){
   $('connections').append(companion.querySelector('.spread'));
   if(root!==document)$('toggleStack').onclick=()=>layout('paper');
   const actions=companion.querySelectorAll('button[data-pane]');
+  // Beside the title the connections can be those of the whole paper (overview.py).
+  const overview=element('div','','paper-overview');
+  $('map').before(overview);
+  function showOverview(on){
+    on=on&&!!profile.overview;
+    if(companion.hasAttribute('data-overview')===on)return;
+    if(on&&!overview.firstChild)fillOverview(overview,api);
+    companion.toggleAttribute('data-overview',on);
+    if(mode==='links')scroller.scrollTop=0;
+  }
   let pinned=false,current,mode='links',restoreMode='links',reference,symbolRef;
   const close=companion.querySelector('.closePane');
   close.onclick=()=>visit(()=>closePane(host));
@@ -284,6 +295,7 @@ function createPane(root,api,host){
     if(which==='lean')terms();
   }
   function select(id,which){
+    showOverview(false);
     const featured=hasGuide(id);
     if(featured&&api.chapter!==id)show(id,block=>renderBlock(block,document.getElementById(id)));
 
@@ -524,15 +536,17 @@ function createPane(root,api,host){
       }
     }else if(type==='node'){
       if(nodes[key].page)openResult(key,'links');
-      else {inspect(key);pane('links')}
+      else {showOverview(false);inspect(key);pane('links')}
       scroller.scrollTop=0;
     }else if(hasGuide(keyFor(type)))openResult(keyFor(type),'links');
   }
 
-  function sync(key){
+  function sync(key,atTitle){
     if(pinned)return;
     if(mode==='notation')glossary();
-    if(mode!=='ref'&&key&&key!==current)select(key,mode);
+    if(mode==='ref'||!key)return;
+    if(key!==current)select(key,mode);
+    showOverview(atTitle);
   }
   function refreshNotation(){
     if(mode==='notation')glossary($('glossary').dataset.scope);
@@ -552,6 +566,7 @@ function createPane(root,api,host){
   }
   function save(){
     return {
+      overview:companion.hasAttribute('data-overview'),
       mode, current, picked:api.picked, pinned, restoreMode, reference, symbolRef,
       scope:$('glossary').dataset.scope, opened:[...$('glossary').children].flatMap((el,i)=>el.open&&!el.hasAttribute('data-preview')?[i]:[]),
       declaration:api.selection?.name, scroll:scroller.scrollTop,
@@ -564,6 +579,7 @@ function createPane(root,api,host){
     select(state.current,state.mode==='ref'?state.restoreMode:state.mode);
     if(hasGuide(state.current))api.restoreVisual(state.visual);
     if(state.picked!==state.current&&nodes[state.picked])inspect(state.picked);
+    showOverview(state.overview);
     if(claims[state.current]&&state.declaration){
       $('term').value='';declaration(state.declaration);
     }
@@ -604,7 +620,7 @@ function follow(){
     key=createGuide.sections?.[context.id]??profile.sections[context.id];
     if(!key)key=contexts.slice(contexts.indexOf(context)+1).find(el=>el.dataset.for)?.dataset.for;
   }
-  for(const p of panels)p.sync(key);
+  for(const p of panels)p.sync(key,context.id==='paper-start');
 }
 paper.onscroll=()=>{
   if(pending)return;
@@ -763,19 +779,24 @@ function outLink(text,href){
   return a;
 }
 const doiLink=(text,doi)=>outLink(text,'https://doi.org/'+doi);
+// How long the claimed version came before each later work of others that the record names.
+function precedes(priority,versions){
+  const version=versions.find(v=>v.version===priority.version),day=d=>Date.parse(d+'T00:00:00Z');
+  return (priority.events||[]).filter(event=>!event.version&&day(event.date)>day(version.date)).map(event=>{
+    const days=Math.round((day(event.date)-day(version.date))/864e5);
+    return {version,event,gap:`${days} day${days===1?'':'s'}`};
+  });
+}
 function priorityBox(priority,versions,full){
-  const box=element('section','','meta-priority'),claim=element('p','');
+  const box=element('div','','meta-priority'),claim=element('p','');
   const byVersion=Object.fromEntries(versions.map(v=>[v.version,v]));
   const surname=(paperMeta.author?.name||'').split(' ').at(-1);
   claim.append(element('strong',priority.claim));
   if(priority.detail)claim.append(' '+priority.detail);
   box.append(claim);
-  // How long the claimed version came before each later work of others that the record names.
-  const key=byVersion[priority.version],day=d=>Date.parse(d+'T00:00:00Z');
-  for(const event of priority.events||[]){
-    if(event.version||day(event.date)<=day(key.date))continue;
-    const gap=Math.round((day(event.date)-day(key.date))/864e5),line=element('p','','meta-before');
-    line.append(`${priority.version} was public ${gap} day${gap===1?'':'s'} before `,outLink(event.who,event.url),
+  for(const {version,gap,event} of precedes(priority,versions)){
+    const line=element('p','','meta-before');
+    line.append(`${version.version} was public ${gap} before `,outLink(event.who,event.url),
       ' (',element('span',longDate(event.date),'when'),').');
     box.append(line);
   }
@@ -828,6 +849,55 @@ function metaCard(kind,full){
     box.append(all);
   }
   return ['Versions',box];
+}
+// The main results of the paper, its priority, and what stands around it.
+function fillOverview(box,api){
+  const {context,figure,results,priority,guides,related}=profile.overview;
+  const result=key=>jump('node/'+key,nodeName(nodes[key]));
+  box.append(api.paneHead(null,['Overview'],[]));
+  // The symbols are those of the paper: as at the title, unless the first result gives them a closer meaning.
+  const prose=text=>{
+    const p=element('p','','context');
+    // [words](address) is a link.
+    text.split(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/).forEach((part,i,parts)=>{
+      if(i%3===0)p.append(part);
+      else if(i%3===1)p.append(outLink(part,parts[i+1]));
+    });
+    notation.render(p,()=>['paper-start',firstKey]);
+    return p;
+  };
+  if(context)box.append(prose(context));
+  // One line here. The claim and its timeline are in the release history.
+  const claim=priority&&paperMeta.history.priority,dates=[];
+  if(claim){
+    for(const {version,gap,event} of precedes(claim,paperMeta.history.versions)){
+      const line=element('p',`${longDate(version.date)}, ${gap} before `);
+      line.append(outLink(event.who,event.url));
+      dates.push(line);
+    }
+    const more=element('button','Timeline and versions →');
+    more.onclick=()=>visit(()=>showMetaPane('versions'));
+    dates.push(more);
+  }
+  const reading=guides.map(({text,href})=>outLink(text+' ↗',href));
+  if(claim?.guide)reading.push(outLink(claim.guide.text+' ↗',claim.guide.url));
+  box.append(api.relations([
+    [results.length>1?'Main results':'Main result','What the paper proves',results.map(result)],
+    ['Guides','Illustrated accounts of the proof',reading],
+    ['Priority','When the result was public',dates],
+    ['Related','Other papers',related.map(({title,href,relation})=>{
+      const item=element('p','','related'),link=element('a','');
+      // Titles are HTML that the build made from the papers.
+      link.innerHTML=title;link.href=href;
+      item.append(link,element('span',relation));
+      return item;
+    })]]));
+  // The figure below belongs to the first result. Say so, and what it shows.
+  const intro=element('div','','figure-intro'),about=prose(figure?.text||'');
+  about.append(' ',jump('node/'+firstKey,'See '+nodes[firstKey].number+' →'));
+  intro.append(element('h3',figure?.title||'Figure for '+nodes[firstKey].number),about);
+  box.append(intro);
+  window.renderMathInElement?.(box,{macros,throwOnError:false});
 }
 function showMetaPane(kind){
   if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
@@ -1154,6 +1224,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   start();
   loadLayout();
+  if(profile.overview)follow();
   margin.start();
   // Capture committed choices, including drags and keyboard resizing.
   for(const type of ['click','pointerup','keyup'])document.addEventListener(type,saveLayout);

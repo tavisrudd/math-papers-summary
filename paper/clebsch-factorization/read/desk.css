@@ -52,14 +52,12 @@
 .paper-meta p{margin:.35em 0}
 .paper-meta .meta-role{font-style:italic}
 .paper-meta>a{display:inline-block;margin-top:.3em}
-.meta-priority{border-left:3px solid var(--blue);padding:.1em 0 .2em .75em;margin:.4em 0 .7em}
+.meta-priority{margin:.4em 0 .8em}
 .meta-priority>a{display:inline-block;margin-top:.35em}
-.meta-timeline{list-style:none;margin:.6em 0 .2em;padding:0 0 0 1.1em;border-left:1px solid var(--rule)}
-.meta-timeline li{position:relative;margin:0 0 .6em}
-.meta-timeline li::before{content:'';position:absolute;left:calc(-1.1em - 5px);top:.45em;width:7px;height:7px;border:1.5px solid var(--blue);border-radius:50%;background:var(--paper)}
-.meta-timeline li.key .when{font-weight:700}
-.meta-timeline .who{display:block}
-.meta-timeline .what{display:block;color:var(--muted)}
+.meta-timeline{list-style:none;margin:.7em 0 .3em;padding:0}
+.meta-timeline li{display:grid;grid-template-columns:9.2em minmax(0,1fr);gap:0 .9em;margin:0 0 .35em}
+.meta-timeline li.key .when{font-weight:600}
+.meta-timeline .what{grid-column:2;color:var(--muted)}
 .meta-versions{margin-top:.8em}
 .meta-versions summary{cursor:pointer}
 .meta-versions ol{list-style:none;padding:0;margin:.4em 0 0;max-height:22em;overflow:auto}
@@ -301,7 +299,7 @@ html:has(.book){overflow:hidden}
 #citation .source-notes summary{color:var(--blue);cursor:pointer}
 #citation .source-notes small{border-top:1px solid var(--rule);padding-top:.55em;margin-top:.65em}
 #citation .source-notes p:last-child{padding-left:.75em;border-left:2px solid var(--rule)}
-:is(#citation .source-context,#map) .katex{font-size:1.04em;color:var(--math-ink)}
+:is(#citation .source-context,#map,.paper-overview) .katex{font-size:1.04em;color:var(--math-ink)}
 
 /* End space must scroll with the paper. Padding forces a minimum pane height. */
 #paperText::after{content:"";display:block;height:40vh}
@@ -330,6 +328,19 @@ html:has(.book){overflow:hidden}
 #citation figcaption{max-width:none;margin:.4em 0 0}
 #citation figcaption>p:first-of-type{display:inline}
 #citation figure{margin:0}
-.meta-priority .meta-before{font-weight:600}
 #peek:has(.meta-priority){max-width:min(46em,92vw)}
 .meta-before a,.meta-before .when{white-space:nowrap}
+/* Beside the title: the connections of the whole paper, in place of those of the first result. */
+#companion:not([data-overview]) .paper-overview,#companion[data-overview] #connections #map{display:none}
+.paper-overview .context{line-height:1.45;max-width:62ch}
+.paper-overview .context a{white-space:nowrap}
+.paper-overview .relations{grid-template-columns:max-content minmax(0,1fr)}
+.paper-overview dd p{margin:0}
+.paper-overview dd p a{display:inline}
+.paper-overview dd button{margin-top:.18em;padding:0;font:inherit;color:var(--blue);text-align:left}
+.paper-overview .related{margin:0 0 .4em}
+.paper-overview .related>span{display:block;color:var(--muted)}
+.paper-overview .figure-intro{border-top:1px solid var(--rule);margin-top:1.1em;padding-top:.9em}
+#companion .paper-overview .figure-intro h3{font-size:1.1em;line-height:1.2;margin:0 0 .3em}
+#companion:not([data-featured]) .figure-intro{display:none}
+#companion[data-overview] #connections .spread{border-top:none;margin-top:.2em}
