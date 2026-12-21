@@ -557,7 +557,7 @@ Two stores can give the same answer to every query. Replace one record they shar
 
 ### How Many Labels Keep EM Fast When Follow-Up Fails?
 
-[PDF](https://tavisrudd.github.io/tropical-missing-information/main.pdf) · [repo](https://github.com/tavisrudd/tropical-missing-information)
+[PDF](https://tavisrudd.github.io/tropical-missing-information/main.pdf) · [repo](https://github.com/tavisrudd/tropical-missing-information) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25473335-blue.svg)](https://doi.org/10.5281/zenodo.25473335) · First public deposit 2026-12-21 ([10.5281/zenodo.25473336](https://doi.org/10.5281/zenodo.25473336))
 
 Suppose two laboratories can resolve the same missing distinction. One tests a rare category. The other has to screen a much larger group. How many extra tests must a study budget for if it needs to keep working when either laboratory closes?
 
