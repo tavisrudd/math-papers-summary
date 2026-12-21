@@ -753,9 +753,9 @@ function searchableMenu({bar,button,menu,filter,list,pane,hidePreview,hover=[but
 function createGuide($,element,jump,root){
   const model=$('model'),controls=$('choices'),caption=$('caption');
   const lessons={
-    window:['Near zero, doubling the tolerance roughly doubles the probability','The central window','local expansion',
-      'Take six independent observations from one normal distribution. Subtract the sample mean and divide the centered third moment by the second moment raised to the power 3/2. This is the signed skewness G.',
-      'Symmetry alone gives equal chances of positive and negative skewness. The height d tells us how often G is close to zero. The paper proves d = 0.68910… and gives its exact value as a product of Gamma values.',
+    window:['Near zero, doubling the tolerance roughly doubles the probability','The corner at zero','local approximation',
+      'Take six independent observations from one normal distribution. Subtract the sample mean and divide the centered third moment by the second moment raised to the power 3/2. This is the signed skewness \\(G\\).',
+      'Symmetry alone gives equal chances of positive and negative skewness. The height \\(d\\) tells us how often \\(G\\) is close to zero. The paper proves \\(d=0.68910\\ldots\\) and gives its exact value as a product of Gamma values. The slopes give the first correction.',
       'cor:corner'],
     nodes:['Twenty critical samples give ten nodes','Three against three','exact partitions',
       'Centering and normalizing leaves a point on a four-dimensional sphere. At zero skewness, the critical samples have three equal positive entries and three equal negative entries. The first variation vanishes because all six squares agree.',
@@ -801,11 +801,12 @@ function createGuide($,element,jump,root){
     mark();
   }
   function slider(name,min,max,step,format,paint){
-    const label=element('label','','track'),input=element('input'),out=element('output');
+    const label=element('label','','track'),input=element('input'),out=element('output'),title=element('span');
+    title.innerHTML=name.replace(/ ([a-z])$/,' <i>$1</i>');
     Object.assign(input,{type:'range',min,max,step,value:state});
     function update(){state=+input.value;out.value=format(state);paint(state)}
     input.oninput=update;
-    label.append(name,input,out);controls.append(label);update();
+    label.append(title,input,out);controls.append(label);update();
   }
   function choose(names,paint){
     const buttons=names.map((name,i)=>{
@@ -817,16 +818,28 @@ function createGuide($,element,jump,root){
     }
     select(state);
   }
+  const it=name=>`<tspan font-style="italic">${name}</tspan>`;
   function windowPlot(h){
-    const d=.68910, X=t=>195+1160*t, Y=t=>39+Math.abs(t)*960;
-    let g=line(27,185,365,185)+line(195,23,195,192,soft,1,'4 4');
-    g+=path(`M${X(-h)} 185 V${Y(h)} L195 39 L${X(h)} ${Y(h)} V185Z`,red,1,red,'fill-opacity=".15"');
-    g+=path('M32.6 173.4 L195 39 L357.4 173.4',blue,2.5)+text(195,19,'d = 0.68910…',blue,'d','intro');
-    g+=text(83,52,'+5/12',soft)+text(306,52,'−5/12',soft)+text(375,191,'G',ink,'G','intro');
-    g+=line(X(-h),199,X(h),199,red,2)+text(X(-h)-12,219,'−h',red,'h','intro')+text(X(h)+10,219,'h',red,'h','intro');
-    g+=text(195,257,'2hd ≈ '+(200*h*d).toFixed(2)+'%',blue);
-    picture(272,g,'Magnified corner of the density with a shaded interval around zero');
-    caption.textContent='The shaded band marks |G| < h. The vertical axis is magnified near the peak. The two tangents give the one-sided slopes.';
+    const d=.68910, X=t=>200+1000*t, Y=t=>39+Math.abs(t)*960, level=v=>39+(d-v)*2304;
+    const floor=185;
+    // The axis starts near 0.63, far above zero, so the shading marks an interval and not an area.
+    let g=line(27,floor,365,floor)+line(200,23,200,192,soft,1,'4 4')+line(27,30,27,floor-14)+path(`M27 ${floor-14} l-5 3 l10 4 l-10 4 l5 3`,soft,1);
+    for(const v of [.68,.66,.64])g+=line(24,level(v),30,level(v))+`<text x="34" y="${level(v)+5}" fill="${soft}" text-anchor="start">${v.toFixed(2)}</text>`;
+    g+=`<rect x="${X(-h)}" y="30" width="${X(h)-X(-h)}" height="${floor-30}" fill="${red}" fill-opacity=".12"/>`;
+    g+=line(X(-h),30,X(-h),floor,red)+line(X(h),30,X(h),floor,red);
+    g+=path(`M${X(-.135)} ${Y(.135)} L200 39 L${X(.135)} ${Y(.135)}`,blue,2.2,'none','stroke-dasharray="7 4"')+dot(200,39,3.5);
+    g+=text(200,17,it('d')+' = 0.68910…',blue,'d','intro');
+    g+=text(150,138,'slope 5/12',soft)+text(250,138,'slope −5/12',soft)+text(376,191,it('G'),ink,'G','intro');
+    g+=text(X(-h),208,'−'+it('h'),red,'h','intro')+text(X(h),208,it('h'),red,'h','intro');
+    picture(214,g,'Two tangents meeting in a corner at zero, on a cut vertical axis, with the interval from −h to h marked');
+    const flat=2*h*d,bent=flat-5*h*h/12,percent=p=>(100*p).toFixed(2)+'%';
+    const table=element('table','','window-sums');
+    table.innerHTML=`<caption>Probability that |<i>G</i>| &lt; <i>h</i></caption>`+
+      `<tr><th>From the height alone</th><td>2<i>dh</i></td><td>${percent(flat)}</td></tr>`+
+      `<tr><th>With the corner</th><td>2<i>dh</i> − (5/12)<i>h</i>²</td><td>${percent(bent)}</td></tr>`+
+      `<tr class="cost"><th>What the corner costs</th><td>(5/12)<i>h</i>²</td><td>${percent(5*h*h/12)}</td></tr>`;
+    model.append(table);
+    caption.innerHTML='The band marks the interval |<i>G</i>| &lt; <i>h</i>. Its area is not the probability, because the vertical axis is cut. The dashed lines are the tangents at zero. The density itself is not a triangle.';
   }
   // One representative of each antipodal pair has entry six positive.
   const pairs=[];
@@ -954,7 +967,7 @@ function createGuide($,element,jump,root){
     controls.replaceChildren();
     const degrees=v=>signed(v)+'°';
     switch(scene){
-      case 'window':slider('Tolerance h',1,50,1,v=>(v/1000).toFixed(3),v=>windowPlot(v/1000));break;
+      case 'window':slider('Tolerance h',5,120,5,v=>(v/1000).toFixed(3),v=>windowPlot(v/1000));break;
       case 'nodes':nodes(state);break;
       case 'quartic':slider('Angle',-90,90,1,degrees,quartic);break;
       case 'resolve':slider('Direction',-50,50,1,degrees,resolve);break;
@@ -963,13 +976,13 @@ function createGuide($,element,jump,root){
       case 'bounds':slider('Exponent k',-2,2,1,signed,bounds);break;
     }
   }
-  function show(key,claim,node){
+  function show(key,claim,node,renderMath){
     const step=profile.visuals[key];
     scene=step?.scene;
     if(!step)return;
     if(!scene)return showPlate($,element,step,node);
     const plate=step.plate;
-    state={window:10,nodes:3,quartic:23,resolve:25,lattice:3,primes:0,bounds:0}[scene];
+    state={window:100,nodes:3,quartic:23,resolve:25,lattice:3,primes:0,bounds:0}[scene];
     const [title,heading,kind,intro,lesson,next]=lessons[scene];
     $('number').textContent=node.number;
     $('page').href=pdf(node.page);$('page').textContent='Paper · p. '+node.page+' ↗';
@@ -993,6 +1006,7 @@ function createGuide($,element,jump,root){
       const p=element('p');p.append(jump('node/central-intervals','Verification record →'));$('text').append(p);
     }
     $('text').append(jump(next,lessons[profile.visuals[next].scene][1]+' →'));
+    renderMath?.($('text'));
     draw();
   }
   return {show,identify(fn){identify=fn;if(scene)mark()},save:()=>({scene,state}),restore(s){if(scene&&s?.scene===scene){state=s.state;draw()}}};

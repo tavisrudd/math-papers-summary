@@ -790,6 +790,28 @@ function createGuide($,element,jump,root){
     ['P⁴','\\PP^4',9,[[1,1,1,1,1]]]
   ];
   const formula=(tex,box)=>window.katex?.render(tex,box,{macros:{...profile.macros},throwOnError:false});
+  const count=rows=>rows.flat().filter(rank=>rank===2).length;
+  // What the boxes of each step mean. A pair is a formula and its plain form.
+  const meanings=[
+    ['Each box is a block of quantum multiplication, and its rank is its dimension. A rank-two block is counted when its leading term is nonzero with square zero and its two exponents do not differ by an integer. Here the exponents are ',['-\\tfrac16','−1/6'],' and ',['-\\tfrac56','−5/6'],'. They differ by ',['\\tfrac23','2/3'],', so the block counts.'],
+    ['Quantum multiplication on ',['\\PP^1','P¹'],' has two eigenvalues. Each gives a copy of the blocks of ',['X','X'],', one in each row. The exponents stay the same, so the count doubles.'],
+    ['Quantum multiplication has five distinct eigenvalues. Every block has rank one, so nothing is counted.']
+  ];
+  function rich(box,parts){
+    box.replaceChildren(...parts.map(part=>{
+      if(typeof part==='string')return part;
+      const el=element('span',part[1]);formula(part[0],el);return el;
+    }));
+    return box;
+  }
+  // The end of the argument stays in view at every step.
+  function verdict(){
+    const box=element('div','','fano-verdict'),sum=element('p','2 = I(X × P¹) = I(P⁴) = 0','sum');
+    formula('2=I_{\\mathrm{exp}}(X\\times\\PP^1)=I_{\\mathrm{exp}}(\\PP^4)=0',sum);
+    box.append(rich(element('p',''),['Birational fourfolds have the same count. If ',['X\\times\\PP^1','X × P¹'],' were rational, it would be birational to ',['\\PP^4','P⁴'],', and then']),
+      sum,element('p','which is impossible.'));
+    return box;
+  }
   function diagram(i){
     step=i;
     const [label,tex,n,rows]=stages[i];
@@ -820,21 +842,24 @@ function createGuide($,element,jump,root){
       });
     });
     model.replaceChildren(svg);
-    formula('I_{\\mathrm{exp}}('+tex+')='+rows.flat().filter(rank=>rank===2).length,$('kind'));
+    rich($('caption'),meanings[i]);
+    formula('I_{\\mathrm{exp}}('+tex+')='+count(rows),$('kind'));
     annotate?.($('kind'),'I_{\\mathrm{exp}}','sec:cubic-proof');
-    $('caption').textContent='';
-    for(const [j,b] of [...choices.children].entries()){
+    for(const [j,b] of [...choices.querySelectorAll('button')].entries()){
       b.setAttribute('aria-pressed',i===j);
       if(text.children[j])text.children[j].open=i===j;
     }
   }
   function showStages(steps){
-    $('figtitle').textContent='Rank-two blocks';
+    $('figtitle').textContent='Selected rank-two blocks';
     stages.forEach(([label,tex],i)=>{
       // The buttons name the spaces as the paper does. They alone choose the step, and its text follows.
-      const control=button(label,()=>diagram(i));
-      control.setAttribute('aria-label',label);
-      formula(tex,control);
+      // The first arrow says where the two comes from. The second sign is what proves irrationality.
+      if(i)choices.append(i===1?element('span','doubles →','doubling'):element('span','≠','comparison'));
+      const control=button('',()=>diagram(i)),name=element('span',label),blocks=count(stages[i][3]);
+      control.setAttribute('aria-label',label+', selected blocks: '+blocks);
+      formula(tex,name);
+      control.append(name,element('b',blocks));
       if(!steps)return;
       const step=steps[i];
       const item=element('details',''),summary=element('summary',step.title);
@@ -844,6 +869,15 @@ function createGuide($,element,jump,root){
       if(typeset)item.append(typeset(step));
       text.append(item);
     });
+    if(steps){
+      const end=jump('subsec:projective-endpoint','Read the end of the proof in the paper →');
+      end.dataset.passage='';
+      // The proof page has no manuscript of its own. Its link to the Reader gives the address.
+      if(!document.getElementById('paperText'))
+        end.href=document.querySelector('a[href*="/read/"]').getAttribute('href').split('#')[0]+end.hash;
+      const line=element('p','','end');line.append(end);text.append(line);
+    }
+    $('caption').after(verdict());
     diagram(1);
   }
   function show(key,claim,node){
@@ -851,6 +885,7 @@ function createGuide($,element,jump,root){
     $('seeLean').textContent=claim.coverage==='fragment'?'Lean fragment ↓':'Conditional deduction in Lean ↓';
     $('status').textContent=node.number+' · '+claim.coverage.replaceAll('_',' ');
     choices.replaceChildren();text.replaceChildren();
+    $('caption').textContent='';$('caption').parentElement.querySelector('.fano-verdict')?.remove();
     for(const key of ['symbol','form'])delete $('kind').dataset[key];
     $('kind').removeAttribute('aria-label');
     step=null;

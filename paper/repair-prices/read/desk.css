@@ -94,7 +94,7 @@
 #paperText .series-verse td{border:0;padding:.1em .5em;vertical-align:baseline}
 #paperText .series-verse td:first-child{font-size:var(--fs-small)}
 #paperText a:not(.node-diagram a,.drawing a):hover{text-decoration:underline}
-#compScroll{padding:.55em var(--edge) 1em}
+#compScroll{--side-edge:var(--edge);padding:.55rem var(--side-edge) 1em}
 .current{justify-content:space-between;align-items:baseline}
 .current button{text-align:left;font:1.02em/1.25 'STIX Two Text',serif}
 .current a{white-space:nowrap}
@@ -137,6 +137,7 @@
 }
 @container side (max-width:550px){
  #compScroll,.tools{padding-inline:14px}
+ #compScroll{--side-edge:14px}
  .tools{gap:.85em;font-size:16px}
  .tools button,.current a{font-size:13px}
  .book #reader .controls{font-size:15px}
@@ -247,7 +248,12 @@ html:has(.book){overflow:hidden}
 /* The title stays in view, so that every link below it is read as belonging to that result. */
 #companion #connections .proofgrid,#companion #connections #map{display:contents}
 #companion[data-pane=links] .current{display:none}
-#companion .result-head{position:sticky;top:0;z-index:1;margin-top:0;padding-top:.15em;background:var(--side)}
+/* The heading of a pane covers the padding above it and beside it, so no text shows around it. */
+#companion .result-head{position:sticky;top:-.55rem;z-index:2;margin:-.55rem calc(-1*var(--side-edge)) .7em;padding:calc(.55rem + .15em) var(--side-edge) 0;border-bottom:0;background:var(--side);transition:box-shadow .15s}
+#companion .result-head::after{content:'';display:block;margin-top:.55em;border-bottom:1px solid var(--rule)}
+#companion[data-scrolled] .result-head{box-shadow:0 6px 11px -4px #3a352a55}
+:root[data-theme=carbon] #companion[data-scrolled] .result-head,:host-context([data-theme=carbon]) #companion[data-scrolled] .result-head{box-shadow:0 8px 11px -6px #000c}
+@media(prefers-reduced-motion:reduce){#companion .result-head{transition:none}}
 #companion #reader #connections{margin:0}
 #companion #connections .spread{border-top:1px solid var(--rule);margin-top:.9em;padding-top:.5em}
 #companion #connections .spread .legend,#companion #connections .spread .legend>span:first-child{color:var(--muted);font:italic .9375rem/1.4 'STIX Two Text',Georgia,serif;letter-spacing:normal;text-transform:none}
@@ -299,7 +305,7 @@ html:has(.book){overflow:hidden}
 #citation .source-notes summary{color:var(--blue);cursor:pointer}
 #citation .source-notes small{border-top:1px solid var(--rule);padding-top:.55em;margin-top:.65em}
 #citation .source-notes p:last-child{padding-left:.75em;border-left:2px solid var(--rule)}
-:is(#citation .source-context,#map,.paper-overview,.term-card) .katex{font-size:1.04em;color:var(--math-ink)}
+:is(#citation .source-context,#map,.paper-overview,.overview-terms,.term-card) .katex{font-size:1.04em;color:var(--math-ink)}
 
 /* End space must scroll with the paper. Padding forces a minimum pane height. */
 #paperText::after{content:"";display:block;height:40vh}
@@ -336,21 +342,21 @@ html:has(.book){overflow:hidden}
 .paper-overview>.context a{white-space:nowrap}
 .paper-overview .relations{grid-template-columns:max-content minmax(0,1fr)}
 .paper-overview dd p{margin:0}
+.paper-overview .scope-note{color:var(--muted);margin-bottom:.3em}
+.figure-intro .context a{white-space:nowrap}
 .paper-overview dd p a{display:inline}
 .paper-overview dd button{margin-top:.18em;padding:0;font:inherit;color:var(--blue);text-align:left}
-.paper-overview dd .context{max-width:none}
-.paper-overview dd .context+.context{margin-top:.45em}
-.paper-overview .related{margin:0 0 .4em}
-.paper-overview .related>span{display:block;color:var(--muted)}
-.paper-overview .figure-intro{border-top:1px solid var(--rule);margin-top:1.1em;padding-top:.9em}
-#companion .paper-overview .figure-intro h3{font-size:1.1em;line-height:1.2;margin:0 0 .3em}
+.overview-matters .context{max-width:none;line-height:1.45}
+.overview-matters .context+.context{margin-top:.6em}
+.book .related{margin:0 0 .55em}
+.related>span{display:block;color:var(--muted)}
+.book :is(.figure-intro,.overview-matters,.overview-related,.term-section){border-top:1px solid var(--rule);margin:1.3em 0 0;padding:.9em 0 0}
+#companion :is(.figure-intro,.overview-matters,.overview-related,.term-section) h3{font-size:1.1em;line-height:1.2;margin:0 0 .35em}
 #companion:not([data-featured]) .figure-intro{display:none}
 #companion[data-overview] #connections .spread{border-top:none;margin-top:.2em}
 /* A definition with its pictures, in the hover box and below the figure of the overview. */
 .book .term{cursor:pointer;color:var(--blue);text-decoration:underline dotted;text-underline-offset:.2em}
 #companion:not([data-overview]) .overview-terms{display:none}
-.term-section{border-top:1px solid var(--rule);margin-top:1.4em;padding-top:.9em}
-#companion .term-section h3{font-size:1.1em;line-height:1.2;margin:0 0 .3em}
 .term-card>.context{line-height:1.45;max-width:62ch}
 .term-card .pictures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4em;margin-top:.9em;align-items:start}
 .term-card .context a{white-space:nowrap}
@@ -359,7 +365,16 @@ html:has(.book){overflow:hidden}
 .term-card figure:only-child{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.4em;align-items:center}
 .term-card figure:only-child .note{margin:0;max-width:19em}
 :is(#peek,.book #connections) .term-card .pictures figure{margin:0;padding:0;background:none;align-self:start}
-.term-card img{display:block;height:12.5em;max-width:100%;object-fit:contain;margin:0 auto}
+.term-card .frame{position:relative;width:fit-content;margin:0 auto}
+.term-card img{display:block;height:12.5em;max-width:100%;object-fit:contain}
+.term-card h4{font-size:1em;font-weight:600;line-height:1.25;margin:0 0 .5em}
+.term-card .frame svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.term-card .frame path{stroke:var(--rust);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.term-card .point{position:absolute;width:7px;height:7px;margin:-4px 0 0 -4px;border:1.5px solid var(--rust);border-radius:50%;background:var(--paper)}
+#reader .term-card .mark{position:absolute;top:0;left:0;margin:0;color:var(--rust);font-size:.9em;line-height:1.2}
+#reader .term-card .mark.right,#peek .term-card .mark.right{left:auto;right:0}
+#peek .term-card .mark{position:absolute;top:0;color:var(--rust);font-size:.9em}
+.term-section>.context{line-height:1.45;max-width:none;margin-bottom:.8em}
 .term-card .note{margin:.6em 0 0;font-size:.85em;line-height:1.4;color:var(--muted)}
 #peek:has(.term-card){width:min(36em,92vw);max-height:72dvh}
 #peek .term-card img{height:9.5em}

@@ -28,6 +28,9 @@
 .ame-grid .observed{color:var(--blue);font-weight:600}
 .ame-guide :is(#choices,#model) button[aria-pressed=true]{box-shadow:inset 0 -2px var(--rust);background:color-mix(in srgb,var(--rust) 8%,transparent);color:var(--ink)}
 .ame-guide .ame-result{font-size:var(--fs);text-align:center;margin-top:.65em;color:var(--blue);font-variant-numeric:tabular-nums}
+.ame-guide .ame-result+.ame-result{margin-top:.2em}
+.ame-guide #text .katex{font-size:1.04em}
+.ame-guide .ame-result.beyond{color:var(--rust)}
 .ame-guide .ame-mass{font:var(--fs-mono) var(--mono);grid-template-columns:.8fr repeat(3,1fr)}
 .ame-mass span{padding:.9em 0;color:var(--muted);text-align:center}
 .ame-mass :is(.hit,.miss){background:color-mix(in srgb,var(--blue) calc(var(--mass) * .33),transparent);color:var(--ink)}

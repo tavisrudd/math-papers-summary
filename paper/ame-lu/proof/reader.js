@@ -756,8 +756,8 @@ function createGuide($,element,jump,root){
   let scene,state,annotate,update;
   const lessons={
     round:['Within distance ¼, an exact Clifford conversion exists','One rotated qutrit','exact example',
-      'Give the first level of one qutrit a phase θ. Its marginal is maximally mixed, so the overlap with the original state has magnitude |2 + exp(iθ)| / 3.',
-      'Here the identity is an exact Clifford correction at every angle. The theorem goes further. Within distance ¼ it guarantees an exact conversion even for two different stabilizer AME states, regardless of dimension or party count.'],
+      'Give the first level of one qutrit a phase \\(\\theta\\). Its marginal is maximally mixed, so the overlap with the original state has magnitude \\(\\lvert 2+e^{i\\theta}\\rvert/3\\).',
+      'Here the identity is an exact Clifford correction at every angle. The theorem goes further. Within distance ¼ it guarantees an exact conversion even for two different stabilizer AME states, in every prime-power dimension and for every even number of parties from four up.'],
     cut:['Every pair of sites is maximally mixed','Four qutrits','exact state',
       'Each of the nine terms has amplitude ⅓ and labels (x, y, x + y, x + 2y) modulo three. Choose a pair of sites. Each possible pair of values selects exactly one term.',
       'The complementary pair also distinguishes all nine terms. Tracing it out kills every cross term, leaving equal weights of 1/9. This verifies maximal mixing. The proposition then uses the stabilizer structure to recover all nine Weyl labels at each site of a triple.'],
@@ -814,22 +814,33 @@ function createGuide($,element,jump,root){
     const hand=line(draw,cx,cy,cx,cy,'rust');
     const tip=draw('circle',{r:5,class:'point'});
     draw('text',{x:104,y:207},'Phase of level 0');
-    draw('text',{x:307,y:50},'Ray distance');
-    const value=draw('text',{x:307,y:93,class:'value'});
-    line(draw,220,122,394,122,'base');
-    const bar=line(draw,220,122,220,122,'fill');
-    line(draw,292.5,106,292.5,138,'rust');
-    draw('text',{x:292.5,y:162},'¼');
-    const out=range('angle','Phase angle',0,75,1,'θ');
-    const note=result();
+    // Two gauges with their own scales: the distance, and the squared correction beside its bound.
+    const X=220,W=174,gauge=y=>line(draw,X,y,X+W,y,'base');
+    const name=(y,label)=>draw('text',{x:X,y,'text-anchor':'start'},label);
+    const reading=y=>draw('text',{x:X+W,y,'text-anchor':'end',class:'value'});
+    name(26,'Ray distance ε');const value=reading(26);
+    gauge(46);const bar=line(draw,X,46,X,46,'fill');
+    const quarter=X+W*.25/.42;
+    line(draw,quarter,34,quarter,58,'rust');draw('text',{x:quarter,y:76},'¼');
+    name(120,'Squared correction');const squared=reading(120);
+    gauge(140);const used=line(draw,X,140,X,140,'fill');
+    const limit=line(draw,X,128,X,152,'rust'),bound=draw('text',{x:X,y:170});
+    const out=range('angle','Phase angle',0,50,1,'θ');
+    const exact=result(),note=result();
+    exact.textContent='The identity is an exact conversion here at every angle.';
     update=()=>{
       const t=state.angle*Math.PI/180,x=cx+r*Math.cos(t),y=cy-r*Math.sin(t);
       hand.setAttribute('x2',x);hand.setAttribute('y2',y);tip.setAttribute('cx',x);tip.setAttribute('cy',y);
-      const e=Math.sqrt(2-2*Math.hypot(2+Math.cos(t),Math.sin(t))/3);
-      out.value=state.angle+'°';value.textContent='ε = '+e.toFixed(3);
-      bar.setAttribute('x2',220+174*e/.6);
-      note.textContent=e<=.25?'Within the guarantee':'Beyond the sufficient threshold';
-      $('caption').textContent=e<=.25?'The squared correction here is '+(e*e).toFixed(4)+'. The theorem allows up to '+(4*e*e/3).toFixed(4)+'.':'The bound no longer decides the question. An exact correction still exists in this example.';
+      const square=Math.max(0,2-2*Math.hypot(2+Math.cos(t),Math.sin(t))/3),e=Math.sqrt(square),within=e<=.25;
+      const along=v=>X+W*v/.17,edge=along(4*square/3);
+      out.value=state.angle+'°';value.textContent=e.toFixed(3);squared.textContent=square.toFixed(4);
+      bar.setAttribute('x2',X+W*e/.42);used.setAttribute('x2',along(square));
+      limit.setAttribute('x1',edge);limit.setAttribute('x2',edge);
+      bound.setAttribute('x',Math.max(X+44,edge));bound.textContent=within?'at most '+(4*square/3).toFixed(4):'';
+      limit.style.display=within?'':'none';
+      note.classList.toggle('beyond',!within);
+      note.textContent=within?'Within ¼ the theorem guarantees one, with this bound.':'Beyond ¼ the theorem no longer promises one.';
+      $('caption').textContent=within?'The bound allows a third more than the correction needs here.':'A conversion has not become impossible. The threshold is sufficient, not necessary.';
     };
   }
   const words=Array.from({length:9},(_,i)=>{const x=Math.floor(i/3),y=i%3;return [x,y,(x+y)%3,(x+2*y)%3]});
@@ -936,7 +947,7 @@ function createGuide($,element,jump,root){
       $('caption').textContent='Schematic leakage, with endpoints at or below 1/32. The dashed line is the strict ceiling of ¼. The path shape is illustrative.';
     };
   }
-  function show(key,claim,node){
+  function show(key,claim,node,renderMath){
     const step=profile.visuals[key];
     scene=step?.scene;
     if(!step)return;
@@ -963,6 +974,7 @@ function createGuide($,element,jump,root){
     plate.textContent='Visual guide · plate '+page;
     const next=keys[(keys.indexOf(key)+1)%keys.length];
     text.append(element('h3',title),element('p',intro),element('p',lesson),jump(next,lessons[profile.visuals[next].scene][0]+' →'));
+    renderMath?.(text);
     ({round,cut,match,encoder,path,components})[scene]();update();
   }
   return {show,identify(fn){annotate=fn},save:()=>({scene,state:{...state}}),restore(s){if(scene&&s?.scene===scene){Object.assign(state,s.state);update()}}};

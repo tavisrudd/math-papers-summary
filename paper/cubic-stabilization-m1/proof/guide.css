@@ -6,9 +6,12 @@
 .fano #model rect{stroke-width:1.5}
 .fano .simple{stroke:var(--muted);fill:none}
 .fano .counted{stroke:var(--rust);fill:color-mix(in srgb,var(--rust) 10%,transparent)}
-#reader.fano #choices{justify-content:flex-start;gap:0 1.8em;flex-wrap:wrap;margin:.3em 0 .6em}
+#reader.fano #choices{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.25fr) auto minmax(0,1fr);align-items:center;gap:0 .7em;margin:.5em 0 .7em}
 #reader.fano #choices:empty{display:none}
-.fano #choices button{min-width:1.6em;text-align:left;color:var(--blue)}
+.fano #choices button{display:grid;justify-items:center;gap:.15em;min-width:1.6em;padding:.45em .3em;border:1px solid var(--rule);color:var(--blue)}
+.fano #choices b{font-size:1.1em;line-height:1.1;color:var(--ink)}
+.fano #choices span:is(.doubling,.comparison){color:var(--muted);font-size:.9em;font-style:italic;text-align:center}
+.fano #choices span.comparison{color:var(--rust);font-size:1.1em;font-weight:600;font-style:normal}
 .fano #choices [aria-pressed=true]{box-shadow:0 2px var(--rust);color:var(--ink)}
 .fano #choices :disabled{opacity:.5}
 .fano #text>a{display:block;margin:.35em 0;font-size:.92em}
@@ -24,3 +27,9 @@
 /* KaTeX enlarges formulas. The names of the spaces and the count have the size of the text. */
 .fano #choices .katex{font-size:var(--fs)}
 .fano #kind .katex{font-size:inherit}
+.fano .fano-verdict{margin:.7em 0 0;padding:.6em 0 0;border-top:1px solid var(--rule);color:var(--ink)}
+#reader.fano .fano-verdict p{margin:0}
+#reader.fano .fano-verdict .sum{margin:.35em 0;text-align:center;color:var(--rust)}
+#reader.fano figcaption span{margin:0}
+.fano :is(.fano-verdict,figcaption) .katex{font-size:1.04em}
+.fano #text:has(>details)::before{content:'In the paper';display:block;margin:.4em 0 .1em;color:var(--muted);font-style:italic}

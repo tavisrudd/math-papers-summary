@@ -13,6 +13,13 @@
 .skew-guide #caption{font-size:var(--fs-note);line-height:1.45;min-height:3.5em}
 .skew-guide #model [role=button]{cursor:pointer}
 .skew-guide #model [role=button]:hover .rim,.skew-guide #model [role=button]:focus-visible .rim{stroke:var(--blue)}
+.skew-guide .window-sums{width:100%;border-collapse:collapse;margin:.2em 0 .5em;font-size:var(--fs);font-variant-numeric:tabular-nums}
+.skew-guide .window-sums caption{text-align:left;color:var(--muted);font-style:italic;padding-bottom:.2em}
+.skew-guide .window-sums :is(th,td){padding:.18em 0;font-weight:400;text-align:left;border:0}
+.skew-guide .window-sums td+td{text-align:right;color:var(--blue)}
+.skew-guide .window-sums .cost :is(th,td){border-top:1px solid var(--rule)}
+.skew-guide .window-sums .cost td+td{color:var(--rust)}
+.skew-guide #text .katex{font-size:1.04em}
 /* What converter.py writes: tables and their captions, lists with marks of their own, and diagrams that are not figures. */
 #paperText figure.reading-map{margin:1em 0;overflow-x:auto}
 #paperText figure.reading-map svg{min-width:560px}

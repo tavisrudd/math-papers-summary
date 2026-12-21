@@ -251,6 +251,8 @@ function createPane(root,api,host){
     companion.toggleAttribute('data-featured',hasVisual(id));
   }
   const companion=$('companion'),scroller=$('compScroll');
+  // Text has gone under the heading of the pane.
+  scroller.addEventListener('scroll',()=>companion.toggleAttribute('data-scrolled',scroller.scrollTop>4),{passive:true});
   const noLean=element('p','','no-lean');
   $('formal').after(noLean);
   // Share the interactive controls and their state across both views.
@@ -262,7 +264,7 @@ function createPane(root,api,host){
   // Beside the title the connections can be those of the whole paper (overview.py).
   const overview=element('div','','paper-overview');
   $('map').before(overview);
-  // Below the figure: the definitions that its texts use.
+  // Below the figure: the definitions that the texts use, then other papers.
   const definitions=element('div','','overview-terms');
   function showOverview(on){
     on=on&&!!profile.overview;
@@ -270,11 +272,13 @@ function createPane(root,api,host){
     if(on&&!overview.firstChild){
       fillOverview(overview,api);
       for(const name of Object.keys(profile.overview.terms)){
-        const [title,card]=metaCard('term:'+name,true),section=element('div','','term-section');
+        const [title,card]=metaCard('term:'+name,true),section=element('div','','term-section'),lead=profile.overview.terms[name].section;
         section.dataset.term='term:'+name;
-        section.append(element('h3',title),card);
+        section.append(element('h3',lead?.title||title),...lead?[prose(lead.text)]:[],card);
         definitions.append(section);
       }
+      if(profile.overview.elsewhere.length)definitions.append(overviewSection('Where else it appears','overview-matters',profile.overview.elsewhere.map(prose)));
+      if(profile.overview.related.length)definitions.append(relatedPapers());
       $('connections').append(definitions);
     }
     companion.toggleAttribute('data-overview',on);
@@ -851,11 +855,21 @@ function metaCard(kind,full){
   }
   if(kind.startsWith('term:')){
     const {title,text,pictures,more}=profile.overview.terms[kind.slice(5)],row=element('div','','pictures');
-    for(const {image,alt,caption} of pictures){
-      const figure=element('figure',''),img=element('img',''),note=prose(caption);
+    for(const {image,alt,caption,title,mark} of pictures){
+      const figure=element('figure',''),img=element('img',''),note=prose(caption),frame=element('div','','frame');
       img.src=image;img.alt=alt;
       note.className='note';
-      figure.append(img,note);
+      frame.append(img);
+      if(mark){
+        // A fine line from the point to its name, at the nearer upper corner.
+        const right=mark.x>=50,X=right?97:3,svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),line=document.createElementNS(svg.namespaceURI,'path');
+        svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
+        line.setAttribute('d',`M${mark.x} ${mark.y}L${X} 12`);svg.append(line);
+        const name=element('span',mark.text,right?'mark right':'mark'),point=element('i','','point');
+        point.style.left=mark.x+'%';point.style.top=mark.y+'%';
+        frame.append(svg,point,name);
+      }
+      figure.append(...title?[element('h4',title)]:[],frame,note);
       row.append(figure);
     }
     const about=prose(text);
@@ -917,8 +931,23 @@ function prose(text){
   return p;
 }
 // The main results of the paper, its priority, and what stands around it.
+function overviewSection(title,cls,items){
+  const box=element('div','',cls);
+  box.append(element('h3',title),...items);
+  return box;
+}
+function relatedPapers(){
+  return overviewSection('Related papers','overview-related',profile.overview.related.map(({title,href,relation})=>{
+    const item=element('p','','related'),link=element('a','');
+    // Titles are HTML that the build made from the papers.
+    link.innerHTML=title;link.href=href;
+    item.append(link,element('span',relation));
+    window.renderMathInElement?.(item,{macros,throwOnError:false});
+    return item;
+  }));
+}
 function fillOverview(box,api){
-  const {context,figure,matters,results,priority,guides,related}=profile.overview;
+  const {context,figure,matters,results,scopes,priority,guides}=profile.overview;
   const result=key=>jump('node/'+key,nodeName(nodes[key]));
   box.append(api.paneHead(null,['Overview'],[]));
   if(context)box.append(prose(context));
@@ -926,7 +955,7 @@ function fillOverview(box,api){
   const claim=priority&&paperMeta.history.priority,dates=[];
   if(claim){
     for(const {version,gap,event} of precedes(claim,paperMeta.history.versions)){
-      const line=element('p',`${longDate(version.date)}, ${gap} before `);
+      const line=element('p',`${claim.what?claim.what+' on ':''}${longDate(version.date)}, ${gap} before `);
       line.append(outLink(event.who,event.url));
       dates.push(line);
     }
@@ -937,17 +966,10 @@ function fillOverview(box,api){
   const reading=guides.map(({text,href})=>outLink(text+' ↗',href));
   if(claim?.guide)reading.push(outLink(claim.guide.text+' ↗',claim.guide.url));
   box.append(api.relations([
-    [results.length>1?'Main results':'Main result','What the paper proves',results.map(result)],
+    [results.length>1?'Main results':'Main result','What the paper proves',results.flatMap((key,i)=>scopes[i]?[result(key),element('p',scopes[i],'scope-note')]:[result(key)])],
     ['Guides','Illustrated accounts of the proof',reading],
-    ['Why it matters','What the result changes or can be used for',matters.map(prose)],
-    ['Priority','When the result was public',dates],
-    ['Related','Other papers',related.map(({title,href,relation})=>{
-      const item=element('p','','related'),link=element('a','');
-      // Titles are HTML that the build made from the papers.
-      link.innerHTML=title;link.href=href;
-      item.append(link,element('span',relation));
-      return item;
-    })]]));
+    ['Priority','When the result was public',dates]]));
+  if(matters.length)box.append(overviewSection('Why it matters','overview-matters',matters.map(prose)));
   // The figure below belongs to the first result. Say so, and what it shows.
   const intro=element('div','','figure-intro'),about=prose(figure?.text||'');
   about.append(' ',jump('node/'+firstKey,'See '+nodes[firstKey].number+' →'));
