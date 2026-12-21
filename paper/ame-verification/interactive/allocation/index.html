@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two ways to allocate nine sites</title>
+
+<link rel="stylesheet" href="../../../../assets/fonts.css"><link rel="stylesheet" href="../atlas.css">
+</head>
+<body><main>
+<h1>Two ways to allocate nine sites</h1>
+<p>With nine sites to spend, randomly permute four registers. Use either two full tests (4, 4, 0, 0) or three partial tests (3, 3, 3, 0). At zero false alarms, compare two errors for certain with a 30% chance of one error and a 70% chance of three.</p>
+<div class="key"><span>Two errors</span><span>One or three errors</span></div>
+<svg viewBox="0 0 348 174" role="img" aria-labelledby="plot">
+<title id="plot">Miss probability for each error law. The rising and falling lines cross at a weight of 81 over 209.</title>
+<path class="grid" d="M55 20H327M55 80H327M55 140H327"/>
+<g text-anchor="end"><text x="48" y="25">17%</text><text x="48" y="85">16%</text><text x="48" y="145">15%</text></g>
+<text x="55" y="166">Three partial</text><text x="327" y="166" text-anchor="end">Two full</text>
+<path id="two"/><path id="mix"/>
+<path id="cursor"/><circle id="point" r="5"/>
+</svg>
+<label for="weight">Chance of two full tests <output id="fraction" for="weight"></output></label>
+<input id="weight" type="range" min="0" max="209" value="0">
+<p><button id="best">Balance the risks</button></p>
+<output id="risk" aria-live="polite"></output>
+<p><a id="proof" href="https://tavisrudd.github.io/ame-verification/main.pdf" target="_parent">Read the nine-site example →</a></p>
+</main>
+<script src="../flow.js"></script>
+</body></html>

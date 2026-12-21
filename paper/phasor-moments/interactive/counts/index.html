@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which two draws agree?</title>
+
+<link rel="stylesheet" href="../../../../assets/fonts.css"><link rel="stylesheet" href="../atlas.css">
+</head>
+<body><main>
+<h1>Which two draws agree?</h1>
+<p>Each batch draws twice with weights (1, 2, <span id="weight">3</span>) for A, B and C. The bars show the share of agreeing pairs with each count.</p>
+<label>Weight of C <input id="c" type="range" min="1" max="6" value="3" step="1"></label>
+<div id="bars" aria-label="Joint weights for matching counts"></div>
+<output id="stats" aria-live="polite"></output>
+<p>BC includes both BC and CB in each batch. CC contributes two slots to C.</p>
+<a id="proof" target="_parent" href="https://tavisrudd.github.io/phasor-moments/main.pdf">Read the agreement proof →</a>
+</main>
+<script src="../flow.js"></script>
+</body></html>

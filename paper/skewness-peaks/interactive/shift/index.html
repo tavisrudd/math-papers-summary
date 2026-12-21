@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One order further</title>
+
+<link rel="stylesheet" href="../../../../assets/fonts.css"><link rel="stylesheet" href="../atlas.css">
+</head><body><main>
+<h1>One order further</h1>
+<p>Limiting probability at each peak</p>
+<div class="labels"><span>Lower · a</span><span>Upper · b</span></div>
+<div class="bar"><div id="lower"></div></div>
+<output id="masses" class="labels" aria-live="polite"></output>
+<label class="labels" for="offset">Shift h <output id="value"></output></label>
+<input id="offset" type="range" min="-3" max="7" step=".1" value="3">
+<p>Upper to lower odds <strong id="odds"></strong></p>
+<p>One more order multiplies these odds by <strong id="factor"></strong>. The displayed limits are rounded.</p>
+<a id="proof" target="_parent" href="https://tavisrudd.github.io/skewness-peaks/main.pdf">Read the shift proof →</a>
+</main><script src="../flow.js"></script></body></html>
