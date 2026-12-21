@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Computational Tractability through Mathematical Structure
 
-*93 preprints including companions · 1 exact Rust solver*
+*94 preprints including companions · 1 exact Rust solver*
 
 [Intro](#intro) · [Discover](#discover) · [Explore](#explore) · [Investigate](#investigate) · [All visual guides](GUIDES.md) · [Ergodis](#research-software-ergodis)
 
@@ -696,6 +696,8 @@ flowchart LR
     ame_lu["Stabilizer AME LU Rigidity<br/>(uniform gap + path leakage)"]
     ame_verification["Verifying AME states<br/>Two allocations under a site budget"]
     ame_lu -. marginal tests .-> ame_verification
+    phase_deletion["Linear broadcasts<br/>Deleting odd prime-power phases"]
+    transversal_survival -. erasure correction .-> phase_deletion
     mds_css_transversal_groups["MDS–CSS Transversal Groups<br/>(GL_d / Sp_2d / GU_2d)"]
     surviving_block_loss["Surviving one block loss<br/>Minimum-cost spanning families"]
     surviving_multiple_losses["Simultaneous subspace failures<br/>One evaluation per certificate"]
@@ -1049,6 +1051,7 @@ For independent draws from one normal distribution, a system of differential equ
 | **Repair Prices and Subspace Containment in Linear Codes** | Which combinations of nine repair observations determine the others, with sharp bounds for the repair radius, price ambiguity and adaptive containment. | Finite fields, fixed labels and radius, varying dimension. Visible labels and small fields give extra implications. | [PDF](https://tavisrudd.github.io/repair-prices/repair_prices.pdf) · [repo](https://github.com/tavisrudd/repair-prices) · [DOI](https://doi.org/10.5281/zenodo.25245966) · [first release 2026-12-15](https://doi.org/10.5281/zenodo.25245967) · [abstract](ABSTRACTS.md#repair-prices-and-subspace-containment-in-linear-codes) |
 | **Which Information Profiles Can Finite Channels Realize?** | The less noisy order determines the closure. Two ordered channels that tie at one interior fraction can tie at every interior fraction. | Finite memoryless observations. A four-letter example needs exponentially long blocks in the table description length. | [PDF](https://tavisrudd.github.io/channel-information-profiles/main.pdf) · [repo](https://github.com/tavisrudd/channel-information-profiles) · [DOI](https://doi.org/10.5281/zenodo.25303120) · [first release 2026-12-16](https://doi.org/10.5281/zenodo.25303121) · [abstract](ABSTRACTS.md#which-information-profiles-can-finite-channels-realize) |
 | **Two Allocations Suffice for Verifying Absolutely Maximally Entangled States Under a Total Site Budget** | Two allocations of the site budget suffice to match the best joint measurement. Sometimes no single allocation suffices. | Pure even-site AME target, correlated registers, compact convex constraint on the error-count law. | [PDF](https://tavisrudd.github.io/ame-verification/main.pdf) · [repo](https://github.com/tavisrudd/ame-verification) · [DOI](https://doi.org/10.5281/zenodo.25306415) · [first release 2026-12-16](https://doi.org/10.5281/zenodo.25306416) · [abstract](ABSTRACTS.md#two-allocations-suffice-for-verifying-absolutely-maximally-entangled-states-under-a-total-site-budget) |
+| **Linear Broadcasts from Quantum Circuits with Odd Prime-Power Phases** | One list of parities preserves every answer recoverable without error, at most one bit per transmitted qubit. | Fixed Clifford circuit with extra diagonal gates whose orders divide a common odd prime power. | [PDF](https://tavisrudd.github.io/phase-deletion/main.pdf) · [repo](https://github.com/tavisrudd/phase-deletion) · [abstract](ABSTRACTS.md#linear-broadcasts-from-quantum-circuits-with-odd-prime-power-phases) |
 
 ---
 

@@ -261,14 +261,15 @@ const atlas = {
     "local_circuit_traversal",
     "repair_prices",
     "channel_information_profiles",
-    "ame_verification"
+    "ame_verification",
+    "phase_deletion"
    ],
    "window": [
     226,
     511,
     423
    ],
-   "range": "36, 49–51, 65–68, 77–82"
+   "range": "36, 49–51, 65–68, 77–82, 94"
   },
   "E": {
    "label": "Optimization",
@@ -969,6 +970,13 @@ const atlas = {
    "area": "GR",
    "n": "93",
    "headline": "Degree p tests recover all attainable color totals. The first bipartite failure with three hubs is an excluded minor at every odd prime."
+  },
+  "phase_deletion": {
+   "title": "Linear Broadcasts from Quantum Circuits with Odd Prime-Power Phases",
+   "url": "../paper/phase-deletion/",
+   "area": "QI",
+   "n": "94",
+   "headline": "One list of parities preserves every answer recoverable without error, at most one bit per transmitted qubit."
   },
   "ERG": {
    "title": "Ergodis",
@@ -2329,7 +2337,7 @@ const atlas = {
    ],
    [
     "clebsch_factorization",
-    381,
+    362,
     495,
     49,
     30
@@ -2758,6 +2766,13 @@ const atlas = {
     "matroid_albanese_lifting",
     1031,
     187,
+    49,
+    30
+   ],
+   [
+    "phase_deletion",
+    380,
+    542,
     49,
     30
    ],
@@ -3497,7 +3512,7 @@ const atlas = {
    ],
    [
     "clebsch_factorization",
-    381,
+    362,
     495,
     49,
     30
@@ -3676,6 +3691,13 @@ const atlas = {
     "ame_verification",
     532,
     680,
+    49,
+    30
+   ],
+   [
+    "phase_deletion",
+    380,
+    542,
     49,
     30
    ]

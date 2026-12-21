@@ -1010,3 +1010,11 @@ Two blocks share one bit. Which observers can recover it, which learn nothing an
 Two errors favor spreading the tests across three registers. Three errors favor testing two registers in full. Which assumptions about the error count force the verifier to mix these choices?
 
 > **Abstract.** A verifier can inspect nine sites across four registers of four sites each. Should it inspect two registers completely or three in part? We study this decision for a pure absolutely maximally entangled target on an even number of sites. The source may entangle the registers. Its only constraint concerns the distribution of how many registers would fail an ideal test against the target. The verifier does not observe this count. We prove that at most two allocations of any total site budget suffice for optimal detection at every false-alarm level. A mixture of one-site errors gives a matching bound against joint measurements whose individual outcome effects respect the budget. Even when every alternative is orthogonal to the target product, a single allocation up to permutation need not suffice.
+
+### Linear Broadcasts from Quantum Circuits with Odd Prime-Power Phases
+
+[PDF](https://tavisrudd.github.io/phase-deletion/main.pdf) · [Repository](https://github.com/tavisrudd/phase-deletion)
+
+Can a sender choose one classical message before learning what each receiver knows or wants to compute?
+
+> **Abstract.** A sender encodes a binary string in a quantum message using a fixed Clifford circuit augmented by diagonal gates. Suppose the orders of all added gates divide a common odd prime power. We prove that one list of parities serves every receiver who can decode a function without error given classical side information. The list costs at most one bit per transmitted qubit and agrees on inputs with identical messages. We extract it in polynomial time by deleting the added gates and tracking Pauli operators. This rules out exact Toffoli synthesis with Clifford gates and the single-qubit phase gate of order twelve, even with clean ancillas. This gate factors into a Clifford phase and a phase of order three. For coherent encoders the same deletion preserves every exactly correctable erasure pattern.
