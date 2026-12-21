@@ -415,6 +415,7 @@ function createExplorer($,api){
   // A passage keeps the names of its places for the lookup of symbols, without taking over the address of the page.
   function passage({html,scopes:base},box=element('div','','citation-copy')){
     box.innerHTML=html;
+    syncDiagramTheme(box);
     for(const el of box.querySelectorAll('[id]')){el.dataset.place=el.id;el.removeAttribute('id')}
     for(const link of box.querySelectorAll('a[data-ref]')){
       const id=link.hash.slice(1);
@@ -905,6 +906,23 @@ function diagramControls($,element,spec,index,save){
   select(index);
 }
 'use strict';
+// SVG images are separate documents. Select their palette explicitly, including
+// enlarged copies and term illustrations inside the second companion pane.
+function setDiagramTheme(img){
+  const mode=document.documentElement.dataset.theme==='carbon'?'carbon':'atlas';
+  if(img.getAttribute('src')!==img.dataset[mode])img.src=img.dataset[mode];
+}
+function syncDiagramTheme(scope){
+  scope.querySelectorAll('img[data-atlas][data-carbon]').forEach(setDiagramTheme);
+}
+function refreshDiagrams(){
+  syncDiagramTheme(document);
+  for(const host of document.querySelectorAll('.extraPane')){
+    if(host.shadowRoot)syncDiagramTheme(host.shadowRoot);
+  }
+}
+refreshDiagrams();
+new MutationObserver(refreshDiagrams).observe(document.documentElement,{attributeFilter:['data-theme']});
 const $ = id => document.getElementById(id);
 const {claims,nodes,profile,plateCaptions} = JSON.parse($('sources').textContent);
 // A paper can illustrate more results than its formal companion covers.

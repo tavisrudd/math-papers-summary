@@ -855,9 +855,14 @@ function metaCard(kind,full){
   }
   if(kind.startsWith('term:')){
     const {title,text,pictures,more}=profile.overview.terms[kind.slice(5)],row=element('div','','pictures');
-    for(const {image,alt,caption,title,mark} of pictures){
+    for(const {image,carbon,alt,caption,title,mark} of pictures){
       const figure=element('figure',''),img=element('img',''),note=prose(caption),frame=element('div','','frame');
-      img.src=image;img.alt=alt;
+      img.alt=alt;
+      if(carbon){
+        img.dataset.atlas=image;
+        img.dataset.carbon=carbon;
+        setDiagramTheme(img);
+      }else img.src=image;
       note.className='note';
       frame.append(img);
       if(mark){
@@ -1060,7 +1065,7 @@ function enlarge(button){
   }
 }
 bindPreviews(viewport,symbolSelector);
-viewer.onclose=()=>{hidePreview();desk.before(peek);viewport.replaceChildren()};
+viewer.onclose=()=>{if(viewer.open)return;hidePreview();desk.before(peek);viewport.replaceChildren()};
 function diagramPreview(e){
   const token=e.target.closest('.diagram-symbol'+symbolSelector);
   if(token)preview(token);

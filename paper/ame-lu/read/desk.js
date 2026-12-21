@@ -1,15 +1,6 @@
 'use strict';
 (()=>{
 const desk=$('desk'), paper=$('paperText'), sidebar=$('sidebar');
-// The enlarged view clones the image, so update both copies on each switch.
-function syncDiagramTheme(){
-  const mode=document.documentElement.dataset.theme==='carbon'?'carbon':'atlas';
-  for(const img of document.querySelectorAll('.diagram img[data-atlas][data-carbon]')){
-    if(img.getAttribute('src')!==img.dataset[mode])img.src=img.dataset[mode];
-  }
-}
-syncDiagramTheme();
-new MutationObserver(syncDiagramTheme).observe(document.documentElement,{attributeFilter:['data-theme']});
 // SVG anchors expose an animated href, without HTMLAnchorElement.hash.
 // Use the document base just as the browser would for native navigation.
 function linkURL(link){
@@ -864,9 +855,14 @@ function metaCard(kind,full){
   }
   if(kind.startsWith('term:')){
     const {title,text,pictures,more}=profile.overview.terms[kind.slice(5)],row=element('div','','pictures');
-    for(const {image,alt,caption,title,mark} of pictures){
+    for(const {image,carbon,alt,caption,title,mark} of pictures){
       const figure=element('figure',''),img=element('img',''),note=prose(caption),frame=element('div','','frame');
-      img.src=image;img.alt=alt;
+      img.alt=alt;
+      if(carbon){
+        img.dataset.atlas=image;
+        img.dataset.carbon=carbon;
+        setDiagramTheme(img);
+      }else img.src=image;
       note.className='note';
       frame.append(img);
       if(mark){
@@ -1069,7 +1065,7 @@ function enlarge(button){
   }
 }
 bindPreviews(viewport,symbolSelector);
-viewer.onclose=()=>{hidePreview();desk.before(peek);viewport.replaceChildren()};
+viewer.onclose=()=>{if(viewer.open)return;hidePreview();desk.before(peek);viewport.replaceChildren()};
 function diagramPreview(e){
   const token=e.target.closest('.diagram-symbol'+symbolSelector);
   if(token)preview(token);

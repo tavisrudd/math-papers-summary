@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="307" height="150" viewBox="-4 -4 307 150" fill="var(--ink)">
-<style>:root{--paper:#f2eee3;--ink:#282820;--muted:#666458;--blue:#254c87;--rust:#ad3d28;--ochre:#80601f;}@media(prefers-color-scheme:dark){:root{--paper:#181819;--ink:#eae4d8;--muted:#b1afab;--blue:#9db8e5;--rust:#dd8873;--ochre:#d9b675;}}</style><defs>
+<style>:root{--paper:#f2eee3;--ink:#282820;--muted:#666458;--blue:#254c87;--rust:#ad3d28;--ochre:#80601f;}</style><defs>
 <clipPath id="clip_1">
 <path transform="matrix(1,0,0,-1,-148,764.89)" d="M148 622.89H447V764.89H148Z" clip-rule="evenodd" />
 </clipPath>
