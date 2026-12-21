@@ -347,13 +347,17 @@ html:has(.book){overflow:hidden}
 #companion:not([data-featured]) .figure-intro{display:none}
 #companion[data-overview] #connections .spread{border-top:none;margin-top:.2em}
 /* A definition with its pictures, in the hover box and below the figure of the overview. */
-.book .term{padding:0;font:inherit;color:var(--blue);text-decoration:underline dotted;text-underline-offset:.2em}
+.book .term{cursor:pointer;color:var(--blue);text-decoration:underline dotted;text-underline-offset:.2em}
 #companion:not([data-overview]) .overview-terms{display:none}
 .term-section{border-top:1px solid var(--rule);margin-top:1.4em;padding-top:.9em}
 #companion .term-section h3{font-size:1.1em;line-height:1.2;margin:0 0 .3em}
 .term-card>.context{line-height:1.45;max-width:62ch}
 .term-card .pictures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4em;margin-top:.9em;align-items:start}
 .term-card .context a{white-space:nowrap}
+/* One picture has its caption beside it. */
+.term-card .pictures:has(>figure:only-child){display:block}
+.term-card figure:only-child{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.4em;align-items:center}
+.term-card figure:only-child .note{margin:0;max-width:19em}
 :is(#peek,.book #connections) .term-card .pictures figure{margin:0;padding:0;background:none;align-self:start}
 .term-card img{display:block;height:12.5em;max-width:100%;object-fit:contain;margin:0 auto}
 .term-card .note{margin:.6em 0 0;font-size:.85em;line-height:1.4;color:var(--muted)}

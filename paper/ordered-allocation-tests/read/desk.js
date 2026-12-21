@@ -901,7 +901,10 @@ function prose(text){
       link.dataset.source=name;p.append(link);return;
     }
     if(!parts[i+1].startsWith('term:')){p.append(outLink(part,parts[i+1]));return}
-    const term=element('button',part,'term');
+    // A button cannot break across lines, and these words stand in a sentence.
+    const term=element('span',part,'term');
+    term.tabIndex=0;term.setAttribute('role','button');
+    term.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();term.click()}};
     term.dataset.meta=parts[i+1];
     term.onclick=()=>{
       hidePreview();
