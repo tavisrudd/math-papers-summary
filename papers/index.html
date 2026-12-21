@@ -21,10 +21,11 @@
 <div id="paper-table" hidden>
 <table aria-label="Papers"><thead><tr>
 <th scope="col">Paper</th>
-<th scope="col"><button type="button">Reader support</button></th>
+<th scope="col"><button type="button">Paper alias</button></th>
+<th scope="col" data-desc><button type="button">Reader support</button></th>
 <th scope="col"><button type="button">Field</button></th>
-<th scope="col"><button type="button" title="Latest tagged commit">Last updated</button></th>
-<th scope="col"><button type="button" title="First public deposit">First released</button></th>
+<th scope="col" data-desc id="last-updated"><button type="button" title="Latest tagged commit">Last updated</button></th>
+<th scope="col" data-desc><button type="button" title="First public deposit">First released</button></th>
 </tr></thead><tbody></tbody></table>
 </div>
 <script>
@@ -52,30 +53,27 @@ document.addEventListener("DOMContentLoaded", () => {
         title.href = link.href;
         title.textContent = link.textContent;
         row.insertCell().append(title);
+        row.insertCell().textContent = path.split("/")[1];
         const reader = link.closest(".reader-entry")?.querySelector(".reader-sigil");
         const support = row.insertCell();
-        if (reader) {
-          const open = document.createElement("a");
-          open.href = reader.href;
-          open.textContent = "Yes";
-          open.setAttribute("aria-label", reader.getAttribute("aria-label"));
-          support.append(open);
-        } else support.textContent = "No";
+        support.dataset.sort = reader ? "1" : "0";
+        if (reader) support.append(reader.cloneNode(true));
         row.insertCell().textContent = field;
         for (const date of dates[path] ?? [null, null]) row.insertCell().textContent = date ?? "—";
       }
     }
-    sortTable(table.querySelectorAll("th")[3]);
+    sortTable(table.querySelector("#last-updated"));
   }
   const collator = new Intl.Collator("en");
   function sortTable(header) {
     const index = header.cellIndex;
     const current = header.getAttribute("aria-sort");
-    const ascending = current ? current === "descending" : index === 2;
+    const ascending = current ? current === "descending" : !header.hasAttribute("data-desc");
     table.querySelector("[aria-sort]")?.removeAttribute("aria-sort");
     header.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+    const value = row => row.cells[index].dataset.sort ?? row.cells[index].textContent;
     const sorted = [...rows.values()].sort((a, b) => {
-      const x = a.cells[index].textContent, y = b.cells[index].textContent;
+      const x = value(a), y = value(b);
       if (x !== y && (x === "—" || y === "—")) return x === "—" ? 1 : -1;
       return (ascending ? 1 : -1) * collator.compare(x, y)
         || collator.compare(a.cells[0].textContent, b.cells[0].textContent);

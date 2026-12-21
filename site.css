@@ -368,6 +368,7 @@ main>.listing .reader-entry .row {padding-right:2.4em}
   #paper-preview {display:none !important}
 }
 
+main:has(>#paper-table:not([hidden])) {width:96%}
 #paper-table {overflow:auto;max-height:75vh}
 #paper-table table {border-collapse:separate;border-spacing:0;width:100%;text-align:left}
 #paper-table th,#paper-table td {padding:.65rem .75rem;border-bottom:1px solid var(--rule)}
@@ -377,8 +378,10 @@ main>.listing .reader-entry .row {padding-right:2.4em}
 #paper-table [aria-sort="ascending"] button::after {content:" ↑";color:inherit}
 #paper-table [aria-sort="descending"] button::after {content:" ↓";color:inherit}
 #paper-table td:first-child {min-width:16rem}
-#paper-table td:nth-child(3) {min-width:11rem}
-#paper-table td:nth-child(n+4) {white-space:nowrap;font:.875rem var(--mono)}
+#paper-table td:nth-child(2) {min-width:9rem;overflow-wrap:anywhere;font:.82rem/1.4 var(--mono)}
+#paper-table .reader-sigil {position:static;margin:auto}
+#paper-table td:nth-child(4) {min-width:11rem}
+#paper-table td:nth-child(n+5) {white-space:nowrap;font:.875rem var(--mono)}
 #paper-table tbody tr:is(:hover,:focus-within) {background:color-mix(in srgb,var(--blue) 6%,transparent)}
 .brand {
   display:inline-grid;text-align:center;white-space:nowrap;color:var(--ink);
