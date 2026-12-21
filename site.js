@@ -115,6 +115,28 @@ addEventListener('DOMContentLoaded', () => {
     tip.hidden = true;
   }
 
+  // Fetch a field only on demand. Keep the short preview if the page is unavailable.
+  const fields = new Map();
+  const details = new WeakMap();
+  function loadDetails(link) {
+    const url = link.dataset.fieldPage;
+    if (!url || details.has(link)) return;
+    if (!fields.has(url)) {
+      fields.set(url, fetch(url).then(response => {
+        if (!response.ok) throw Error(response.status);
+        return response.text();
+      }).then(html => new DOMParser().parseFromString(html, 'text/html'))
+        .catch(() => { fields.delete(url); return null; }));
+    }
+    fields.get(url).then(page => {
+      const item = page?.getElementById(link.getAttribute('href').split('/')[1]);
+      if (!item?.querySelector('.more-body') || details.has(link)) return;
+      if (window.renderMathInElement) renderMathInElement(item, {throwOnError:false});
+      details.set(link, item);
+      if (link === current && !tip.hidden) show(link, byFocus ? undefined : pointerNow);
+    });
+  }
+
   function show(link, pointerX) {
     if (!desktop.matches) return;
     const box = link.getBoundingClientRect();
@@ -125,8 +147,9 @@ addEventListener('DOMContentLoaded', () => {
     if (diagram) diagrams.append(document.getElementById(diagram).content.cloneNode(true));
     const paperRow = link.matches('a.row[href^="paper/"], #paper-table a[data-headline]');
     // A paper with a published abstract shows it, with its details and links, from the page itself.
-    const entry = link.closest('.entry');
-    const more = entry?.querySelector('.more-body');
+    const entry = link.closest('.entry, .table-entry');
+    const source = details.get(link) ?? entry;
+    const more = source?.querySelector('.more-body');
     tip.classList.toggle('paper-card', paperRow);
     tip.classList.toggle('has-abstract', !!more);
     abstract.hidden = !more;
@@ -135,7 +158,7 @@ addEventListener('DOMContentLoaded', () => {
       entry.append(tip);  // keyboard users reach its links after the row
       tip.setAttribute('role', 'group');
       tip.setAttribute('aria-label', link.textContent.trim());
-      abstract.append(entry.querySelector('.entry-line').cloneNode(true),
+      abstract.append(source.querySelector('.entry-line').cloneNode(true),
                       ...[...more.children].map(part => part.cloneNode(true)));
       diagrams.hidden = true;
     } else {
@@ -174,6 +197,7 @@ addEventListener('DOMContentLoaded', () => {
 
   function schedule(link, x) {
     if (!desktop.matches) return;
+    loadDetails(link);
     clearTimeout(timer);
     byFocus = x === undefined;
     if (!tip.hidden && current) {
@@ -206,14 +230,14 @@ addEventListener('DOMContentLoaded', () => {
     link.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') pointerNow = e.clientX; });
     link.addEventListener('pointerleave', () => {
       // On a field page the whole entry is the hover zone, and the box is part of it.
-      if (!link.closest('.entry') && (current === link || pending === link)) leave();
+      if (!link.closest('.entry, .table-entry') && (current === link || pending === link)) leave();
       else if (pending === link) leave();
     });
     link.addEventListener('focus', () => {
       if (!usingMouse) schedule(link);
     });
     link.addEventListener('blur', e => {
-      if (current === link && !link.closest('.entry')?.contains(e.relatedTarget)) close();
+      if (current === link && !link.closest('.entry, .table-entry')?.contains(e.relatedTarget)) close();
     });
   }
   links.forEach(bindPreview);
@@ -222,12 +246,14 @@ addEventListener('DOMContentLoaded', () => {
     // Table links are created on first use and reused across sorts and searches.
     table.addEventListener('paper-view-change', () => {
       table.querySelectorAll('a[data-headline]').forEach(bindPreview);
+      table.querySelectorAll('.table-entry').forEach(bindEntry);
     }, {once: true});
     table.addEventListener('paper-view-change', close);
-    table.addEventListener('scroll', close, {passive: true});
+    table.addEventListener('scroll', () => { if (current && byFocus) show(current); else close(); }, {passive: true});
     table.querySelector('thead').addEventListener('click', close);
   }
-  for (const entry of document.querySelectorAll('.entry')) {
+  document.querySelectorAll('.entry').forEach(bindEntry);
+  function bindEntry(entry) {
     entry.addEventListener('pointerleave', e => {
       if (e.pointerType === 'mouse' && current && entry.contains(current)) leave();
     });

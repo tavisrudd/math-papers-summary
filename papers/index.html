@@ -55,7 +55,10 @@ document.addEventListener("DOMContentLoaded", () => {
         title.hidden = false;
         title.removeAttribute("aria-describedby");
         delete title.dataset.match;
-        row.insertCell().append(title);
+        title.dataset.fieldPage = group.parentElement.querySelector(".group-page").href;
+        const cell = row.insertCell();
+        cell.className = "table-entry";
+        cell.append(title);
         row.insertCell().textContent = path.split("/")[1];
         const reader = link.closest(".reader-entry")?.querySelector(".reader-sigil");
         const support = row.insertCell();
@@ -79,7 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const x = value(a), y = value(b);
       if (x !== y && (x === "—" || y === "—")) return x === "—" ? 1 : -1;
       return (ascending ? 1 : -1) * collator.compare(x, y)
-        || collator.compare(a.cells[0].textContent, b.cells[0].textContent);
+        || collator.compare(a.cells[0].firstChild.textContent, b.cells[0].firstChild.textContent);
     });
     body.append(...sorted);
   }
