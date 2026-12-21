@@ -770,11 +770,11 @@ function createGuide($,element,jump,root){
       else a.removeAttribute('aria-current');
     }
     frame=null;
-    $('choices').classList.toggle('controls',!!step.diagram);
+    $('choices').classList.toggle('controls',!!profile.diagrams?.[step.diagram]?.states);
     if(step.diagram){
       const name=step.diagram;
       diagramControls($,element,profile.diagrams[name],selected[name]??0,i=>{selected[name]=i});
-      $('figtitle').textContent='Interactive figure';
+      $('figtitle').textContent=profile.diagrams[name].states?'Interactive figure':'Figure';
       $('kind').textContent='';
     }
     if(step.interactive){
@@ -821,6 +821,10 @@ function diagramControls($,element,spec,index,save){
   }
   svg.setAttribute('role','img');
   $('model').replaceChildren(svg);
+  if(!spec.states){
+    $('caption').textContent=spec.caption;
+    return;
+  }
   const overlay=document.createElementNS(svg.namespaceURI,'g');
   const drawing=document.createElementNS(svg.namespaceURI,'g');
   drawing.id=prefix+'source';
