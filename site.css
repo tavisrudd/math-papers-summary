@@ -367,6 +367,19 @@ main>.listing .reader-entry .row {padding-right:2.4em}
   .entry {break-inside:avoid}
   #paper-preview {display:none !important}
 }
+
+#paper-table {overflow:auto;max-height:75vh}
+#paper-table table {border-collapse:separate;border-spacing:0;width:100%;text-align:left}
+#paper-table th,#paper-table td {padding:.65rem .75rem;border-bottom:1px solid var(--rule)}
+#paper-table th {position:sticky;top:0;background:var(--paper);white-space:nowrap}
+#paper-table button {font:inherit}
+#paper-table button::after {content:" ↕";color:var(--muted)}
+#paper-table [aria-sort="ascending"] button::after {content:" ↑";color:inherit}
+#paper-table [aria-sort="descending"] button::after {content:" ↓";color:inherit}
+#paper-table td:first-child {min-width:16rem}
+#paper-table td:nth-child(3) {min-width:11rem}
+#paper-table td:nth-child(n+4) {white-space:nowrap;font:.875rem var(--mono)}
+#paper-table tbody tr:is(:hover,:focus-within) {background:color-mix(in srgb,var(--blue) 6%,transparent)}
 .brand {
   display:inline-grid;text-align:center;white-space:nowrap;color:var(--ink);
   font:400 clamp(1.125rem,1.6vw,1.375rem)/1 'STIX Two Text',Georgia,serif;
