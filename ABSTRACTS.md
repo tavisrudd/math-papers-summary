@@ -567,7 +567,7 @@ Two stores can give the same answer to every query. Replace one record they shar
 
 ### Detecting Rare Overlap with Paired Maximum Registers
 
-[PDF](https://tavisrudd.github.io/rare-overlap-sketches/main.pdf) · [repo](https://github.com/tavisrudd/rare-overlap-sketches)
+[PDF](https://tavisrudd.github.io/rare-overlap-sketches/main.pdf) · [repo](https://github.com/tavisrudd/rare-overlap-sketches) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25499222-blue.svg)](https://doi.org/10.5281/zenodo.25499222) · First public deposit 2026-12-21 ([10.5281/zenodo.25499223](https://doi.org/10.5281/zenodo.25499223))
 
 Two sites record the keys they see. When they compare notes, they need to distinguish one shared key in sixteen from one in eight. Each site kept just the largest random mark in every bucket. Which marks should six bits represent?
 

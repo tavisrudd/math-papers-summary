@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><base href="../../">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detecting Rare Overlap with Paired Maximum Registers · Tavis Rudd</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="assets/package/dist/katex.min.css">
+<script defer src="assets/package/dist/katex.min.js"></script>
+<script defer src="assets/package/dist/contrib/auto-render.min.js"></script>
+<script src="site.js"></script></head>
+<body><header><div class="bar"><a class="brand" aria-label="Hard Problems over Hidden Structure" href="./"><span>Hard Problems</span><em>Hidden Structure</em></a>
+<nav><a  href="discover/">Discover</a><a  href="papers/">Papers</a><a  href="visual-guides/">Visual Guides</a><a href="docs/">Atlas</a><a href="https://tavisrudd.github.io/ergodis/">Ergodis ↗</a></nav>
+<button id="theme" aria-label="Switch colour theme">Carbon</button></div></header>
+<main><article class="reading"><p class="eyebrow home-field"><a href="subject/approximation-and-simulation/">Approximation and Simulation</a></p><h1>Detecting Rare Overlap with Paired Maximum Registers</h1><p class="paper-actions" style="display:flex;flex-wrap:wrap;gap:.15em .85em;margin-bottom:.3em"><a href="paper/rare-overlap-sketches/read/">Read Interactively&nbsp;→</a><a href="paper/rare-overlap-sketches/proof/">Explore Proof&nbsp;→</a><span><a href="../rare-overlap-sketches/main.pdf">PDF</a> · <a href="https://github.com/tavisrudd/rare-overlap-sketches">repo</a></span></p><p style="display:flex;flex-wrap:wrap;gap:0 1em;margin-top:0;color:var(--muted);font-size:.875rem"><a href="https://doi.org/10.5281/zenodo.25499222">DOI 10.5281/zenodo.25499222</a><span>First public deposit 2026-12-21 (<a href="https://doi.org/10.5281/zenodo.25499223">10.5281/zenodo.25499223</a>)</span></p>
+<p>Two sites record the keys they see. When they compare notes, they need to distinguish one shared key in sixteen from one in eight. Each site kept just the largest random mark in every bucket. Which marks should six bits represent?</p>
+<blockquote>
+<p><strong>Abstract.</strong> Two streams share a small fraction of their keys. Each stream reports only the largest random mark in each of \(m\) buckets, with a common hash on shared keys. How should one spend \(M\) possible nonempty register values when the mean load lies between \(1\) and \(2^L\)? For \(M\ge4L\), distinguishing overlap \(r\) from \(2r\) at fixed error has optimal worst-case bucket count of order \(\frac{1}{r^2\min\{M,(M/L)\log(1+L/(Mr))\}}\). One mark law, common to all buckets and chosen before the load, works for all \(0&lt;r\le1/4\). The test estimates the load and weights ties by their observed values. We prove matching bounds for independent Poisson buckets and for two sets of equal fixed size \(n\), where \(mr\ge1\) and the intersection sizes are \(\lfloor nr\rfloor\) and \(2\lfloor nr\rfloor\). Two layouts using the same space can differ even in whether their full arrays permit consistent testing.</p>
+</blockquote><p class="keywords">Keywords: <a href="papers/?q=streaming+algorithms">streaming algorithms</a>; <a href="papers/?q=set+similarity">set similarity</a>; <a href="papers/?q=hypothesis+testing">hypothesis testing</a>; <a href="papers/?q=sketching">sketching</a>; <a href="papers/?q=maximum+registers">maximum registers</a></p><p>More in <a href="subject/approximation-and-simulation/">Approximation and Simulation</a></p></article></main>
+<footer><a href="./">Tavis Rudd · Mathematics</a>
+<a href="https://github.com/tavisrudd/math-papers-summary">GitHub ↗</a></footer></body></html>
