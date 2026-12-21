@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The integer inside the enclosure</title>
+<meta name="description" content="Compare integers for eight times the squared period ratio with the exact rational enclosure.">
+
+<link rel="stylesheet" href="../../../../assets/fonts.css"><link rel="stylesheet" href="../atlas.css">
+</head>
+<body><main>
+<h1>The integer inside the enclosure</h1>
+<p>Choose a candidate for <var>8(T/T<sub>*</sub>)²</var>.</p>
+<svg viewBox="0 0 360 70" role="img" aria-label="The open interval lies strictly between 7 and 9 and contains 8.">
+<path class="axis" d="M28 39H332 M48 32v14 M180 32v14 M312 32v14"/>
+<path class="interval" d="M111 39H288"/>
+<circle class="endpoint" cx="111" cy="39" r="4"/>
+<circle class="endpoint" cx="288" cy="39" r="4"/>
+<path id="pointer" d="M174 20h12l-6 9z"/>
+<text x="48" y="65">7</text><text x="180" y="65">8</text><text x="312" y="65">9</text>
+</svg>
+<fieldset>
+<legend>Candidate integer</legend>
+<label><input type="radio" name="candidate" value="7"> 7</label>
+<label><input type="radio" name="candidate" value="8" checked> 8</label>
+<label><input type="radio" name="candidate" value="9"> 9</label>
+</fieldset>
+<p>Exact bounds: <strong>8(290/300)²</strong> and <strong>8(314/299)²</strong>.</p>
+<output id="comparison" aria-live="polite"></output>
+<p><a id="proof" href="https://tavisrudd.github.io/skewness-k3-five/main.pdf">Read the enclosure proof →</a></p>
+</main>
+<script src="../flow.js"></script>
+</body></html>

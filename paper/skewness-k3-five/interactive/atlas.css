@@ -1,0 +1,33 @@
+/* The one palette: site, Readers, interactive plates and figures from every paper.
+   Atlas, then Carbon. Print values are in notes/visual-proof-design.md. */
+:root {
+  --paper:#f2eee3; --ink:#282820; --muted:#666458; --blue:#254c87; --rust:#ad3d28; --ochre:#80601f;
+  --rule:color-mix(in srgb,var(--ink) 12%,transparent);
+  --mono:'IBM Plex Mono',monospace;
+}
+:root[data-theme=carbon] {
+  --paper:#181819; --ink:#eae4d8; --muted:#b1afab; --blue:#9db8e5; --rust:#dd8873; --ochre:#d9b675;
+  --inset-tint:var(--blue);
+  color-scheme:dark;
+}
+/* One type scale for every Reader figure. Local styles name one of these sizes
+   and never write a number. figure_type.js supplies --svg. See
+   notes/visual-proof-design.md, "Type in interactive figures". */
+@property --t{syntax:'<length>';inherits:true;initial-value:16px}
+body,figure{--t:1em; /* the prose beside the figure, as an absolute length */
+ --fs:var(--t);--fs-note:calc(var(--t)*.9);--fs-mono:calc(var(--t)*.86);--fs-small:calc(var(--t)*.76)}
+svg{--svg:16px;--svg-small:calc(var(--svg)*.88)}
+:root { color-scheme: light dark; }
+body { margin: 0; background: var(--paper, Canvas); color: var(--ink, CanvasText); }
+main { max-width: 42em; padding: 1rem; margin: auto; }
+h1 { font-size: 1.25rem; margin: 0; }
+svg { display: block; width: min(100%, 28rem); }
+.axis { fill: none; stroke: currentColor; }
+.interval { fill: none; stroke: var(--blue, currentColor); stroke-width: 4; }
+.endpoint { fill: var(--paper, Canvas); stroke: var(--blue, currentColor); stroke-width: 2; }
+svg text { fill: currentColor; text-anchor: middle; }
+#pointer { fill: currentColor; }
+fieldset { display: flex; flex-wrap: wrap; gap: .75em; }
+label { cursor: pointer; padding: .2em; }
+output { display: block; font-weight: 600; }
+body.embed h1 { display: none; }

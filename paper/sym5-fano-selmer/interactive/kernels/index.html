@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing the two cycle classes</title>
+<meta name="description" content="Test possible relations modulo seven at three primes.">
+
+<link rel="stylesheet" href="../../../../assets/fonts.css"><link rel="stylesheet" href="../atlas.css">
+</head>
+<body><main>
+<h1>Testing the two cycle classes</h1>
+<p>Each point represents a possible pair of coefficients (a, b) modulo seven. A filled dot survives every selected test.</p>
+<fieldset><legend>Frobenius tests</legend>
+<label><input type="checkbox" checked value="23"> 23 · b = 0</label>
+<label><input type="checkbox" value="97"> 97 · 3a = 0</label>
+<label><input type="checkbox" value="653"> 653 · 5a + 2b = 0</label>
+</fieldset>
+<svg viewBox="0 0 240 232" role="img" aria-label="Seven by seven grid of coefficient pairs"></svg>
+<output aria-live="polite"></output>
+<p><a id="proof" href="https://tavisrudd.github.io/sym5-fano-selmer/sym5_fano_selmer.pdf">Read the independence proof →</a></p>
+</main>
+<script src="../flow.js"></script>
+</body></html>

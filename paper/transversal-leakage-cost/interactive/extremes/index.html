@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The two limiting optima</title>
+
+<link rel="stylesheet" href="../../../../assets/fonts.css"><link rel="stylesheet" href="../atlas.css">
+<main>
+<h1>The two limiting optima</h1>
+<p>Choose a measure and a cosine frequency. The deficits and budgets are exact in the normalized joint limit.</p>
+<label>Measure
+<select id="measure">
+<option value="mean">Minimum mean</option>
+<option value="peak">Minimum peak</option>
+</select></label>
+<label>Frequency <input id="frequency" type="range" min="1" max="10" value="1" step="1"></label>
+<svg viewBox="0 0 346 158" role="img" aria-labelledby="plot-title">
+<title id="plot-title">Cosine deficits at the first ten frequencies</title>
+<path d="M31 19V124H331" class="axes"/>
+<path d="M31 45.46H331" class="benchmark"/>
+<text x="3" y="49">π/2</text>
+<text x="15" y="28">2</text>
+<g id="stems"></g>
+<text x="331" y="150">k</text>
+</svg>
+<output id="readout" aria-live="polite"></output>
+<p><a id="theorem-link" href="../../../../paper/transversal-leakage-cost/read/#thm:budgets">Joint budget theorem</a></p>
+</main>
+<script src="../flow.js"></script>
+</html>
