@@ -46,7 +46,7 @@ if (PUBLIC) {
   } catch {
     // An embedded standalone figure can have a cross-origin parent.
   }
-  document.getElementById('proof').href = '../../read/#lem:separation';
+  document.getElementById('proof').href = '../../read/#proof-lem:separation';
   if (new URLSearchParams(location.search).has('embed')) {
     document.body.classList.add('embed');
     new ResizeObserver(() => parent.postMessage(
