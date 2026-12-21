@@ -141,14 +141,15 @@ const atlas = {
     "balanced_trace_decoding",
     "edit_robust_summaries",
     "ordered_allocation_tests",
-    "cycle_power_cusps"
+    "cycle_power_cusps",
+    "shared_failure_bases"
    ],
    "window": [
     660,
     0,
     440
    ],
-   "range": "35, 45, 64, 74–76",
+   "range": "35, 45, 64, 74–76, 89",
    "guests": [
     "clebsch_passages",
     "continuation_graph_rigidity",
@@ -929,6 +930,13 @@ const atlas = {
    "area": "AS",
    "n": "88",
    "headline": "A finite test identifies a worst failure and gives the optimal exponent of expected labeling cost for a target local EM rate."
+  },
+  "shared_failure_bases": {
+   "title": "Exact Profiles of Greedy Bases under Shared Failures",
+   "url": "../paper/shared-failure-bases/",
+   "area": "GR",
+   "n": "89",
+   "headline": "Independent sets characterize the attainable counts by type across failures. On a three-color graph with one failure, three scans evaluate an order, but choosing the best order is NP-hard."
   },
   "ERG": {
    "title": "Ergodis",
@@ -2687,6 +2695,13 @@ const atlas = {
     30
    ],
    [
+    "shared_failure_bases",
+    1030,
+    152,
+    49,
+    30
+   ],
+   [
     "ERG",
     135,
     696,
@@ -2744,22 +2759,22 @@ const atlas = {
    ],
    [
     "clebsch_passages",
-    1044,
-    161,
-    32,
-    20
-   ],
-   [
-    "continuation_graph_rigidity",
     1050,
     185,
     32,
     20
    ],
    [
-    "symplectic_graph_reconstruction",
+    "continuation_graph_rigidity",
     984,
     98,
+    32,
+    20
+   ],
+   [
+    "symplectic_graph_reconstruction",
+    1020,
+    62,
     32,
     20
    ],
@@ -3252,23 +3267,30 @@ const atlas = {
     30
    ],
    [
-    "clebsch_passages",
-    1044,
-    161,
-    32,
-    20
+    "shared_failure_bases",
+    1030,
+    152,
+    49,
+    30
    ],
    [
-    "continuation_graph_rigidity",
+    "clebsch_passages",
     1050,
     185,
     32,
     20
    ],
    [
-    "symplectic_graph_reconstruction",
+    "continuation_graph_rigidity",
     984,
     98,
+    32,
+    20
+   ],
+   [
+    "symplectic_graph_reconstruction",
+    1020,
+    62,
     32,
     20
    ]

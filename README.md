@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Computational Tractability through Mathematical Structure
 
-*88 preprints including companions · 1 exact Rust solver*
+*89 preprints including companions · 1 exact Rust solver*
 
 [Intro](#intro) · [Discover](#discover) · [Explore](#explore) · [Investigate](#investigate) · [All visual guides](GUIDES.md) · [Ergodis](#research-software-ergodis)
 
@@ -617,6 +617,7 @@ flowchart LR
 
   subgraph COMB["Combinatorics: Graphs, Matrices, and Enumeration"]
     direction TB
+    shared_failure_bases["Greedy bases under shared failures<br/>Exact counts and common orders"]
     edit_robust_summaries["Grid sets with few predecessors<br/>Exact queries after edits"]
     ordered_allocation_tests["Two-resource allocation<br/>Adaptive and fixed lists"]
     cycle_power_cusps["Powers of cycles<br/>Two slopes and optimal sampling"]
@@ -901,6 +902,7 @@ Which points can we forget if a query must still give the right answer after $k$
 
 | Paper | Main Result | Scope / Quantifier | Links |
 |---|---|---|---|
+| **Exact Profiles of Greedy Bases under Shared Failures** | Independent sets characterize the attainable counts by type across failures. On a three-color graph with one failure, three scans evaluate an order, but choosing the best order is NP-hard. | Rational vector types with shared labels and one common order. The profile formula requires each capacity to cover the palette size minus the failure budget. | [PDF](https://tavisrudd.github.io/shared-failure-bases/main.pdf) · [repo](https://github.com/tavisrudd/shared-failure-bases) · [abstract](ABSTRACTS.md#exact-profiles-of-greedy-bases-under-shared-failures) |
 | **Counting Grid Sets with Few Predecessors** | The natural logarithm of the number of grid sets in which each point lies above at most $k$ others is asymptotic to $\pi R\sqrt{k/3}$. | Componentwise order on an $R\times R$ grid as $k\to\infty$ with $k=o(R^2)$. | [PDF](https://tavisrudd.github.io/edit-robust-summaries/main.pdf) · [repo](https://github.com/tavisrudd/edit-robust-summaries) · [DOI](https://doi.org/10.5281/zenodo.25258225) · [first release 2026-12-15](https://doi.org/10.5281/zenodo.25258226) · [visual guide](https://tavisrudd.github.io/edit-robust-summaries/visual_proof/grid-guide.pdf) · [abstract](ABSTRACTS.md#counting-grid-sets-with-few-predecessors) |
 | **When Adaptation Saves Lists in Two-Resource Allocation** | Four adaptive lists suffice where fixed designs need at least $n/4$. | Two capacities of $n^2$ each, integer $n\ge 2$, rewards $1+j/n$ for integers $j\ge 0$, and exact optimal values after each append. | [PDF](https://tavisrudd.github.io/ordered-allocation-tests/main.pdf) · [repo](https://github.com/tavisrudd/ordered-allocation-tests) · [DOI](https://doi.org/10.5281/zenodo.25262602) · [first release 2026-12-16](https://doi.org/10.5281/zenodo.25262603) · [visual guide](https://tavisrudd.github.io/ordered-allocation-tests/visual_proof/walk.pdf) · [abstract](ABSTRACTS.md#when-adaptation-saves-lists-in-two-resource-allocation) |
 | **Rational Cusps of Lovász Theta for Powers of Cycles** | At each reduced ratio $a/c>2$, the left and right powers are $1-2/a$ and $1+2/a$. The optimal closed-circle sample improves every $a$ points eventually. | Strict cyclic distance below $b$ on a cycle of length $p$ at ratio $p/b$. | [PDF](https://tavisrudd.github.io/cycle-power-cusps/main.pdf) · [repo](https://github.com/tavisrudd/cycle-power-cusps) · [visual guide](https://tavisrudd.github.io/cycle-power-cusps/visual_proof/guide.pdf) · [DOI](https://doi.org/10.5281/zenodo.25221680) · [first release 2026-12-15](https://doi.org/10.5281/zenodo.25221681) · [abstract](ABSTRACTS.md#rational-cusps-of-lovász-theta-for-powers-of-cycles) |
