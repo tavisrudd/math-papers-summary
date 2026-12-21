@@ -142,14 +142,15 @@ const atlas = {
     "edit_robust_summaries",
     "ordered_allocation_tests",
     "cycle_power_cusps",
-    "shared_failure_bases"
+    "shared_failure_bases",
+    "matroid_albanese_lifting"
    ],
    "window": [
     660,
     0,
     440
    ],
-   "range": "35, 45, 64, 74–76, 89",
+   "range": "35, 45, 64, 74–76, 89, 93",
    "guests": [
     "clebsch_passages",
     "continuation_graph_rigidity",
@@ -961,6 +962,13 @@ const atlas = {
    "area": "AS",
    "n": "92",
    "headline": "Old values cancel from a paired probe but still affect how accurately it can recover the total weight."
+  },
+  "matroid_albanese_lifting": {
+   "title": "Polynomial Tests for Albanese Solutions of Regular Matroids",
+   "url": "../paper/matroid-albanese-lifting/",
+   "area": "GR",
+   "n": "93",
+   "headline": "Degree p tests recover all attainable color totals. The first bipartite failure with three hubs is an excluded minor at every odd prime."
   },
   "ERG": {
    "title": "Ergodis",
@@ -2747,6 +2755,13 @@ const atlas = {
     30
    ],
    [
+    "matroid_albanese_lifting",
+    1031,
+    187,
+    49,
+    30
+   ],
+   [
     "ERG",
     135,
     696,
@@ -2804,22 +2819,22 @@ const atlas = {
    ],
    [
     "clebsch_passages",
-    1050,
-    185,
-    32,
-    20
-   ],
-   [
-    "continuation_graph_rigidity",
     984,
     98,
     32,
     20
    ],
    [
-    "symplectic_graph_reconstruction",
+    "continuation_graph_rigidity",
     1020,
     62,
+    32,
+    20
+   ],
+   [
+    "symplectic_graph_reconstruction",
+    984,
+    32,
     32,
     20
    ],
@@ -3319,23 +3334,30 @@ const atlas = {
     30
    ],
    [
-    "clebsch_passages",
-    1050,
-    185,
-    32,
-    20
+    "matroid_albanese_lifting",
+    1031,
+    187,
+    49,
+    30
    ],
    [
-    "continuation_graph_rigidity",
+    "clebsch_passages",
     984,
     98,
     32,
     20
    ],
    [
-    "symplectic_graph_reconstruction",
+    "continuation_graph_rigidity",
     1020,
     62,
+    32,
+    20
+   ],
+   [
+    "symplectic_graph_reconstruction",
+    984,
+    32,
     32,
     20
    ]

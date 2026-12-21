@@ -469,6 +469,16 @@ A receiver observes power without phase. Five moments can put the weakest of thr
 
 ## Combinatorics: Graphs, Matrices, and Enumeration
 
+### Polynomial Tests for Albanese Solutions of Regular Matroids
+
+[PDF](https://tavisrudd.github.io/matroid-albanese-lifting/matroid_albanese_lifting.pdf) · [repo](https://github.com/tavisrudd/matroid-albanese-lifting)
+
+Can we decide which color totals are possible without writing down exponentially many edge weights? A sum over trees turns the answer from a short list of tests into a balanced weighting.
+
+> **Abstract.** We prove that for every matrix over the prime field of characteristic $p$, the color profiles passing the polynomial boundary tests through degree $p$ are exactly those attained by Albanese solutions. When the unit profile fails, its least witness degree is $p$. A cyclic cancellation on trees extends a symmetric operation on the relation space to all vertex functions. For fixed $p$ we can decide unit membership in polynomial time from a totally unimodular representation. For every odd prime $p$, the cycle matroid of $K_{3,2p-1}$ is an excluded minor, although the diagram class $\kappa_p$ vanishes on every graph with a vertex cover of size at most three. At $p=3$ we classify graphic nonmembers through rank six. Seven is the least graphic rank at which Albanese membership and vanishing of $\kappa_3$ disagree.
+
+---
+
 ### Exact Profiles of Greedy Bases under Shared Failures
 
 [PDF](https://tavisrudd.github.io/shared-failure-bases/main.pdf) · [repo](https://github.com/tavisrudd/shared-failure-bases) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25474850-blue.svg)](https://doi.org/10.5281/zenodo.25474850) · First public deposit 2026-12-21 ([10.5281/zenodo.25474851](https://doi.org/10.5281/zenodo.25474851))
