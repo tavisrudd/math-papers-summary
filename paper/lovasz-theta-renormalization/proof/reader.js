@@ -942,7 +942,7 @@ function createGuide($, element, jump, root) {
     const Y = v => py1 - (v / 0.72) * (py1 - py0);
     let g = line(px0, py1, px1, py1, rule, 1) + line(px0, py0, px0, py1, rule, 1);
     g += line(px0, Y(PI * PI / 18), px1, Y(PI * PI / 18), soft, 0.9, '3 3');
-    g += txt(px1 - 2, Y(PI * PI / 18) - 5, 'mean π²/18', soft, 'end');
+    g += txt(px0 + 4, Y(PI * PI / 18) - 5, 'mean π²/18', soft, 'start');
     let dLim = '';
     for (let i = 0; i <= 100; i++) {
       const y = i / 100;
