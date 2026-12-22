@@ -721,6 +721,16 @@ When friends of friends influence one another, almost every symmetric group ends
 
 ---
 
+### Reversible Obstructions and Transverse Stability in Asymmetric Pure-Influence Balance
+
+[PDF](https://tavisrudd.github.io/asymmetric-pure-influence-balance/main.pdf) · [repo](https://github.com/tavisrudd/asymmetric-pure-influence-balance) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25510250-blue.svg)](https://doi.org/10.5281/zenodo.25510250) · First public deposit 2026-12-22 ([10.5281/zenodo.25510251](https://doi.org/10.5281/zenodo.25510251))
+
+In the asymmetric pure-influence model, balanced manifolds are locally attracting for every group size, yet split-signature reversibility creates positive-measure non-balancing traps at n = 3 and reversible KAM 3-tori at n = 4.
+
+> **Abstract.** In the asymmetric pure-influence model of structural balance, interpersonal appraisals evolve on real zero-diagonal n × n matrices by Ẋ = off(X²), where off deletes the diagonal. Cisneros-Velarde, Friedkin, Proskurnikov, and Bullo conjectured that for sufficiently large n, generic asymmetric starts diverge in finite time while their normalized directions converge to a scale-symmetric balanced equilibrium. We prove that Ẋ = off(X²) is the gradient flow of (1/3) tr(X³) with respect to the split-signature bilinear form tr(XY), which makes the flow simultaneously volume-preserving and time-reversible under σ(X) = −Xᵀ. From this structure we establish four results: (1) for every n ≥ 3, each (n − 1)-dimensional manifold of scale-symmetric balanced equilibria is locally normally hyperbolic and exponentially attracting, yielding an open positive-measure basin of finite-time balance and finite-time blow-up; (2) for n = 3, the system is integrable by quadratures and solutions starting in an explicit open set of positive measure exist globally without blow-up while, for almost every start in it, the normalized direction tends to a single directed edge; (3) for n = 4, a V₄-equivariant, σ-equivariant diagonal-similarity reduction around the quaternionic skew-orthogonal family produces a positive-measure Cantor family of invariant 3-tori on which X(t) stays bounded for all time and xᵢⱼ(t)xⱼᵢ(t) < 0 for all i ≠ j, and the same obstruction extends to every even-power flow Ẋ = off(X²ᵏ); and (4) for every even n = 2m ≥ 4, the transverse normal form (Uₚₚ = 0) around block-diagonal skew-symmetric equilibria has vanishing resonant terms of orders 2 and 3, with exact symbolic order-4 vanishing and five functionally independent quadratic first integrals at order 5 when n = 4 (yielding compact level sets on an open cone). Adding arbitrarily small skew-damping −γ(X − Xᵀ) breaks reversibility and eliminates all nonzero skew-symmetric equilibria. Generic convergence for n ≥ 5 remains open.
+
+---
+
 ## Finite Geometry, Arcs, and Reed–Solomon Codes
 
 ### High-Weight Cosets of Generalized and Extended Reed–Solomon Codes
