@@ -103,3 +103,4 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [Repair costs in concatenated codes](https://tavisrudd.github.io/compositional-recovery/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/compositional-recovery/compositional_recovery.pdf)
 - [What repair costs reveal about linear codes](https://tavisrudd.github.io/repair-prices/visual_proof/repair_guide.pdf) · [Paper](https://tavisrudd.github.io/repair-prices/repair_prices.pdf)
 - [Information profiles of finite channels](https://tavisrudd.github.io/channel-information-profiles/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/channel-information-profiles/main.pdf)
+- [One commuting qutrit leaf characterizes power monotone metrics](https://tavisrudd.github.io/monotone-quantum-exponential-families/visual_proof/monotone_visual_proof.pdf) · [Paper](https://tavisrudd.github.io/monotone-quantum-exponential-families/main.pdf) · 7 plates plus cover

@@ -1,0 +1,41 @@
+.book .awr-guide #guideTitle,body:not(.book) .awr-guide #text h3{display:none}
+.awr-guide .chapters{gap:.45em 1.45em;flex-wrap:wrap}
+.awr-guide #text h3{margin:.55em 0}
+.awr-guide #text p{margin:.7em 0}
+.awr-guide #model svg{display:block;width:100%;max-width:26rem;margin:.35em auto;fill:var(--ink);text-anchor:middle;font:var(--svg) 'STIX Two Text',serif}
+.awr-guide #model text[data-symbol]:hover{fill:var(--rust)}
+.awr-guide #choices{display:flex;flex-wrap:wrap;gap:.25em .9em;justify-content:center;align-items:center}
+.awr-guide #choices button{padding:.35em .25em;min-width:2em;min-height:40px;color:var(--blue);border-bottom:2px solid transparent}
+.awr-guide #choices button[aria-pressed=true]{border-color:var(--rust);color:var(--ink)}
+.awr-guide #choices label.track{display:flex;gap:.6em;width:100%;align-items:center;text-transform:none;color:var(--ink);font:var(--fs) 'STIX Two Text',serif;letter-spacing:normal}
+.awr-guide #choices input{min-width:0;flex:1;accent-color:var(--rust);height:38px}
+.awr-guide #choices output{min-width:3.5em;text-align:right;color:var(--blue)}
+.awr-guide #caption{font-size:var(--fs-note);line-height:1.45;min-height:3.5em}
+.awr-guide .awr-sums{width:100%;border-collapse:collapse;margin:.2em 0 .5em;font-size:var(--fs);font-variant-numeric:tabular-nums}
+.awr-guide .awr-sums caption{text-align:left;color:var(--muted);font-style:italic;padding-bottom:.2em}
+.awr-guide .awr-sums :is(th,td){padding:.18em 0;font-weight:400;text-align:left;border:0}
+.awr-guide .awr-sums td+td{text-align:right;color:var(--blue)}
+.awr-guide .awr-sums .accent :is(th,td){border-top:1px solid var(--rule)}
+.awr-guide .awr-sums .accent td+td{color:var(--rust)}
+.awr-guide #text .katex{font-size:1.04em}
+/* What converter.py writes: tables and their captions, lists with marks of their own, diagrams that are not figures, and passages in a frame. */
+#paperText figure.reading-map{margin:1em 0;overflow-x:auto}
+#paperText figure.reading-map svg{min-width:560px}
+#paperText figure.table{margin:1em 0;overflow-x:auto}
+#paperText figure.table table{font-size:var(--fs-note);border-collapse:collapse}
+#paperText figure.table td,#paperText figure.table th{vertical-align:top;padding:.3em .5em;border-top:1px solid var(--rule)}
+#paperText figure.table figcaption{font-size:var(--fs-note);margin-top:.4em}
+#paperText figure.table figcaption.above{margin:0 0 .4em}
+#paperText ol.imports{list-style:none;padding-left:0;margin:.8em 0}
+#paperText ol.imports>li{padding-left:2.6em;position:relative;margin:.4em 0}
+#paperText ol.imports>li::before{content:"(" attr(data-mark) ")";position:absolute;left:0}
+/* Lists that the paper numbers (i), (a) or (1). */
+@counter-style paren-roman{system:extends lower-roman;prefix:"(";suffix:") "}
+@counter-style paren-alpha{system:extends lower-alpha;prefix:"(";suffix:") "}
+@counter-style paren-decimal{system:extends decimal;prefix:"(";suffix:") "}
+ol.parens[type=i]{list-style-type:paren-roman}
+ol.parens[type=a]{list-style-type:paren-alpha}
+ol.parens[type="1"]{list-style-type:paren-decimal}
+#paperText ol.parens{padding-left:2em}
+#paperText pre{max-width:100%;overflow-x:auto}
+#paperText .framed{margin:1em 0;padding:.2em 1em;border:1px solid var(--rule);text-align:left}

@@ -719,6 +719,13 @@ const atlas = {
    "n": "57",
    "headline": "For two through seven planar steps plus unknown Gaussian noise, the first n + 3 squared-distance moments identify both step lengths and noise eigenvalues; one fewer leaves two fits."
   },
+  "algebraic_walk_reconstruction": {
+   "title": "Single-Observation Algebraic Reconstruction of Random Walks and Its Finite-Precision Limits",
+   "url": "../paper/algebraic-walk-reconstruction/",
+   "area": "RW",
+   "n": "101",
+   "headline": "One exact radial Fourier reading at any nonzero real algebraic frequency identifies algebraic step lengths and isotropic noise in every dimension d ≥ 2, and arbitrary finite planar mixtures outside iR, while finite-precision separation decays exponentially."
+  },
   "attention_subset_cost": {
    "title": "Sharp Support Bounds for Offline and Streaming Softmax Attention",
    "url": "../paper/attention-subset-cost/",
