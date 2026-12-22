@@ -1112,8 +1112,8 @@ function createGuide($, element, jump, root) {
     const Y = v => py1 - ((v - (T0 - 0.14)) / 0.22) * (py1 - py0);
     let g = line(X(0), py0, X(0), py1, rule, 1, '3 3');
     g += line(px0, Y(T0), px1, Y(T0), rule, 0.9, '3 3');
-    const cL = (2 / (1 - 2 / 5)) * G0 * Lambda(-1 / 5) * pow(2, 3 / 5);
-    const cR = (2 / (1 + 2 / 5)) * G0 * Lambda(1 / 5) * pow(2, 7 / 5);
+    const cL = (2 / (1 - 2 / 5)) * B0 * Lambda(-1 / 5) * pow(4, 3 / 5);
+    const cR = (2 / (1 + 2 / 5)) * B0 * Lambda(1 / 5) * pow(4, 7 / 5);
     let dL = '', dR = '';
     for (let i = 0; i <= 40; i++) {
       const h = (i / 40) * 0.075;
