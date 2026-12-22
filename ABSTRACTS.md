@@ -731,6 +731,16 @@ In the asymmetric pure-influence model, balanced manifolds are locally attractin
 
 ---
 
+### Symmetry-Protected Selection and Instability of Irreducible-Representation Kernels in Convex Balance Flows
+
+[PDF](https://tavisrudd.github.io/irrep-selection-convex-balance/main.pdf) · [repo](https://github.com/tavisrudd/irrep-selection-convex-balance) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25511806-blue.svg)](https://doi.org/10.5281/zenodo.25511806) · First public deposit 2026-12-22 ([10.5281/zenodo.25511807](https://doi.org/10.5281/zenodo.25511807))
+
+Under normalized hollow strictly convex Hebbian balance flows, exact group symmetry selects a single irreducible-representation kernel from every generic invariant start, while breaking symmetry leaves every higher-dimensional irrep unstable.
+
+> **Abstract.** We study the normalized hollow convex gradient flow Z' = off(φ(Z)) − λ(Z) Z on real symmetric zero-diagonal n × n matrices of unit Frobenius norm, where φ is real-analytic and strictly convex on an open interval containing [−1, 1] (encompassing one-step Hebbian plasticity φ(t) = t², leaky linear rate dynamics φ(t) = (1 − κt)⁻¹ for 0 < κ < 1, and Gaussian entropy ascent φ(t) = ρ/(1 + ρt) for 0 < ρ < 1 up to a factor 1/2). Let a finite group G act transitively on {1, …, n}. We prove four results. First, for every real G-irreducible subspace W of dimension k (1 ≤ k < n) with orthogonal projection P, Z_W = off(P)/‖off(P)‖_F is an exact equilibrium, and we determine its exact unrestricted Hessian index for both connected (r = 1) and disconnected (r > 1) support graphs; every k ≥ 2 irrep kernel has at least k(k − 1)/2 strictly unstable symmetry-breaking directions, so two-faction balanced states (k = 1) are the unique unrestricted sinks among irrep equilibria. Second, restricted to the G-invariant sphere S^G, Z_W has no unstable directions: it is an exponential sink when W has multiplicity 1, and lies on a projective Morse–Bott attracting manifold P^{m−1}(D) when W has multiplicity m > 1; for every transitive G-set (with arbitrary multiplicities) and every strictly convex analytic φ, every start Z(0) ∈ S^G whose largest eigenvalue has a single irreducible eigenspace W* converges exponentially to Z_{W*}. Third, for a multiplicity-free transitive G-set with q ≥ 3 irreps under an isotropic Gaussian start on V^G, eigenvalue variances scale as 1/d_i − 1/n and common-shift decoupling proves a strict probabilistic bias toward lower-dimensional irreps (on C_24, 26.91% combined for the two 1D irreps vs. 6.64% per 2D cosine harmonic, ratio 2.025×), whereas in regular representations with multiplicity m_ι > 1 this bias reverses. Fourth, for the n-neuron cosine head-direction ring (n ≥ 5, k = 2, φ(t) = t²), we derive the exact closed-form leading unstable eigenvalue ν_max(n) = √(n/(2(n − 2))) · (n − 4 + √(n² + 16))/(2n) (matching (1 + √5)/4 times α − β at n = 8), yielding sharp linear-stabilization thresholds for equivariance penalties and linear drives; numerically at n = 24, hard box clipping |W_ij| ≤ 1 also fails to hold the noisy cosine ring, collapsing to a saturated frustrated signed fixed point.
+
+---
+
 ## Finite Geometry, Arcs, and Reed–Solomon Codes
 
 ### High-Weight Cosets of Generalized and Extended Reed–Solomon Codes
