@@ -189,6 +189,8 @@ label.margin-toggle,#reader label.margin-toggle,#companion label.margin-toggle.m
 #reader output{color:var(--rust);font-size:var(--fs-mono)}
 #reader .controls button{font:inherit;padding:.25em 0;font-size:.93em}
 #reader button:not(figure button):hover{text-decoration:underline}
+/* A passage with letters of its own is a plain block. The space between paragraphs goes on through its two ends. */
+:is(#paperText,.citation-copy) :is(:is(p,div[id]:not([class]))+div[id]:not([class])>p:first-child,div[id]:not([class])+p){margin-top:1em}
 /* Native interactive figures. The paper supplies the model and its geometry. */
 #reader figure :is(a,button):hover{color:var(--blue);text-decoration:none;background-color:color-mix(in srgb,var(--blue) 8%,transparent)}
 #reader figure :is(a,button,input,summary):focus-visible{outline:2px solid var(--rust);outline-offset:2px}

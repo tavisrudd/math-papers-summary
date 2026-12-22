@@ -562,7 +562,7 @@ function createExplorer($,api){
       .map(([name,about,keys,next,verb])=>[name,about,keys.length?[tree(keys,next,verb)]:[]]);
     const cited=element('ul','');
     for(const k of node.sources){
-      const row=element('li',''),pinpoint=nodes[k].detail?.split('\n\n')[0];
+      const row=element('li',''),pinpoint=node.places?.[k]??nodes[k].detail?.split('\n\n')[0];
       row.append(entry(k));
       if(pinpoint)row.append(element('p',pinpoint));
       window.renderMathInElement?.(row,{macros:profile.macros,throwOnError:false});
@@ -1298,7 +1298,7 @@ function inspect(key){
   if(paneTemplate&&node.page){number.dataset.passage='';number.title='Find this in the paper'}
   const heading=paneHead(number,node.title===node.number?[]:[node.title],[]),actions=heading.lastElementChild;
   box.replaceChildren(heading);
-  if(node.detail)box.append(element('p',node.detail));
+  if(node.detail||node.cited)box.append(element('p',node.detail||node.cited));
   if(node.citation){
     box.append(element('p',node.citation,'citation'));
     for(const href of node.urls){

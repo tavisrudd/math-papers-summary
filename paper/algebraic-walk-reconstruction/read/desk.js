@@ -371,8 +371,8 @@ function createPane(root,api,host){
   }
   // What the paper takes from a source: the place in it, the use, and how the hypotheses match.
   function sourceUses(sources){
-    return sources.filter(([,node])=>node.detail||node.conventions?.length).map(([,node])=>{
-      const use=element('section','','source-context'),[pinpoint,purpose]=(node.detail||'').split('\n\n');
+    return sources.filter(([,node])=>node.detail||node.cited||node.conventions?.length).map(([,node])=>{
+      const use=element('section','','source-context'),[pinpoint,purpose]=(node.detail||node.cited||'').split('\n\n');
       if(purpose){
         // The record names each use after the source, as in Beauville · quantum products.
         const topic=node.title.split(' · ').slice(1).join(' · ');
