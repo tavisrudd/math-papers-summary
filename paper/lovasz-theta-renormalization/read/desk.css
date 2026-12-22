@@ -85,7 +85,9 @@
 #paperText img,.citation-copy img{max-width:100%;height:auto;display:block;color-scheme:inherit}
 #paperText figcaption{max-width:none;font-size:.88em;color:var(--muted)}
 #paperText table,.citation-copy table{border-collapse:collapse;font-size:.86em}
-#paperText :is(td,th),.citation-copy :is(td,th){padding:.4em;border-bottom:1px solid var(--rule)}
+/* Words and numbers in a table stay whole. A table that is then too wide scrolls in its own box. */
+#paperText :is(td,th),.citation-copy :is(td,th){padding:.4em;border-bottom:1px solid var(--rule);overflow-wrap:normal}
+:is(#paperText div,.citation-copy,.citation-copy div):has(>table){overflow-x:auto;scrollbar-width:thin}
 #paperText :is(ul,ol){padding-left:1.4em}
 #paperText li{margin-bottom:.5em}
 #paperText li:has(>p:first-child>strong:first-child){list-style:none}
@@ -204,7 +206,7 @@ html:has(.book){overflow:hidden}
 #sectionList a.part{margin-top:.5em;border-top:1px solid var(--ink);padding-top:.6em;font-size:1.125rem}
 #sectionList a.closing{margin-top:.5em;border-top:1px solid var(--ink);padding-top:.6em}
 #sectionList a.subsection{padding:.26em .9em .26em 2.6em;font-size:.84rem}
-#sectionList .katex{font-size:1em}
+:is(#sectionList,#glossary h2) .katex{font-size:1em}
 #paperText a:focus:not(:focus-visible){outline:none}
 @media(max-width:720px){
  #desk{--split:50%}
