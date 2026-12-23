@@ -85,7 +85,9 @@
 #paperText img,.citation-copy img{max-width:100%;height:auto;display:block;color-scheme:inherit}
 #paperText figcaption{max-width:none;font-size:.88em;color:var(--muted)}
 #paperText table,.citation-copy table{border-collapse:collapse;font-size:.86em}
-#paperText :is(td,th),.citation-copy :is(td,th){padding:.4em;border-bottom:1px solid var(--rule)}
+/* Words and numbers in a table stay whole. A table that is then too wide scrolls in its own box. */
+#paperText :is(td,th),.citation-copy :is(td,th){padding:.4em;border-bottom:1px solid var(--rule);overflow-wrap:normal}
+:is(#paperText div,.citation-copy,.citation-copy div):has(>table){overflow-x:auto;scrollbar-width:thin}
 #paperText :is(ul,ol){padding-left:1.4em}
 #paperText li{margin-bottom:.5em}
 #paperText li:has(>p:first-child>strong:first-child){list-style:none}
@@ -204,7 +206,7 @@ html:has(.book){overflow:hidden}
 #sectionList a.part{margin-top:.5em;border-top:1px solid var(--ink);padding-top:.6em;font-size:1.125rem}
 #sectionList a.closing{margin-top:.5em;border-top:1px solid var(--ink);padding-top:.6em}
 #sectionList a.subsection{padding:.26em .9em .26em 2.6em;font-size:.84rem}
-#sectionList .katex{font-size:1em}
+:is(#sectionList,#glossary h2) .katex{font-size:1em}
 #paperText a:focus:not(:focus-visible){outline:none}
 @media(max-width:720px){
  #desk{--split:50%}
@@ -360,9 +362,12 @@ html:has(.book){overflow:hidden}
 .term-card>.context{line-height:1.45;max-width:62ch}
 .term-card .pictures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4em;margin-top:.9em;align-items:start}
 .term-card .context a{white-space:nowrap}
+/* A long source name wraps in a narrow pane or hover box. */
+@container side (max-width:550px){:is(.paper-overview>.context,.term-card .context) a{white-space:normal}}
+#peek .term-card .context a{white-space:normal}
 /* One picture has its caption beside it. */
 .term-card .pictures:has(>figure:only-child){display:block}
-.term-card figure:only-child{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.4em;align-items:center}
+.term-card figure:only-child{display:grid;grid-template-columns:auto minmax(9em,1fr);gap:1.4em;align-items:center}
 .term-card figure:only-child .note{margin:0;max-width:19em}
 :is(#peek,.book #connections) .term-card .pictures figure{margin:0;padding:0;background:none;align-self:start}
 .term-card .frame{position:relative;width:fit-content;margin:0 auto}

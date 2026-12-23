@@ -20,7 +20,7 @@
 .plate-guide #caption .projection :is(th,td){padding:.22em 0;text-align:left;border-bottom:1px solid var(--rule);font-weight:normal}
 .plate-guide #caption .projection thead th{color:var(--blue)}
 .plate-guide #caption .projection th:first-child{padding-right:.6em}
-/* What converter.py writes: tables and their captions, lists with marks of their own, and diagrams that are not figures. */
+/* What converter.py writes: tables and their captions, lists with marks of their own, diagrams that are not figures, and passages in a frame. */
 #paperText figure.reading-map{margin:1em 0;overflow-x:auto}
 #paperText figure.reading-map svg{min-width:560px}
 #paperText figure.table{margin:1em 0;overflow-x:auto}
@@ -31,4 +31,13 @@
 #paperText ol.imports{list-style:none;padding-left:0;margin:.8em 0}
 #paperText ol.imports>li{padding-left:2.6em;position:relative;margin:.4em 0}
 #paperText ol.imports>li::before{content:"(" attr(data-mark) ")";position:absolute;left:0}
+/* Lists that the paper numbers (i), (a) or (1). */
+@counter-style paren-roman{system:extends lower-roman;prefix:"(";suffix:") "}
+@counter-style paren-alpha{system:extends lower-alpha;prefix:"(";suffix:") "}
+@counter-style paren-decimal{system:extends decimal;prefix:"(";suffix:") "}
+ol.parens[type=i]{list-style-type:paren-roman}
+ol.parens[type=a]{list-style-type:paren-alpha}
+ol.parens[type="1"]{list-style-type:paren-decimal}
+#paperText ol.parens{padding-left:2em}
 #paperText pre{max-width:100%;overflow-x:auto}
+#paperText .framed{margin:1em 0;padding:.2em 1em;border:1px solid var(--rule);text-align:left}
