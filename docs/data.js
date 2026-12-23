@@ -148,9 +148,9 @@ const atlas = {
     "lovasz_theta_renormalization"
    ],
    "window": [
-    660,
+    560,
     0,
-    440
+    540
    ],
    "range": "35, 45, 64, 74–76, 89, 93, 95",
    "guests": [
@@ -176,8 +176,8 @@ const atlas = {
    ],
    "window": [
     0,
-    42,
-    315
+    6,
+    362
    ],
    "range": "58–60, 87–88, 90–92"
   },
