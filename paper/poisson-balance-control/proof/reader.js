@@ -764,7 +764,7 @@ function searchableMenu({bar,button,menu,filter,list,pane,hidePreview,hover=[but
 function createGuide($,element,jump,root){
   const model=$('model'),controls=$('choices'),caption=$('caption');
   const lessons={
-    poisson:['For n ≥ 5, the cubic anticommutator Poisson bivector foliates V^reg into 2n-dim symplectic leaves','Rank and codimension of Π across dimensions','exact Poisson geometry',
+    poisson:['For n ≥ 5, the cubic anticommutator Poisson bivector foliates the regular locus into 2n-dimensional symplectic leaves','Rank and codimension of Π across dimensions','exact Poisson geometry',
       'On \\(V = \\{X_{ii} = 0\\} \\cong \\mathbb{R}^{n(n-1)}\\), the cubic polynomial bivector \\(\\Pi(X) = \\frac{1}{2}\\sum_{k=1}^n W_k(X) \\wedge V_k(X)\\) is globally Poisson with anticommutator trace form \\(\\Pi(df,dg) = \\frac{1}{2}\\operatorname{tr}(\\operatorname{diag}(X\\,df\\,X)(X\\,dg + dg\\,X) - (f \\leftrightarrow g))\\).',
       'Although \\(\\mathcal{D} = \\operatorname{span}\\{V_i, W_i\\}\\) is involutive over \\(C^\\infty(V)\\), its real Lie algebra is infinite-dimensional for every \\(n \\ge 3\\). At \\(n = 4\\), \\(\\dim\\mathcal{D} = 7\\) while \\(\\operatorname{rank}\\Pi = 6\\); for every \\(n \\ge 5\\), the regular symplectic leaves have dimension \\(2n\\) and codimension \\(n(n-3)\\).',
       'thm:controllability-obstructions'],
@@ -776,7 +776,7 @@ function createGuide($,element,jump,root){
       'Because \\(DV_k[V_k] = V_k\\) and \\(DW_k[W_k] \\equiv 0\\) identically on \\(V\\), the Itô-to-Stratonovich drift correction for independent diagonal noise \\(\\sum \\sigma_k V_k\\,dB_k + \\sum \\tau_k W_k\\,d\\tilde B_k\\) stays strictly inside \\(\\mathcal{D}_X\\) (and vanishes for \\(W_k\\)).',
       'Consequently, for \\(n \\ge 5\\), both Itô and Stratonovich independent diagonal noise preserve every regular \\(2n\\)-dimensional symplectic leaf almost surely up to exit from \\(V^{\\mathrm{reg}}\\) or explosion (at \\(n = 4\\), they preserve the \\(7\\)-dimensional \\(\\mathcal{D}\\)-leaves and \\(5\\) determinant ratios, not the \\(6\\)-dimensional \\(\\Pi\\)-leaves). Only transverse off-diagonal noise breaks confinement.',
       'prop:separable-symplectic'],
-    symplectic:['Separability of H_A yields explicit symplectic integrators in 2n variables','Explicit Yoshida-4 vs. ambient RK4 (n = 6, T = 400)','structure-preserving integration',
+    symplectic:['Separability of the leaf Hamiltonian yields explicit symplectic integrators in 2n variables','Explicit Yoshida-4 vs. ambient RK4 (n = 6, T = 400)','structure-preserving integration',
       'The canonical leaf Hamiltonian \\(H_A(\\theta,\\rho) = -\\sum\\log\\rho_i - 2\\log|\\det(C(\\theta)A + S(\\theta))|\\) splits cleanly into \\(T(\\rho) + U_A(\\theta)\\), making both elementary flows explicit in closed form with zero Newton iterations.',
       'On a bounded quasi-periodic orbit near \\(S_6\\) (\\(T = 400, \\Delta t = 0.025\\)), explicit Störmer–Verlet and fourth-order Yoshida preserve all 20 normalized bipartition-determinant components to observed machine precision (\\(< 10^{-15}\\)), over five orders of magnitude tighter than ambient RK4.',
       'thm:cubic-poisson']
@@ -826,7 +826,7 @@ function createGuide($,element,jump,root){
     const dimD=(n===4)?7:2*n;
     const rkPi=(n===4)?6:2*n;
     const codim=N-rkPi;
-    const maxW=280, x0=55;
+    const maxW=310, x0=40;
     const wPi=maxW*(rkPi/N), wD=maxW*(dimD/N);
     let g='';
     g+=text(195,28,'Dimension split in V = ℝ'+sup(String(N))+' (n = '+n+')',ink,'V','intro');
@@ -856,7 +856,7 @@ function createGuide($,element,jump,root){
   function paintCuts(idx){
     const configs=[
       {name:'None',edges:[],avoid:20,dim:12,note:'2n-dim symplectic leaf (codim 18)'},
-      {name:'1 edge',edges:[[0,1]],avoid:14,dim:16,note:'Exact (2n+4) closure D^(1,2)'},
+      {name:'1 edge',edges:[[0,1]],avoid:14,dim:16,note:'Exact (2n+4) closure D'+sup('(1,2)')},
       {name:'Out-star',edges:[[0,1],[0,2],[0,3],[0,4],[0,5]],avoid:10,dim:21,note:'30 − (10 − 1) = 21 exact'},
       {name:'2-path',edges:[[0,1],[1,2]],avoid:8,dim:23,note:'30 − (8 − 1) = 23 exact'},
       {name:'3-path',edges:[[0,1],[1,2],[2,3]],avoid:4,dim:27,note:'30 − (4 − 1) = 27 exact'},
