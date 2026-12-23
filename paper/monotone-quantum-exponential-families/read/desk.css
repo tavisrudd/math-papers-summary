@@ -32,6 +32,7 @@
 /* The outline of the paper: one face in ink, each level a step smaller. Blue is for links. */
 #paperText :is(h1,h2,h3,h4){color:var(--ink);font-family:'STIX Two Text',Georgia,serif;font-weight:400}
 #paperText h1{font-size:2.1em;line-height:1.15;margin:0 0 .5em}
+#paperText h1 .subtitle{display:block;font-size:.62em;margin-top:.35em}
 #paperText h4.part{font-size:1.85em;line-height:1.15;margin:3.2em 0 1.5em;padding-top:.75em;border-top:3px solid var(--ink)}
 #paperText h4.part span{display:block;margin-bottom:.2em;font-size:.62em;font-style:italic}
 #paperText h2{font-size:1.44em;line-height:1.2;border-top:1px solid var(--rule);padding-top:.8em}

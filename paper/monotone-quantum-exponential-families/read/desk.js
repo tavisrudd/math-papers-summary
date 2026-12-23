@@ -155,21 +155,39 @@ bar.onkeydown=e=>{
   e.preventDefault();
   divide(+bar.getAttribute('aria-valuenow')+(['ArrowUp','ArrowLeft'].includes(e.key)?-3:3));
 };
+// The place that was opened or chosen, and what the pane shows for it. It stays until the reader moves the paper.
+// Late formulas and fonts move the text too, so only the reader's own means of scrolling end it.
+let held;
+const release=()=>{held=undefined};
+paper.addEventListener('wheel',e=>{if(e.deltaY&&!e.ctrlKey)release()},{passive:true});
+paper.addEventListener('touchmove',release,{passive:true});
+// The scroll bar belongs to the paper itself. A click in the text scrolls nothing.
+paper.addEventListener('pointerdown',e=>{if(e.target===paper)release()});
+document.addEventListener('keydown',e=>{
+  if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key)&&!e.target.closest?.('#companion,.extraPane,dialog,input,textarea,select,button'))release();
+});
+// What the pane shows for an address: the choice of the paper at its heading, else the result or display that stands there.
+function shownAt(target){
+  if(target.matches('h1'))return;
+  if(target.dataset.for)return target.dataset.for;
+  if(target.matches('h2')||focused.has(target.id)||hasVisual(target.id))
+    return hasVisual(target.id)?target.id:createGuide.sections?.[target.id]??profile.sections[target.id];
+  const around=target.closest('[data-for]');
+  return around?around.dataset.for:target.matches('.equation')&&nodes[target.id]?target.id:undefined;
+}
 function scrollToElement(box,target){
+  if(box===paper)release();
   box.scrollTop+=target.getBoundingClientRect().top-box.getBoundingClientRect().top-20;
 }
-// A place chosen in the companion stays there until the reader moves the paper.
-let held;
-for(const type of ['wheel','touchmove','pointerdown','keydown'])paper.addEventListener(type,()=>{held=undefined},{passive:true});
-function jumpPaper(id,hold){
-  held=undefined;
+function jumpPaper(id,shown){
   const target=$(id);
   if(!target||!paper.contains(target))return;
   if(desk.dataset.layout==='notes')layout(small.matches?'stack':'side');
   typesetAround(target);
   scrollToElement(paper,target);
   destination=id;
-  held=hold?id:undefined;
+  const key=shown??shownAt(target);
+  held=key&&{id,key};
   follow();
 }
 // A link to another of our papers shows its title, date and abstract, as the lists of papers do.
@@ -355,7 +373,7 @@ function createPane(root,api,host){
     if(which==='notation'&&mode==='notation')return;
     pane(which);
   }
-  $('locate').onclick=()=>visit(()=>jumpPaper(current));
+  $('locate').onclick=()=>visit(()=>jumpPaper(current,current));
   // Every reference has the same frame: its title, what the paper says there, and rows of links.
   const action=(text,onclick)=>Object.assign(element('button',text),{onclick});
   const back=()=>action('← Back to '+paneName(restoreMode),()=>{pane(restoreMode);follow()});
@@ -447,7 +465,7 @@ function createPane(root,api,host){
   function openResult(id,which){
     if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
     select(id,which);
-    jumpPaper(id,true);
+    jumpPaper(id,id);
   }
   // Never remove height above the pointer while it is moving through the list.
   const list=$('glossary');
@@ -659,9 +677,7 @@ function follow(){
   // A display inside a result gives way to the result once it is out of view.
   const inView=el=>!el.matches('.equation')||!el.parentElement.closest('[data-for]')||el.getBoundingClientRect().bottom>paper.getBoundingClientRect().top;
   const context=contexts.findLast(el=>above(el)&&inView(el))||headings[0];
-  const place=held&&$(held)?.getBoundingClientRect(),box=paper.getBoundingClientRect();
-  if(place&&(place.bottom<box.top||place.top>box.bottom))held=undefined;
-  let key=held??placeFor(context);
+  let key=held?.key??placeFor(context);
   if(!key){
     key=createGuide.sections?.[context.id]??profile.sections[context.id];
     if(!key)key=contexts.slice(contexts.indexOf(context)+1).find(el=>el.dataset.for)?.dataset.for;
@@ -670,7 +686,13 @@ function follow(){
 }
 paper.onscroll=()=>{
   if(pending)return;
-  pending=true;requestAnimationFrame(()=>{pending=false;follow()});
+  pending=true;requestAnimationFrame(()=>{
+    pending=false;
+    // A search in the page, for one, scrolls without any of the events above.
+    const place=held&&$(held.id)?.getBoundingClientRect(),box=paper.getBoundingClientRect();
+    if(place&&(place.bottom<box.top||place.top>box.bottom))release();
+    follow();
+  });
 };
 // The number of a place in the paper, its name, and a copy of what stands there.
 function describe(target,full=true,link){

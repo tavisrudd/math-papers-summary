@@ -1292,6 +1292,16 @@ const primaryReader=createReader(document);
   const view=$('plateViewport'),image=view.querySelector('img'),error=view.querySelector('p');
   const prev=$('platePrev'),next=$('plateNext'),close=$('plateClose');
   let number,scale,opener,gesture,backdrop=false;
+  const folder=(profile?.guideFolder??'pages')+'/';
+  // The plate that a link leads to: a page of the guide shown here, as a picture or in its PDF.
+  function linked(address){
+    if(!address.startsWith(base.href))return;
+    const [file,hash='']=address.slice(base.href.length).split('#');
+    const picture=file.startsWith(folder)&&file.slice(folder.length).match(/^page-(\d+)\.png$/);
+    const printed=file.endsWith('.pdf')&&!file.includes('/')&&(!profile?.guidePDF||file===encodeURI(profile.guidePDF))&&hash.match(/^page=(\d+)$/);
+    const n=Number((picture||printed)?.[1])-1;
+    return n>=1&&n<=captions.length?n:undefined;
+  }
   function anchor(x,y){
     const rect=image.getBoundingClientRect(),frame=view.getBoundingClientRect();
     const fx=rect.width?(frame.left+x-rect.left)/rect.width:.5;
@@ -1326,7 +1336,7 @@ const primaryReader=createReader(document);
     error.hidden=true;
     image.hidden=false;
     image.alt=captions[n-1];
-    image.src=new URL((profile?.guideFolder ?? 'pages')+'/page-'+(profile?.guidePages?.[n] ?? n+1)+'.png',base);
+    image.src=new URL(folder+'page-'+(profile?.guidePages?.[n] ?? n+1)+'.png',base);
     error.querySelector('a').hash='page='+(n+1);
     zoom(1);
   }
@@ -1409,11 +1419,8 @@ const primaryReader=createReader(document);
   document.addEventListener('click',e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||dialog.open)return;
     const link=e.composedPath().find(el=>el.tagName==='A');
-    if(!link||!link.href.startsWith(base.href))return;
-    const match=link.href.slice(base.href.length).match(/^(?:[^/]+\.pdf#page=(\d+)|pages\/page-(\d+)\.png)$/);
-    if(!match)return;
-    const n=Number(match[1]||match[2])-1;
-    if(n<1||n>captions.length)return;
+    const n=link&&linked(link.href);
+    if(!n)return;
     e.preventDefault();e.stopPropagation();
     opener=link;
     error.querySelector('a').href=link.getRootNode().getElementById('plate')?.href||link.href;

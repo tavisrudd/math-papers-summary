@@ -11,7 +11,8 @@ body{--math-ink:color-mix(in srgb,var(--blue) 59%,var(--ink))}
 :is(#paperText,.citation-copy) .katex-display .katex{color:color-mix(in srgb,var(--blue) 80%,var(--ink))}
 /* A formula with the punctuation after it. A wbr allows a break between the parts of the formula. */
 .math.inline.closed{white-space:nowrap}
-.expressions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.1em 1.25em}
+/* The formulas of one display share a line, as in print. */
+.expressions{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.1em 1.25em}
 .expressions>*{min-width:0;max-width:100%}
 span.expressions{margin:.7em 0}
 span.expressions .katex-display{margin:0}
