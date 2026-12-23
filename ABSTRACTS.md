@@ -783,7 +783,7 @@ The asymmetric pure-influence ODE $\dot X = \operatorname{off}(X^2)$ admits an e
 
 ### Cubic Poisson Geometry, Balanced-Cut Controllability Obstructions, and Stochastic Leaf Confinement in Asymmetric Network Dynamics
 
-[PDF](https://tavisrudd.github.io/poisson-balance-control/main.pdf) · [repo](https://github.com/tavisrudd/poisson-balance-control)
+[PDF](https://tavisrudd.github.io/poisson-balance-control/main.pdf) · [repo](https://github.com/tavisrudd/poisson-balance-control) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25548846-blue.svg)](https://doi.org/10.5281/zenodo.25548846) · First public deposit 2026-12-23 ([10.5281/zenodo.25548847](https://doi.org/10.5281/zenodo.25548847))
 
 Controlled and stochastic asymmetric pure-influence dynamics on zero-diagonal matrices carry an intrinsic anticommutator cubic Poisson structure $\Pi = \frac{1}{2}\sum W_k \wedge V_k$ with infinite-dimensional Lie-algebra closure ($\dim \mathrm{Lie}_{\mathbf{R}}\{V_i, W_i\} = \infty$ for $n \ge 3$), exact balanced-cut and $(2n+4)$-dimensional single-edge controllability obstructions, simultaneous Itô–Stratonovich leaf confinement under independent diagonal noise, and explicit separable symplectic splitting integrators in $2n$ variables.
 
