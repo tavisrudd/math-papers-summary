@@ -729,6 +729,16 @@ Divide a level-set integral by the volume of a sphere and the result need not be
 
 ---
 
+### Working Notes in Mathematics and Statistics
+
+[PDF](https://tavisrudd.github.io/init-working-notes/main.pdf) · [repo](https://github.com/tavisrudd/init-working-notes) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25574602-blue.svg)](https://doi.org/10.5281/zenodo.25574602) · First public deposit 2026-12-23 ([10.5281/zenodo.25574603](https://doi.org/10.5281/zenodo.25574603))
+
+Working notes with one topic to a chapter. Each chapter is self-contained, and a table gives the version in which each theorem first appeared.
+
+> **Abstract.** This volume collects theorems with complete proofs, one topic to a chapter. Each chapter is self-contained and can be read without the others. On every infinite abelian group, Rényi entropy has diminishing returns under convolution exactly for orders from 1 to 2. For models with a simply transitive amenable group, and under integrability conditions, the best uniform gain in predictive risk over the Jeffreys prior is the decrease of a mean divergence between two posteriors when one observation is added; under further hypotheses, the sample size times this divergence tends to twice the bottom of the Laplace spectrum of the Fisher metric. For any fixed number, at least two, of independent one-step moves of a reversible Markov kernel from the data, the Monte Carlo ratio statistics are e-values for every positive statistic exactly when the kernel is a positive operator. For a normal mean, a prescribed continuous improvement of compact support on the risk of the sample mean is attainable exactly when a Schrödinger operator is subcritical. In logistic regression with integer covariates of full rank, the maximum likelihood estimate exists exactly when the score equations have their full number of complex solutions, counted with multiplicity; this number counts chambers on a torus. In the Bradley–Terry model with a translation-invariant prior, for rounds in which three players each win once, the overlap of the posteriors after two numbers of rounds is algebraic over ℚ(π) exactly when the numbers have the same parity; the integral behind the other case is 3π² times the density at zero of the skewness of five normal observations, whose value is quoted from an earlier paper.
+
+---
+
 ## Dynamical Systems on Networks
 
 ### Noise Chooses Six States: Barrierless Switching of Ten Kuramoto Oscillators

@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Computational Tractability through Mathematical Structure
 
-*105 preprints including companions · 1 exact Rust solver*
+*106 preprints including companions · 1 exact Rust solver*
 
 [Intro](#intro) · [Discover](#discover) · [Explore](#explore) · [Investigate](#investigate) · [All visual guides](GUIDES.md) · [Ergodis](#research-software-ergodis)
 
@@ -652,6 +652,7 @@ flowchart LR
     skewness_peaks["Two peaks of sample skewness<br/>Rare mass from graph moments"]
     skewness_kurtosis_law["Joint law of skewness and kurtosis<br/>Singular curves · rank"]
     sampling_period_defects["Period defects of exact densities<br/>Seven observations · Gamma moments"]
+    init_working_notes["Working notes<br/>Self-contained chapters"]
     skewness_distribution -. high moments .-> skewness_peaks
     skewness_distribution -. central value .-> sampling_period_defects
     skewness_distribution -. joint with kurtosis .-> skewness_kurtosis_law
@@ -981,6 +982,7 @@ For independent draws from one normal distribution, a system of differential equ
 | **Survival of Singularities in Weighted Sample Skewness** | Every critical value gives a density singularity, even when the first several contributions cancel. The first n − 1 nonconstant even moments recover all n normalized weights with multiplicity. | Weighted skewness for n ≥ 3 independent Gaussian measurements with a common mean and known positive relative precisions. | [PDF](https://tavisrudd.github.io/weighted-sphere-moments/main.pdf) · [repo](https://github.com/tavisrudd/weighted-sphere-moments) · [visual guide](https://tavisrudd.github.io/weighted-sphere-moments/visual_proof/survival.pdf) · [DOI](https://doi.org/10.5281/zenodo.25156703) · [first release 2026-12-13](https://doi.org/10.5281/zenodo.25156704) · [abstract](ABSTRACTS.md#survival-of-singularities-in-weighted-sample-skewness) |
 | **Samples with Three Values and the Joint Law of Skewness and Kurtosis** | The joint density fails to be smooth exactly on the curves of samples with three distinct values and their endpoints. The rank of its differential system is explicit, and is n − 2 choose 2 for readings that repel with a generic exponent. | n ≥ 5 independent normal readings. The Jarque–Bera equation of order four is for n = 4. The arithmetic monodromy group is for n = 6, with computer assistance. | [PDF](https://tavisrudd.github.io/skewness-kurtosis-law/main.pdf) · [repo](https://github.com/tavisrudd/skewness-kurtosis-law) · [DOI](https://doi.org/10.5281/zenodo.25554937) · [first release 2026-12-23](https://doi.org/10.5281/zenodo.25554938) · [abstract](ABSTRACTS.md#samples-with-three-values-and-the-joint-law-of-skewness-and-kurtosis) |
 | **Period Defects, Minimal Integration Dimension, and Moment Non-Vanishing for Exact Sampling Distributions** | For seven observations, neither the central skewness density f₇(0) nor πf₇(0) is a period, while π³f₇(0) is a period that needs at least three variables. For independent Gamma variables whose shapes have weight zero, the moments of a nonzero polynomial cannot all vanish. | The non-period statements use a theorem on degrees of periods proved in Lean and imported here. The Gamma result covers rational shapes with an explicit weight equal to zero, for example fractional parts of sum less than one. | [PDF](https://tavisrudd.github.io/sampling-period-defects/main.pdf) · [repo](https://github.com/tavisrudd/sampling-period-defects) · [DOI](https://doi.org/10.5281/zenodo.25557630) · [first release 2026-12-23](https://doi.org/10.5281/zenodo.25557631) · [abstract](ABSTRACTS.md#period-defects-minimal-integration-dimension-and-moment-non-vanishing-for-exact-sampling-distributions) |
+| **Working Notes in Mathematics and Statistics** | **Working notes.** Self-contained chapters in statistics and information theory. | Each theorem states its own hypotheses. Conditional and imported statements are marked. | [PDF](https://tavisrudd.github.io/init-working-notes/main.pdf) · [repo](https://github.com/tavisrudd/init-working-notes) · [DOI](https://doi.org/10.5281/zenodo.25574602) · [first release 2026-12-23](https://doi.org/10.5281/zenodo.25574603) · [abstract](ABSTRACTS.md#working-notes-in-mathematics-and-statistics) |
 
 ---
 

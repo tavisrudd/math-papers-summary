@@ -192,14 +192,15 @@ const atlas = {
     "skewness_k3_five",
     "weighted_sphere_moments",
     "skewness_kurtosis_law",
-    "sampling_period_defects"
+    "sampling_period_defects",
+    "init_working_notes"
    ],
    "window": [
     654,
     307,
     404
    ],
-   "range": "27–29, 61–62, 97, 105"
+   "range": "27–29, 61–62, 97, 105–106"
   },
   "DN": {
    "label": "Dynamical systems on networks",
@@ -1065,6 +1066,13 @@ const atlas = {
    "area": "ST",
    "n": "105",
    "headline": "Dividing a level-set integral by π too often takes it out of the ring of periods. For seven normal observations neither the central skewness density nor π times it is a period."
+  },
+  "init_working_notes": {
+   "title": "Working Notes in Mathematics and Statistics",
+   "url": "../paper/init-working-notes/",
+   "area": "ST",
+   "n": "106",
+   "headline": "Working notes: self-contained chapters in statistics and information theory, each with its proofs."
   },
   "ERG": {
    "title": "Ergodis",
@@ -2942,6 +2950,13 @@ const atlas = {
     30
    ],
    [
+    "init_working_notes",
+    756,
+    500,
+    49,
+    30
+   ],
+   [
     "ERG",
     135,
     696,
@@ -3661,6 +3676,13 @@ const atlas = {
     "sampling_period_defects",
     864,
     494,
+    49,
+    30
+   ],
+   [
+    "init_working_notes",
+    756,
+    500,
     49,
     30
    ]
