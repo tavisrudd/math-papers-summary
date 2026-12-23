@@ -9,6 +9,8 @@ svg{--svg:16px;--svg-small:calc(var(--svg)*.88)}
 body{--math-ink:color-mix(in srgb,var(--blue) 59%,var(--ink))}
 :is(#paperText,.citation-copy) .katex{font-size:1.02em;color:var(--math-ink)}
 :is(#paperText,.citation-copy) .katex-display .katex{color:color-mix(in srgb,var(--blue) 80%,var(--ink))}
+/* A formula with the punctuation after it. A wbr allows a break between the parts of the formula. */
+.math.inline.closed{white-space:nowrap}
 .expressions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.1em 1.25em}
 .expressions>div{min-width:0;max-width:100%}
 :is(#paperText,.citation-copy) .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:.48em 0}
@@ -95,12 +97,16 @@ label.margin-toggle,#reader label.margin-toggle,#companion label.margin-toggle.m
 #resultProofs details{border-bottom:1px solid var(--rule)}
 #resultProofs summary{cursor:pointer;padding:.5em 0;color:var(--blue);font-style:italic;font-size:1.1em}
 #resultProofs details>.citation-copy{display:flow-root;padding-bottom:.8em}
+#resultProofs summary .katex{font-size:1em}
 #resultProofs .qed{float:right}
 #reader .citation-copy .katex-display{font-size:1em;margin:.5em 0}
 #reader .citation-copy .equation .katex-display{margin:0}
 .citation-copy .math.inline{max-width:100%}
 #reader .citation-copy table{border-collapse:collapse;display:block;max-width:100%;overflow-x:auto;font-size:.86em;margin:1em 0}
-#reader .citation-copy :is(td,th){padding:.4em;border-bottom:1px solid var(--rule)}
+#reader .citation-copy :is(td,th){padding:.4em;border-bottom:1px solid var(--rule);overflow-wrap:normal}
+.citation-copy .framed{margin:1em 0;padding:.2em 1em;border:1px solid var(--rule);text-align:left}
+/* The site spaces the parts of a caption, but not the parts of a formula in it. */
+.explorer figcaption span:where(:has(>.katex),.katex,.katex *){margin-right:0}
 
 /* The same rows as in the Connections pane of the Reader. Links stand beside each other where there is room. */
 #resultLinks{margin-top:1em}
@@ -184,6 +190,8 @@ label.margin-toggle,#reader label.margin-toggle,#companion label.margin-toggle.m
 #reader output{color:var(--rust);font-size:var(--fs-mono)}
 #reader .controls button{font:inherit;padding:.25em 0;font-size:.93em}
 #reader button:not(figure button):hover{text-decoration:underline}
+/* A passage with letters of its own is a plain block. The space between paragraphs goes on through its two ends. */
+:is(#paperText,.citation-copy) :is(:is(p,div:is([id],[data-place]):not([class]))+div:is([id],[data-place]):not([class])>p:first-child,div:is([id],[data-place]):not([class])+p){margin-top:1em}
 /* Native interactive figures. The paper supplies the model and its geometry. */
 #reader figure :is(a,button):hover{color:var(--blue);text-decoration:none;background-color:color-mix(in srgb,var(--blue) 8%,transparent)}
 #reader figure :is(a,button,input,summary):focus-visible{outline:2px solid var(--rust);outline-offset:2px}

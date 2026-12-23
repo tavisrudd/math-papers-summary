@@ -362,9 +362,12 @@ html:has(.book){overflow:hidden}
 .term-card>.context{line-height:1.45;max-width:62ch}
 .term-card .pictures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4em;margin-top:.9em;align-items:start}
 .term-card .context a{white-space:nowrap}
+/* A long source name wraps in a narrow pane or hover box. */
+@container side (max-width:550px){:is(.paper-overview>.context,.term-card .context) a{white-space:normal}}
+@media(max-width:720px){#peek .term-card .context a{white-space:normal}}
 /* One picture has its caption beside it. */
 .term-card .pictures:has(>figure:only-child){display:block}
-.term-card figure:only-child{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.4em;align-items:center}
+.term-card figure:only-child{display:grid;grid-template-columns:auto minmax(9em,1fr);gap:1.4em;align-items:center}
 .term-card figure:only-child .note{margin:0;max-width:19em}
 :is(#peek,.book #connections) .term-card .pictures figure{margin:0;padding:0;background:none;align-self:start}
 .term-card .frame{position:relative;width:fit-content;margin:0 auto}
