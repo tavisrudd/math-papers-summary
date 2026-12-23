@@ -673,7 +673,7 @@ For six observations the density has a corner at zero and vertical tangents at �
 
 Each ordering of the five centered observations contributes the same integral. To identify its absolute size, the proof compares periods on two conjugate elliptic surfaces.
 
-> **Abstract.** We prove that the density at zero of unadjusted sample skewness for five independent observations from the same nondegenerate normal law is $\frac{\Gamma(1/8)\Gamma(3/8)}{6\pi\,\Gamma(5/8)\Gamma(7/8)}$. The density is a normalized K3 period. To determine its absolute scale without equations for an isomorphism, we mark two conjugate elliptic surfaces and bound the denominator of a rational ratio of squared periods. A short rational enclosure then singles out the value.
+> **Abstract.** We prove that the density at zero of unadjusted sample skewness for five independent observations from the same nondegenerate normal law is $\frac{\Gamma(1/8)\Gamma(3/8)}{6\pi\,\Gamma(5/8)\Gamma(7/8)}$. The density is a normalized K3 period. To determine its absolute scale without equations for an isomorphism, we mark two conjugate elliptic surfaces and bound the denominator of a rational ratio of squared periods. A short rational enclosure then singles out the value. As a consequence, the central density is transcendental and algebraically independent of π; assuming the Hodge-cocharacter degree theorem for effective Kontsevich–Zagier periods, its minimal π-clearing exponent is two.
 
 ---
 
@@ -683,7 +683,7 @@ Each ordering of the five centered observations contributes the same integral. T
 
 The probability of skewness within a small tolerance h of zero is asymptotic to 1.37820… times h.
 
-> **Abstract.** How often do six independent draws from the same normal distribution give a sample with almost no skewness? The sampling law of skewness has been studied since Fisher's work in 1930. For six observations the density of unadjusted skewness has a corner at zero. We prove that its height is 0.68910… and evaluate it exactly in terms of Gamma values at fractions with denominator 120. This gives a local benchmark for approximations to the sampling law. We identify a cycle on a K3 surface and compare its period with elliptic periods. This comparison leaves a discrete ambiguity in the scale, which a certified interval resolves.
+> **Abstract.** How often do six independent draws from the same normal distribution give a sample with almost no skewness? The sampling law of skewness has been studied since Fisher's work in 1930. For six observations the density of unadjusted skewness has a corner at zero. We prove that its height is 0.68910… and evaluate it exactly in terms of Gamma values at fractions with denominator 120. This gives a local benchmark for approximations to the sampling law. We identify a cycle on a K3 surface and compare its period with elliptic periods. This comparison leaves a discrete ambiguity in the scale, which a certified interval resolves. As a consequence, the central density is transcendental and algebraically independent of π; assuming the Hodge-cocharacter degree theorem for effective Kontsevich–Zagier periods, its minimal π-clearing exponent is one.
 
 ---
 

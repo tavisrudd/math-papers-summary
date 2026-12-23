@@ -74,7 +74,7 @@ function identify(target,scope,spelling){
 const rawMath=new Map();
 const skipped=new RegExp('^(?:'+[
   '\\\\begin\\{array\\}(?:\\[[^\\]]*\\])?\\{(?:[^{}]|\\{[^{}]*\\})*\\}', '\\\\(?:begin|end|tag|label|hspace|vspace|phantom|href)\\*?\\{[^{}]*\\}',
-  '\\\\(?:text(?:up|it|bf|rm|sf|tt|normal)?|mbox|operatorname\\*?|math(?:rm|bb|cal|sf|bf|frak|it|tt|scr))(?:\\{(?:[^{}]|\\{[^{}]*\\})*\\}|\\s+[A-Za-z])',
+  '\\\\(?:text(?:up|it|bf|rm|sf|tt|normal)?|[mh]box|operatorname\\*?|math(?:rm|bb|cal|sf|bf|frak|it|tt|scr))(?:\\{(?:[^{}]|\\{[^{}]*\\})*\\}|\\s+[A-Za-z])',
   '\\\\(?:m?kern|m?skip|hskip|raisebox|rule)\\s*-?[0-9.]+\\s*[a-z]{2}', '\\\\\\\\\\[[^\\]]*\\]', '\\\\rm\\s+[A-Za-z]+', '\\\\[a-zA-Z]+', '\\\\[^a-zA-Z]'
 ].join('|')+')');
 const onOperator=/(?:\\(?:otimes|oplus|boxtimes|times|cong|simeq|sim|sum|prod|int|bigoplus)|\||\\operatorname\{[a-zA-Z]+\}(?:\^(?:[0-9]|\{[0-9]+\}))?)_$/;
@@ -113,7 +113,7 @@ function markNotation(block,scopesOf){
           // Skip what is not a symbol: names set upright, control words, environments with their columns, and lengths.
           const token=rest.match(skipped)?.[0]||rest[0];
           // Words set inside a formula may hold formulas of their own.
-          tex+=/^\\(?:text|mbox)/.test(token)?token.replace(/(\\\(|\$)([\s\S]*?)(\\\)|\$)/g,(_,open,inner,close)=>open+decorate(inner)+close):token;i+=token.length;
+          tex+=/^\\(?:text|[mh]box)/.test(token)?token.replace(/(\\\(|\$)([\s\S]*?)(\\\)|\$)/g,(_,open,inner,close)=>open+decorate(inner)+close):token;i+=token.length;
         }
       }
       if(tex!==source)rawMath.set(tex,source);
@@ -138,6 +138,16 @@ function render(block,scopesOf){
   for(const el of block.querySelectorAll(symbolSelector)){
     el.dataset.notationSymbol=el.dataset.symbol;
     syncTarget(el);
+  }
+  // A browser may break a line between a formula and the punctuation after it. Keep them together,
+  // and let the formula break between its parts as before.
+  for(const el of block.querySelectorAll('.math.inline:has(.katex)')){
+    const after=el.nextSibling,marks=after?.nodeType===3&&after.data.match(/^[-.,;:!?)\]’”]+/)?.[0];
+    if(!marks)continue;
+    after.data=after.data.slice(marks.length);
+    el.append(marks);
+    el.classList.add('closed');
+    for(const part of [...el.querySelectorAll('.katex-html>.base')].slice(0,-1))part.after(document.createElement('wbr'));
   }
 }
 // The card of a definition. follow(entry) opens its source.
@@ -415,6 +425,7 @@ function createExplorer($,api){
   // A passage keeps the names of its places for the lookup of symbols, without taking over the address of the page.
   function passage({html,scopes:base},box=element('div','','citation-copy')){
     box.innerHTML=html;
+    syncDiagramTheme(box);
     for(const el of box.querySelectorAll('[id]')){el.dataset.place=el.id;el.removeAttribute('id')}
     for(const link of box.querySelectorAll('a[data-ref]')){
       const id=link.hash.slice(1);
@@ -551,7 +562,7 @@ function createExplorer($,api){
       .map(([name,about,keys,next,verb])=>[name,about,keys.length?[tree(keys,next,verb)]:[]]);
     const cited=element('ul','');
     for(const k of node.sources){
-      const row=element('li',''),pinpoint=nodes[k].detail?.split('\n\n')[0];
+      const row=element('li',''),pinpoint=node.places?.[k]??nodes[k].detail?.split('\n\n')[0];
       row.append(entry(k));
       if(pinpoint)row.append(element('p',pinpoint));
       window.renderMathInElement?.(row,{macros:profile.macros,throwOnError:false});
@@ -905,6 +916,23 @@ function diagramControls($,element,spec,index,save){
   select(index);
 }
 'use strict';
+// SVG images are separate documents. Select their palette explicitly, including
+// enlarged copies and term illustrations inside the second companion pane.
+function setDiagramTheme(img){
+  const mode=document.documentElement.dataset.theme==='carbon'?'carbon':'atlas';
+  if(img.getAttribute('src')!==img.dataset[mode])img.src=img.dataset[mode];
+}
+function syncDiagramTheme(scope){
+  scope.querySelectorAll('img[data-atlas][data-carbon]').forEach(setDiagramTheme);
+}
+function refreshDiagrams(){
+  syncDiagramTheme(document);
+  for(const host of document.querySelectorAll('.extraPane')){
+    if(host.shadowRoot)syncDiagramTheme(host.shadowRoot);
+  }
+}
+refreshDiagrams();
+new MutationObserver(refreshDiagrams).observe(document.documentElement,{attributeFilter:['data-theme']});
 const $ = id => document.getElementById(id);
 const {claims,nodes,profile,plateCaptions} = JSON.parse($('sources').textContent);
 // A paper can illustrate more results than its formal companion covers.
@@ -1086,7 +1114,7 @@ function inspect(key){
   if(paneTemplate&&node.page){number.dataset.passage='';number.title='Find this in the paper'}
   const heading=paneHead(number,node.title===node.number?[]:[node.title],[]),actions=heading.lastElementChild;
   box.replaceChildren(heading);
-  if(node.detail)box.append(element('p',node.detail));
+  if(node.detail||node.cited)box.append(element('p',node.detail||node.cited));
   if(node.citation){
     box.append(element('p',node.citation,'citation'));
     for(const href of node.urls){
@@ -1094,7 +1122,6 @@ function inspect(key){
       ref.href=href;box.append(ref);
     }
     box.append(sourceNotes(node));
-    window.renderMathInElement?.(box,{throwOnError:false});
   }
   if(node.page){
     if(claims[key]?.scope&&claims[key].scope!==node.detail)box.append(element('p',claims[key].scope,'result-scope'));
@@ -1121,6 +1148,8 @@ function inspect(key){
       ['Cited by','Results that rely on this source',leadsTo('sources')],['Context for','Results whose statements refer to this',leadsTo('context')]];
   box.append(relations(rows.map(([name,about,keys])=>
     [name,about,keys.map(k=>jump('node/'+k,nodeName(nodes[k])))])));
+  // The titles of sources can hold formulas, here and in the rows of other results.
+  window.renderMathInElement?.(box,{macros:profile?.macros,throwOnError:false});
 }
 function show(which,renderMath=box=>window.renderMathInElement?.(box,{throwOnError:false})){
   chapter=which;
@@ -1179,7 +1208,8 @@ function route(){
   if(hasPage(which)){
     if(which!==chapter)show(which);
   }else if(hasPage(key)){if(key!==chapter)show(key)}
-  else if(!chapter)show(hasPage(key)?key:firstKey);
+  // The bare address is the main result, also when the reader goes back to it.
+  else if(!chapter||!type&&chapter!==firstKey)show(firstKey);
   let scroll;
   if(type==='lean'&&claim&&key===chapter){
     $('term').value='';

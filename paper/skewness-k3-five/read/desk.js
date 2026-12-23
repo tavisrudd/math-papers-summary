@@ -371,8 +371,8 @@ function createPane(root,api,host){
   }
   // What the paper takes from a source: the place in it, the use, and how the hypotheses match.
   function sourceUses(sources){
-    return sources.filter(([,node])=>node.detail||node.conventions?.length).map(([,node])=>{
-      const use=element('section','','source-context'),[pinpoint,purpose]=(node.detail||'').split('\n\n');
+    return sources.filter(([,node])=>node.detail||node.cited||node.conventions?.length).map(([,node])=>{
+      const use=element('section','','source-context'),[pinpoint,purpose]=(node.detail||node.cited||'').split('\n\n');
       if(purpose){
         // The record names each use after the source, as in Beauville · quantum products.
         const topic=node.title.split(' · ').slice(1).join(' · ');
@@ -461,9 +461,13 @@ function createPane(root,api,host){
     if(sameSection){
       for(const row of [...box.children].slice(1))row.remove();
     }else{
-      const label=sectionId==='paper-start'?'Abstract':$(sectionId).textContent;
-      const head=element('header','','glossary-head');
-      head.append(element('h2',label),margin.toggle());
+      const head=element('header','','glossary-head'),title=element('h2','Abstract');
+      if(sectionId!=='paper-start'){
+        // The contents menu has the heading with its formulas set, also before the text itself is typeset.
+        const link=[...sectionLinks.children].find(a=>a.dataset.id===sectionId);
+        title.replaceChildren(...link.cloneNode(true).childNodes);
+      }
+      head.append(title,margin.toggle());
       box.replaceChildren(head);
       scroller.scrollTop=0;
     }
@@ -720,8 +724,9 @@ for(const el of paper.querySelectorAll('.statement')){
   }
   const proofKey=el.dataset.proof||key;
   for(const passage of paper.querySelectorAll('.written[data-for="'+CSS.escape(proofKey)+'"]')){
-    const part=passage.dataset.part;
-    const proof=element('button',part?'Proof '+part+' ↓':proofKey===key?'Proof ↓':'Joint proof ↓');
+    const part=passage.dataset.part,joint=el.dataset.proofPart;
+    if(joint&&part!==joint)continue;
+    const proof=element('button',part&&!joint?'Proof '+part+' ↓':proofKey===key?'Proof ↓':'Joint proof ↓');
     proof.onclick=()=>visit(()=>jumpPaper(passage.id));
     row.append(proof);
   }
@@ -855,9 +860,14 @@ function metaCard(kind,full){
   }
   if(kind.startsWith('term:')){
     const {title,text,pictures,more}=profile.overview.terms[kind.slice(5)],row=element('div','','pictures');
-    for(const {image,alt,caption,title,mark} of pictures){
+    for(const {image,carbon,alt,caption,title,mark} of pictures){
       const figure=element('figure',''),img=element('img',''),note=prose(caption),frame=element('div','','frame');
-      img.src=image;img.alt=alt;
+      img.alt=alt;
+      if(carbon){
+        img.dataset.atlas=image;
+        img.dataset.carbon=carbon;
+        setDiagramTheme(img);
+      }else img.src=image;
       note.className='note';
       frame.append(img);
       if(mark){
@@ -1060,7 +1070,7 @@ function enlarge(button){
   }
 }
 bindPreviews(viewport,symbolSelector);
-viewer.onclose=()=>{hidePreview();desk.before(peek);viewport.replaceChildren()};
+viewer.onclose=()=>{if(viewer.open)return;hidePreview();desk.before(peek);viewport.replaceChildren()};
 function diagramPreview(e){
   const token=e.target.closest('.diagram-symbol'+symbolSelector);
   if(token)preview(token);

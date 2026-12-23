@@ -9,9 +9,11 @@ svg{--svg:16px;--svg-small:calc(var(--svg)*.88)}
 body{--math-ink:color-mix(in srgb,var(--blue) 59%,var(--ink))}
 :is(#paperText,.citation-copy) .katex{font-size:1.02em;color:var(--math-ink)}
 :is(#paperText,.citation-copy) .katex-display .katex{color:color-mix(in srgb,var(--blue) 80%,var(--ink))}
+/* A formula with the punctuation after it. A wbr allows a break between the parts of the formula. */
+.math.inline.closed{white-space:nowrap}
 .expressions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.1em 1.25em}
 .expressions>div{min-width:0;max-width:100%}
-:is(#paperText,.citation-copy) .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:.48em 0}
+:is(#paperText,.citation-copy) .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:.48em .2em}
 #paperText .katex-display>.katex,.citation-copy .katex-display>.katex{width:auto;min-width:min-content;white-space:normal;line-height:1.65}
 .equation{display:flex;align-items:center;gap:.8em;margin:.7em 0}
 .equation>div{flex:1;min-width:0}
@@ -95,12 +97,16 @@ label.margin-toggle,#reader label.margin-toggle,#companion label.margin-toggle.m
 #resultProofs details{border-bottom:1px solid var(--rule)}
 #resultProofs summary{cursor:pointer;padding:.5em 0;color:var(--blue);font-style:italic;font-size:1.1em}
 #resultProofs details>.citation-copy{display:flow-root;padding-bottom:.8em}
+#resultProofs summary .katex{font-size:1em}
 #resultProofs .qed{float:right}
 #reader .citation-copy .katex-display{font-size:1em;margin:.5em 0}
 #reader .citation-copy .equation .katex-display{margin:0}
 .citation-copy .math.inline{max-width:100%}
 #reader .citation-copy table{border-collapse:collapse;display:block;max-width:100%;overflow-x:auto;font-size:.86em;margin:1em 0}
-#reader .citation-copy :is(td,th){padding:.4em;border-bottom:1px solid var(--rule)}
+#reader .citation-copy :is(td,th){padding:.4em;border-bottom:1px solid var(--rule);overflow-wrap:normal}
+.citation-copy .framed{margin:1em 0;padding:.2em 1em;border:1px solid var(--rule);text-align:left}
+/* The site spaces the parts of a caption, but not the parts of a formula in it. */
+.explorer figcaption span:where(:has(>.katex),.katex,.katex *){margin-right:0}
 
 /* The same rows as in the Connections pane of the Reader. Links stand beside each other where there is room. */
 #resultLinks{margin-top:1em}
@@ -183,7 +189,31 @@ label.margin-toggle,#reader label.margin-toggle,#companion label.margin-toggle.m
 .legend i{color:var(--muted);font:italic var(--fs) 'STIX Two Text',Georgia,serif}
 #reader output{color:var(--rust);font-size:var(--fs-mono)}
 #reader .controls button{font:inherit;padding:.25em 0;font-size:.93em}
-#reader button:hover{text-decoration:underline}
+#reader button:not(figure button):hover{text-decoration:underline}
+/* A passage with letters of its own is a plain block. The space between paragraphs goes on through its two ends. */
+:is(#paperText,.citation-copy) :is(:is(p,div:is([id],[data-place]):not([class]))+div:is([id],[data-place]):not([class])>p:first-child,div:is([id],[data-place]):not([class])+p){margin-top:1em}
+/* Native interactive figures. The paper supplies the model and its geometry. */
+#reader figure :is(a,button):hover{color:var(--blue);text-decoration:none;background-color:color-mix(in srgb,var(--blue) 8%,transparent)}
+#reader figure :is(a,button,input,summary):focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+#reader .figure-body{font:var(--fs)/1.45 'STIX Two Text',Georgia,serif;color:var(--ink);font-variant-numeric:tabular-nums}
+#reader .figure-body p{margin:.65em 0}
+#reader .figure-body section{padding:0;margin:.65em 0}
+#reader .figure-body :is(h2,h3),#companion #reader .figure-body :is(h2,h3){font:inherit;margin:.9em 0 .35em}
+#reader .figure-body :is(label,button,summary),#companion #reader .figure-body label:not(.track){font:inherit;letter-spacing:normal;text-transform:none;cursor:pointer;color:var(--ink)}
+#reader .figure-body :is(button,summary){color:var(--blue)}
+#reader .figure-body button{background:none;min-height:40px;min-width:0;padding:.35em .15em;border:0}
+#reader .figure-body button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px var(--rust)}
+#reader .figure-body input{accent-color:var(--rust)}
+#reader .figure-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.25em .9em}
+#reader .figure-controls input[type=range]{min-width:0;flex:1;height:38px}
+#reader .figure-body svg{display:block;width:100%;height:auto}
+#reader .figure-body svg text{font:var(--svg) 'STIX Two Text',serif;fill:var(--ink)}
+#reader .figure-body table{width:100%;border-collapse:collapse;font:inherit;text-align:center}
+#reader .figure-body :is(th,td){padding:.25em .15em;border:0;border-bottom:1px solid var(--rule);font:inherit;text-align:inherit}
+#reader .figure-body th{color:var(--muted)}
+#reader .figure-result{text-align:center;color:var(--blue);font-weight:400}
+#reader .figure-body .figure-warm{color:var(--rust)}
+#reader .figure-body .figure-cool{color:var(--blue)}
 #reader .controls button[aria-pressed=true]{text-decoration:none;box-shadow:0 2px var(--rust)}
 #reader figcaption{border-top:1px solid var(--rule);margin:.6em 0 0;padding-top:.65em;font-size:var(--fs-note);color:var(--muted)}
 #reader figcaption b{color:var(--blue)}
@@ -196,7 +226,7 @@ label.margin-toggle,#reader label.margin-toggle,#companion label.margin-toggle.m
 #text details[open] summary::after{content:'−';color:var(--rust)}
 #text details a,#focusNote,.more,.coverage{font-size:.88em}
 #text details a{display:inline-block;margin-top:.5em}
-#reader .katex-display{font-size:.95em;margin:.75em 0;overflow-x:auto;overflow-y:hidden}
+#reader .katex-display{font-size:.95em;margin:.75em 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:.25em .2em}
 .more{flex-wrap:wrap;margin-top:1em}
 #reader section{padding-top:2.3em;margin:2.4em 0;scroll-margin:0}
 #reader section>.legend{border-top:2px solid var(--blue);border-bottom:0;padding-top:1em}
