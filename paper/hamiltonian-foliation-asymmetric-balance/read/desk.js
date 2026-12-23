@@ -371,8 +371,8 @@ function createPane(root,api,host){
   }
   // What the paper takes from a source: the place in it, the use, and how the hypotheses match.
   function sourceUses(sources){
-    return sources.filter(([,node])=>node.detail||node.conventions?.length).map(([,node])=>{
-      const use=element('section','','source-context'),[pinpoint,purpose]=(node.detail||'').split('\n\n');
+    return sources.filter(([,node])=>node.detail||node.cited||node.conventions?.length).map(([,node])=>{
+      const use=element('section','','source-context'),[pinpoint,purpose]=(node.detail||node.cited||'').split('\n\n');
       if(purpose){
         // The record names each use after the source, as in Beauville · quantum products.
         const topic=node.title.split(' · ').slice(1).join(' · ');
@@ -724,8 +724,9 @@ for(const el of paper.querySelectorAll('.statement')){
   }
   const proofKey=el.dataset.proof||key;
   for(const passage of paper.querySelectorAll('.written[data-for="'+CSS.escape(proofKey)+'"]')){
-    const part=passage.dataset.part;
-    const proof=element('button',part?'Proof '+part+' ↓':proofKey===key?'Proof ↓':'Joint proof ↓');
+    const part=passage.dataset.part,joint=el.dataset.proofPart;
+    if(joint&&part!==joint)continue;
+    const proof=element('button',part&&!joint?'Proof '+part+' ↓':proofKey===key?'Proof ↓':'Joint proof ↓');
     proof.onclick=()=>visit(()=>jumpPaper(passage.id));
     row.append(proof);
   }
