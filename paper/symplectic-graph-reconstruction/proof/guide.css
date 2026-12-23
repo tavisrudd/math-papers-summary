@@ -1,0 +1,61 @@
+.book .plate-guide #guideTitle,body:not(.book) .plate-guide #text h3{display:none}
+.plate-guide .chapters{gap:.45em 1.45em;flex-wrap:wrap}
+.plate-guide #text h3{margin:.55em 0}
+.plate-guide #text p{margin:.7em 0}
+.plate-guide #model img{display:block;width:100%;height:auto;margin:.65em 0;cursor:zoom-in}
+.plate-guide #choices label{display:flex;align-items:center;gap:1em;flex-wrap:wrap}
+.plate-guide #choices input{min-width:6em;flex:1;accent-color:var(--blue)}
+.plate-guide #caption{font-size:var(--fs-note);margin:.4em 0}
+.plate-guide #choices:empty,.plate-guide #caption:empty{display:none}
+.plate-guide .more{flex-wrap:wrap}
+.plate-guide #model iframe{display:block;width:100%;height:70vh;border:0;margin:.4em 0}
+.plate-guide #choices:not(.controls):has(button){display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2em 1.2em}
+.plate-guide #choices:not(.controls) button{padding:.5em 0;min-height:40px;color:var(--blue)}
+.plate-guide #choices a{padding:.5em 0}
+.plate-guide #model svg.drawing{display:block;max-width:100%;height:auto;margin:1em auto}
+.plate-guide .controls{flex-wrap:wrap}
+.plate-guide .controls button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.plate-guide #choices.controls>span{flex-basis:100%}
+.plate-guide #caption .projection{width:100%;border-collapse:collapse;margin:.8em 0}
+.plate-guide #caption .projection :is(th,td){padding:.22em 0;text-align:left;border-bottom:1px solid var(--rule);font-weight:normal}
+.plate-guide #caption .projection thead th{color:var(--blue)}
+.plate-guide #caption .projection th:first-child{padding-right:.6em}
+
+.sgr .figure-controls button{min-width:2.2em}
+.sgr svg{display:block;width:100%;max-width:24em;margin:.35em auto}
+.sgr .sgr-box{fill:none;stroke:var(--muted);stroke-width:1}
+.sgr .sgr-dot{fill:var(--muted)}
+.sgr .sgr-kept{fill:var(--blue)}
+.sgr .sgr-end{fill:var(--paper);stroke:var(--blue);stroke-width:2.6}
+.sgr .sgr-label{fill:var(--ink);text-anchor:middle}
+.sgr .sgr-mark{text-anchor:middle}
+.sgr .sgr-holds{fill:none;stroke:var(--blue);stroke-width:1.8}
+.sgr .sgr-fails{fill:none;stroke:var(--rust);stroke-width:2.6;stroke-dasharray:7 4}
+.sgr .sgr-point{cursor:pointer}
+.sgr .sgr-point text{fill:var(--ink);text-anchor:middle}
+.sgr .sgr-hit{fill:transparent;stroke:none}
+.sgr .sgr-point:hover .sgr-hit{stroke:var(--blue)}
+.sgr .sgr-spot{fill:var(--ink)}
+.sgr .sgr-lines{margin:.55em auto}
+.sgr .sgr-lines th,.sgr .sgr-lines td{padding:.2em .45em}
+/* What converter.py writes: tables and their captions, lists with marks of their own, diagrams that are not figures, and passages in a frame. */
+#paperText figure.reading-map{margin:1em 0;overflow-x:auto}
+#paperText figure.reading-map svg{min-width:560px}
+#paperText figure.table{margin:1em 0;overflow-x:auto}
+#paperText figure.table table{font-size:var(--fs-note);border-collapse:collapse}
+#paperText figure.table td,#paperText figure.table th{vertical-align:top;padding:.3em .5em;border-top:1px solid var(--rule)}
+#paperText figure.table figcaption{font-size:var(--fs-note);margin-top:.4em}
+#paperText figure.table figcaption.above{margin:0 0 .4em}
+#paperText ol.imports{list-style:none;padding-left:0;margin:.8em 0}
+#paperText ol.imports>li{padding-left:2.6em;position:relative;margin:.4em 0}
+#paperText ol.imports>li::before{content:"(" attr(data-mark) ")";position:absolute;left:0}
+/* Lists that the paper numbers (i), (a) or (1). */
+@counter-style paren-roman{system:extends lower-roman;prefix:"(";suffix:") "}
+@counter-style paren-alpha{system:extends lower-alpha;prefix:"(";suffix:") "}
+@counter-style paren-decimal{system:extends decimal;prefix:"(";suffix:") "}
+ol.parens[type=i]{list-style-type:paren-roman}
+ol.parens[type=a]{list-style-type:paren-alpha}
+ol.parens[type="1"]{list-style-type:paren-decimal}
+#paperText ol.parens{padding-left:2em}
+#paperText pre{max-width:100%;overflow-x:auto}
+#paperText .framed{margin:1em 0;padding:.2em 1em;border:1px solid var(--rule);text-align:left}
