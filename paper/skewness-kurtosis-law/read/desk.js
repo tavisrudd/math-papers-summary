@@ -27,7 +27,10 @@ const headings=[...paper.querySelectorAll('h1,h2')];
 const outline=[...paper.querySelectorAll(':scope>:is(h1,h2,h3[id],h4[id]):not(.paragraph)')];
 // A display is a place of its own if the paper puts a figure there, or, outside the results, if it records what it follows from.
 const recorded=el=>hasVisual(el.id)||!el.closest('[data-for]')&&['uses','context','sources'].some(kind=>nodes[el.id]?.[kind]?.length);
-const contexts=[...paper.querySelectorAll('[data-for],h1,h2,.equation[id]')].filter(el=>!el.matches('.equation')||el.dataset.for||recorded(el));
+// So is a subsection for which the paper names the result to show.
+const focused=new Set(profile.focused);
+const contexts=[...paper.querySelectorAll('[data-for],h1,h2,h3[id],h4[id],.equation[id]')].filter(el=>
+  el.dataset.for||el.matches('h1,h2')||(el.matches('.equation')?recorded(el):focused.has(el.id)));
 const placeFor=el=>el.dataset.for||(el.matches('.equation')?el.id:undefined);
 let pending=false;
 const {element,jump,sourceCard}=primaryReader;

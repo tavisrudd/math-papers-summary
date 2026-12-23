@@ -122,14 +122,15 @@ const atlas = {
    "members": [
     "phasor_moments",
     "phasor_recurrences",
-    "radial_moment_inversion"
+    "radial_moment_inversion",
+    "algebraic_walk_reconstruction"
    ],
    "window": [
     575,
     520,
     355
    ],
-   "range": "55–57"
+   "range": "55–57, 96"
   },
   "GR": {
    "label": "Combinatorics",
@@ -143,14 +144,15 @@ const atlas = {
     "ordered_allocation_tests",
     "cycle_power_cusps",
     "shared_failure_bases",
-    "matroid_albanese_lifting"
+    "matroid_albanese_lifting",
+    "lovasz_theta_renormalization"
    ],
    "window": [
     660,
     0,
     440
    ],
-   "range": "35, 45, 64, 74–76, 89, 93",
+   "range": "35, 45, 64, 74–76, 89, 93, 95",
    "guests": [
     "clebsch_passages",
     "continuation_graph_rigidity",
@@ -188,14 +190,15 @@ const atlas = {
     "skewness_k3",
     "skewness_peaks",
     "skewness_k3_five",
-    "weighted_sphere_moments"
+    "weighted_sphere_moments",
+    "skewness_kurtosis_law"
    ],
    "window": [
     654,
     307,
     404
    ],
-   "range": "27–29, 61–62"
+   "range": "27–29, 61–62, 97"
   },
   "DN": {
    "label": "Dynamical systems on networks",
@@ -204,14 +207,19 @@ const atlas = {
    "members": [
     "conference_noise_metastability",
     "kuramoto_split_square_barrier",
-    "structural_balance_almost_every_start"
+    "structural_balance_almost_every_start",
+    "asymmetric_pure_influence_balance",
+    "irrep_selection_convex_balance",
+    "stochastic_collapse_social_balance",
+    "hamiltonian_foliation_asymmetric_balance",
+    "poisson_balance_control"
    ],
    "window": [
     442,
     338,
     290
    ],
-   "range": "37, 84–85"
+   "range": "37, 84–85, 98–102"
   },
   "FG": {
    "label": "Finite geometry",
@@ -262,14 +270,15 @@ const atlas = {
     "repair_prices",
     "channel_information_profiles",
     "ame_verification",
-    "phase_deletion"
+    "phase_deletion",
+    "monotone_quantum_exponential_families"
    ],
    "window": [
     226,
     511,
     423
    ],
-   "range": "36, 49–51, 65–68, 77–82, 94"
+   "range": "36, 49–51, 65–68, 77–82, 94, 103"
   },
   "E": {
    "label": "Optimization",
@@ -719,13 +728,6 @@ const atlas = {
    "n": "57",
    "headline": "For two through seven planar steps plus unknown Gaussian noise, the first n + 3 squared-distance moments identify both step lengths and noise eigenvalues; one fewer leaves two fits."
   },
-  "algebraic_walk_reconstruction": {
-   "title": "Single-Observation Algebraic Reconstruction of Random Walks and Its Finite-Precision Limits",
-   "url": "../paper/algebraic-walk-reconstruction/",
-   "area": "RW",
-   "n": "101",
-   "headline": "One exact radial Fourier reading at any nonzero real algebraic frequency identifies algebraic step lengths and isotropic noise in every dimension d ≥ 2, and arbitrary finite planar mixtures outside iR, while finite-precision separation decays exponentially."
-  },
   "attention_subset_cost": {
    "title": "Sharp Support Bounds for Offline and Streaming Softmax Attention",
    "url": "../paper/attention-subset-cost/",
@@ -984,6 +986,69 @@ const atlas = {
    "area": "QI",
    "n": "94",
    "headline": "One list of parities preserves every answer recoverable without error, at most one bit per transmitted qubit."
+  },
+  "lovasz_theta_renormalization": {
+   "title": "Arithmetic Renormalization of Lovász Theta: Sudler Products, Multiplicative Wilton Theory, and Modular Reciprocity",
+   "url": "../paper/lovasz-theta-renormalization/",
+   "area": "GR",
+   "n": "95",
+   "headline": "Lovász theta of cycle powers is a multiplicative deformation of a divisor Fourier series of Balazard and Martin. Reciprocity for single Sudler products controls it uniformly."
+  },
+  "algebraic_walk_reconstruction": {
+   "title": "Single-Observation Algebraic Reconstruction of Random Walks and Its Finite-Precision Limits",
+   "url": "../paper/algebraic-walk-reconstruction/",
+   "area": "RW",
+   "n": "96",
+   "headline": "One exact reading of the radial characteristic function, at any nonzero real algebraic frequency, identifies algebraic step lengths and isotropic noise in every dimension from two up."
+  },
+  "skewness_kurtosis_law": {
+   "title": "Samples with Three Values and the Joint Law of Skewness and Kurtosis",
+   "url": "../paper/skewness-kurtosis-law/",
+   "area": "ST",
+   "n": "97",
+   "headline": "The joint density of sample skewness and kurtosis breaks exactly along curves traced by samples with only three different values. The same curves control the differential equations that it satisfies."
+  },
+  "asymmetric_pure_influence_balance": {
+   "title": "Reversible Obstructions and Transverse Stability in Asymmetric Pure-Influence Balance",
+   "url": "../paper/asymmetric-pure-influence-balance/",
+   "area": "DN",
+   "n": "98",
+   "headline": "In the asymmetric pure-influence model, balanced manifolds are locally attracting for every group size, yet split-signature reversibility creates positive-measure non-balancing traps at n = 3 and reversible KAM 3-tori at n = 4."
+  },
+  "irrep_selection_convex_balance": {
+   "title": "Symmetry-Protected Selection and Instability of Irreducible-Representation Kernels in Convex Balance Flows",
+   "url": "../paper/irrep-selection-convex-balance/",
+   "area": "DN",
+   "n": "99",
+   "headline": "In normalized convex balance flows, exact group symmetry selects one irreducible representation from every generic invariant start. Breaking the symmetry makes every higher-dimensional one unstable."
+  },
+  "stochastic_collapse_social_balance": {
+   "title": "Stochastic Collapse into Social Isolates in Structural Balance Dynamics",
+   "url": "../paper/stochastic-collapse-social-balance/",
+   "area": "DN",
+   "n": "100",
+   "headline": "In deterministic structural balance, isolated nodes are unstable saddles; adding independent multiplicative triad noise reverses stability and collapses the entire network into a single active triangle with n−3 social isolates."
+  },
+  "hamiltonian_foliation_asymmetric_balance": {
+   "title": "Global Canonical Hamiltonian Foliation and Positive-Measure Quasi-Periodicity in Asymmetric Structural Balance",
+   "url": "../paper/hamiltonian-foliation-asymmetric-balance/",
+   "area": "DN",
+   "n": "101",
+   "headline": "The asymmetric pure-influence equation unfolds into a global family of canonical Hamiltonian systems. For every even group size at least four, a set of starts of positive measure moves on invariant tori."
+  },
+  "poisson_balance_control": {
+   "title": "Cubic Poisson Geometry, Balanced-Cut Controllability Obstructions, and Stochastic Leaf Confinement in Asymmetric Network Dynamics",
+   "url": "../paper/poisson-balance-control/",
+   "area": "DN",
+   "n": "102",
+   "headline": "Asymmetric pure-influence dynamics carry a cubic Poisson structure. It gives balanced-cut obstructions to control and keeps independent diagonal noise on its leaves."
+  },
+  "monotone_quantum_exponential_families": {
+   "title": "Quantum Exponential Families for Petz Monotone Metrics: Universal Classification, Power Leaves, and Single-Qutrit Obstructions",
+   "url": "../paper/monotone-quantum-exponential-families/",
+   "area": "QI",
+   "n": "103",
+   "headline": "In dimension three, one commuting plane of scores at one explicit state decides whether a monotone metric belongs to the power family."
   },
   "ERG": {
    "title": "Ergodis",
@@ -2366,7 +2431,7 @@ const atlas = {
    [
     "conference_cut_spectra",
     1030,
-    222,
+    216,
     49,
     30
    ],
@@ -2435,8 +2500,8 @@ const atlas = {
    ],
    [
     "m0n_forgetful_rigidity",
-    1014,
-    266,
+    1012,
+    248,
     49,
     30
    ],
@@ -2547,7 +2612,7 @@ const atlas = {
    ],
    [
     "skewness_k3_five",
-    809,
+    790,
     426,
     49,
     30
@@ -2568,8 +2633,8 @@ const atlas = {
    ],
    [
     "balanced_trace_decoding",
-    1028,
-    308,
+    1029,
+    280,
     49,
     30
    ],
@@ -2772,7 +2837,7 @@ const atlas = {
    [
     "matroid_albanese_lifting",
     1031,
-    187,
+    184,
     49,
     30
    ],
@@ -2780,6 +2845,69 @@ const atlas = {
     "phase_deletion",
     380,
     542,
+    49,
+    30
+   ],
+   [
+    "lovasz_theta_renormalization",
+    1024,
+    312,
+    49,
+    30
+   ],
+   [
+    "algebraic_walk_reconstruction",
+    625,
+    593,
+    49,
+    30
+   ],
+   [
+    "skewness_kurtosis_law",
+    864,
+    416,
+    49,
+    30
+   ],
+   [
+    "asymmetric_pure_influence_balance",
+    463,
+    489,
+    49,
+    30
+   ],
+   [
+    "irrep_selection_convex_balance",
+    446,
+    428,
+    49,
+    30
+   ],
+   [
+    "stochastic_collapse_social_balance",
+    549,
+    431,
+    49,
+    30
+   ],
+   [
+    "hamiltonian_foliation_asymmetric_balance",
+    519,
+    497,
+    49,
+    30
+   ],
+   [
+    "poisson_balance_control",
+    601,
+    436,
+    49,
+    30
+   ],
+   [
+    "monotone_quantum_exponential_families",
+    309,
+    569,
     49,
     30
    ],
@@ -3303,27 +3431,34 @@ const atlas = {
     656,
     49,
     30
+   ],
+   [
+    "algebraic_walk_reconstruction",
+    625,
+    593,
+    49,
+    30
    ]
   ],
   "fieldGR": [
    [
     "conference_cut_spectra",
     1030,
-    222,
+    216,
     49,
     30
    ],
    [
     "m0n_forgetful_rigidity",
-    1014,
-    266,
+    1012,
+    248,
     49,
     30
    ],
    [
     "balanced_trace_decoding",
-    1028,
-    308,
+    1029,
+    280,
     49,
     30
    ],
@@ -3358,7 +3493,14 @@ const atlas = {
    [
     "matroid_albanese_lifting",
     1031,
-    187,
+    184,
+    49,
+    30
+   ],
+   [
+    "lovasz_theta_renormalization",
+    1024,
+    312,
     49,
     30
    ],
@@ -3466,7 +3608,7 @@ const atlas = {
    ],
    [
     "skewness_k3_five",
-    809,
+    790,
     426,
     49,
     30
@@ -3475,6 +3617,13 @@ const atlas = {
     "weighted_sphere_moments",
     933,
     430,
+    49,
+    30
+   ],
+   [
+    "skewness_kurtosis_law",
+    864,
+    416,
     49,
     30
    ]
@@ -3498,6 +3647,41 @@ const atlas = {
     "structural_balance_almost_every_start",
     497,
     458,
+    49,
+    30
+   ],
+   [
+    "asymmetric_pure_influence_balance",
+    463,
+    489,
+    49,
+    30
+   ],
+   [
+    "irrep_selection_convex_balance",
+    446,
+    428,
+    49,
+    30
+   ],
+   [
+    "stochastic_collapse_social_balance",
+    549,
+    431,
+    49,
+    30
+   ],
+   [
+    "hamiltonian_foliation_asymmetric_balance",
+    519,
+    497,
+    49,
+    30
+   ],
+   [
+    "poisson_balance_control",
+    601,
+    436,
     49,
     30
    ]
@@ -3707,6 +3891,13 @@ const atlas = {
     542,
     49,
     30
+   ],
+   [
+    "monotone_quantum_exponential_families",
+    309,
+    569,
+    49,
+    30
    ]
   ],
   "fieldE": [
@@ -3736,14 +3927,14 @@ const atlas = {
    [
     "conference_cut_spectra",
     1007.77,
-    219.16,
+    210.44,
     79.4,
     79.26
    ],
    [
     "conference_cut_spectra",
     853.92,
-    229.93,
+    221.2,
     147.74,
     57.88
    ],
@@ -3866,14 +4057,14 @@ const atlas = {
    [
     "conference_cut_spectra",
     1018.48,
-    200.2,
+    192.12,
     79.5,
     79.35
    ],
    [
     "conference_cut_spectra",
     864.61,
-    210.84,
+    202.76,
     147.79,
     57.93
    ],

@@ -23,12 +23,13 @@ span.expressions .katex-display{margin:0}
    A browser without scroll timelines shows no fade. */
 @property --cut-left{syntax:'<length>';inherits:false;initial-value:0px}
 @property --cut-right{syntax:'<length>';inherits:false;initial-value:0px}
-@keyframes cut{
- from{--cut-left:0px;--cut-right:2.2em;mask-image:linear-gradient(to right,transparent,#000 var(--cut-left),#000 calc(100% - var(--cut-right)),transparent)}
- to{--cut-left:2.2em;--cut-right:0px;mask-image:linear-gradient(to right,transparent,#000 var(--cut-left),#000 calc(100% - var(--cut-right)),transparent)}
-}
+@keyframes cut-left{from{--cut-left:0px}to{--cut-left:2.2em}}
+@keyframes cut-right{from{--cut-right:2.2em}to{--cut-right:0px}}
+@keyframes cut{from,to{mask-image:linear-gradient(to right,transparent,#000 var(--cut-left),#000 calc(100% - var(--cut-right)),transparent)}}
 @supports (animation-timeline:scroll()){
- :is(#paperText,.citation-copy) :is(.katex-display,.wide-inline,table,figure.table,div:has(>table)){animation:cut linear both;animation-timeline:scroll(self inline)}
+ :is(#paperText,.citation-copy) :is(.katex-display,.wide-inline,table,figure.table,div:has(>table)){
+  /* The fade is as wide as what is cut off, up to 2.2em. */
+  animation:cut linear both,cut-left linear both,cut-right linear both;animation-timeline:scroll(self inline);animation-range:normal,0px 2.2em,calc(100% - 2.2em) 100%}
 }
 .equation{display:flex;align-items:center;gap:.8em;margin:.7em 0}
 .equation>div{flex:1;min-width:0}
