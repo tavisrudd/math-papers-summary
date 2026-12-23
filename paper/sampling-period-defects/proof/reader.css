@@ -1,0 +1,394 @@
+/* One type scale for every Reader figure. Local styles name one of these sizes
+   and never write a number. figure_type.js supplies --svg. See
+   notes/visual-proof-design.md, "Type in interactive figures". */
+@property --t{syntax:'<length>';inherits:true;initial-value:16px}
+body,figure{--t:1em; /* the prose beside the figure, as an absolute length */
+ --fs:var(--t);--fs-note:calc(var(--t)*.9);--fs-mono:calc(var(--t)*.86);--fs-small:calc(var(--t)*.76)}
+svg{--svg:16px;--svg-small:calc(var(--svg)*.88)}
+/* Formulas, definitions and the popup: shared by the Reader and the proof explorer. */
+body{--math-ink:color-mix(in srgb,var(--blue) 59%,var(--ink))}
+:is(#paperText,.citation-copy) .katex{font-size:1.02em;color:var(--math-ink)}
+:is(#paperText,.citation-copy) .katex-display .katex{color:color-mix(in srgb,var(--blue) 80%,var(--ink))}
+/* A formula with the punctuation after it. A wbr allows a break between the parts of the formula. */
+.math.inline.closed{white-space:nowrap}
+/* The formulas of one display share a line, as in print. */
+.expressions{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.1em 1.25em}
+.expressions>*{min-width:0;max-width:100%}
+span.expressions{margin:.7em 0}
+span.expressions .katex-display{margin:0}
+:is(#paperText,.citation-copy) .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:.48em .2em}
+#paperText .katex-display>.katex,.citation-copy .katex-display>.katex{width:auto;min-width:min-content;white-space:normal;line-height:1.65;margin-block:-.15em}
+/* Rows of a formula that breaks stand apart. The margin above takes the same space away again at the top and the bottom. */
+:is(#paperText,.citation-copy) .katex-display .katex-html>.base{margin-block:.15em}
+/* What is cut off at an edge fades out there, as a sign that it scrolls. Where nothing is cut, the animation does not run.
+   A browser without scroll timelines shows no fade. */
+@property --cut-left{syntax:'<length>';inherits:false;initial-value:0px}
+@property --cut-right{syntax:'<length>';inherits:false;initial-value:0px}
+@keyframes cut-left{from{--cut-left:0px}to{--cut-left:2.2em}}
+@keyframes cut-right{from{--cut-right:2.2em}to{--cut-right:0px}}
+@keyframes cut{from,to{mask-image:linear-gradient(to right,transparent,#000 var(--cut-left),#000 calc(100% - var(--cut-right)),transparent)}}
+@supports (animation-timeline:scroll()){
+ :is(#paperText,.citation-copy) :is(.katex-display,.wide-inline,table,figure.table,div:has(>table)){
+  /* The fade is as wide as what is cut off, up to 2.2em. */
+  animation:cut linear both,cut-left linear both,cut-right linear both;animation-timeline:scroll(self inline);animation-range:normal,0px 2.2em,calc(100% - 2.2em) 100%}
+}
+.equation{display:flex;align-items:center;gap:.8em;margin:.7em 0}
+.equation>div{flex:1;min-width:0}
+.equation>a{font-size:.92em}
+.equation .katex-display{margin:0}
+#peek{background:var(--paper);border:1px solid var(--rule);box-shadow:0 10px 32px #18181924;position:fixed;z-index:6;padding:.85em 1em;width:max-content;max-width:min(36em,92vw);max-height:44dvh;overflow:auto;overscroll-behavior:contain;font:.875rem/1.45 'STIX Two Text',Georgia,serif;overflow-wrap:anywhere;scrollbar-width:thin}
+#peek small{display:block;color:var(--blue);margin-bottom:.4em;font-size:.75rem}
+#peek h3{font-size:1rem;margin-bottom:.5em}
+#peek img{max-height:29dvh;object-fit:contain}
+#peek .source-card p+p{margin-top:.5em}
+#peek .source-card .citation{font-style:italic;color:var(--muted)}
+#peek :is(.jumpbar,.lean-step){display:none}
+#peek .citation-copy{pointer-events:none}
+#peek .katex-display{margin:.25em auto}
+#peek .expressions{min-width:min(28em,72vw)}
+#peek .citation-copy :is(.math.inline,.wide-inline){max-width:100%}
+:is(#paperText,#companion,.citation-copy) [data-symbol]{cursor:help;border-radius:.12em}
+:is(#paperText,#companion,.citation-copy) [data-symbol]:is(:hover,[aria-describedby]){color:var(--rust);background:color-mix(in srgb,var(--rust) 9%,transparent)}
+.definition{font-size:1em;max-width:32em}
+#peek:has(.definition){width:min(26em,92vw);max-height:65dvh}
+#peek .definition h3 .katex{font-size:1.06em}
+.definition h3{display:flex;align-items:baseline;gap:.6em;font-size:1.3em;line-height:1.15;margin:.32em 0}
+.definition h3 .katex{color:var(--blue)}
+.definition .kind{color:var(--muted);font-style:italic}
+.definition p+p{margin-top:.55em}
+.definition .limits{border-top:1px solid var(--rule);padding-top:.5em}
+.definition small{display:block;font-size:.76em;letter-spacing:.035em}
+.definition small:last-child{margin-top:.7em}
+.definition p .katex{font-size:1.06em}
+/* KaTeX lays boxes, roots and the struts of fractions and indices over the letters. The pointer passes through them. */
+.katex-html .vlist,.katex-html .fbox,.katex-html svg{pointer-events:none}
+.katex-html [data-symbol],.katex-html [data-symbol] .vlist{pointer-events:auto}
+/* Notation in the margin, and the symbol check that Alt+` adds to it. */
+.symbol-check .undefined-symbol{color:#e0262f}
+:root{--notation-pending:#b45f06}
+:root[data-theme=carbon]{--notation-pending:#f0a03c}
+:is(#paperText,#companion,.citation-copy) [data-symbol].notation-pending,
+:is(#paperText,#companion,.citation-copy) [data-symbol].notation-pending:hover,
+.margin-notes .symbol-notes .notation-pending,
+.notation-status,.diagram-symbol.notation-pending{color:var(--notation-pending)}
+.katex-html .notation-pending{text-decoration:underline dotted 1.5px;text-underline-offset:.22em}
+.diagram-symbol[hidden]{display:none}
+.notation-controls{display:inline-flex;flex-wrap:wrap;gap:.35em .85em}
+.symbol-notes{position:absolute;top:0;right:8px;font:11px/15px 'STIX Two Text',Georgia,serif;color:var(--muted)}
+.symbol-notes>div{position:absolute;left:0;right:0}
+.margin-notes .symbol-notes .katex{font-size:1.05em;line-height:1;color:var(--math-ink)}
+/* A stroke instead of a bold font, so the notes keep their line breaks. */
+.symbol-notes .matching{color:var(--ink);-webkit-text-stroke:.45px currentColor}
+.margin-notes .katex-html .matching{-webkit-text-stroke:.6px currentColor;background:color-mix(in srgb,var(--rust) 14%,transparent)}
+label.margin-toggle,#reader label.margin-toggle,#companion label.margin-toggle.margin-toggle{display:inline-flex;align-items:center;gap:0;font:inherit;letter-spacing:normal;text-transform:none;font-size:.92em;white-space:nowrap;color:var(--muted);cursor:pointer}
+#reader label.margin-toggle:hover,#companion label.margin-toggle.margin-toggle:hover{color:var(--ink)}
+.margin-toggle input{margin:0 .4em 0 0;width:.85em;height:.85em;accent-color:var(--muted);opacity:.75}
+.margin-toggle span{white-space:pre}
+/* The page of one result in the proof explorer. The sizes follow the Reader. */
+.explorer{--column:50rem}
+#walk{position:sticky;top:0;z-index:4;display:flex;align-items:baseline;gap:1.4em;margin:1em 0 1.8em;border-block:1px solid var(--rule);background:var(--paper)}
+#walk>:is(button,a){font:1.05em/1.3 'STIX Two Text',Georgia,serif;padding:.6em 0;white-space:nowrap}
+#allResults{flex:0 1 auto;margin-right:auto;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis}
+#allResults::after{content:' ⌄'}
+#allResults[aria-expanded=true]::after{content:' ⌃'}
+#resultMenu{position:absolute;top:100%;left:0;width:min(100%,46rem);background:var(--paper);border:1px solid var(--rule);box-shadow:0 10px 32px #18181924;padding:.7em .9em}
+#reader #resultFilter{margin:0 0 .5em}
+#resultList{position:relative;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#reader #resultList h2{font-size:1.12em;line-height:1.3;margin:.9em 0 .2em;padding-top:.6em;border-top:1px solid var(--ink)}
+#reader #resultList h3{font-size:1em;line-height:1.3;margin:.9em 0 .2em}
+#reader #resultList :is(h2,h3):first-child{margin-top:.2em;padding-top:0;border-top:0}
+#reader #resultList a{display:flex;justify-content:space-between;gap:1em;padding:.36em .6em;border-left:2px solid transparent;text-decoration:none}
+#reader #resultList a:is(:hover,:focus-visible,[aria-current]){background:var(--wash)}
+#reader #resultList a[aria-current]{border-color:var(--rust);color:var(--ink)}
+.explorer .marks{display:inline-flex;gap:.8em;flex:none}
+.explorer .marks i{font:.75rem/1.6 var(--mono);color:var(--muted)}
+
+#resultText{position:relative}
+#resultStatement,#resultProofs{max-width:var(--column)}
+#resultText.margin-notes{padding-right:max(min(17rem,34%),100% - var(--column))}
+#reader #resultTitle{font-size:clamp(1.6rem,2.6vw,2.1rem);line-height:1.15;margin:0 0 .35em}
+#resultTitle .number{color:var(--blue);margin-right:.3em}
+#resultActions{display:flex;flex-wrap:wrap;gap:.2em 1.5em;margin-bottom:1.3em}
+#resultActions :is(a,button){font:inherit;font-size:.95em}
+#resultStatement{font-size:1.1em;line-height:1.5;padding:.8em 0;border-block:1px solid var(--rule)}
+#resultProofs details{border-bottom:1px solid var(--rule)}
+#resultProofs summary{cursor:pointer;padding:.5em 0;color:var(--blue);font-style:italic;font-size:1.1em}
+#resultProofs details>.citation-copy{display:flow-root;padding-bottom:.8em}
+#resultProofs summary .katex{font-size:1em}
+#resultProofs .qed{float:right}
+#reader .citation-copy .katex-display{font-size:1em;margin:.5em 0}
+#reader .citation-copy .equation .katex-display{margin:0}
+.citation-copy .math.inline{max-width:100%}
+#reader .citation-copy table{border-collapse:collapse;display:block;max-width:100%;overflow-x:auto;font-size:.86em;margin:1em 0}
+#reader .citation-copy :is(td,th){padding:.4em;border-bottom:1px solid var(--rule);overflow-wrap:normal}
+.citation-copy .framed{margin:1em 0;padding:.2em 1em;border:1px solid var(--rule);text-align:left}
+/* The site spaces the parts of a caption, but not the parts of a formula in it. */
+.explorer figcaption span:where(:has(>.katex),.katex,.katex *){margin-right:0}
+
+/* The same rows as in the Connections pane of the Reader. Links stand beside each other where there is room. */
+#resultLinks{margin-top:1em}
+#resultLinks ul{list-style:none;margin:0;padding:0}
+#resultLinks dd>ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,23rem),1fr));gap:.18em 2em;align-items:start}
+/* Every row has the same columns, also one with fewer links, and its label stands on the line of the first link. */
+#resultLinks .relations{align-items:baseline}
+#resultLinks li{position:relative;min-width:0}
+#resultLinks .relations a+a,#resultLinks li>a{margin:0;line-height:1.4}
+/* The triangle hangs in the gutter before the link that it unfolds, so all links stay in line. It is drawn, since
+   a phone may show the character as a picture. */
+#resultLinks .relations{column-gap:1.3em}
+#resultLinks li>button{position:absolute;right:100%;top:0;width:1.6em;height:1.4em;display:grid;place-items:center end;padding-right:.42em}
+#resultLinks li>button::before{content:'';width:.58em;height:.62em;background:var(--blue);clip-path:polygon(0 0,100% 50%,0 100%);transition:rotate .12s}
+#resultLinks li>button[aria-expanded=true]::before{rotate:90deg}
+#resultLinks li>button:hover::before{background:var(--rust)}
+#resultLinks li p{font-size:.9em;line-height:1.4;color:var(--muted);margin:0 0 .2em;white-space:pre-line}
+#resultLinks li>ul{margin:.1em 0 .25em .1em;padding-left:1.3em;border-left:1px solid var(--rule)}
+#reader.explorer #connections{max-width:var(--column);margin:0;padding:0}
+
+/* The statement stands above the figure, so the figure does not repeat it. */
+.explorer .spread{scroll-margin-top:4em;margin:1.4em 0}
+.explorer #argument>.legend,.explorer :is(#seeLean,.spread:has(#model>a>img) .more),.explorer #text>:is(h3,a,.scope){display:none}
+.explorer .spread:not(:has(#text>:not(h3,a,.scope))){grid-template-columns:minmax(0,56rem)}
+/* A plate needs no text beside it, so nothing is left below it. */
+.explorer .spread:has(#model>a>img):not(:has(#text>:not(h3,a,.scope))) #argument{display:none}
+#reader.explorer #formal{scroll-margin-top:3.4em;margin:1.4em 0;padding-top:1em;border-top:1px solid var(--rule)}
+#reader.explorer #formal h2{margin:0 0 .3em;font-size:1.4em}
+/* The title of the block already names the result and its coverage. */
+.explorer #formal>.legend{display:none}
+/* Headings of a figure, a list or the Lean source are labels, so they are quiet. */
+.explorer .trail span,.explorer .legend>span:first-child,#reader.explorer #leanIndex label{text-transform:none;letter-spacing:normal}
+.explorer .legend,.explorer .legend>span:first-child,#reader.explorer #leanIndex label{font:italic 1em/1.4 'STIX Two Text',Georgia,serif;color:var(--muted)}
+/* On a phone three slim rows stand above the statement: the paper, the result with its neighbours, and the title. */
+.explorer .narrow{display:none}
+@media(max-width:640px){
+ .explorer .wide{display:none}
+ .explorer .narrow{display:inline}
+ body:has(.explorer)>header{position:absolute;z-index:5;top:0;right:4%;border:0}
+ body:has(.explorer)>header .bar{width:auto;padding:.65em 0}
+ body:has(.explorer)>header :is(.brand,nav){display:none}
+ #reader.explorer{padding-top:.6em}
+ .explorer .trail{padding-right:6.5em}
+ .explorer .trail>a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #walk{gap:0;margin:.5em 0 .9em}
+ #walk>:is(button,a){font-size:1em;padding:.55em 0}
+ #walk>a{min-width:44px;text-align:center;font-size:1.15em;padding-block:.35em}
+ #walk>a[rel=next]{margin-right:-.6em}
+ #reader #resultTitle{font-size:1.45rem;margin-bottom:.25em}
+ #resultTitle .number{display:none}
+ #resultActions{gap:.2em 1.15em;margin-bottom:.8em}
+ #resultActions :is(a,button),#reader #resultActions label.margin-toggle{font-size:.85rem}
+ #resultStatement{padding:.8em 0}
+ #reader #resultList a{min-height:44px;align-items:center}
+ #resultLinks{margin-top:.8em}
+ #resultLinks .relations{grid-template-columns:4.9em minmax(0,1fr);gap:.5em 1.15em;font-size:.95em}
+ #resultLinks dd>ul{gap:.3em}
+ #resultLinks li>a{line-height:1.3}
+ /* The triangle is easy to hit without making its row taller. */
+ #resultLinks li>button{width:2.6em;height:2.5em;top:-.6em}
+ .explorer .spread,#reader.explorer #formal{margin:1em 0}
+ .explorer .spread{gap:.8em}
+ .explorer .more{margin-top:.4em}
+}
+#resultProofs .jumpbar{padding:.5em 0;border-bottom:1px solid var(--rule);font-style:italic;font-size:1.1em}
+#reader{padding-top:1.25em;--wash:color-mix(in srgb,var(--paper),var(--ink) 3%);overflow-wrap:anywhere}
+#reader [hidden]{display:none}
+.trail,.chapters,.legend,.measure,.track,.controls,.more{display:flex;align-items:baseline;justify-content:space-between;gap:1em}
+.trail,.legend,#reader label,#reader small,#indexLink{font:.875rem/1.45 var(--mono);color:var(--blue)}
+.trail span,.legend>span:first-child,#reader label,#reader small{text-transform:uppercase;letter-spacing:.045em}
+.chapters{margin:1.1em 0 1.65em;border-block:1px solid var(--rule);align-items:stretch;justify-content:flex-start;gap:2.2em}
+.chapters a{padding:.52em 0;font-size:1.12em;line-height:1.2}
+.chapters a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--rust);text-decoration:none}
+#reader small{display:block;margin-bottom:.26em}
+#indexLink{margin-left:auto;align-self:center}
+#reader h1{font-size:clamp(1.75rem,2.8vw,2.25rem);margin:0 0 .22em}
+.spread,.proofgrid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:5%;align-items:start;margin:1.5em 0}
+#reader figure{padding:1.05em;background:var(--wash)}
+.legend{padding-bottom:.72em;border-bottom:1px solid var(--rule);flex-wrap:wrap;gap:.45em}
+.legend i{color:var(--muted);font:italic var(--fs) 'STIX Two Text',Georgia,serif}
+#reader output{color:var(--rust);font-size:var(--fs-mono)}
+#reader .controls button{font:inherit;padding:.25em 0;font-size:.93em}
+#reader button:not(figure button):hover{text-decoration:underline}
+/* A passage with letters of its own is a plain block. The space between paragraphs goes on through its two ends. */
+:is(#paperText,.citation-copy) :is(:is(p,div:is([id],[data-place]):not([class]))+div:is([id],[data-place]):not([class])>p:first-child,div:is([id],[data-place]):not([class])+p){margin-top:1em}
+/* Native interactive figures. The paper supplies the model and its geometry. */
+#reader figure :is(a,button):hover{color:var(--blue);text-decoration:none;background-color:color-mix(in srgb,var(--blue) 8%,transparent)}
+#reader figure :is(a,button,input,summary):focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+#reader .figure-body{font:var(--fs)/1.45 'STIX Two Text',Georgia,serif;color:var(--ink);font-variant-numeric:tabular-nums}
+#reader .figure-body p{margin:.65em 0}
+#reader .figure-body section{padding:0;margin:.65em 0}
+#reader .figure-body :is(h2,h3),#companion #reader .figure-body :is(h2,h3){font:inherit;margin:.9em 0 .35em}
+#reader .figure-body :is(label,button,summary),#companion #reader .figure-body label:not(.track){font:inherit;letter-spacing:normal;text-transform:none;cursor:pointer;color:var(--ink)}
+#reader .figure-body :is(button,summary){color:var(--blue)}
+#reader .figure-body button{background:none;min-height:40px;min-width:0;padding:.35em .15em;border:0}
+#reader .figure-body button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px var(--rust)}
+#reader .figure-body input{accent-color:var(--rust)}
+#reader .figure-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.25em .9em}
+#reader .figure-controls input[type=range]{min-width:0;flex:1;height:38px}
+#reader .figure-body svg{display:block;width:100%;height:auto}
+#reader .figure-body svg text{font:var(--svg) 'STIX Two Text',serif;fill:var(--ink)}
+#reader .figure-body table{width:100%;border-collapse:collapse;font:inherit;text-align:center}
+#reader .figure-body :is(th,td){padding:.25em .15em;border:0;border-bottom:1px solid var(--rule);font:inherit;text-align:inherit}
+#reader .figure-body th{color:var(--muted)}
+#reader .figure-result{text-align:center;color:var(--blue);font-weight:400}
+#reader .figure-body .figure-warm{color:var(--rust)}
+#reader .figure-body .figure-cool{color:var(--blue)}
+#reader .controls button[aria-pressed=true]{text-decoration:none;box-shadow:0 2px var(--rust)}
+#reader figcaption{border-top:1px solid var(--rule);margin:.6em 0 0;padding-top:.65em;font-size:var(--fs-note);color:var(--muted)}
+#reader figcaption b{color:var(--blue)}
+#reader figcaption strong{color:var(--rust)}
+#text details{border-bottom:1px solid var(--rule);padding:.7em 0}
+#text summary{cursor:pointer;font-size:1.17em;line-height:1.25;color:var(--blue);list-style:none}
+#text summary::-webkit-details-marker{display:none}
+#text summary::after{content:'+';float:right}
+#text details[open] summary{color:var(--ink);margin-bottom:.5em}
+#text details[open] summary::after{content:'−';color:var(--rust)}
+#text details a,#focusNote,.more,.coverage{font-size:.88em}
+#text details a{display:inline-block;margin-top:.5em}
+#reader .katex-display{font-size:.95em;margin:.75em 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:.25em .2em}
+.more{flex-wrap:wrap;margin-top:1em}
+#reader section{padding-top:2.3em;margin:2.4em 0;scroll-margin:0}
+#reader section>.legend{border-top:2px solid var(--blue);border-bottom:0;padding-top:1em}
+#reader h2{margin:.25em 0 .45em}
+#scope{max-width:78ch}
+.proofgrid{grid-template-columns:minmax(0, .85fr) minmax(0,1.55fr)}
+#reader input[type=search],#sectionList input[type=search]{display:block;width:100%;border:1px solid var(--muted);background:transparent;font:inherit;color:var(--ink);padding:.27em .5em;margin:.5em 0}
+#declarations,#nodes{position:relative;max-height:20em;overflow:auto}
+#declarations a,#nodes a{display:block;padding:.75em .4em;border-bottom:1px solid var(--rule);font:16px/1.55 var(--mono)}
+#nodes a{font:inherit;font-size:.92em}
+#reader .proofgrid a[aria-current]{border-left:3px solid var(--rust);background:var(--wash);text-decoration:none;color:var(--ink)}
+/* Hash navigation transfers focus to the section for keyboard readers. */
+#formal:focus{outline:none}
+#formal:focus-visible>.legend{border-top-color:var(--rust)}
+#toggleIndex{display:none}
+@media(min-width:941px){
+  #formal .proofgrid{
+    width:min(94vw,1660px);
+    margin-inline:calc((100% - min(94vw,1660px))/2);
+    grid-template-columns:clamp(270px,23vw,360px) minmax(0,1fr);
+    gap:clamp(22px,2.1vw,38px);
+  }
+  #formal.wide-code .proofgrid{grid-template-columns:minmax(0,1fr)}
+  .wide-code #leanIndex{display:none}
+  #toggleIndex{display:block;font:inherit;order:-1;margin-right:.85em}
+  #source{margin-left:auto}
+  #leanIndex label{display:block;padding-bottom:.72em;border-bottom:1px solid var(--rule)}
+  #reader #term{font-size:clamp(18px,1.4vw,21px);margin-top:.9em}
+  #declarations a{font-size:clamp(14px,1.08vw,16px);padding:.63em .4em}
+  #declarations{max-height:clamp(16em,55vh,28em);scrollbar-width:thin}
+}
+#signature pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.9375rem/1.55 var(--mono);padding:1em;background:var(--wash)}
+#signature code{font:inherit}
+#focusNote,.coverage{color:var(--muted)}
+#map details small:not(:first-child){border-top:1px solid var(--rule);padding-top:.85em;margin-top:1.25em}
+#map p{white-space:pre-line}
+@media(max-width:940px){
+  .spread,.proofgrid{grid-template-columns:minmax(0,1fr);gap:1.6em}
+  #reader figure{max-width:650px;width:100%;margin:auto}
+  .chapters{gap:1em;flex-wrap:wrap;margin-bottom:1em}
+  #declarations,#nodes{max-height:9em}
+  #reader section{padding-top:.6em}
+}
+@media(max-width:640px){
+  #reader{width:92%}
+  .trail span{display:none}
+  .chapters{display:grid;grid-template-columns:1fr 1fr;gap:0 .8em}
+  .chapters a{font-size:1em}
+  #indexLink{grid-column:span 2;margin:0}
+  #reader figure{padding:.7em}
+  #reader .controls{gap:.4em}
+  #reader .controls button{font-size:1rem;min-height:44px}
+  .legend i{font-size:16px}
+  #reader .legend{gap:.3em}
+  #reader .katex-display{font-size: .85em}
+  #reader .more{gap:.65em}
+  #text summary{font-size:1.08em}
+}
+#reader figcaption{max-width:none}
+#proofSource{margin:.65em 0;border-block:1px solid var(--rule);padding:.6em 0}
+#proofSource summary{color:var(--blue);cursor:pointer}
+#proofCode a{text-decoration:underline;text-underline-offset:.16em}
+#backStep{font-size:.87em}
+#signature{scroll-margin:1em}
+#map .citation{font-style:italic;color:var(--muted);font-size:.93em}
+#map summary{cursor:pointer;color:var(--blue);margin-top:.8em}
+#map details{font-size:.92em}
+#leanBody{margin-top:.7em}
+#leanBody>summary{color:var(--blue);cursor:pointer}
+#leanBody[open]>summary{margin-bottom:.6em}
+#companion #leanBody>summary{display:none}
+#record{margin-top:.55em;max-width:76ch}
+#record summary{cursor:pointer;color:var(--blue)}
+#record small{margin-top:1.2em}
+#record p{font-size:.92em}
+
+/* Restrict the proof palette to the same inks as the figures. */
+.lean-keyword,.lean-literal{color:var(--rust)}
+.lean-tactic,.lean-name{color:var(--blue)}
+.lean-type{color:var(--ochre)}
+.lean-comment{color:var(--muted);font-style:italic}
+#proofCode a{text-decoration-color:color-mix(in srgb,var(--blue) 55%,transparent)}
+#proofCode a:is(:hover,:focus-visible){text-decoration-color:currentColor}
+
+#record code{font: .85em/1.5 var(--mono);color:var(--blue);background:var(--wash);padding:.04em .18em;box-decoration-break:clone}
+#record code a{text-decoration:underline;text-underline-offset:.16em}
+#record .katex{font-size:1.03em}
+#record p{line-height:1.66}
+#map .result-scope{margin:.4em 0;line-height:1.4;max-width:62ch}
+
+/* The connections of one result: its title, then one row for each kind of link. */
+.result-head{padding-bottom:.55em;margin-bottom:.7em;border-bottom:1px solid var(--rule)}
+#reader .result-head h3,.result-head h3{font-size:1.3em;line-height:1.2;margin:0}
+.result-head .number{margin-right:.35em;color:var(--blue)}
+.result-actions{display:flex;flex-wrap:wrap;gap:.1em 1.3em;margin-top:.3em;font-size:.92em}
+.result-actions a{white-space:nowrap}
+.result-actions .coverage{font-size:1em}
+.relations{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:.55em .9em;margin:.7em 0 0}
+.relations dt{color:var(--muted);font-style:italic}
+.relations dd{margin:0;min-width:0}
+.relations a{display:block}
+.relations a+a{margin-top:.18em}
+.result-actions button{font:inherit;white-space:nowrap}
+#reader .result-head h3,.result-head.entry h3{text-wrap:wrap}
+.result-head.entry h3{font-size:1.08em;line-height:1.35}
+
+#sectionList #sectionFilter{margin:0 0 .5em;font-size:1rem}
+:is(#sectionLinks,#resultList)>[hidden]{display:none!important}
+/* The Reader and explorer share the same phone menu. */
+.dismissMenu{display:none}
+@media screen{
+ html.menuOpen,html.menuOpen :is(body,#paperText,#compScroll){overflow:hidden;overscroll-behavior:none}
+ html.menuOpen :is(#sectionList,#resultMenu):not([hidden]){
+  display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:auto minmax(0,1fr);
+  position:fixed;box-sizing:border-box;z-index:10;
+  left:max(3vw,env(safe-area-inset-left));right:max(3vw,env(safe-area-inset-right));width:auto;
+  top:calc(var(--menu-top,0px) + 5vh);height:90vh;
+  top:calc(var(--menu-top,0px) + min(5dvh,var(--menu-height,90dvh) / 18));
+  height:min(90dvh,var(--menu-height,90dvh));
+  padding:max(.5rem,env(safe-area-inset-top)) .65rem max(.5rem,env(safe-area-inset-bottom));
+ }
+ html.menuOpen :is(#sectionFilter,#resultFilter){font-size:1rem;min-width:0;width:100%}
+ html.menuOpen .dismissMenu{display:block;align-self:start;height:44px;font-size:1.6rem;line-height:1}
+ html.menuOpen :is(#sectionLinks,#resultList){grid-column:1/-1;grid-row:2;align-self:stretch;min-height:0}
+}
+
+
+#plateViewer{width:96vw;height:95dvh;max-width:none;max-height:none;box-sizing:border-box;padding:0;border:1px solid var(--rule);color:var(--ink);background:var(--paper);margin:auto}
+#plateViewer[open]{display:flex;flex-direction:column}
+#plateViewer::backdrop{background:#111b}
+body:has(#plateViewer[open]){overflow:hidden}
+#plateViewer .plateTools,#plateViewer .plateGroup{display:flex;align-items:center;justify-content:space-between}
+#plateViewer .plateTools{padding:0 .5rem;gap:0 .25rem;border-bottom:1px solid var(--rule);font:16px/1.25 var(--mono);flex-wrap:wrap}
+#plateViewer button{background:transparent;color:var(--blue);border:0;padding:0 .5em;font:inherit;cursor:pointer;min-width:44px;min-height:46px}
+#plateViewer button:disabled{opacity:.45;cursor:default;color:var(--ink)}
+#plateViewer button:enabled:hover{text-decoration:underline}
+#plateViewer #plateClose{font-weight:600}
+#plateCount{white-space:nowrap}
+#plateViewport{min-height:0;flex:1;display:flex;overflow:auto;overscroll-behavior:contain;background:#7771;touch-action:none}
+#plateViewport img{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+@media(pointer:coarse),(max-width:720px){#plateViewport img{cursor:default}}
+#plateViewport img{flex:none;margin:auto;align-self:flex-start;max-width:none;height:auto;cursor:zoom-in}
+#plateViewport p{margin:auto;padding:1rem}
+@media(max-width:510px){
+  #plateViewer .plateTools{font-size:14px;padding:0 .15rem}
+  #plateViewer .plateZoom{order:3;flex-basis:100%;justify-content:center}
+  #plateViewer button{min-height:44px}
+}

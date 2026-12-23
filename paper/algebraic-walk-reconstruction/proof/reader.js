@@ -418,6 +418,10 @@ function createExplorer($,api){
   }
   const order=Object.keys(results),sources=Object.keys(nodes).filter(id=>!nodes[id].page);
   const isResult=id=>Object.hasOwn(results,id);
+  // The result whose statement, or else whose proof, holds a place such as a display.
+  const holds=(html,id)=>html.includes(' id="'+id+'"');
+  const holder=id=>order.find(key=>holds(results[key].html,id))
+    ??order.find(key=>results[key].proofs.some(proof=>proof.id===id||holds(proof.html,id)));
   const label=id=>nodeName(nodes[id]);
   const button=$('allResults'),menu=$('resultMenu'),filter=$('resultFilter'),list=$('resultList');
   const mouse=matchMedia('(hover:hover) and (pointer:fine)');
@@ -638,7 +642,7 @@ function createExplorer($,api){
     walk(id);
   }
   margin.start();
-  return {show,showSource,isResult,isSource:id=>sources.includes(id),placeURL:id=>(nodes[id]?.page||anchors.includes(id))&&!isResult(id)?new URL(reading+'#'+id,document.baseURI).href:null,open,identify:notation.identify,passage};
+  return {show,showSource,isResult,holder,isSource:id=>sources.includes(id),placeURL:id=>(nodes[id]?.page||anchors.includes(id))&&!isResult(id)?new URL(reading+'#'+id,document.baseURI).href:null,open,identify:notation.identify,passage};
 }
 'use strict';
 // A heading groups the links that follow it. In the Reader it is also a destination.
@@ -1147,7 +1151,7 @@ function showPlate($,element,step,node){
   $('plate').hidden=!plated;
   if(plated){
     const link=element('a',''),img=element('img','');
-    link.href=doc+'visual_proof/pages/page-'+(profile.guidePages?.[page-1] ?? page)+'.png';
+    link.href=doc+'visual_proof/'+(profile.guideFolder ?? 'pages')+'/page-'+(profile.guidePages?.[page-1] ?? page)+'.png';
     link.setAttribute('aria-haspopup','dialog');
     img.alt=step.alt;img.src=link.href;img.style.width='100%';link.append(img);
     $('model').append(link);
@@ -1388,7 +1392,13 @@ function route(){
     window.scrollTo(0,0);
     return;
   }
-  const which=type==='lean'?key:keyFor(type);
+  let which=type==='lean'?key:keyFor(type);
+  // The address of a display opens the result that holds it. A display or heading outside the results opens in the paper.
+  if(type&&!id&&!hasPage(which)){
+    which=explorer.holder(type)??which;
+    const outside=!hasPage(which)&&explorer.placeURL(type);
+    if(outside){location.replace(outside);return}
+  }
   if(hasPage(which)){
     if(which!==chapter)show(which);
   }else if(hasPage(key)){if(key!==chapter)show(key)}
@@ -1498,7 +1508,7 @@ const primaryReader=createReader(document);
     error.hidden=true;
     image.hidden=false;
     image.alt=captions[n-1];
-    image.src=new URL('pages/page-'+(profile?.guidePages?.[n] ?? n+1)+'.png',base);
+    image.src=new URL((profile?.guideFolder ?? 'pages')+'/page-'+(profile?.guidePages?.[n] ?? n+1)+'.png',base);
     error.querySelector('a').hash='page='+(n+1);
     zoom(1);
   }

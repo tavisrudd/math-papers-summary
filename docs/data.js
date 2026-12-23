@@ -191,14 +191,15 @@ const atlas = {
     "skewness_peaks",
     "skewness_k3_five",
     "weighted_sphere_moments",
-    "skewness_kurtosis_law"
+    "skewness_kurtosis_law",
+    "sampling_period_defects"
    ],
    "window": [
     654,
     307,
     404
    ],
-   "range": "27–29, 61–62, 97"
+   "range": "27–29, 61–62, 97, 105"
   },
   "DN": {
    "label": "Dynamical systems on networks",
@@ -1057,6 +1058,13 @@ const atlas = {
    "area": "QI",
    "n": "104",
    "headline": "Steering a quantum state off its exponential family gets more expensive as the metric approaches Bogoliubov–Kubo–Mori. How deeply nested the needed commutators are sets the rate."
+  },
+  "sampling_period_defects": {
+   "title": "Period Defects, Minimal Integration Dimension, and Moment Non-Vanishing for Exact Sampling Distributions",
+   "url": "../paper/sampling-period-defects/",
+   "area": "ST",
+   "n": "105",
+   "headline": "Dividing a level-set integral by π too often takes it out of the ring of periods. For seven normal observations neither the central skewness density nor π times it is a period."
   },
   "ERG": {
    "title": "Ergodis",
@@ -2927,6 +2935,13 @@ const atlas = {
     30
    ],
    [
+    "sampling_period_defects",
+    864,
+    494,
+    49,
+    30
+   ],
+   [
     "ERG",
     135,
     696,
@@ -3639,6 +3654,13 @@ const atlas = {
     "skewness_kurtosis_law",
     864,
     416,
+    49,
+    30
+   ],
+   [
+    "sampling_period_defects",
+    864,
+    494,
     49,
     30
    ]

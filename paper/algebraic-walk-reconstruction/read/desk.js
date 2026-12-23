@@ -25,7 +25,13 @@ const small=matchMedia('(max-width:720px)');
 const headings=[...paper.querySelectorAll('h1,h2')];
 // The contents menu also lists parts and subsections. Notation and panes still go by section.
 const outline=[...paper.querySelectorAll(':scope>:is(h1,h2,h3[id],h4[id]):not(.paragraph)')];
-const contexts=[...paper.querySelectorAll('[data-for],h1,h2')];
+// A display is a place of its own if the paper puts a figure there, or, outside the results, if it records what it follows from.
+const recorded=el=>hasVisual(el.id)||!el.closest('[data-for]')&&['uses','context','sources'].some(kind=>nodes[el.id]?.[kind]?.length);
+// So is a subsection for which the paper names the result to show.
+const focused=new Set(profile.focused);
+const contexts=[...paper.querySelectorAll('[data-for],h1,h2,h3[id],h4[id],.equation[id]')].filter(el=>
+  el.dataset.for||el.matches('h1,h2')||(el.matches('.equation')?recorded(el):focused.has(el.id)));
+const placeFor=el=>el.dataset.for||(el.matches('.equation')?el.id:undefined);
 let pending=false;
 const {element,jump,sourceCard}=primaryReader;
 const macros={...createGuide.macros,...profile.macros};
@@ -152,13 +158,18 @@ bar.onkeydown=e=>{
 function scrollToElement(box,target){
   box.scrollTop+=target.getBoundingClientRect().top-box.getBoundingClientRect().top-20;
 }
-function jumpPaper(id){
+// A place chosen in the companion stays there until the reader moves the paper.
+let held;
+for(const type of ['wheel','touchmove','pointerdown','keydown'])paper.addEventListener(type,()=>{held=undefined},{passive:true});
+function jumpPaper(id,hold){
+  held=undefined;
   const target=$(id);
   if(!target||!paper.contains(target))return;
   if(desk.dataset.layout==='notes')layout(small.matches?'stack':'side');
   typesetAround(target);
   scrollToElement(paper,target);
   destination=id;
+  held=hold?id:undefined;
   follow();
 }
 // A link to another of our papers shows its title, date and abstract, as the lists of papers do.
@@ -330,7 +341,7 @@ function createPane(root,api,host){
       inspect(id);
     }
     current=id;
-    if(panels[0]?.host===host)for(const el of contexts)el.classList.toggle('active',el.dataset.for===id);
+    if(panels[0]?.host===host)for(const el of contexts)el.classList.toggle('active',placeFor(el)===id);
     const n=nodes[id];
     $('locate').textContent=nodeName(n);
     $('locate').title='Find this statement in the paper';
@@ -436,7 +447,7 @@ function createPane(root,api,host){
   function openResult(id,which){
     if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
     select(id,which);
-    jumpPaper(id);
+    jumpPaper(id,true);
   }
   // Never remove height above the pointer while it is moving through the list.
   const list=$('glossary');
@@ -645,13 +656,17 @@ function follow(){
   const above=el=>el.getBoundingClientRect().top<=top;
   const h=headings.findLast(above)||headings[0];
   activeSection(h,outline.findLast(above)||h);
-  const context=contexts.findLast(above)||headings[0];
-  let key=context.dataset.for;
+  // A display inside a result gives way to the result once it is out of view.
+  const inView=el=>!el.matches('.equation')||!el.parentElement.closest('[data-for]')||el.getBoundingClientRect().bottom>paper.getBoundingClientRect().top;
+  const context=contexts.findLast(el=>above(el)&&inView(el))||headings[0];
+  const place=held&&$(held)?.getBoundingClientRect(),box=paper.getBoundingClientRect();
+  if(place&&(place.bottom<box.top||place.top>box.bottom))held=undefined;
+  let key=held??placeFor(context);
   if(!key){
     key=createGuide.sections?.[context.id]??profile.sections[context.id];
     if(!key)key=contexts.slice(contexts.indexOf(context)+1).find(el=>el.dataset.for)?.dataset.for;
   }
-  for(const p of panels)p.sync(key,context.id==='paper-start');
+  for(const p of panels)p.sync(key,!held&&context.id==='paper-start');
 }
 paper.onscroll=()=>{
   if(pending)return;
@@ -1216,7 +1231,7 @@ function snapshot(){
   const edge=paper.getBoundingClientRect().top;
   const block=paper.clientHeight?blocks.find(el=>el.getBoundingClientRect().bottom>edge):null;
   return {
-    reader:true, block:blocks.indexOf(block), delta:block?block.getBoundingClientRect().top-edge:0,
+    reader:true, held, block:blocks.indexOf(block), delta:block?block.getBoundingClientRect().top-edge:0,
     panes:panels.map(p=>p.save()),sidebarScroll:sidebar.scrollTop,
     focus:[...passages].find(([,p])=>p.classList.contains('focused'))?.[0]
   };
@@ -1249,6 +1264,7 @@ function restoreVisit(state){
     refreshStack();
   }
   highlight(passages.get(state.focus));
+  held=state.held;
   follow();
 }
 // Save workspace preferences per paper. The URL still chooses the passage.
