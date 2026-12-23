@@ -13,7 +13,7 @@ body{--math-ink:color-mix(in srgb,var(--blue) 59%,var(--ink))}
 .math.inline.closed{white-space:nowrap}
 .expressions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.1em 1.25em}
 .expressions>div{min-width:0;max-width:100%}
-:is(#paperText,.citation-copy) .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:.48em 0}
+:is(#paperText,.citation-copy) .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:.48em .2em}
 #paperText .katex-display>.katex,.citation-copy .katex-display>.katex{width:auto;min-width:min-content;white-space:normal;line-height:1.65}
 .equation{display:flex;align-items:center;gap:.8em;margin:.7em 0}
 .equation>div{flex:1;min-width:0}
@@ -226,7 +226,7 @@ label.margin-toggle,#reader label.margin-toggle,#companion label.margin-toggle.m
 #text details[open] summary::after{content:'−';color:var(--rust)}
 #text details a,#focusNote,.more,.coverage{font-size:.88em}
 #text details a{display:inline-block;margin-top:.5em}
-#reader .katex-display{font-size:.95em;margin:.75em 0;overflow-x:auto;overflow-y:hidden}
+#reader .katex-display{font-size:.95em;margin:.75em 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:.25em .2em}
 .more{flex-wrap:wrap;margin-top:1em}
 #reader section{padding-top:2.3em;margin:2.4em 0;scroll-margin:0}
 #reader section>.legend{border-top:2px solid var(--blue);border-bottom:0;padding-top:1em}
