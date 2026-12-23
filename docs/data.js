@@ -271,14 +271,15 @@ const atlas = {
     "channel_information_profiles",
     "ame_verification",
     "phase_deletion",
-    "monotone_quantum_exponential_families"
+    "monotone_quantum_exponential_families",
+    "quantum_control_geometry"
    ],
    "window": [
     226,
     511,
     423
    ],
-   "range": "36, 49–51, 65–68, 77–82, 94, 103"
+   "range": "36, 49–51, 65–68, 77–82, 94, 103–104"
   },
   "E": {
    "label": "Optimization",
@@ -1049,6 +1050,13 @@ const atlas = {
    "area": "QI",
    "n": "103",
    "headline": "In dimension three, one commuting plane of scores at one explicit state decides whether a monotone metric belongs to the power family."
+  },
+  "quantum_control_geometry": {
+   "title": "Sub-Riemannian Control Geometry of Quantum Monotone Metrics: Curvature-Scale Cost Spectra and Holonomy Tomography",
+   "url": "../paper/quantum-control-geometry/",
+   "area": "QI",
+   "n": "104",
+   "headline": "Steering a quantum state off its exponential family gets more expensive as the metric approaches Bogoliubov–Kubo–Mori. How deeply nested the needed commutators are sets the rate."
   },
   "ERG": {
    "title": "Ergodis",
@@ -2514,7 +2522,7 @@ const atlas = {
    ],
    [
     "symplectic_graph_reconstruction",
-    241,
+    222,
     519,
     49,
     30
@@ -2908,6 +2916,13 @@ const atlas = {
     "monotone_quantum_exponential_families",
     309,
     569,
+    49,
+    30
+   ],
+   [
+    "quantum_control_geometry",
+    297,
+    524,
     49,
     30
    ],
@@ -3759,7 +3774,7 @@ const atlas = {
    ],
    [
     "symplectic_graph_reconstruction",
-    241,
+    222,
     519,
     49,
     30
@@ -3896,6 +3911,13 @@ const atlas = {
     "monotone_quantum_exponential_families",
     309,
     569,
+    49,
+    30
+   ],
+   [
+    "quantum_control_geometry",
+    297,
+    524,
     49,
     30
    ]

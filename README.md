@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Computational Tractability through Mathematical Structure
 
-*103 preprints including companions · 1 exact Rust solver*
+*104 preprints including companions · 1 exact Rust solver*
 
 [Intro](#intro) · [Discover](#discover) · [Explore](#explore) · [Investigate](#investigate) · [All visual guides](GUIDES.md) · [Ergodis](#research-software-ergodis)
 
@@ -724,6 +724,8 @@ flowchart LR
     channel_information_profiles["Information Profiles of Finite Channels<br/>(order · exact realization)"]
     repair_prices -. subspace containment .-> channel_information_profiles
     monotone_quantum_exponential_families["Monotone Quantum Exponential Families<br/>(one qutrit leaf · determinant retraction)"]
+    quantum_control_geometry["Control Geometry of Monotone Metrics<br/>(bracket depth · holonomy tomography)"]
+    monotone_quantum_exponential_families --> quantum_control_geometry
     ERG["ergodis (Rust exact solver)"]
     limited_independence_leakage -. common survival question .-> transversal_survival
     ame_lu -. Pauli axes .-> css_local_equivalence
@@ -1077,6 +1079,7 @@ For independent draws from one normal distribution, a system of differential equ
 | **Two Allocations Suffice for Verifying Absolutely Maximally Entangled States Under a Total Site Budget** | Two allocations of the site budget suffice to match the best joint measurement. Sometimes no single allocation suffices. | Pure even-site AME target, correlated registers, compact convex constraint on the error-count law. | [PDF](https://tavisrudd.github.io/ame-verification/main.pdf) · [repo](https://github.com/tavisrudd/ame-verification) · [DOI](https://doi.org/10.5281/zenodo.25306415) · [first release 2026-12-16](https://doi.org/10.5281/zenodo.25306416) · [abstract](ABSTRACTS.md#two-allocations-suffice-for-verifying-absolutely-maximally-entangled-states-under-a-total-site-budget) |
 | **Linear Broadcasts from Quantum Circuits with Odd Prime-Power Phases** | One list of parities preserves every answer recoverable without error, at most one bit per transmitted qubit. | Fixed Clifford circuit with extra diagonal gates whose orders divide a common odd prime power. | [PDF](https://tavisrudd.github.io/phase-deletion/main.pdf) · [repo](https://github.com/tavisrudd/phase-deletion) · [DOI](https://doi.org/10.5281/zenodo.25503347) · [first release 2026-12-21](https://doi.org/10.5281/zenodo.25503348) · [abstract](ABSTRACTS.md#linear-broadcasts-from-quantum-circuits-with-odd-prime-power-phases) |
 | **Quantum Exponential Families for Petz Monotone Metrics: Universal Classification, Power Leaves, and Single-Qutrit Obstructions** | Every-state classification for $n\ge 3$, decided by one commuting qutrit plane at one state; determinant retraction to global fibers; matching criterion for diagonal scores in every dimension when $\int_0^1 f(t)\,dt/t$ diverges; Lie triple criterion for all score spaces when $f(0^+)>0$; classification of all power-metric families. | Finite-dimensional faithful density matrices and normalized symmetric Petz monotone metrics; diagonal scores open for $n\ge 4$ when that integral converges, noncommuting scores open for $f(0^+)=0$. | [PDF](https://tavisrudd.github.io/monotone-quantum-exponential-families/main.pdf) · [repo](https://github.com/tavisrudd/monotone-quantum-exponential-families) · [DOI](https://doi.org/10.5281/zenodo.25508271) · [first release 2026-12-22](https://doi.org/10.5281/zenodo.25508272) · [abstract](ABSTRACTS.md#quantum-exponential-families-for-petz-monotone-metrics-universal-classification-power-leaves-and-single-qutrit-obstructions) |
+| **Sub-Riemannian Control Geometry of Quantum Monotone Metrics: Curvature-Scale Cost Spectra and Holonomy Tomography** | Least steering cost of order $q^{-(1-1/r_*)}$ for a target of bracket depth $r_*$, with four depths realized by one qutrit pair. In a bounded region, at least order $q^{-2}$ off the leaf and at least order $q^{-4}$ along the commutator of two observables. | Power family of Petz monotone metrics as $q\downarrow 0$, up to constants that depend on the target. Loop counts for telling metrics apart concern a real qutrit slice. | [PDF](https://tavisrudd.github.io/quantum-control-geometry/main.pdf) · [repo](https://github.com/tavisrudd/quantum-control-geometry) · [DOI](https://doi.org/10.5281/zenodo.25556017) · [first release 2026-12-23](https://doi.org/10.5281/zenodo.25556018) · [abstract](ABSTRACTS.md#sub-riemannian-control-geometry-of-quantum-monotone-metrics-curvature-scale-cost-spectra-and-holonomy-tomography) |
 
 ---
 
