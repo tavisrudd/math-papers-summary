@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Computational Tractability through Mathematical Structure
 
-*94 preprints including companions · 1 exact Rust solver*
+*103 preprints including companions · 1 exact Rust solver*
 
 [Intro](#intro) · [Discover](#discover) · [Explore](#explore) · [Investigate](#investigate) · [All visual guides](GUIDES.md) · [Ergodis](#research-software-ergodis)
 
@@ -650,7 +650,9 @@ flowchart LR
     weighted_sphere_moments["Weighted skewness<br/>Singularities and inverse moments"]
     skewness_k3["K3 period for six observations<br/>Density at zero"]
     skewness_peaks["Two peaks of sample skewness<br/>Rare mass from graph moments"]
+    skewness_kurtosis_law["Joint law of skewness and kurtosis<br/>Singular curves · rank"]
     skewness_distribution -. high moments .-> skewness_peaks
+    skewness_distribution -. joint with kurtosis .-> skewness_kurtosis_law
     skewness_distribution -. central value .-> skewness_k3_five
     skewness_distribution -. unequal precisions .-> weighted_sphere_moments
     skewness_distribution -. central value .-> skewness_k3
@@ -973,6 +975,7 @@ For independent draws from one normal distribution, a system of differential equ
 | **A K3 Period for the Density of Sample Skewness at Zero** | The central density of unadjusted sample skewness is a fourth root of a Gamma product divided by √640. Five linking numbers enter the normalization of a K3 period. | Six independent draws from one nondegenerate normal distribution. The density has one-sided slopes ±5/12 at zero. | [PDF](https://tavisrudd.github.io/skewness-k3/main.pdf) · [repo](https://github.com/tavisrudd/skewness-k3) · [DOI](https://doi.org/10.5281/zenodo.25111166) · [first release 2026-12-12](https://doi.org/10.5281/zenodo.25111167) · [abstract](ABSTRACTS.md#a-k3-period-for-the-density-of-sample-skewness-at-zero) |
 | **Recovering Rare Peaks of Sample Skewness from Graph Moments** | Two graph probabilities recover the masses of both peaks of moment-biased sample skewness with exponentially small relative error, even when one peak is exponentially rare. | Independent normal observations near the transition in $m/\sqrt n$. The explicit saddle formula has relative error $O(m^{-1/2})$ on each side. | [Repository](https://github.com/tavisrudd/skewness-peaks) · [PDF](https://tavisrudd.github.io/skewness-peaks/main.pdf) · [Visual guide](https://tavisrudd.github.io/skewness-peaks/visual_proof/guide.pdf) · [DOI](https://doi.org/10.5281/zenodo.25141297) · [first release 2026-12-13](https://doi.org/10.5281/zenodo.25141298) · [abstract](ABSTRACTS.md#recovering-rare-peaks-of-sample-skewness-from-graph-moments) |
 | **Survival of Singularities in Weighted Sample Skewness** | Every critical value gives a density singularity, even when the first several contributions cancel. The first n − 1 nonconstant even moments recover all n normalized weights with multiplicity. | Weighted skewness for n ≥ 3 independent Gaussian measurements with a common mean and known positive relative precisions. | [PDF](https://tavisrudd.github.io/weighted-sphere-moments/main.pdf) · [repo](https://github.com/tavisrudd/weighted-sphere-moments) · [visual guide](https://tavisrudd.github.io/weighted-sphere-moments/visual_proof/survival.pdf) · [DOI](https://doi.org/10.5281/zenodo.25156703) · [first release 2026-12-13](https://doi.org/10.5281/zenodo.25156704) · [abstract](ABSTRACTS.md#survival-of-singularities-in-weighted-sample-skewness) |
+| **Samples with Three Values and the Joint Law of Skewness and Kurtosis** | The joint density fails to be smooth exactly on the curves of samples with three distinct values and their endpoints. The rank of its differential system is explicit, and is n − 2 choose 2 for readings that repel with a generic exponent. | n ≥ 5 independent normal readings. The Jarque–Bera equation of order four is for n = 4. The arithmetic monodromy group is for n = 6, with computer assistance. | [PDF](https://tavisrudd.github.io/skewness-kurtosis-law/main.pdf) · [repo](https://github.com/tavisrudd/skewness-kurtosis-law) · [DOI](https://doi.org/10.5281/zenodo.25554937) · [first release 2026-12-23](https://doi.org/10.5281/zenodo.25554938) · [abstract](ABSTRACTS.md#samples-with-three-values-and-the-joint-law-of-skewness-and-kurtosis) |
 
 ---
 

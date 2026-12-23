@@ -709,6 +709,16 @@ The positive weights are relative precisions normalized to sum to one. After cen
 
 ---
 
+### Samples with Three Values and the Joint Law of Skewness and Kurtosis
+
+[PDF](https://tavisrudd.github.io/skewness-kurtosis-law/main.pdf) · [repo](https://github.com/tavisrudd/skewness-kurtosis-law) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25554937-blue.svg)](https://doi.org/10.5281/zenodo.25554937) · First public deposit 2026-12-23 ([10.5281/zenodo.25554938](https://doi.org/10.5281/zenodo.25554938))
+
+Take a few readings from a normal distribution and compute their skewness and kurtosis. The two numbers have an exact joint density, and it is not smooth. It breaks along curves traced by samples in which only three different values occur. The same curves control the differential equations that the density satisfies.
+
+> **Abstract.** We study the exact joint density of sample skewness and kurtosis for $n\ge5$ independent readings from a normal distribution. We prove that the density fails to be smooth exactly on the $\binom{n-1}{2}$ curves traced by samples with three distinct values, together with their endpoints, and we give its leading term along each curve. We also find the rank of the system of differential equations that it generates. For $n$ from 5 to 10 the rank is 2, 6, 8, 13, 18, 23. Samples with two and three values are the vertices and edges of a simplex, and each edge lowers by one an Euler characteristic whose absolute value bounds the rank. If the readings repel one another with a generic exponent, the rank equals this bound, which is $\binom{n-2}{2}$. For the Jarque–Bera statistic we describe the values at which its density can be singular, and for four readings we show that it satisfies an irreducible equation of order four. For six readings we prove, with computer assistance, that the monodromy group is arithmetic.
+
+---
+
 ## Dynamical Systems on Networks
 
 ### Noise Chooses Six States: Barrierless Switching of Ten Kuramoto Oscillators
