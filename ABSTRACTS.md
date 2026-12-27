@@ -13,7 +13,7 @@ orientation.
 - [Combinatorics: Graphs, Matrices, and Enumeration](#combinatorics-graphs-matrices-and-enumeration)
 - [Approximation and Simulation](#approximation-and-simulation)
 - [Exact Sampling Distributions](#exact-sampling-distributions)
-- [Dynamical Systems on Networks](#dynamical-systems-on-networks)
+- [Dynamical Systems and Networks](#dynamical-systems-and-networks)
 - [Finite Geometry, Arcs, and Reed–Solomon Codes](#finite-geometry-arcs-and-reedsolomon-codes)
 - [Quantum Information and Linear Recovery](#quantum-information-and-linear-recovery)
 
@@ -739,7 +739,7 @@ Working notes with one topic to a chapter. Each chapter is self-contained, and a
 
 ---
 
-## Dynamical Systems on Networks
+## Dynamical Systems and Networks
 
 ### Noise Chooses Six States: Barrierless Switching of Ten Kuramoto Oscillators
 

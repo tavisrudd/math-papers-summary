@@ -75,7 +75,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [How graphs recover a rare peak of sample skewness](https://tavisrudd.github.io/skewness-peaks/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/skewness-peaks/main.pdf) · 6 plates plus cover
 - [Singularities in the density of weighted sample skewness](https://tavisrudd.github.io/weighted-sphere-moments/visual_proof/survival.pdf) · [Paper](https://tavisrudd.github.io/weighted-sphere-moments/main.pdf)
 
-## Dynamical Systems on Networks
+## Dynamical Systems and Networks
 
 - [A flat energy landscape becomes a graph](https://tavisrudd.github.io/conference-noise-metastability/visual_proof/noise_visual_proof.pdf) · [Paper](https://tavisrudd.github.io/conference-noise-metastability/main.pdf)
 - [The energy barrier to synchrony](https://tavisrudd.github.io/kuramoto-split-square-barrier/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/kuramoto-split-square-barrier/main.pdf)

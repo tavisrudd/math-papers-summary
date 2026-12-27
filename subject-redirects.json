@@ -1,5 +1,6 @@
 {
- "the-clebsch-and-conference-matrix-series": "series/clebsch",
+ "combinatorics-enumeration-search-and-graphs": "subject/combinatorics-graphs-matrices-and-enumeration",
+ "dynamical-systems-on-networks": "subject/dynamical-systems-and-networks",
  "grid-enumeration-and-data-structures": "subject/combinatorics-graphs-matrices-and-enumeration",
- "combinatorics-enumeration-search-and-graphs": "subject/combinatorics-graphs-matrices-and-enumeration"
+ "the-clebsch-and-conference-matrix-series": "series/clebsch"
 }

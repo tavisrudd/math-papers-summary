@@ -77,7 +77,7 @@ We use [**Ergodis**](#research-software-ergodis), our **exact solver and reasoni
 
 *How often do six readings almost balance?* The skewness density has a corner at zero. A period of a K3 surface gives its exact height for six independent normal observations.
 
-**Dynamical Systems on Networks** · [Paper](https://tavisrudd.github.io/conference-noise-metastability/main.pdf) · [Visual guide](https://tavisrudd.github.io/conference-noise-metastability/visual_proof/noise_visual_proof.pdf)
+**Dynamical Systems and Networks** · [Paper](https://tavisrudd.github.io/conference-noise-metastability/main.pdf) · [Visual guide](https://tavisrudd.github.io/conference-noise-metastability/visual_proof/noise_visual_proof.pdf)
 
 *Where will ten noisy clocks spend their time?* Thirty arcs have the same minimum energy. At the six junctions the landscape flattens, and a small amount of noise favours those spots.
 
@@ -662,7 +662,7 @@ flowchart LR
   end
 
   sunset_order -. differential order .-> skewness_distribution
-  subgraph DN["Dynamical Systems on Networks"]
+  subgraph DN["Dynamical Systems and Networks"]
     direction TB
     conference_noise_metastability["Noise Chooses Six States<br/>(10 Kuramoto oscillators · C² = 9I)"]
     kuramoto_split_square_barrier["Energy barrier to synchrony<br/>(seven Kuramoto clusters)"]
@@ -767,7 +767,7 @@ flowchart LR
 [Combinatorics: Graphs, Matrices, and Enumeration](#combinatorics-graphs-matrices-and-enumeration) ·
 [Approximation and Simulation](#approximation-and-simulation) ·
 [Exact Sampling Distributions](#exact-sampling-distributions) ·
-[Dynamical Systems on Networks](#dynamical-systems-on-networks) ·
+[Dynamical Systems and Networks](#dynamical-systems-and-networks) ·
 [Finite Geometry, Arcs, and Reed–Solomon Codes](#finite-geometry-arcs-and-reedsolomon-codes) ·
 [Quantum Information and Linear Recovery](#quantum-information-and-linear-recovery) ·
 [Series](#series) ·
@@ -986,7 +986,7 @@ For independent draws from one normal distribution, a system of differential equ
 
 ---
 
-## Dynamical Systems on Networks
+## Dynamical Systems and Networks
 
 ### Highlights
 

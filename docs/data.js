@@ -203,7 +203,7 @@ const atlas = {
    "range": "27–29, 61–62, 97, 105–106"
   },
   "DN": {
-   "label": "Dynamical systems on networks",
+   "label": "Dynamical systems and networks",
    "color": "#AD3D28",
    "subtitle": "Oscillators and structural balance",
    "members": [
