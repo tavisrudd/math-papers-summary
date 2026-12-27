@@ -203,7 +203,7 @@ const atlas = {
    "range": "27–29, 61–62, 97, 105–106"
   },
   "DN": {
-   "label": "Dynamical systems and networks",
+   "label": "Dynamical systems",
    "color": "#AD3D28",
    "subtitle": "Oscillators and structural balance",
    "members": [
@@ -214,14 +214,15 @@ const atlas = {
     "irrep_selection_convex_balance",
     "stochastic_collapse_social_balance",
     "hamiltonian_foliation_asymmetric_balance",
-    "poisson_balance_control"
+    "poisson_balance_control",
+    "rotation_and_returns"
    ],
    "window": [
     442,
     338,
     290
    ],
-   "range": "37, 84–85, 98–102"
+   "range": "37, 84–85, 98–102, 107"
   },
   "FG": {
    "label": "Finite geometry",
@@ -1073,6 +1074,13 @@ const atlas = {
    "area": "ST",
    "n": "106",
    "headline": "Working notes: self-contained chapters in statistics and information theory, each with its proofs."
+  },
+  "rotation_and_returns": {
+   "title": "Rotation and Returns in an Aging Spring",
+   "url": "../paper/rotation-and-returns/",
+   "area": "DN",
+   "n": "107",
+   "headline": "Turning the axes of a planar spring that weakens as 1/t² prevents every return up to strength 27/64, at a 9:1 stiffness ratio, against 1/4 for fixed axes. No turning history does better."
   },
   "ERG": {
    "title": "Ergodis",
@@ -2957,6 +2965,13 @@ const atlas = {
     30
    ],
    [
+    "rotation_and_returns",
+    573,
+    508,
+    49,
+    30
+   ],
+   [
     "ERG",
     135,
     696,
@@ -3741,6 +3756,13 @@ const atlas = {
     "poisson_balance_control",
     601,
     436,
+    49,
+    30
+   ],
+   [
+    "rotation_and_returns",
+    573,
+    508,
     49,
     30
    ]

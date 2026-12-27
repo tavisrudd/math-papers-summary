@@ -821,6 +821,17 @@ Controlled and stochastic asymmetric pure-influence dynamics on zero-diagonal ma
 
 ---
 
+### Rotation and Returns in an Aging Spring
+
+[PDF](https://tavisrudd.github.io/rotation-and-returns/main.pdf) · [repo](https://github.com/tavisrudd/rotation-and-returns) · [visual guide](https://tavisrudd.github.io/rotation-and-returns/visual_proof/guide.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25677197-blue.svg)](https://doi.org/10.5281/zenodo.25677197) · First public deposit 2026-12-27 ([10.5281/zenodo.25677198](https://doi.org/10.5281/zenodo.25677198))
+
+A mass on a weakening spring may keep returning home, or leave for good. Slowly turning the stiff direction, without changing either stiffness, can prevent every return, up to an exact limit. Past that limit turning can backfire.
+
+> **Abstract.** A mass on a weakening spring may keep returning home, or leave for good. Suppose the spring is stiff in one direction and soft in the other, and slowly turn those directions without changing either stiffness. Can the turning alone prevent every return? For planar springs that weaken as 1/t² with a fixed stiffness ratio, we prove the exact limit. If the spring must weaken in every direction, there is a fastest it can turn, and turning that fast is the best strategy. Over all ratios it raises the no-return threshold from 1/4 to 27/64, attained at a ratio of 9:1. The same ceiling holds for the stretched exponential, measured at its peak, as its aging exponent tends to zero. Above the threshold turning can backfire and produce more returns, while for strong, slowly aging springs it changes the count by at most a logarithmic term. At one special speed, the first return just above the threshold is timed by a clamped elastic beam. The spring turns out to be one example among several.
+
+
+---
+
 ## Finite Geometry, Arcs, and Reed–Solomon Codes
 
 ### High-Weight Cosets of Generalized and Extended Reed–Solomon Codes

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much turning can help</title>
+<link rel="stylesheet" href="../../../../assets/fonts.css"><link rel="stylesheet" href="../atlas.css">
+</head>
+<body>
+<main>
+<header id="head"></header>
+<h1>How much turning can help</h1>
+<p class="lead">The threshold is the greatest coupling without returns, for springs that weaken as 1/<i>t</i>² with a fixed ratio. Fixed axes have threshold 1/4 for every ratio. Faster turning raises it, but a spring that weakens in every direction has a speed limit, and the limit depends on the ratio.</p>
+<p class="try">Find the highest threshold by hand. For each ratio, go to the speed limit. Then change the ratio.</p>
+<div class="controls">
+ <button id="top" type="button">Go to the speed limit</button>
+ <button id="best" class="go" type="button">Show the best ratio</button>
+</div>
+<p id="status" role="status"></p>
+<div class="spread">
+<figure>
+ <div class="head"><h2>Choose the speed</h2><i>exact formula</i></div>
+ <svg id="speed" viewBox="0 0 520 340" role="img"></svg>
+ <div class="row"><label for="b"><span>Turning speed β</span><input id="b" type="range" min="0" max="100" step="1" value="40"><output id="bOut"></output></label></div>
+ <figcaption>Inverse-square springs. Solid: speeds that keep the spring weakening in every direction. Dotted: speeds beyond the limit. The small mark is the critical speed.</figcaption>
+</figure>
+<figure>
+ <div class="head"><h2>Choose the stiffness ratio</h2><i>exact formula</i></div>
+ <svg id="ratio" viewBox="0 0 520 340" role="img"></svg>
+ <div class="row"><label for="k"><span>Stiffness ratio</span><input id="k" type="range" min="2" max="40" step="1" value="4"><output id="kOut"></output></label></div>
+ <figcaption>The threshold at the speed limit, for each ratio. The line marks the ratio chosen, and the dot the threshold at the speed chosen.</figcaption>
+</figure>
+</div>
+<p class="note">Inverse-square springs, constant ratio, constant turning speed. By Theorem 2.1 no other history of turning that weakens the spring in every direction does better at the same ratio.</p>
+</main>
+<script src="../flow.js"></script>
+<script>
+'use strict';
+{
+const LOW=.23,HIGH=.5,Y=v=>300-(v-LOW)/(HIGH-LOW)*280;
+function frame(s,ticks,label){
+  s.replaceChildren();line(60,300,505,300,s,{stroke:'var(--muted)'});line(60,20,60,300,s,{stroke:'var(--muted)'});
+  for(const v of [.25,.3,.35,.4,.45])el('text',{x:52,y:Y(v)+5,'text-anchor':'end',class:'sm'},s,v.toFixed(2));
+  for(const [x,t] of ticks)el('text',{x,y:320,'text-anchor':'middle',class:'sm'},s,t);
+  el('text',{x:505,y:292,'text-anchor':'end',class:'sm',fill:'var(--muted)'},s,label);
+}
+function draw(){
+  const n=+$('k').value,k=1/n,B=limit(k),b=B*$('b').value/100,g=threshold(b,k),best=threshold(B,k),bc=critical(k),far=1.25*B;
+  let s=$('speed');const X=v=>60+v/far*445,run=(a,c)=>Array.from({length:81},(_,i)=>{const v=a+(c-a)*i/80;return [X(v),Y(threshold(v,k))]});
+  frame(s,[[60,'0'],[X(B/2),minus(B/2)],[X(B),minus(B)]],'β');
+  curve(run(0,B),{stroke:'var(--blue)'},s);curve(run(B,far),{stroke:'var(--muted)','stroke-dasharray':'2 5'},s);
+  line(X(B),20,X(B),300,s,{stroke:'var(--ochre)','stroke-dasharray':'7 5','stroke-width':1.6});
+  el('text',{x:X(B)-7,y:34,'text-anchor':'end',fill:'var(--ochre)'},s,'speed limit');
+  if(bc<B)el('path',{d:`M${X(bc)-6} ${Y(threshold(bc,k))}l6 -6l6 6l-6 6z`,fill:'var(--paper)',stroke:'var(--ink)','stroke-width':1.5},s);
+  el('circle',{cx:X(b),cy:Y(g),r:6.5,fill:'var(--rust)'},s);
+  s.setAttribute('aria-label',`Threshold ${g.toFixed(4)} at turning speed ${b.toFixed(3)}, speed limit ${B.toFixed(3)}`);
+  s=$('ratio');const U=m=>60+(m-1)/39*445;
+  frame(s,[1,9,20,30,40].map(m=>[U(m),m+':1']),'ratio');
+  curve(Array.from({length:196},(_,i)=>{const m=1.001+i*.2;return [U(Math.min(m,40)),Y(threshold(limit(1/m),1/m))]}),{stroke:'var(--blue)'},s);
+  line(60,Y(.25),505,Y(.25),s,{stroke:'var(--muted)','stroke-dasharray':'2 5','stroke-width':1.4});
+  el('text',{x:500,y:Y(.25)-8,'text-anchor':'end',fill:'var(--muted)'},s,'fixed axes: 1/4');
+  line(U(n),20,U(n),300,s,{stroke:'var(--ochre)','stroke-dasharray':'7 5','stroke-width':1.6});
+  el('circle',{cx:U(n),cy:Y(g),r:6.5,fill:'var(--rust)'},s);
+  s.setAttribute('aria-label',`Best threshold ${best.toFixed(4)} at ratio ${n} to 1`);
+  $('bOut').textContent=b.toFixed(3);$('kOut').textContent=n+' : 1';spoken();
+  const top=$('b').value==='100';
+  $('status').textContent=top&&n===9?'27/64 = 0.421875, at speed 3/4. No fixed ratio gives more, however the axes turn, if the spring weakens in every direction.'
+    :top?`Threshold ${g.toFixed(4)}, the best for ${n} : 1. The ceiling over all ratios is 27/64 ≈ 0.4219.`
+    :`Threshold ${g.toFixed(4)} at ${$('b').value}% of the speed limit. The limit would give ${best.toFixed(4)}.`;
+}
+for(const q of ['b','k'])$(q).oninput=draw;
+$('top').onclick=()=>{$('b').value=100;draw()};$('best').onclick=()=>{$('b').value=100;$('k').value=9;draw()};
+repaint=draw;page('threshold');draw();
+window.demo={};
+}
+</script>
+</body>
+</html>

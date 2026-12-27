@@ -1,6 +1,6 @@
 # Visual guides
 
-*63 visual guides · 53 distinct papers linked · 106 preprints in the portfolio*
+*64 visual guides · 54 distinct papers linked · 107 preprints in the portfolio*
 
 [Back to the portfolio](README.md) · [Abstracts](ABSTRACTS.md) · [Common Threads](THREADS.md)
 
@@ -80,6 +80,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [A flat energy landscape becomes a graph](https://tavisrudd.github.io/conference-noise-metastability/visual_proof/noise_visual_proof.pdf) · [Paper](https://tavisrudd.github.io/conference-noise-metastability/main.pdf)
 - [The energy barrier to synchrony](https://tavisrudd.github.io/kuramoto-split-square-barrier/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/kuramoto-split-square-barrier/main.pdf)
 - [From almost any start to two camps](https://tavisrudd.github.io/structural-balance-almost-every-start/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/structural-balance-almost-every-start/main.pdf)
+- [Turning a spring's axes to prevent every return](https://tavisrudd.github.io/rotation-and-returns/visual_proof/guide.pdf) · [Paper](https://tavisrudd.github.io/rotation-and-returns/main.pdf)
 
 ## Finite Geometry, Arcs, and Reed–Solomon Codes
 
