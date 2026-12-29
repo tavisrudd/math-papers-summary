@@ -487,6 +487,16 @@ Choose a count before looking at the angles. At the prescribed radius, even the 
 
 ---
 
+### Recovering a Classical Weyl Law from One Bit per Sample
+
+[PDF](https://tavisrudd.github.io/weyl-threshold-sampling/main.pdf) · [repo](https://github.com/tavisrudd/weyl-threshold-sampling) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25770433-blue.svg)](https://doi.org/10.5281/zenodo.25770433) · First public deposit 2026-12-29 ([10.5281/zenodo.25770434](https://doi.org/10.5281/zenodo.25770434))
+
+How much of an arc count can we discard? A single comparison matches the sample cost of the full count if we use earlier answers to choose where to put the threshold.
+
+> **Abstract.** A fresh sample consists of $n$ angles from independent classical Weyl blocks. We choose a radius and ask whether the number of angles inside the arc reaches a recorded threshold. How many answers determine the law of the unordered folded angles? At fixed error probability the minimax cost is of order $n^6$, even if we can request the entire count and choose radii adaptively. A single bit attains this order with uniform random radii when the threshold can depend on the radius and past answers. Independent uniform thresholds cost a further factor $\sqrt n$. We recover integer changes of slope from two count moments and prove the lower bound by comparing the count distributions of two unitary partitions at every radius.
+
+---
+
 ## Combinatorics: Graphs, Matrices, and Enumeration
 
 ### Polynomial Tests for Albanese Solutions of Regular Matroids

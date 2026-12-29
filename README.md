@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Computational Tractability through Mathematical Structure
 
-*108 preprints including companions · 1 exact Rust solver*
+*109 preprints including companions · 1 exact Rust solver*
 
 [Intro](#intro) · [Discover](#discover) · [Explore](#explore) · [Investigate](#investigate) · [All visual guides](GUIDES.md) · [Ergodis](#research-software-ergodis)
 
@@ -627,6 +627,8 @@ flowchart LR
     radial_moment_inversion -. algebraic parameters .-> algebraic_walk_reconstruction
     weyl_arc_probability["Classical Weyl laws<br/>One arc count probability"]
     algebraic_walk_reconstruction -. one exact value .-> weyl_arc_probability
+    weyl_threshold_sampling["Classical Weyl laws<br/>One bit per sample"]
+    weyl_arc_probability -. interior sampling .-> weyl_threshold_sampling
   end
 
   subgraph COMB["Combinatorics: Graphs, Matrices, and Enumeration"]
@@ -929,6 +931,7 @@ Take steps of prescribed positive lengths in independent uniform directions. How
 | **Sharp Radial Moment Counts for Planar Random Walks with Unknown Gaussian Noise** | The first n + 3 squared-distance moments identify the squared lengths and noise eigenvalues for two through seven steps. One fewer leaves two regular fits on an open set. | Independent uniform directions and independent centered Gaussian noise of unknown covariance. Zeros and repetitions allowed. | [PDF](https://tavisrudd.github.io/radial-moment-inversion/main.pdf) · [repo](https://github.com/tavisrudd/radial-moment-inversion) · [visual guide](https://tavisrudd.github.io/radial-moment-inversion/visual_proof/radial.pdf) · [DOI](https://doi.org/10.5281/zenodo.25167016) · [first release 2026-12-13](https://doi.org/10.5281/zenodo.25167017) · [abstract](ABSTRACTS.md#sharp-radial-moment-counts-for-planar-random-walks-with-unknown-gaussian-noise) |
 | **Single-Observation Algebraic Reconstruction of Random Walks and Its Finite-Precision Limits** | One exact radial characteristic-function evaluation at any nonzero real algebraic frequency identifies algebraic step lengths and isotropic noise in every dimension d ≥ 2, and arbitrary finite planar mixtures outside iR. | Positive algebraic step lengths; anisotropic planar Gaussian noise for t outside iR; sharp collisions at t = i, in d = 3 mixtures, and across even dimensions. | [PDF](https://tavisrudd.github.io/algebraic-walk-reconstruction/main.pdf) · [repo](https://github.com/tavisrudd/algebraic-walk-reconstruction) · [DOI](https://doi.org/10.5281/zenodo.25545952) · [first release 2026-12-22](https://doi.org/10.5281/zenodo.25545953) · [abstract](ABSTRACTS.md#single-observation-algebraic-reconstruction-of-random-walks-and-its-finite-precision-limits) |
 | **One Arc Count Probability Determines a Classical Weyl Law** | One exact count probability identifies the joint law of the unordered folded angles. Sampling both extremes can require more draws than any polynomial in n. | Independent classical blocks with n angles. Any count at radius pπ/q for integers 0 < p < q and prime q > 2n(n+1)+1. | [PDF](https://tavisrudd.github.io/weyl-arc-probability/main.pdf) · [repo](https://github.com/tavisrudd/weyl-arc-probability) · [DOI](https://doi.org/10.5281/zenodo.25768143) · [first release 2026-12-29](https://doi.org/10.5281/zenodo.25768144) · [abstract](ABSTRACTS.md#one-arc-count-probability-determines-a-classical-weyl-law) |
+| **Recovering a Classical Weyl Law from One Bit per Sample** | One bit per sample recovers the folded law in order n⁶ samples, matching full counts. Independent uniform thresholds cost a further factor √n. | Independent classical Weyl blocks with n angles, fixed error probability 1/4. Thresholds may depend on the radius and earlier answers. | [PDF](https://tavisrudd.github.io/weyl-threshold-sampling/main.pdf) · [repo](https://github.com/tavisrudd/weyl-threshold-sampling) · [DOI](https://doi.org/10.5281/zenodo.25770433) · [first release 2026-12-29](https://doi.org/10.5281/zenodo.25770434) · [abstract](ABSTRACTS.md#recovering-a-classical-weyl-law-from-one-bit-per-sample) |
 
 ---
 

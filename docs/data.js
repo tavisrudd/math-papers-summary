@@ -124,14 +124,15 @@ const atlas = {
     "phasor_recurrences",
     "radial_moment_inversion",
     "algebraic_walk_reconstruction",
-    "weyl_arc_probability"
+    "weyl_arc_probability",
+    "weyl_threshold_sampling"
    ],
    "window": [
     575,
     520,
     355
    ],
-   "range": "55–57, 96, 108"
+   "range": "55–57, 96, 108–109"
   },
   "GR": {
    "label": "Combinatorics",
@@ -1089,6 +1090,13 @@ const atlas = {
    "area": "RW",
    "n": "108",
    "headline": "One exact count probability identifies the joint law of the unordered folded angles. Sampling both extremes can require more draws than any polynomial in n."
+  },
+  "weyl_threshold_sampling": {
+   "title": "Recovering a Classical Weyl Law from One Bit per Sample",
+   "url": "../paper/weyl-threshold-sampling/",
+   "area": "RW",
+   "n": "109",
+   "headline": "One bit per sample recovers the folded law in order n⁶ samples, matching full counts. Independent uniform thresholds cost an extra factor of the square root of n."
   },
   "ERG": {
    "title": "Ergodis",
@@ -2987,6 +2995,13 @@ const atlas = {
     30
    ],
    [
+    "weyl_threshold_sampling",
+    752,
+    605,
+    49,
+    30
+   ],
+   [
     "ERG",
     135,
     696,
@@ -3518,6 +3533,13 @@ const atlas = {
     "weyl_arc_probability",
     692,
     647,
+    49,
+    30
+   ],
+   [
+    "weyl_threshold_sampling",
+    752,
+    605,
     49,
     30
    ]
