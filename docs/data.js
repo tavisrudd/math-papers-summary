@@ -123,14 +123,15 @@ const atlas = {
     "phasor_moments",
     "phasor_recurrences",
     "radial_moment_inversion",
-    "algebraic_walk_reconstruction"
+    "algebraic_walk_reconstruction",
+    "weyl_arc_probability"
    ],
    "window": [
     575,
     520,
     355
    ],
-   "range": "55–57, 96"
+   "range": "55–57, 96, 108"
   },
   "GR": {
    "label": "Combinatorics",
@@ -1081,6 +1082,13 @@ const atlas = {
    "area": "DN",
    "n": "107",
    "headline": "Turning the axes of a planar spring that weakens as 1/t² prevents every return up to strength 27/64, at a 9:1 stiffness ratio, against 1/4 for fixed axes. No turning history does better."
+  },
+  "weyl_arc_probability": {
+   "title": "One Arc Count Probability Determines a Classical Weyl Law",
+   "url": "../paper/weyl-arc-probability/",
+   "area": "RW",
+   "n": "108",
+   "headline": "One exact count probability identifies the joint law of the unordered folded angles. Sampling both extremes can require more draws than any polynomial in n."
   },
   "ERG": {
    "title": "Ergodis",
@@ -2616,7 +2624,7 @@ const atlas = {
    ],
    [
     "radial_moment_inversion",
-    649,
+    630,
     656,
     49,
     30
@@ -2968,6 +2976,13 @@ const atlas = {
     "rotation_and_returns",
     573,
     508,
+    49,
+    30
+   ],
+   [
+    "weyl_arc_probability",
+    692,
+    647,
     49,
     30
    ],
@@ -3487,7 +3502,7 @@ const atlas = {
    ],
    [
     "radial_moment_inversion",
-    649,
+    630,
     656,
     49,
     30
@@ -3496,6 +3511,13 @@ const atlas = {
     "algebraic_walk_reconstruction",
     625,
     593,
+    49,
+    30
+   ],
+   [
+    "weyl_arc_probability",
+    692,
+    647,
     49,
     30
    ]

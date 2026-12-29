@@ -1,0 +1,398 @@
+.book{height:100dvh;display:flex;flex-direction:column;overflow:hidden;--edge:clamp(18px,2.7vw,48px);font-size:1rem}
+.bookbar,.layouts,.tools,.current{display:flex;align-items:center;gap:1.25em}
+.bookbar{padding:12px 2.4%;gap:2em}
+.bookbar .brand{font-size:21px}
+.bookbar .overview{margin-right:auto;color:var(--ink)}
+.bookbar button,.tools button,.tools select,.tools a,.current a{font:.8125rem/1.45 var(--mono)}
+.bookbar :is(button,.overview),.tools button,.tools a{padding:.425rem 0;white-space:nowrap}
+.layouts,.tools{gap:1.05em}
+.layouts button,.tools button{color:var(--ink)}
+.book button[aria-pressed=true]{box-shadow:0 2px var(--rust);color:var(--blue)}
+#desk{display:flex;flex:1;min-height:0;--split:55%}
+#desk[data-layout=stack]{flex-direction:column}
+#desk.reverse .pane:first-child{order:2}
+#desk.reverse #divider{order:1}
+.pane{display:flex;flex-direction:column;min-width:0;min-height:0;flex:1}
+#desk:not(.reverse) #manuscript,#desk.reverse #sidebar{flex:0 0 var(--split)}
+#desk[data-layout=paper] #sidebar,#desk[data-layout=notes] #manuscript,
+#desk:is([data-layout=paper],[data-layout=notes]) #divider{display:none}
+#desk[data-layout=paper] #manuscript,#desk[data-layout=notes] #sidebar{flex:1}
+#divider{flex:0 0 11px;touch-action:none;cursor:col-resize;background:linear-gradient(var(--muted),var(--muted)) center/3px 44px no-repeat,linear-gradient(var(--rule),var(--rule)) center/1px 100% no-repeat}
+#desk[data-layout=stack] #divider{cursor:row-resize;background-size:44px 3px,100% 1px}
+#divider:hover,#divider:focus-visible{background-color:var(--rule)}
+#companion{--side:color-mix(in srgb,var(--paper),var(--ink) 2%);container:side / inline-size;background:var(--side)}
+#manuscript{container:page / inline-size;background:var(--paper)}
+.bookbar,.tools{background:var(--paper)}
+#companion .tools{background:inherit}
+.tools{padding:.36em var(--edge);border-bottom:1px solid var(--rule);min-height:54px;overflow:auto;scrollbar-width:thin}
+
+#lock{margin-left:auto;color:var(--blue)}
+#paperText,#compScroll{overflow:auto;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;overscroll-behavior:contain;outline-offset:-3px}
+#paperText{flex:1;min-height:0;line-height:1.5;padding:1.45em max(clamp(16px,2vw,34px), (100% - 50rem)/2) 0;overflow-wrap:anywhere}
+/* The outline of the paper: one face in ink, each level a step smaller. Blue is for links. */
+#paperText :is(h1,h2,h3,h4){color:var(--ink);font-family:'STIX Two Text',Georgia,serif;font-weight:400}
+#paperText h1{font-size:2.1em;line-height:1.15;margin:0 0 .5em}
+#paperText h1 .subtitle{display:block;font-size:.62em;margin-top:.35em}
+#paperText h4.part{font-size:1.85em;line-height:1.15;margin:3.2em 0 1.5em;padding-top:.75em;border-top:3px solid var(--ink)}
+#paperText h4.part span{display:block;margin-bottom:.2em;font-size:.62em;font-style:italic}
+#paperText h2{font-size:1.44em;line-height:1.2;border-top:1px solid var(--rule);padding-top:.8em}
+#paperText h4.part+h2{border-top:0;padding-top:0}
+/* A conclusion after the last part belongs to the whole paper. */
+#paperText h2.closing{margin-top:3.2em;border-top:3px solid var(--ink)}
+#paperText h3{font-size:1.08em;line-height:1.3;margin-bottom:.55em}
+#paperText h4,#paperText>h3{font-size:1.22em;line-height:1.25;margin:1.6em 0 .5em}
+/* A named paragraph runs into its text. */
+#paperText>.paragraph{float:left;clear:left;margin:1rem .45em 0 0;font-size:1em;font-weight:700;line-height:inherit}
+#paperText>.paragraph+p{margin-top:1rem}
+.byline{color:var(--muted);font:14px/1.5 var(--mono);margin:1.3em 0 .55em}
+.reader-feedback{color:var(--muted);font:14px/1.5 var(--mono);margin:0 0 .55em}
+/* The byline names open the author, the release history and the reader note. */
+.meta-target{all:unset;cursor:pointer;color:inherit;text-decoration:underline dotted;text-underline-offset:.22em;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent)}
+.meta-target:hover,.meta-target:focus-visible{color:var(--blue);text-decoration-style:solid}
+.meta-target:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.paper-meta p{margin:.35em 0}
+.paper-meta .meta-role{font-style:italic}
+.paper-meta>a{display:inline-block;margin-top:.3em}
+.meta-priority{margin:.4em 0 .8em}
+.meta-priority>a{display:inline-block;margin-top:.35em}
+.meta-timeline{list-style:none;margin:.7em 0 .3em;padding:0}
+.meta-timeline li{display:grid;grid-template-columns:9.2em minmax(0,1fr);gap:0 .9em;margin:0 0 .35em}
+.meta-timeline li.key .when{font-weight:600}
+.meta-timeline .what{grid-column:2;color:var(--muted)}
+.meta-versions{margin-top:.8em}
+.meta-versions summary{cursor:pointer}
+.meta-versions ol{list-style:none;padding:0;margin:.4em 0 0;max-height:22em;overflow:auto}
+.meta-versions li{display:flex;gap:.8em;margin:.15em 0}
+.meta-versions .when{color:var(--muted)}
+#peek .meta-timeline{display:none}
+.book figcaption span{margin-right:0}
+#paperText [id]{scroll-margin:1.5em 0}
+#paperText .statement{margin:1.6em 0 1em;padding:1em 0;border-block:1px solid var(--rule)}
+#paperText .written{margin-bottom:1.4em}
+#paperText [data-for]{position:relative}
+#paperText .equation.active{position:relative}
+#paperText :is([data-for],.equation).active:before{content:'';position:absolute;inset:0 auto 0 -.75em;width:2px;background:var(--rust)}
+#paperText .written h4{display:inline;font:italic 1.08em 'STIX Two Text',serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+#paperText .written h4{margin:0}
+#paperText .written .qed{float:right}
+#paperText .jumpbar{display:flex;flex-wrap:wrap;gap:.15em .7em;margin:.55em 0 0}
+#paperText .jumpbar:has(+p){margin-bottom:.8em}
+#paperText .follows{margin:.55em 0 .8em;font-size:.8125rem;color:var(--muted)}
+#paperText .jumpbar button{font-size:.8125rem;min-height:36px}
+#paperText .jumpbar button:hover{text-decoration:underline}
+#paperText figure{margin:1.6em auto;overflow:auto}
+:root[data-theme=atlas]{color-scheme:light}
+#paperText .drawing{display:block;margin:0 auto 1em;height:auto}
+#paperText .drawing a:is(:hover,:focus-visible) rect{stroke:var(--rust);stroke-width:1.2;outline:none}
+#paperText img,.citation-copy img{max-width:100%;height:auto;display:block;color-scheme:inherit}
+#paperText figcaption{max-width:none;font-size:.88em;color:var(--muted)}
+#paperText table,.citation-copy table{border-collapse:collapse;font-size:.86em}
+/* Words and numbers in a table stay whole. A table that is then too wide scrolls in its own box. */
+#paperText :is(td,th),.citation-copy :is(td,th){padding:.4em;border-bottom:1px solid var(--rule);overflow-wrap:normal}
+:is(#paperText div,.citation-copy,.citation-copy div):has(>table){overflow-x:auto;scrollbar-width:thin}
+/* A table that the paper centres. */
+#paperText .center:has(>table){margin-block:1em}
+#paperText .center>table{margin-inline:auto}
+#paperText :is(ul,ol){padding-left:1.4em}
+#paperText li{margin-bottom:.5em}
+#paperText li:has(>p:first-child>strong:first-child){list-style:none}
+#paperText .bibliography{font-size:.9em}
+#paperText .series-verse{margin:1em auto;font-size:var(--fs)}
+#paperText .series-verse td{border:0;padding:.1em .5em;vertical-align:baseline}
+#paperText .series-verse td:first-child{font-size:var(--fs-small)}
+#paperText a:not(.node-diagram a,.drawing a):hover{text-decoration:underline}
+#compScroll{--side-edge:var(--edge);padding:.55rem var(--side-edge) 1em}
+.current{justify-content:space-between;align-items:baseline}
+.current button{text-align:left;font:1.02em/1.25 'STIX Two Text',serif}
+.current a{white-space:nowrap}
+.book #reader{width:100%;margin:0;padding:0}
+/* The result above the figure is already named, so the figure does not name it again. */
+#companion[data-pane=links] #argument>.legend,#companion[data-pane=links] :is(#seeLean,#reader .spread:has(#model>a>img) .more),#companion[data-pane=links] #text>:is(h3,a,.scope){display:none}
+#companion[data-pane=links][data-featured] #reader .spread:not(:has(#text>:not(h3,a,.scope))){display:block}
+.book #reader :is(.trail,.chapters,#return,#backStep,#toggleIndex){display:none}
+.book #reader .spread,.book #reader .proofgrid{width:100%;margin:.5em 0;display:block}
+.book #reader section{padding:0;margin:.5em 0}
+#companion :is(#reader h2,#glossary h2,#text h3){font-size:1.1em;line-height:1.2}
+#companion #text summary{font-size:1.06em}
+#companion #reader :is(.legend,small,label:not(.track)){font-size:.8125rem}
+#companion .legend i{font-size:.9375rem}
+#companion #declarations a{font-size:.875rem}
+#companion #signature pre{font-size:.875rem}
+#companion .current a{font-size:.8125rem}
+.book #reader .spread>figure{padding:.25em;margin:0 auto .5em;width:100%;max-width:25rem}
+@container side (min-width:685px){
+ .book #reader .spread{display:grid;grid-template-columns:minmax(0,min(53%,25rem)) minmax(0,1fr);gap:3%;align-items:start}
+}
+.book #reader #declarations{max-height:9em;margin-bottom:.45em}
+.book #reader #signature pre{padding:.55em;line-height:1.4;margin:.4em 0}
+.book #reader .legend{flex-wrap:wrap}
+.book #reader #leanIndex label{border:none;padding:0}
+.book #reader .controls button{min-height:40px}
+.book #reader .controls{gap:.45em}
+#companion:not([data-pane=links][data-featured]) #reader .spread,
+#companion:not([data-pane=lean]) :is(#formal,.no-lean),
+#companion[data-no-lean] #formal,#companion:not([data-no-lean]) .no-lean,
+#companion:not([data-pane=links]) #compScroll #connections,#companion:not([data-pane=ref]) #citation,
+#companion[data-pane=ref] :is(#reader,.current){display:none}
+#citation{overflow-wrap:anywhere}
+#citation .citation-copy{padding-bottom:.6em}
+#citation .citation-copy+.relations,#citation .definition+.relations{border-top:1px solid var(--rule);padding-top:.7em;margin-top:.2em}
+@container side (min-width:1000px){
+ .book #reader .proofgrid{display:grid;gap:3%}
+ .book #reader .proofgrid{grid-template-columns:29% minmax(0,1fr)}
+ .book #reader #declarations{max-height:22em}
+}
+@container side (max-width:550px){
+ #compScroll,.tools{padding-inline:14px}
+ #compScroll{--side-edge:14px}
+ .tools{gap:.85em;font-size:16px}
+ .tools button,.current a{font-size:13px}
+ .book #reader .controls{font-size:15px}
+ .book #reader .legend{font-size:13px}
+}
+@media(max-width:1230px){
+ .bookbar{gap:1em;justify-content:space-between}
+ .bookbar .overview{display:none}
+ .layouts{gap:.75em}
+}
+@media(max-width:950px){
+ .bookbar{flex-wrap:wrap;gap:3px;padding:5px 3%}
+ .bookbar .brand{display:none}
+ .bookbar .overview{display:block;padding:0;font-size:18px}
+ .layouts{order:3;width:100%;overflow:auto;justify-content:space-between}
+}
+.stackToggle{display:none}
+@media(max-width:720px){
+ #companion .tools :is(#lock,.addPane,.closePane:disabled){display:none}
+ #companion .tools .stackToggle,#manuscript .tools .stackToggle{
+   display:grid;place-items:center;flex:0 0 44px;height:44px;margin-left:auto;
+   padding:0;color:#999;touch-action:manipulation;-webkit-appearance:none
+ }
+ .stackToggle svg{pointer-events:none}
+ .stackToggle[aria-expanded=false] path:last-child{display:none}
+ #companion .tools{position:relative;z-index:1;background:var(--paper)}
+ #desk[data-layout=stack] #manuscript{overflow:clip}
+ #desk[data-layout=stack] #divider{z-index:1;background-color:var(--paper)}
+ #desk[data-layout=stack] #paperText{contain:paint}
+ .bookbar .overview{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+ [data-layout=side]:is(button){display:none}
+ .tools{min-height:43px;padding-block:.1em}
+ #paperText{padding-top:1em}
+ .bookbar button{font-size:.75rem}
+}
+/* Keep absolutely positioned math glyphs and fragment navigation in their pane. */
+html:has(.book){overflow:hidden}
+.book{position:fixed;inset:0}
+#paperText,#compScroll{position:relative;overflow-anchor:none}
+#paperText .katex-html{overflow-wrap:anywhere}
+#paperText .math.inline{max-width:100%}
+#paperText .wide-inline{display:inline-block;vertical-align:middle;max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+#paperText p.focused{background:color-mix(in srgb,var(--blue) 7%,transparent)}
+#paperText .lean-step{display:block;font:14px/1.4 var(--mono);margin:.65em 0 1.25em;text-align:left}
+#paperText .lean-step:hover{text-decoration:underline}
+#companion .tools button[hidden]{display:none}
+#paperText :is(p,li,figcaption){position:relative}
+#paperText :is(.katex-display,.equation>div,figure,.katex,.wide-inline){position:relative}
+
+#manuscript .tools{overflow:visible;position:relative;z-index:2}
+#toc{position:relative;flex:1;min-width:0}
+#contents{display:block;text-align:left;width:100%;overflow:hidden;text-overflow:ellipsis;padding-right:1.6em;color:var(--blue)}
+#contents::after{content:"⌄";position:absolute;right:.25em;top:.3em}
+#contents[aria-expanded=true]::after{content:"⌃"}
+#sectionList{background:var(--paper);border:1px solid var(--rule);box-shadow:0 10px 32px #18181924}
+#sectionList[hidden]{display:none}
+#sectionList:not([hidden]){display:block}
+#sectionList{position:absolute;top:100%;left:-.7em;width:calc(100% + 1.4em);padding:.7em .9em;z-index:3}
+#sectionLinks{position:relative;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#sectionList a.result{padding:.3em .9em .3em 2.6em;font-size:.88rem;color:var(--blue)}
+#sectionList a{display:block;padding:.47em .9em;font:.9375rem/1.32 'STIX Two Text',serif;white-space:normal;text-decoration:none;border-left:2px solid transparent}
+#sectionList a[aria-current],#sectionList a:hover,#sectionList a:focus-visible{background:var(--rule);color:var(--blue)}
+#sectionList a[aria-current]{border-color:var(--rust)}
+#sectionList a.part{margin-top:.5em;border-top:1px solid var(--ink);padding-top:.6em;font-size:1.125rem}
+#sectionList a.closing{margin-top:.5em;border-top:1px solid var(--ink);padding-top:.6em}
+#sectionList a.subsection{padding:.26em .9em .26em 2.6em;font-size:.84rem}
+:is(#sectionList,#glossary h2) .katex{font-size:1em}
+#paperText a:focus:not(:focus-visible){outline:none}
+@media(max-width:720px){
+ #desk{--split:50%}
+ #sectionList a{padding-block:.65em}
+}
+
+
+#companion[data-pane=notation] :is(#reader,.current),
+#companion:not([data-pane=notation]) #compScroll #glossary{display:none}
+#glossary h2{margin:.12em 0 .35em}
+#glossary details{border-top:1px solid var(--rule)}
+#glossary summary{display:grid;grid-template-columns:minmax(min(5em,22%),max-content) 1fr auto;gap:.75em;align-items:baseline;cursor:pointer;padding:.21em 0;line-height:1.2}
+#glossary summary::-webkit-details-marker{display:none}
+#glossary summary::after{content:'+';color:var(--blue)}
+#glossary details[open] summary::after{content:'−';color:var(--rust)}
+#glossary summary .katex{color:var(--blue);font-size:1.06em}
+#glossary .definition{font-size:.95em;padding:0 0 .45em;max-width:62ch}
+#glossary .definition button{padding:.6em 0 0}
+#glossary .definition small{margin-bottom:.35em}
+#glossary .definition .limits{border:none;padding:0}
+@container side (max-width:650px){
+ #companion .tools{font-size:15px;gap:1em;padding-inline:14px;flex-wrap:wrap;row-gap:.1em}
+}
+#companion .tools button{font-size:.75rem}
+@container side (max-width:460px){
+ #companion .tools{gap:.6em;padding-inline:10px;row-gap:0}
+}
+
+#companion .tools{flex-wrap:wrap;row-gap:0;flex-shrink:0;column-gap:clamp(10px,2cqw,22px)}
+
+
+#companion{--heading:color-mix(in srgb,var(--rust) 80%,var(--ink));font-size:.9375rem;line-height:1.4}
+#companion :is(small,.legend,label:not(.track)),#companion .legend span{color:var(--heading)}
+#companion .tools{min-height:40px;padding-block:.1em}
+#companion #reader section>.legend{padding-top:.4em}
+#companion #reader h2{margin:.2em 0}
+#companion #reader input[type=search]{display:block;width:100%;border:1px solid var(--muted);background:transparent;color:var(--ink);font:inherit;margin:.25em 0;padding:.15em .4em}
+#companion #declarations a{padding:.33em .4em;line-height:1.32}
+/* Every Reader's Connections pane: the result and its links, then its figure. */
+#companion #reader #connections>:is(.legend,h2){display:none}
+/* The title stays in view, so that every link below it is read as belonging to that result. */
+#companion #connections .proofgrid,#companion #connections #map{display:contents}
+#companion[data-pane=links] .current{display:none}
+/* The heading of a pane covers the padding above it and beside it, so no text shows around it. */
+#companion .result-head{position:sticky;top:-.55rem;z-index:2;margin:-.55rem calc(-1*var(--side-edge)) .7em;padding:calc(.55rem + .15em) var(--side-edge) 0;border-bottom:0;background:var(--side);transition:box-shadow .15s}
+/* A control that takes the focus stops below the heading. */
+#compScroll{scroll-padding-top:5em}
+#companion .result-head::after{content:'';display:block;margin-top:.55em;border-bottom:1px solid var(--rule)}
+#companion[data-scrolled] .result-head{box-shadow:0 6px 11px -4px #3a352a55}
+:root[data-theme=carbon] #companion[data-scrolled] .result-head,:host-context([data-theme=carbon]) #companion[data-scrolled] .result-head{box-shadow:0 8px 11px -6px #000c}
+@media(prefers-reduced-motion:reduce){#companion .result-head{transition:none}}
+#companion #reader #connections{margin:0}
+#companion #connections .spread{border-top:1px solid var(--rule);margin-top:.9em;padding-top:.5em}
+#companion #connections .spread .legend,#companion #connections .spread .legend>span:first-child{color:var(--muted);font:italic .9375rem/1.4 'STIX Two Text',Georgia,serif;letter-spacing:normal;text-transform:none}
+#companion :is(#map,#citation,.definition,#signature) p{margin-block:.35em}
+#companion #reader figcaption{margin-top:.3em;padding-top:.35em}
+@media(pointer:coarse){
+ #companion :is(#glossary summary,#declarations a,.controls button){min-height:44px;align-content:center}
+}
+
+#sidebar{overflow:auto;scrollbar-width:thin}
+#sidebar>#companion,.extraPane{flex:1 0 0;min-height:min(155px,45dvh)}
+.book.embedded{position:relative;height:100%;width:100%;margin:0}
+#compScroll{min-height:0;flex:1}
+.paneHandle{touch-action:none;cursor:row-resize;flex:0 0 11px;background:linear-gradient(var(--muted),var(--muted)) center/44px 3px no-repeat,linear-gradient(var(--rule),var(--rule)) center/100% 1px no-repeat}
+.paneHandle:is(:hover,:focus-visible){background-color:var(--rule)}
+#companion .tools{padding-inline:12px;column-gap:.6em}
+.tabPair:not([hidden]){display:inline-flex;align-items:center}
+#companion .tools .addPane,#companion .tools .closePane{font:1rem/1 var(--mono);padding:.45rem .3rem;color:var(--muted)}
+#companion .tools :is(.addPane,.closePane):is(:hover,:focus-visible){color:var(--rust);background:var(--wash)}
+.closePane:disabled{visibility:hidden}
+@container side (max-width:550px){
+ #companion .tools{column-gap:.35em;padding-inline:7px}
+ #companion .tools .addPane{padding-inline:.12em}
+}
+
+#paperText>:is(h1,h2,h3,h4){position:relative}
+#paperText .permalink{position:absolute;right:100%;width:clamp(18px,2vw,32px);height:1.15em;display:grid;align-items:center;opacity:0}
+#paperText .permalink svg{width:78%;max-width:22px}
+#paperText :is(h1,h2,h3,h4):hover .permalink,#paperText .permalink:focus-visible{opacity:1}
+@media(hover:none){#paperText .permalink{opacity:.65}}
+
+.enlarge{cursor:zoom-in;display:block;width:100%;padding:0}
+.enlarge img{width:100%}
+#figureViewer{width:96vw;max-width:none;max-height:95dvh;padding:0;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+#figureViewer::backdrop{background:#111b}
+#figureViewer form{display:flex;align-items:center;padding:0 .6em;border-bottom:1px solid var(--rule);font:16px var(--mono)}
+#figureLabel{margin-right:auto}
+#figureViewer form button{min-width:44px;min-height:46px;color:var(--blue)}
+#figureViewer form button:disabled{color:var(--muted);opacity:.6}
+#figureViewport{overflow:auto;max-height:calc(95dvh - 50px);overscroll-behavior:contain}
+#figureViewport img{display:block;max-width:none;height:auto;cursor:zoom-in}
+.diagram{display:block;position:relative}
+.diagram-symbol{position:absolute;border:0;padding:0;min-width:0;min-height:0;background:none}
+.diagram-symbol:is(:hover,:focus-visible,[aria-describedby]){outline:1px solid var(--rust);outline-offset:1px}
+#figureViewport .diagram{max-width:none}
+#figureViewport .enlarge{display:block}
+
+#citation .source-notes small{display:block;font:italic 1em/1.4 'STIX Two Text',Georgia,serif;color:var(--muted)}
+#citation .source-notes summary{color:var(--blue);cursor:pointer}
+#citation .source-notes small{border-top:1px solid var(--rule);padding-top:.55em;margin-top:.65em}
+#citation .source-notes p:last-child{padding-left:.75em;border-left:2px solid var(--rule)}
+:is(#citation .source-context,#map,.paper-overview,.overview-terms,.term-card) .katex{font-size:1.04em;color:var(--math-ink)}
+
+/* End space must scroll with the paper. Padding forces a minimum pane height. */
+#paperText::after{content:"";display:block;height:40vh}
+#divider,.paneHandle{background-color:var(--paper);user-select:none;-webkit-user-select:none}
+@media (pointer:coarse),(max-width:720px){
+ #desk[data-layout=stack] #divider,.paneHandle{flex-basis:32px;position:relative;background-size:56px 4px,100% 1px}
+ #desk[data-layout=stack] #divider::after,.paneHandle::after{content:"";position:absolute;inset:-12px 0 0;margin:auto;width:88px;height:44px}
+}
+@media(max-width:359px){
+ #companion .tools{padding-inline:3px;column-gap:4px}
+ #companion .tools [data-pane]{font-size:11px;letter-spacing:-.02em}
+}
+
+/* The margin makes room for its notes when it is narrow. */
+#paperText.margin-notes{padding-right:max(min(17rem,34%),(100% - 50rem)/2)}
+/* The symbol whose entry in the notation list is under the pointer. */
+#paperText .katex-html .listed{-webkit-text-stroke:.6px currentColor;background:color-mix(in srgb,var(--rust) 14%,transparent)}
+/* What a reference is used for. */
+.source-context+.source-context{margin-top:.8em;padding-top:.7em;border-top:1px solid var(--rule)}
+#citation .source-context h4{font:inherit;font-weight:600;margin:0}
+#companion #citation .source-context p{margin:0}
+#companion #citation .source-context .pinpoint{color:var(--muted);font-size:.93em;margin-top:.15em}
+#citation .source-notes{margin-top:.3em}
+#citation .definition{max-width:none;padding-bottom:.6em}
+.glossary-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 1.2em}
+#citation figcaption{max-width:none;margin:.4em 0 0}
+#citation figcaption>p:first-of-type{display:inline}
+#citation figure{margin:0}
+#peek:has(.meta-priority){max-width:min(46em,92vw)}
+.meta-before a,.meta-before .when{white-space:nowrap}
+/* Beside the title: the connections of the whole paper, in place of those of the first result. */
+#companion:not([data-overview]) .paper-overview,#companion[data-overview] #connections #map{display:none}
+.paper-overview .context{line-height:1.45;max-width:62ch}
+.paper-overview>.context a{white-space:nowrap}
+.paper-overview .relations{grid-template-columns:max-content minmax(0,1fr)}
+.paper-overview dd p{margin:0}
+.paper-overview .scope-note{color:var(--muted);margin-bottom:.3em}
+.figure-intro .context a{white-space:nowrap}
+.paper-overview dd p a{display:inline}
+.paper-overview dd button{margin-top:.18em;padding:0;font:inherit;color:var(--blue);text-align:left}
+.overview-matters .context{max-width:none;line-height:1.45}
+.overview-matters .context+.context{margin-top:.6em}
+.book .related{margin:0 0 .55em}
+.related>span{display:block;color:var(--muted)}
+.book :is(.figure-intro,.overview-matters,.overview-related,.term-section){border-top:1px solid var(--rule);margin:1.3em 0 0;padding:.9em 0 0}
+#companion :is(.figure-intro,.overview-matters,.overview-related,.term-section) h3{font-size:1.1em;line-height:1.2;margin:0 0 .35em}
+#companion:not([data-featured]) .figure-intro{display:none}
+#companion[data-overview] #connections .spread{border-top:none;margin-top:.2em}
+/* A definition with its pictures, in the hover box and below the figure of the overview. */
+.book .term{cursor:pointer;color:var(--blue);text-decoration:underline dotted;text-underline-offset:.2em}
+#companion:not([data-overview]) .overview-terms{display:none}
+.term-card>.context{line-height:1.45;max-width:62ch}
+.term-card .pictures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4em;margin-top:.9em;align-items:start}
+.term-card .context a{white-space:nowrap}
+/* A long source name wraps in a narrow pane or hover box. */
+@container side (max-width:550px){:is(.paper-overview>.context,.term-card .context) a{white-space:normal}}
+#peek .term-card .context a{white-space:normal}
+/* One picture has its caption beside it where there is room for both, and its title above. */
+.term-card .pictures:has(>figure:only-child){display:block}
+.term-card figure:only-child{display:flex;flex-wrap:wrap;gap:.7em 1.4em;align-items:center}
+.term-card figure:only-child>h4{flex:0 0 100%;margin:0}
+.term-card figure:only-child .frame{flex:0 1 auto;max-width:100%;margin:0}
+.term-card figure:only-child .note{flex:1 1 9em;margin:0;max-width:19em}
+:is(#peek,.book #connections) .term-card .pictures figure{margin:0;padding:0;background:none;align-self:start}
+.term-card .frame{position:relative;width:fit-content;margin:0 auto}
+.term-card img{display:block;height:12.5em;max-width:100%;object-fit:contain}
+.term-card h4{font-size:1em;font-weight:600;line-height:1.25;margin:0 0 .5em}
+.term-card .frame svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.term-card .frame path{stroke:var(--rust);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.term-card .point{position:absolute;width:7px;height:7px;margin:-4px 0 0 -4px;border:1.5px solid var(--rust);border-radius:50%;background:var(--paper)}
+#reader .term-card .mark{position:absolute;top:0;left:0;margin:0;color:var(--rust);font-size:.9em;line-height:1.2}
+#reader .term-card .mark.right,#peek .term-card .mark.right{left:auto;right:0}
+#peek .term-card .mark{position:absolute;top:0;color:var(--rust);font-size:.9em}
+.term-section>.context{line-height:1.45;max-width:none;margin-bottom:.8em}
+.term-card .note{margin:.6em 0 0;font-size:.85em;line-height:1.4;color:var(--muted)}
+#peek:has(.term-card){width:min(36em,92vw);max-height:72dvh}
+#peek .term-card img{height:9.5em}
+/* The card of another paper. */
+#peek:has(.other-paper){width:min(36em,92vw);max-height:60dvh}
+#peek .other-paper h3{font-size:1.1rem;line-height:1.25}
+#peek .other-paper .abstract p{font-size:.95rem;line-height:1.5}

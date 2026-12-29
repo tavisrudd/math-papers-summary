@@ -477,6 +477,16 @@ Restricting Pearson's random walk to algebraic parameters collapses exact observ
 
 ---
 
+### One Arc Count Probability Determines a Classical Weyl Law
+
+[PDF](https://tavisrudd.github.io/weyl-arc-probability/main.pdf) · [repo](https://github.com/tavisrudd/weyl-arc-probability) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25768143-blue.svg)](https://doi.org/10.5281/zenodo.25768143) · First public deposit 2026-12-29 ([10.5281/zenodo.25768144](https://doi.org/10.5281/zenodo.25768144)) · [visual guide](https://tavisrudd.github.io/weyl-arc-probability/visual_proof/arc-guide.pdf)
+
+Choose a count before looking at the angles. At the prescribed radius, even the probability of an empty arc determines the folded law. The proof separates powers of $1/\pi$ and then uses the two ends of the interval to recover the blocks.
+
+> **Abstract.** We study the folded eigenangle law of independent classical Weyl blocks with $n$ angles in total. We keep the distances from zero in $[0,\pi]$ and forget their order. How much of their joint law can one recover from the number in a single arc? For any prime $q>2n(n+1)+1$, any integer $0<p<q$ and any prescribed count $k$ from zero to $n$, the exact probability of $k$ angles below $p\pi/q$ determines the entire folded law. The proof separates Fourier terms by the number of coordinates they involve, then recovers the blocks up to the classical odd unitary identity. At a uniformly random radius in $[1,2]$, $O(n^{7/2})$ bits after the binary point in both inputs suffice with probability at least $0.99$. Sampling can be expensive even when each draw reveals both extreme angles. For some pairs of symplectic block laws, distinguishing them with error at most one third requires $\exp(\Omega(n^{1/4}\sqrt{\log n}))$ draws in expectation.
+
+---
+
 ## Combinatorics: Graphs, Matrices, and Enumeration
 
 ### Polynomial Tests for Albanese Solutions of Regular Matroids

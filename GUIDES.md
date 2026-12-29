@@ -1,6 +1,6 @@
 # Visual guides
 
-*64 visual guides · 54 distinct papers linked · 107 preprints in the portfolio*
+*65 visual guides · 55 distinct papers linked · 108 preprints in the portfolio*
 
 [Back to the portfolio](README.md) · [Abstracts](ABSTRACTS.md) · [Common Threads](THREADS.md)
 
@@ -52,6 +52,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 - [Exact moments and gradients of random phasors](https://tavisrudd.github.io/phasor-moments/visual_proof/agreement.pdf) · [Paper](https://tavisrudd.github.io/phasor-moments/main.pdf)
 - [Recurrence widths for planar walk moments](https://tavisrudd.github.io/phasor-recurrences/visual_proof/phasor-width.pdf) · [Paper](https://tavisrudd.github.io/phasor-recurrences/main.pdf)
 - [Recovering path powers from radial moments](https://tavisrudd.github.io/radial-moment-inversion/visual_proof/radial.pdf) · [Paper](https://tavisrudd.github.io/radial-moment-inversion/main.pdf)
+- [Recovering a law from one arc probability](https://tavisrudd.github.io/weyl-arc-probability/visual_proof/arc-guide.pdf) · [Paper](https://tavisrudd.github.io/weyl-arc-probability/main.pdf) · 5 plates plus cover
 
 ## Combinatorics: Graphs, Matrices, and Enumeration
 
