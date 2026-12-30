@@ -175,7 +175,7 @@ Keeps the refined framed-monodromy count `ν₆` and its two unresolved comparis
 
 ### The Rational Exceptional Fibres of the Binary Five-Edge Sunset Pencil
 
-[PDF](https://tavisrudd.github.io/sunset-rational/sunset-rational.pdf) · [repo](https://github.com/tavisrudd/sunset-rational)
+[PDF](https://tavisrudd.github.io/sunset-rational/sunset-rational.pdf) · [repo](https://github.com/tavisrudd/sunset-rational) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25811287-blue.svg)](https://doi.org/10.5281/zenodo.25811287) · First public deposit 2026-12-30 ([10.5281/zenodo.25811288](https://doi.org/10.5281/zenodo.25811288))
 
 Equal coefficients explain four elliptic summands. The question is whether the Galois image can also drop when the six coefficients are distinct.
 

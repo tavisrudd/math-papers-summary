@@ -1,0 +1,31 @@
+/* The one palette: site, Readers, interactive plates and figures from every paper.
+   Atlas, then Carbon. Print values are in notes/visual-proof-design.md. */
+:root {
+  --paper:#f2eee3; --ink:#282820; --muted:#666458; --blue:#254c87; --rust:#ad3d28; --ochre:#80601f;
+  --rule:color-mix(in srgb,var(--ink) 12%,transparent);
+  --mono:'IBM Plex Mono',monospace;
+}
+:root[data-theme=carbon] {
+  --paper:#181819; --ink:#eae4d8; --muted:#b1afab; --blue:#9db8e5; --rust:#dd8873; --ochre:#d9b675;
+  --inset-tint:var(--blue);
+  color-scheme:dark;
+}
+/* One type scale for every Reader figure. Local styles name one of these sizes
+   and never write a number. figure_type.js supplies --svg. See
+   notes/visual-proof-design.md, "Type in interactive figures". */
+@property --t{syntax:'<length>';inherits:true;initial-value:16px}
+body,figure{--t:1em; /* the prose beside the figure, as an absolute length */
+ --fs:var(--t);--fs-note:calc(var(--t)*.9);--fs-mono:calc(var(--t)*.86);--fs-small:calc(var(--t)*.76)}
+svg{--svg:16px;--svg-small:calc(var(--svg)*.88)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"STIX Two Text",serif}
+main{max-width:32rem;margin:auto;padding:.6em}
+h1{font-size:1.25em;margin:0}
+body.embed h1{display:none}
+#signs{display:grid;grid-template-columns:repeat(5,1fr) 2em;gap:.2em;align-items:center;text-align:center}
+button{font:inherit;color:var(--ink);background:transparent;padding:.4em .15em;border:1px solid var(--rule);cursor:pointer}
+button:hover,button:focus-visible{outline:2px solid var(--blue)}
+.different{color:var(--rust);border-bottom:3px double}
+a,output{color:var(--blue)}
+output{display:block;margin:1em 0;min-height:3em}
+p button{margin:.1em;padding:.4em}
+body.embed{--wash:color-mix(in srgb,var(--paper),var(--ink) 3%);background:var(--wash)}
