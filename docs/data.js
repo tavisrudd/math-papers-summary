@@ -65,14 +65,15 @@ const atlas = {
     "sym5_fano_rigidity",
     "paired_division_fields",
     "sym3_bst_selmer",
-    "split_witness_traces"
+    "split_witness_traces",
+    "sunset_rational"
    ],
    "window": [
     558,
     14,
     460
    ],
-   "range": "12–23, 52–54, 69–71, 83, 86"
+   "range": "12–23, 52–54, 69–71, 83, 86, 110"
   },
   "FI": {
    "label": "Feynman integrals",
@@ -1097,6 +1098,13 @@ const atlas = {
    "area": "RW",
    "n": "109",
    "headline": "One bit per sample recovers the folded law in order n⁶ samples, matching full counts. Independent uniform thresholds cost an extra factor of the square root of n."
+  },
+  "sunset_rational": {
+   "title": "The Rational Exceptional Fibres of the Binary Five-Edge Sunset Pencil",
+   "url": "../paper/sunset-rational/",
+   "area": "AR",
+   "n": "110",
+   "headline": "The dyadic Galois image is open except at 4, 16, 64 and 256. At each exception an elliptic curve contributes a summand."
   },
   "ERG": {
    "title": "Ergodis",
@@ -3002,6 +3010,13 @@ const atlas = {
     30
    ],
    [
+    "sunset_rational",
+    723,
+    198,
+    49,
+    30
+   ],
+   [
     "ERG",
     135,
     696,
@@ -3436,6 +3451,13 @@ const atlas = {
     "split_witness_traces",
     701,
     123,
+    49,
+    30
+   ],
+   [
+    "sunset_rational",
+    723,
+    198,
     49,
     30
    ]

@@ -1,6 +1,6 @@
 # Visual guides
 
-*65 visual guides · 55 distinct papers linked · 109 preprints in the portfolio*
+*65 visual guides · 55 distinct papers linked · 110 preprints in the portfolio*
 
 [Back to the portfolio](README.md) · [Abstracts](ABSTRACTS.md) · [Common Threads](THREADS.md)
 

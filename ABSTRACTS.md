@@ -173,6 +173,16 @@ Keeps the refined framed-monodromy count `ν₆` and its two unresolved comparis
 
 ## Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions
 
+### The Rational Exceptional Fibres of the Binary Five-Edge Sunset Pencil
+
+[PDF](https://tavisrudd.github.io/sunset-rational/sunset-rational.pdf) · [repo](https://github.com/tavisrudd/sunset-rational)
+
+Equal coefficients explain four elliptic summands. The question is whether the Galois image can also drop when the six coefficients are distinct.
+
+> **Abstract.** We prove that the dyadic Galois image on the full third cohomology of the five-edge sunset pencil with masses 1, 2, 4, 8, 16 is open in $\mathrm{GSp}_{12}(\mathbf{Q}_2)$ at every smooth rational parameter except 4, 16, 64, 256. At these four parameters an elliptic curve contributes a two-dimensional summand. We label vanishing cycles by signed sums of the masses and use their intersections to turn failure of an inertia test into a finite set of rational unit equations. The proof is computer-assisted and imposes no height bound on the parameter.
+
+---
+
 ### Infinite-Dimensional Griffiths Groups of E³ for Cofinitely Many Bounded-Degree j-Invariants
 
 [PDF](https://tavisrudd.github.io/sym3-griffiths-cofinite/sym3_griffiths_cofinite.pdf) · [Repository](https://github.com/tavisrudd/sym3-griffiths-cofinite) · [DOI](https://doi.org/10.5281/zenodo.24956772) · First public deposit 2026-12-07 ([10.5281/zenodo.24956773](https://doi.org/10.5281/zenodo.24956773))
