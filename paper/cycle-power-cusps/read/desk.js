@@ -25,7 +25,13 @@ const small=matchMedia('(max-width:720px)');
 const headings=[...paper.querySelectorAll('h1,h2')];
 // The contents menu also lists parts and subsections. Notation and panes still go by section.
 const outline=[...paper.querySelectorAll(':scope>:is(h1,h2,h3[id],h4[id]):not(.paragraph)')];
-const contexts=[...paper.querySelectorAll('[data-for],h1,h2')];
+// A display is a place of its own if the paper puts a figure there, or, outside the results, if it records what it follows from.
+const recorded=el=>hasVisual(el.id)||!el.closest('[data-for]')&&['uses','context','sources'].some(kind=>nodes[el.id]?.[kind]?.length);
+// So is a subsection for which the paper names the result to show.
+const focused=new Set(profile.focused);
+const contexts=[...paper.querySelectorAll('[data-for],h1,h2,h3[id],h4[id],.equation[id]')].filter(el=>
+  el.dataset.for||el.matches('h1,h2')||(el.matches('.equation')?recorded(el):focused.has(el.id)));
+const placeFor=el=>el.dataset.for||(el.matches('.equation')?el.id:undefined);
 let pending=false;
 const {element,jump,sourceCard}=primaryReader;
 const macros={...createGuide.macros,...profile.macros};
@@ -149,16 +155,39 @@ bar.onkeydown=e=>{
   e.preventDefault();
   divide(+bar.getAttribute('aria-valuenow')+(['ArrowUp','ArrowLeft'].includes(e.key)?-3:3));
 };
+// The place that was opened or chosen, and what the pane shows for it. It stays until the reader moves the paper.
+// Late formulas and fonts move the text too, so only the reader's own means of scrolling end it.
+let held;
+const release=()=>{held=undefined};
+paper.addEventListener('wheel',e=>{if(e.deltaY&&!e.ctrlKey)release()},{passive:true});
+paper.addEventListener('touchmove',release,{passive:true});
+// The scroll bar belongs to the paper itself. A click in the text scrolls nothing.
+paper.addEventListener('pointerdown',e=>{if(e.target===paper)release()});
+document.addEventListener('keydown',e=>{
+  if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key)&&!e.target.closest?.('#companion,.extraPane,dialog,input,textarea,select,button'))release();
+});
+// What the pane shows for an address: the choice of the paper at its heading, else the result or display that stands there.
+function shownAt(target){
+  if(target.matches('h1'))return;
+  if(target.dataset.for)return target.dataset.for;
+  if(target.matches('h2')||focused.has(target.id)||hasVisual(target.id))
+    return hasVisual(target.id)?target.id:createGuide.sections?.[target.id]??profile.sections[target.id];
+  const around=target.closest('[data-for]');
+  return around?around.dataset.for:target.matches('.equation')&&nodes[target.id]?target.id:undefined;
+}
 function scrollToElement(box,target){
+  if(box===paper)release();
   box.scrollTop+=target.getBoundingClientRect().top-box.getBoundingClientRect().top-20;
 }
-function jumpPaper(id){
+function jumpPaper(id,shown){
   const target=$(id);
   if(!target||!paper.contains(target))return;
   if(desk.dataset.layout==='notes')layout(small.matches?'stack':'side');
   typesetAround(target);
   scrollToElement(paper,target);
   destination=id;
+  const key=shown??shownAt(target);
+  held=key&&{id,key};
   follow();
 }
 // A link to another of our papers shows its title, date and abstract, as the lists of papers do.
@@ -330,7 +359,7 @@ function createPane(root,api,host){
       inspect(id);
     }
     current=id;
-    if(panels[0]?.host===host)for(const el of contexts)el.classList.toggle('active',el.dataset.for===id);
+    if(panels[0]?.host===host)for(const el of contexts)el.classList.toggle('active',placeFor(el)===id);
     const n=nodes[id];
     $('locate').textContent=nodeName(n);
     $('locate').title='Find this statement in the paper';
@@ -344,7 +373,7 @@ function createPane(root,api,host){
     if(which==='notation'&&mode==='notation')return;
     pane(which);
   }
-  $('locate').onclick=()=>visit(()=>jumpPaper(current));
+  $('locate').onclick=()=>visit(()=>jumpPaper(current,current));
   // Every reference has the same frame: its title, what the paper says there, and rows of links.
   const action=(text,onclick)=>Object.assign(element('button',text),{onclick});
   const back=()=>action('← Back to '+paneName(restoreMode),()=>{pane(restoreMode);follow()});
@@ -371,8 +400,8 @@ function createPane(root,api,host){
   }
   // What the paper takes from a source: the place in it, the use, and how the hypotheses match.
   function sourceUses(sources){
-    return sources.filter(([,node])=>node.detail||node.conventions?.length).map(([,node])=>{
-      const use=element('section','','source-context'),[pinpoint,purpose]=(node.detail||'').split('\n\n');
+    return sources.filter(([,node])=>node.detail||node.cited||node.conventions?.length).map(([,node])=>{
+      const use=element('section','','source-context'),[pinpoint,purpose]=(node.detail||node.cited||'').split('\n\n');
       if(purpose){
         // The record names each use after the source, as in Beauville · quantum products.
         const topic=node.title.split(' · ').slice(1).join(' · ');
@@ -436,7 +465,7 @@ function createPane(root,api,host){
   function openResult(id,which){
     if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
     select(id,which);
-    jumpPaper(id);
+    jumpPaper(id,id);
   }
   // Never remove height above the pointer while it is moving through the list.
   const list=$('glossary');
@@ -461,9 +490,13 @@ function createPane(root,api,host){
     if(sameSection){
       for(const row of [...box.children].slice(1))row.remove();
     }else{
-      const label=sectionId==='paper-start'?'Abstract':$(sectionId).textContent;
-      const head=element('header','','glossary-head');
-      head.append(element('h2',label),margin.toggle());
+      const head=element('header','','glossary-head'),title=element('h2','Abstract');
+      if(sectionId!=='paper-start'){
+        // The contents menu has the heading with its formulas set, also before the text itself is typeset.
+        const link=[...sectionLinks.children].find(a=>a.dataset.id===sectionId);
+        title.replaceChildren(...link.cloneNode(true).childNodes);
+      }
+      head.append(title,margin.toggle());
       box.replaceChildren(head);
       scroller.scrollTop=0;
     }
@@ -641,17 +674,25 @@ function follow(){
   const above=el=>el.getBoundingClientRect().top<=top;
   const h=headings.findLast(above)||headings[0];
   activeSection(h,outline.findLast(above)||h);
-  const context=contexts.findLast(above)||headings[0];
-  let key=context.dataset.for;
+  // A display inside a result gives way to the result once it is out of view.
+  const inView=el=>!el.matches('.equation')||!el.parentElement.closest('[data-for]')||el.getBoundingClientRect().bottom>paper.getBoundingClientRect().top;
+  const context=contexts.findLast(el=>above(el)&&inView(el))||headings[0];
+  let key=held?.key??placeFor(context);
   if(!key){
     key=createGuide.sections?.[context.id]??profile.sections[context.id];
     if(!key)key=contexts.slice(contexts.indexOf(context)+1).find(el=>el.dataset.for)?.dataset.for;
   }
-  for(const p of panels)p.sync(key,context.id==='paper-start');
+  for(const p of panels)p.sync(key,!held&&context.id==='paper-start');
 }
 paper.onscroll=()=>{
   if(pending)return;
-  pending=true;requestAnimationFrame(()=>{pending=false;follow()});
+  pending=true;requestAnimationFrame(()=>{
+    pending=false;
+    // A search in the page, for one, scrolls without any of the events above.
+    const place=held&&$(held.id)?.getBoundingClientRect(),box=paper.getBoundingClientRect();
+    if(place&&(place.bottom<box.top||place.top>box.bottom))release();
+    follow();
+  });
 };
 // The number of a place in the paper, its name, and a copy of what stands there.
 function describe(target,full=true,link){
@@ -720,8 +761,9 @@ for(const el of paper.querySelectorAll('.statement')){
   }
   const proofKey=el.dataset.proof||key;
   for(const passage of paper.querySelectorAll('.written[data-for="'+CSS.escape(proofKey)+'"]')){
-    const part=passage.dataset.part;
-    const proof=element('button',part?'Proof '+part+' ↓':proofKey===key?'Proof ↓':'Joint proof ↓');
+    const part=passage.dataset.part,joint=el.dataset.proofPart;
+    if(joint&&part!==joint)continue;
+    const proof=element('button',part&&!joint?'Proof '+part+' ↓':proofKey===key?'Proof ↓':'Joint proof ↓');
     proof.onclick=()=>visit(()=>jumpPaper(passage.id));
     row.append(proof);
   }
@@ -1211,7 +1253,7 @@ function snapshot(){
   const edge=paper.getBoundingClientRect().top;
   const block=paper.clientHeight?blocks.find(el=>el.getBoundingClientRect().bottom>edge):null;
   return {
-    reader:true, block:blocks.indexOf(block), delta:block?block.getBoundingClientRect().top-edge:0,
+    reader:true, held, block:blocks.indexOf(block), delta:block?block.getBoundingClientRect().top-edge:0,
     panes:panels.map(p=>p.save()),sidebarScroll:sidebar.scrollTop,
     focus:[...passages].find(([,p])=>p.classList.contains('focused'))?.[0]
   };
@@ -1244,6 +1286,7 @@ function restoreVisit(state){
     refreshStack();
   }
   highlight(passages.get(state.focus));
+  held=state.held;
   follow();
 }
 // Save workspace preferences per paper. The URL still chooses the passage.
