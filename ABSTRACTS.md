@@ -685,6 +685,16 @@ The simulator protects either a known distribution or an entire sample from it. 
 
 ---
 
+### The Price of Adaptivity in Recovering Multivariate Laplace Transforms
+
+[PDF](https://tavisrudd.github.io/adaptive-laplace-recovery/main.pdf) · [repo](https://github.com/tavisrudd/adaptive-laplace-recovery)
+
+Measurements on the axes locate the scales where the transform changes. How much does it cost to learn which scales occur together?
+
+> **Abstract.** How many point evaluations determine a Laplace transform to fixed relative accuracy if we can redesign the experiment only between batches? We consider finite probability laws on $[0,R]^d$ whose transforms stay above $2/5$ on the unit simplex. In the plane one batch costs order $(\log R)^2$ evaluations, two cost $(\log R)^{2/3}$, and full adaptivity costs $\log\log R$. We give matching bounds for every number of batches in fixed dimension. Early batches locate drops along each axis, leaving the last batch to resolve combinations of the remaining locations. This cost persists for randomized algorithms given the support and exact derivatives of any fixed order. The upper bound needs only rounded values. For a planar promise test separating two-site fits from high approximation costs, measurements on the axes suffice.
+
+---
+
 ## Exact Sampling Distributions
 
 ### Reconstructing the Distribution of Sample Skewness at Fixed Sample Size

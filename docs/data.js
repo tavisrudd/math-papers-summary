@@ -175,14 +175,15 @@ const atlas = {
     "tropical_missing_information",
     "rare_overlap_sketches",
     "random_circle_quadrature",
-    "attention_observability"
+    "attention_observability",
+    "adaptive_laplace_recovery"
    ],
    "window": [
     0,
     6,
     362
    ],
-   "range": "58–60, 87–88, 90–92"
+   "range": "58–60, 87–88, 90–92, 111"
   },
   "ST": {
    "label": "Sampling distributions",
@@ -1105,6 +1106,13 @@ const atlas = {
    "area": "AR",
    "n": "110",
    "headline": "The dyadic Galois image is open except at 4, 16, 64 and 256. At each exception an elliptic curve contributes a summand."
+  },
+  "adaptive_laplace_recovery": {
+   "title": "The Price of Adaptivity in Recovering Multivariate Laplace Transforms",
+   "url": "../paper/adaptive-laplace-recovery/",
+   "area": "AS",
+   "n": "111",
+   "headline": "In the plane, two batches cut the query cost from the square of log R to its two-thirds power. Full adaptivity reduces it to log log R."
   },
   "ERG": {
    "title": "Ergodis",
@@ -3017,6 +3025,13 @@ const atlas = {
     30
    ],
    [
+    "adaptive_laplace_recovery",
+    31,
+    42,
+    49,
+    30
+   ],
+   [
     "ERG",
     135,
     696,
@@ -3706,6 +3721,13 @@ const atlas = {
     "attention_observability",
     0,
     105,
+    49,
+    30
+   ],
+   [
+    "adaptive_laplace_recovery",
+    31,
+    42,
     49,
     30
    ]
