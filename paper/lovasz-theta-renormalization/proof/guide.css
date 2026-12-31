@@ -39,3 +39,8 @@ ol.parens[type="1"]{list-style-type:paren-decimal}
 #paperText ol.parens{padding-left:2em}
 #paperText pre{max-width:100%;overflow-x:auto}
 #paperText .framed{margin:1em 0;padding:.2em 1em;border:1px solid var(--rule);text-align:left}
+/* A footnote of the paper, at its mark. The brackets show where it ends. */
+.footnote{margin-left:.3em;font-size:.88em;color:var(--muted)}
+.footnote::before{content:"["}
+.footnote::after{content:"]"}
+.footnote sup{line-height:0}
