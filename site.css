@@ -339,7 +339,10 @@ main>.listing .reader-entry .row {padding-right:2.4em}
 .more-body {max-width:36rem;padding-top:.5em;overflow-wrap:anywhere}
 .abstract p {font-size:1rem;line-height:1.55;hyphens:manual}
 .abstract p+p {margin-top:.8em}
-.abstract .katex,#paper-preview .abstract .katex {font-size:1em}
+.abstract .katex,#paper-preview .abstract .katex {font-size:.98em}
+/* The height of the text, in every Reader and its popups. Each Reader keeps the desk.css of its last build, so the rule
+   is here, and :root:root outranks the sizes there. */
+:root:root :is(#paperText,.citation-copy,#citation,#map,.paper-overview,.overview-terms,.term-card,#peek,.definition,#glossary,.margin-notes) .katex {font-size:.98em}
 .abstract .katex-display {margin:.8em 0;overflow-x:auto;overflow-y:hidden}
 .abstract,.meta,.links {min-width:0}
 .meta {margin-top:.55em;font-size:.9375rem;line-height:1.4;color:var(--muted)}
