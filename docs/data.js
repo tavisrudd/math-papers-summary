@@ -66,14 +66,15 @@ const atlas = {
     "paired_division_fields",
     "sym3_bst_selmer",
     "split_witness_traces",
-    "sunset_rational"
+    "sunset_rational",
+    "adjacent_odd_descent"
    ],
    "window": [
     558,
     14,
     460
    ],
-   "range": "12–23, 52–54, 69–71, 83, 86, 110"
+   "range": "12–23, 52–54, 69–71, 83, 86, 110, 113"
   },
   "FI": {
    "label": "Feynman integrals",
@@ -1121,6 +1122,13 @@ const atlas = {
    "area": "ST",
    "n": "112",
    "headline": "For six readings the monodromy group of the exact density is thin. For seven, and for even numbers from eight on not divisible by three, it has finite index."
+  },
+  "adjacent_odd_descent": {
+   "title": "Simultaneous Elliptic Descent for Adjacent Odd Symmetric Powers",
+   "url": "../paper/adjacent-odd-descent/",
+   "area": "AR",
+   "n": "113",
+   "headline": "Polynomial interpolation and local reciprocity compare a pair of symmetric-power Selmer groups with one elliptic character space. A logarithm rank test separates their localizations."
   },
   "ERG": {
    "title": "Ergodis",
@@ -2348,7 +2356,7 @@ const atlas = {
    ],
    [
     "sym5_fano_heights",
-    595,
+    614,
     124,
     49,
     30
@@ -2390,7 +2398,7 @@ const atlas = {
    ],
    [
     "sym5_fano_second_fibre",
-    649,
+    668,
     104,
     49,
     30
@@ -2859,7 +2867,7 @@ const atlas = {
    ],
    [
     "split_witness_traces",
-    701,
+    720,
     123,
     49,
     30
@@ -3043,6 +3051,13 @@ const atlas = {
     "kurtosis_monodromy",
     936,
     476,
+    49,
+    30
+   ],
+   [
+    "adjacent_odd_descent",
+    578,
+    154,
     49,
     30
    ],
@@ -3353,7 +3368,7 @@ const atlas = {
    ],
    [
     "sym5_fano_heights",
-    595,
+    614,
     124,
     49,
     30
@@ -3395,7 +3410,7 @@ const atlas = {
    ],
    [
     "sym5_fano_second_fibre",
-    649,
+    668,
     104,
     49,
     30
@@ -3479,7 +3494,7 @@ const atlas = {
    ],
    [
     "split_witness_traces",
-    701,
+    720,
     123,
     49,
     30
@@ -3488,6 +3503,13 @@ const atlas = {
     "sunset_rational",
     723,
     198,
+    49,
+    30
+   ],
+   [
+    "adjacent_odd_descent",
+    578,
+    154,
     49,
     30
    ]

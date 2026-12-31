@@ -193,6 +193,16 @@ For each degree bound, only finitely many j-invariants of that degree or lower a
 
 ---
 
+### Simultaneous Elliptic Descent for Adjacent Odd Symmetric Powers
+
+[PDF](https://tavisrudd.github.io/adjacent-odd-descent/main.pdf) · [Repository](https://github.com/tavisrudd/adjacent-odd-descent)
+
+Polynomial interpolation and local reciprocity compare adjacent odd symmetric-power Selmer groups with an elliptic character space. The localization criterion uses a few logarithm coefficients.
+
+> **Abstract.** Two adjacent odd symmetric powers of the residual representation of an elliptic curve admit a common descent at a supersingular prime. Polynomial interpolation detects the elliptic classes coming from the pair. Reciprocity compares their local condition with the Bloch–Kato condition. For degrees $2k+1$ and $2k-1$ the local cost is $k$. Each independent direction detected by the first $k$ logarithm coefficients on the paired image lowers the resulting upper bound by two. For the fifth and third powers, a rank test on three coefficients in the inverse character determines both finite localization ranks modulo their first ramification lines. We also study a transfer to a nonsplit torus and prove finiteness of a reconstruction problem at seven for each fixed nonconstant slope.
+
+---
+
 ### Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve
 
 [PDF](https://tavisrudd.github.io/sym5-fano-selmer/sym5_fano_selmer.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-selmer) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24802771-blue.svg)](https://doi.org/10.5281/zenodo.24802771) · First public deposit 2026-12-04 ([10.5281/zenodo.24802772](https://doi.org/10.5281/zenodo.24802772))
