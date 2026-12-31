@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One measurement, two pairings</title>
+
+<link rel="stylesheet" href="../../../../assets/fonts.css"><link rel="stylesheet" href="../atlas.css">
+</head>
+<body>
+<main class="figure-body">
+<p>Move the probe along the segment from one axis to the other. The total of its coordinates stays at 0.8. Where do the two laws agree?</p>
+<svg role="img" aria-labelledby="title desc" viewBox="0 0 340 180">
+<title id="title">One probe for two laws</title>
+<desc id="desc">The triangle shows the measurement point. The curve on the right shows the difference of the two readings along the segment.</desc>
+<path class="axes" d="M23 132V16L139 132Z M185 16V132H325"/>
+<path class="path" d="M23 39.2L115.8 132"/>
+<text x="14" y="14">y</text><text x="140" y="148">x</text>
+<text x="18" y="151">0</text>
+<text x="110" y="151">0.8</text>
+<text x="255" y="16" text-anchor="middle">Difference</text>
+<text x="185" y="151" text-anchor="middle">0</text>
+<text x="325" y="151" text-anchor="middle">0.8</text>
+<text x="255" y="152" text-anchor="middle">x</text>
+<path id="curve" class="path"/><path id="guide" class="axes"/>
+<circle id="probe" r="5"/><circle id="gap" r="5"/>
+</svg>
+<div class="figure-controls">
+<label for="position">x</label><input type="range" min="0" max="80" value="40" id="position" step="1">
+</div>
+<output class="figure-result" aria-live="polite" aria-atomic="true">
+<span>Probe <span id="point"></span></span>
+<span>Heavier diagonal <span id="diag"></span></span>
+<span>Heavier off-diagonal <span id="off"></span></span>
+<span>Difference <span id="diff"></span></span>
+</output>
+<p>Values are rounded to six decimals. At either endpoint the difference is exactly zero. Between them both factors in the difference are positive.</p>
+</main>
+<script src="../flow.js"></script>
+</body></html>

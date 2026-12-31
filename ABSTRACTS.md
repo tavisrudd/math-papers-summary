@@ -687,7 +687,7 @@ The simulator protects either a known distribution or an entire sample from it. 
 
 ### The Price of Adaptivity in Recovering Multivariate Laplace Transforms
 
-[PDF](https://tavisrudd.github.io/adaptive-laplace-recovery/main.pdf) · [repo](https://github.com/tavisrudd/adaptive-laplace-recovery)
+[PDF](https://tavisrudd.github.io/adaptive-laplace-recovery/main.pdf) · [repo](https://github.com/tavisrudd/adaptive-laplace-recovery) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25817609-blue.svg)](https://doi.org/10.5281/zenodo.25817609) · First public deposit 2026-12-31 ([10.5281/zenodo.25817610](https://doi.org/10.5281/zenodo.25817610))
 
 Measurements on the axes locate the scales where the transform changes. How much does it cost to learn which scales occur together?
 
