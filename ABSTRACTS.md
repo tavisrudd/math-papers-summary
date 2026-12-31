@@ -195,7 +195,7 @@ For each degree bound, only finitely many j-invariants of that degree or lower a
 
 ### Simultaneous Elliptic Descent for Adjacent Odd Symmetric Powers
 
-[PDF](https://tavisrudd.github.io/adjacent-odd-descent/main.pdf) · [Repository](https://github.com/tavisrudd/adjacent-odd-descent)
+[PDF](https://tavisrudd.github.io/adjacent-odd-descent/main.pdf) · [Repository](https://github.com/tavisrudd/adjacent-odd-descent) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25824231-blue.svg)](https://doi.org/10.5281/zenodo.25824231) · First public deposit 2026-12-31 ([10.5281/zenodo.25824232](https://doi.org/10.5281/zenodo.25824232))
 
 Polynomial interpolation and local reciprocity compare adjacent odd symmetric-power Selmer groups with an elliptic character space. The localization criterion uses a few logarithm coefficients.
 
