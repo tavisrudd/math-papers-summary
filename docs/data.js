@@ -197,14 +197,15 @@ const atlas = {
     "weighted_sphere_moments",
     "skewness_kurtosis_law",
     "sampling_period_defects",
-    "init_working_notes"
+    "init_working_notes",
+    "kurtosis_monodromy"
    ],
    "window": [
     654,
     307,
     404
    ],
-   "range": "27–29, 61–62, 97, 105–106"
+   "range": "27–29, 61–62, 97, 105–106, 112"
   },
   "DN": {
    "label": "Dynamical systems",
@@ -1113,6 +1114,13 @@ const atlas = {
    "area": "AS",
    "n": "111",
    "headline": "In the plane, two batches cut the query cost from the square of log R to its two-thirds power. Full adaptivity reduces it to log log R."
+  },
+  "kurtosis_monodromy": {
+   "title": "Sample Kurtosis, a Calabi–Yau Family, and Thin Monodromy",
+   "url": "../paper/kurtosis-monodromy/",
+   "area": "ST",
+   "n": "112",
+   "headline": "For six readings the monodromy group of the exact density is thin. For seven, and for even numbers from eight on not divisible by three, it has finite index."
   },
   "ERG": {
    "title": "Ergodis",
@@ -3032,6 +3040,13 @@ const atlas = {
     30
    ],
    [
+    "kurtosis_monodromy",
+    936,
+    476,
+    49,
+    30
+   ],
+   [
     "ERG",
     135,
     696,
@@ -3786,6 +3801,13 @@ const atlas = {
     "init_working_notes",
     756,
     500,
+    49,
+    30
+   ],
+   [
+    "kurtosis_monodromy",
+    936,
+    476,
     49,
     30
    ]

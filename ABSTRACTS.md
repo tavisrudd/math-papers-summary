@@ -759,6 +759,16 @@ Take a few readings from a normal distribution and compute their skewness and ku
 
 ---
 
+### Sample Kurtosis, a Calabi–Yau Family, and Thin Monodromy
+
+[PDF](https://tavisrudd.github.io/kurtosis-monodromy/main.pdf) · [repo](https://github.com/tavisrudd/kurtosis-monodromy) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25821550-blue.svg)](https://doi.org/10.5281/zenodo.25821550) · First public deposit 2026-12-31 ([10.5281/zenodo.25821551](https://doi.org/10.5281/zenodo.25821551))
+
+Take six readings from a normal distribution and compute their kurtosis. Its exact density has four special values. Follow a formula for the density around one of them through complex numbers and it can come back changed. These changes form a group of integer matrices, and for six readings that group is a vanishingly small part of all the matrices that preserve the same form.
+
+> **Abstract.** The exact density of sample kurtosis for $n$ independent normal readings satisfies a linear differential equation. Continuing its solutions around the singular values gives a group of integral matrices, the monodromy group. We prove that for $n=6$ this group is thin: it is Zariski dense in a symplectic group of rank four but has infinite index in the integral group, and modulo $\pm1$ it is a free product $\mathbb Z*\mathbb Z*\mathbb Z*\mathbb Z/2$. The density is then a period of a family of Calabi–Yau threefolds whose singular members lie over the Igusa quartic, the Burkhardt quartic and two other quartics with $\mathfrak S_6$ symmetry. For $n=7$ we prove, with computer assistance, that the group is a cocompact arithmetic group in $\mathrm O(2,2)$. For every even $n\ge8$ not divisible by three we prove that it is arithmetic, because two kinds of local minima of kurtosis give commuting transvections.
+
+---
+
 ### Period Defects, Minimal Integration Dimension, and Moment Non-Vanishing for Exact Sampling Distributions
 
 [PDF](https://tavisrudd.github.io/sampling-period-defects/main.pdf) · [repo](https://github.com/tavisrudd/sampling-period-defects) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25557630-blue.svg)](https://doi.org/10.5281/zenodo.25557630) · First public deposit 2026-12-23 ([10.5281/zenodo.25557631](https://doi.org/10.5281/zenodo.25557631))
