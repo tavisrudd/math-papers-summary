@@ -25,13 +25,13 @@ const theme = localStorage.getItem('theme')
   ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'carbon' : 'atlas');
 document.documentElement.dataset.theme = theme;
 
-const measure = document.querySelector('#measure');
+const measures = [...document.querySelectorAll('#measure button')];
+let minimizeMean = true;
 const frequency = document.querySelector('#frequency');
 const stems = document.querySelector('#stems');
 const readout = document.querySelector('#readout');
 
 function updateDeficits() {
-  const minimizeMean = measure.value === 'mean';
   const selected = Number(frequency.value);
   const deficit = k => minimizeMean ? 1 - (-1) ** k : Math.PI / 2;
 
@@ -50,6 +50,18 @@ function updateDeficits() {
   const peak = minimizeMean ? '2' : 'π/2';
   readout.textContent = `k = ${selected} · deficit = ${shown} · mean = ${mean} · peak = ${peak}`;
 }
-measure.addEventListener('change', updateDeficits);
+for (const button of measures) button.addEventListener('click', () => {
+  minimizeMean = button.dataset.measure === 'mean';
+  for (const other of measures) other.setAttribute('aria-pressed', String(other === button));
+  updateDeficits();
+});
 frequency.addEventListener('input', updateDeficits);
 updateDeficits();
+figureType(document.body);
+// Inside the Reader the frame takes the height of its content.
+if (PUBLIC && new URLSearchParams(location.search).has('embed')) {
+  const main = document.querySelector('main');
+  new ResizeObserver(() => parent.postMessage(
+    {plateHeight: Math.ceil(main.getBoundingClientRect().height)}, location.origin
+  )).observe(main);
+}

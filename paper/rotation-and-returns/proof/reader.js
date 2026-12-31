@@ -796,10 +796,18 @@ function createGuide($,element,jump,root){
       if(!printed||!plated){
         frame=element('iframe','');frame.src=step.interactive+'?embed';frame.title=plated?step.title:(step.alt||step.title);
         $('model').replaceChildren(frame);$('figtitle').textContent='Interactive figure';$('kind').textContent='';
+        // The caption describes the printed plate. A working figure has its own words.
+        if(plated)$('caption')?.replaceChildren();
       }
       if(plated){
         const toggle=element('button',printed?'Use the interactive figure':'Show the printed plate');
-        toggle.type='button';toggle.onclick=()=>{printed=!printed;show(id,claim,node,renderMath)};
+        toggle.type='button';toggle.dataset.plateToggle='';
+        toggle.onclick=()=>{
+          // show() makes a new button, which takes over the focus of this one. A pane can be a shadow root.
+          const focused=toggle.getRootNode().activeElement===toggle;
+          printed=!printed;show(id,claim,node,renderMath);
+          if(focused)$('choices').querySelector('[data-plate-toggle]')?.focus();
+        };
         $('choices').append(toggle);
       }
     }
@@ -816,7 +824,7 @@ function createGuide($,element,jump,root){
       selected={...state.selected};
       show(key,null,nodes[key]);
     }
-    if(state&&steps[key]?.interactive&&steps[key].plate>0&&Boolean(state.printed)!==printed)$('choices').querySelector('button').click();
+    if(state&&steps[key]?.interactive&&steps[key].plate>0&&Boolean(state.printed)!==printed)$('choices').querySelector('[data-plate-toggle]').click();
     if(state)controls?.restore(steps[key]?.scene,state.controls);
   }};
 }

@@ -418,6 +418,10 @@ function createExplorer($,api){
   }
   const order=Object.keys(results),sources=Object.keys(nodes).filter(id=>!nodes[id].page);
   const isResult=id=>Object.hasOwn(results,id);
+  // The result whose statement, or else whose proof, holds a place such as a display.
+  const holds=(html,id)=>html.includes(' id="'+id+'"');
+  const holder=id=>order.find(key=>holds(results[key].html,id))
+    ??order.find(key=>results[key].proofs.some(proof=>proof.id===id||holds(proof.html,id)));
   const label=id=>nodeName(nodes[id]);
   const button=$('allResults'),menu=$('resultMenu'),filter=$('resultFilter'),list=$('resultList');
   const mouse=matchMedia('(hover:hover) and (pointer:fine)');
@@ -638,7 +642,7 @@ function createExplorer($,api){
     walk(id);
   }
   margin.start();
-  return {show,showSource,isResult,isSource:id=>sources.includes(id),placeURL:id=>(nodes[id]?.page||anchors.includes(id))&&!isResult(id)?new URL(reading+'#'+id,document.baseURI).href:null,open,identify:notation.identify,passage};
+  return {show,showSource,isResult,holder,isSource:id=>sources.includes(id),placeURL:id=>(nodes[id]?.page||anchors.includes(id))&&!isResult(id)?new URL(reading+'#'+id,document.baseURI).href:null,open,identify:notation.identify,passage};
 }
 'use strict';
 // A heading groups the links that follow it. In the Reader it is also a destination.
@@ -792,14 +796,24 @@ function createGuide($,element,jump,root){
       if(!printed||!plated){
         frame=element('iframe','');frame.src=step.interactive+'?embed';frame.title=plated?step.title:(step.alt||step.title);
         $('model').replaceChildren(frame);$('figtitle').textContent='Interactive figure';$('kind').textContent='';
+        // The caption describes the printed plate. A working figure has its own words.
+        if(plated)$('caption')?.replaceChildren();
       }
       if(plated){
         const toggle=element('button',printed?'Use the interactive figure':'Show the printed plate');
-        toggle.type='button';toggle.onclick=()=>{printed=!printed;show(id,claim,node,renderMath)};
+        toggle.type='button';toggle.dataset.plateToggle='';
+        toggle.onclick=()=>{
+          // show() makes a new button, which takes over the focus of this one. A pane can be a shadow root.
+          const focused=toggle.getRootNode().activeElement===toggle;
+          printed=!printed;show(id,claim,node,renderMath);
+          if(focused)$('choices').querySelector('[data-plate-toggle]')?.focus();
+        };
         $('choices').append(toggle);
       }
     }
     controls?.show(step.scene);
+    // A working figure in place of the plate has nothing to enlarge.
+    if(plated&&$('kind')&&!$('model').querySelector(':scope>a>img'))$('kind').textContent='';
     // Captions may contain TeX from either the statement or the native figure.
     if($('caption')?.textContent)renderMath?.($('caption'));
     const next=keys[(keys.indexOf(key)+1)%keys.length];
@@ -810,7 +824,7 @@ function createGuide($,element,jump,root){
       selected={...state.selected};
       show(key,null,nodes[key]);
     }
-    if(state&&steps[key]?.interactive&&steps[key].plate>0&&Boolean(state.printed)!==printed)$('choices').querySelector('button').click();
+    if(state&&steps[key]?.interactive&&steps[key].plate>0&&Boolean(state.printed)!==printed)$('choices').querySelector('[data-plate-toggle]').click();
     if(state)controls?.restore(steps[key]?.scene,state.controls);
   }};
 }
@@ -963,7 +977,7 @@ function showPlate($,element,step,node){
   $('plate').hidden=!plated;
   if(plated){
     const link=element('a',''),img=element('img','');
-    link.href=doc+'visual_proof/pages/page-'+(profile.guidePages?.[page-1] ?? page)+'.png';
+    link.href=doc+'visual_proof/'+(profile.guideFolder ?? 'pages')+'/page-'+(profile.guidePages?.[page-1] ?? page)+'.png';
     link.setAttribute('aria-haspopup','dialog');
     img.alt=step.alt;img.src=link.href;img.style.width='100%';link.append(img);
     $('model').append(link);
@@ -1204,7 +1218,13 @@ function route(){
     window.scrollTo(0,0);
     return;
   }
-  const which=type==='lean'?key:keyFor(type);
+  let which=type==='lean'?key:keyFor(type);
+  // The address of a display opens the result that holds it. A display or heading outside the results opens in the paper.
+  if(type&&!id&&!hasPage(which)){
+    which=explorer.holder(type)??which;
+    const outside=!hasPage(which)&&explorer.placeURL(type);
+    if(outside){location.replace(outside);return}
+  }
   if(hasPage(which)){
     if(which!==chapter)show(which);
   }else if(hasPage(key)){if(key!==chapter)show(key)}
@@ -1280,6 +1300,16 @@ const primaryReader=createReader(document);
   const view=$('plateViewport'),image=view.querySelector('img'),error=view.querySelector('p');
   const prev=$('platePrev'),next=$('plateNext'),close=$('plateClose');
   let number,scale,opener,gesture,backdrop=false;
+  const folder=(profile?.guideFolder??'pages')+'/';
+  // The plate that a link leads to: a page of the guide shown here, as a picture or in its PDF.
+  function linked(address){
+    if(!address.startsWith(base.href))return;
+    const [file,hash='']=address.slice(base.href.length).split('#');
+    const picture=file.startsWith(folder)&&file.slice(folder.length).match(/^page-(\d+)\.png$/);
+    const printed=file.endsWith('.pdf')&&!file.includes('/')&&(!profile?.guidePDF||file===encodeURI(profile.guidePDF))&&hash.match(/^page=(\d+)$/);
+    const n=Number((picture||printed)?.[1])-1;
+    return n>=1&&n<=captions.length?n:undefined;
+  }
   function anchor(x,y){
     const rect=image.getBoundingClientRect(),frame=view.getBoundingClientRect();
     const fx=rect.width?(frame.left+x-rect.left)/rect.width:.5;
@@ -1314,7 +1344,7 @@ const primaryReader=createReader(document);
     error.hidden=true;
     image.hidden=false;
     image.alt=captions[n-1];
-    image.src=new URL('pages/page-'+(profile?.guidePages?.[n] ?? n+1)+'.png',base);
+    image.src=new URL(folder+'page-'+(profile?.guidePages?.[n] ?? n+1)+'.png',base);
     error.querySelector('a').hash='page='+(n+1);
     zoom(1);
   }
@@ -1397,11 +1427,8 @@ const primaryReader=createReader(document);
   document.addEventListener('click',e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||dialog.open)return;
     const link=e.composedPath().find(el=>el.tagName==='A');
-    if(!link||!link.href.startsWith(base.href))return;
-    const match=link.href.slice(base.href.length).match(/^(?:[^/]+\.pdf#page=(\d+)|pages\/page-(\d+)\.png)$/);
-    if(!match)return;
-    const n=Number(match[1]||match[2])-1;
-    if(n<1||n>captions.length)return;
+    const n=link&&linked(link.href);
+    if(!n)return;
     e.preventDefault();e.stopPropagation();
     opener=link;
     error.querySelector('a').href=link.getRootNode().getElementById('plate')?.href||link.href;

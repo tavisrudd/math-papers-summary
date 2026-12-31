@@ -17,8 +17,15 @@
 body,figure{--t:1em; /* the prose beside the figure, as an absolute length */
  --fs:var(--t);--fs-note:calc(var(--t)*.9);--fs-mono:calc(var(--t)*.86);--fs-small:calc(var(--t)*.76)}
 svg{--svg:16px;--svg-small:calc(var(--svg)*.88)}
-body{background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif;margin:0}
+body{background:var(--paper);color:var(--ink);font:1em/1.5 'STIX Two Text',Georgia,serif;margin:0}
 main{max-width:42rem;margin:auto;padding:1rem}
+h1{font-size:var(--fs);font-weight:400;margin:0}
+button{font:inherit;color:inherit;background:none;border:0;border-bottom:2px solid transparent;padding:.35em 0;min-height:44px;margin-right:1em;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--rust)}
+input[type=range]{accent-color:var(--blue)}
+button:hover{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+text{font-size:var(--svg-small)}
 label{display:block;margin-block:.8rem}
 svg{display:block;width:100%;max-width:34rem;margin-block:1rem;fill:currentColor}
 .axes,.benchmark,.stem{fill:none;stroke:currentColor}
