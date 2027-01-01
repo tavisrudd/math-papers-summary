@@ -227,7 +227,7 @@ html:has(.book){overflow:hidden}
 #glossary summary::-webkit-details-marker{display:none}
 #glossary summary::after{content:'+';color:var(--blue)}
 #glossary details[open] summary::after{content:'−';color:var(--rust)}
-#glossary summary .katex{color:var(--blue);font-size:1.06em}
+#glossary summary .katex{color:var(--blue);font-size:.98em}
 #glossary .definition{font-size:.95em;padding:0 0 .45em;max-width:62ch}
 #glossary .definition button{padding:.6em 0 0}
 #glossary .definition small{margin-bottom:.35em}
@@ -314,7 +314,7 @@ html:has(.book){overflow:hidden}
 #citation .source-notes summary{color:var(--blue);cursor:pointer}
 #citation .source-notes small{border-top:1px solid var(--rule);padding-top:.55em;margin-top:.65em}
 #citation .source-notes p:last-child{padding-left:.75em;border-left:2px solid var(--rule)}
-:is(#citation .source-context,#map,.paper-overview,.overview-terms,.term-card) .katex{font-size:1.04em;color:var(--math-ink)}
+:is(#citation .source-context,#map,.paper-overview,.overview-terms,.term-card) .katex{font-size:.98em;color:var(--math-ink)}
 
 /* End space must scroll with the paper. Padding forces a minimum pane height. */
 #paperText::after{content:"";display:block;height:40vh}

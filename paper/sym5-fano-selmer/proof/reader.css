@@ -7,7 +7,7 @@ body,figure{--t:1em; /* the prose beside the figure, as an absolute length */
 svg{--svg:16px;--svg-small:calc(var(--svg)*.88)}
 /* Formulas, definitions and the popup: shared by the Reader and the proof explorer. */
 body{--math-ink:color-mix(in srgb,var(--blue) 59%,var(--ink))}
-:is(#paperText,.citation-copy) .katex{font-size:1.02em;color:var(--math-ink)}
+:is(#paperText,.citation-copy) .katex{font-size:.98em;color:var(--math-ink)}
 :is(#paperText,.citation-copy) .katex-display .katex{color:color-mix(in srgb,var(--blue) 80%,var(--ink))}
 /* A formula with the punctuation after it. A wbr allows a break between the parts of the formula. */
 .math.inline.closed{white-space:nowrap}
@@ -51,7 +51,7 @@ span.expressions .katex-display{margin:0}
 :is(#paperText,#companion,.citation-copy) [data-symbol]:is(:hover,[aria-describedby]){color:var(--rust);background:color-mix(in srgb,var(--rust) 9%,transparent)}
 .definition{font-size:1em;max-width:32em}
 #peek:has(.definition){width:min(26em,92vw);max-height:65dvh}
-#peek .definition h3 .katex{font-size:1.06em}
+#peek .definition h3 .katex{font-size:.98em}
 .definition h3{display:flex;align-items:baseline;gap:.6em;font-size:1.3em;line-height:1.15;margin:.32em 0}
 .definition h3 .katex{color:var(--blue)}
 .definition .kind{color:var(--muted);font-style:italic}
@@ -59,7 +59,7 @@ span.expressions .katex-display{margin:0}
 .definition .limits{border-top:1px solid var(--rule);padding-top:.5em}
 .definition small{display:block;font-size:.76em;letter-spacing:.035em}
 .definition small:last-child{margin-top:.7em}
-.definition p .katex{font-size:1.06em}
+.definition p .katex{font-size:.98em}
 /* KaTeX lays boxes, roots and the struts of fractions and indices over the letters. The pointer passes through them. */
 .katex-html .vlist,.katex-html .fbox,.katex-html svg{pointer-events:none}
 .katex-html [data-symbol],.katex-html [data-symbol] .vlist{pointer-events:auto}
@@ -76,7 +76,7 @@ span.expressions .katex-display{margin:0}
 .notation-controls{display:inline-flex;flex-wrap:wrap;gap:.35em .85em}
 .symbol-notes{position:absolute;top:0;right:8px;font:11px/15px 'STIX Two Text',Georgia,serif;color:var(--muted)}
 .symbol-notes>div{position:absolute;left:0;right:0}
-.margin-notes .symbol-notes .katex{font-size:1.05em;line-height:1;color:var(--math-ink)}
+.margin-notes .symbol-notes .katex{font-size:.98em;line-height:1;color:var(--math-ink)}
 /* A stroke instead of a bold font, so the notes keep their line breaks. */
 .symbol-notes .matching{color:var(--ink);-webkit-text-stroke:.45px currentColor}
 .margin-notes .katex-html .matching{-webkit-text-stroke:.6px currentColor;background:color-mix(in srgb,var(--rust) 14%,transparent)}
