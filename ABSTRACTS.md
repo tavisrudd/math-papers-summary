@@ -203,6 +203,16 @@ Adjacent odd symmetric powers share an elliptic descent. At five a curve of cond
 
 ---
 
+### Tamagawa Factors of Odd Symmetric Powers at Ordinary Primes
+
+[PDF](https://tavisrudd.github.io/ordinary-tamagawa/ordinary_tamagawa.pdf) · [Repository](https://github.com/tavisrudd/ordinary-tamagawa) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25871722-blue.svg)](https://doi.org/10.5281/zenodo.25871722) · First public deposit 2027-01-01 ([10.5281/zenodo.25871723](https://doi.org/10.5281/zenodo.25871723))
+
+Doubling a point modulo nine distinguishes two lifts of the same ordinary curve. The correction to the factorial product depends on whether the local ordinary sequence splits modulo the prime.
+
+> **Abstract.** We compute the local Bloch–Kato factor at an odd prime of good ordinary reduction for every centrally twisted odd symmetric power of an elliptic curve. In the symmetric quotient lattice with the Néron monomial measure, the factor is a product of factorial norms times a power of the prime. The degree and the residual ordinary representation determine the exponent. For the fifth power at three, two curves with the same reduction give factors 9 and 1. For the seventh power the factor can be 1/3. These examples disprove the good reduction guess of Dummigan and Watkins.
+
+---
+
 ### Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve
 
 [PDF](https://tavisrudd.github.io/sym5-fano-selmer/sym5_fano_selmer.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-selmer) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24802771-blue.svg)](https://doi.org/10.5281/zenodo.24802771) · First public deposit 2026-12-04 ([10.5281/zenodo.24802772](https://doi.org/10.5281/zenodo.24802772))

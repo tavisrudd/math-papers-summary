@@ -67,14 +67,15 @@ const atlas = {
     "sym3_bst_selmer",
     "split_witness_traces",
     "sunset_rational",
-    "adjacent_odd_descent"
+    "adjacent_odd_descent",
+    "ordinary_tamagawa"
    ],
    "window": [
     558,
     14,
     460
    ],
-   "range": "12–23, 52–54, 69–71, 83, 86, 110, 113"
+   "range": "12–23, 52–54, 69–71, 83, 86, 110, 113–114"
   },
   "FI": {
    "label": "Feynman integrals",
@@ -1129,6 +1130,13 @@ const atlas = {
    "area": "AR",
    "n": "113",
    "headline": "Polynomial interpolation and local reciprocity compare a pair of symmetric-power Selmer groups with one elliptic character space. A logarithm rank test separates their localizations."
+  },
+  "ordinary_tamagawa": {
+   "title": "Tamagawa Factors of Odd Symmetric Powers at Ordinary Primes",
+   "url": "../paper/ordinary-tamagawa/",
+   "area": "AR",
+   "n": "114",
+   "headline": "Two curves with the same reduction at three have fifth-power Tamagawa factors 9 and 1. Doubling a point modulo nine distinguishes them."
   },
   "ERG": {
    "title": "Ergodis",
@@ -3062,6 +3070,13 @@ const atlas = {
     30
    ],
    [
+    "ordinary_tamagawa",
+    648,
+    60,
+    49,
+    30
+   ],
+   [
     "ERG",
     135,
     696,
@@ -3510,6 +3525,13 @@ const atlas = {
     "adjacent_odd_descent",
     578,
     154,
+    49,
+    30
+   ],
+   [
+    "ordinary_tamagawa",
+    648,
+    60,
     49,
     30
    ]
