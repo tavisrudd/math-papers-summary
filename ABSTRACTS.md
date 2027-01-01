@@ -35,7 +35,7 @@ Can one extra parameter make an irrational cubic threefold rational? Multiply by
 
 ### Two-Variable Rationalization and Sharp Stabilization of Cubic Threefolds
 
-[PDF](https://tavisrudd.github.io/cubic-stabilization-irrationality/cubic_stabilization_irrationality.pdf) · [Repository](https://github.com/tavisrudd/cubic-stabilization-irrationality) · [Literature ledger (N1–N4)](https://github.com/tavisrudd/cubic-stabilization-irrationality/blob/main/LITERATURE.md) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21937490-blue.svg)](https://doi.org/10.5281/zenodo.21937490) · First public deposit 2026-08-14 ([10.5281/zenodo.21937491](https://doi.org/10.5281/zenodo.21937491))
+[PDF](https://tavisrudd.github.io/cubic-stabilization-irrationality/cubic_stabilization_irrationality.pdf) · [Repository](https://github.com/tavisrudd/cubic-stabilization-irrationality) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21937490-blue.svg)](https://doi.org/10.5281/zenodo.21937490) · First public deposit 2026-08-14 ([10.5281/zenodo.21937491](https://doi.org/10.5281/zenodo.21937491))
 
 [Visual guide](https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf)
 
