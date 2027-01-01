@@ -1,6 +1,6 @@
 # Visual guides
 
-*65 visual guides · 55 distinct papers linked · 114 preprints in the portfolio*
+*66 visual guides · 56 distinct papers linked · 114 preprints in the portfolio*
 
 [Back to the portfolio](README.md) · [Abstracts](ABSTRACTS.md) · [Common Threads](THREADS.md)
 
@@ -8,6 +8,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 
 ## Across the papers
 
+- [Reading the direction of a film](https://tavisrudd.github.io/math-papers-summary/guides/observers-arrow-of-time/guide.pdf) · [Working notes](https://tavisrudd.github.io/init-working-notes/preprints/observers-arrow-of-time.pdf) · Two films agree on every adjacent pair. Only one reveals its playback direction with arbitrarily small error.
 - [Two Hard Problems, One Fool?](https://tavisrudd.github.io/math-papers-summary/guides/two-hard-problems-one-fool/guide.pdf) · A cap game, an elliptic curve and when to trust an early pattern. Chasing butterflies vs tilting at windmills · [Browse the pages](guides/two-hard-problems-one-fool/)
 - [The up-set test for noisy channels](https://tavisrudd.github.io/math-papers-summary/guides/information-at-the-cut/guide.pdf) · When can splitting a block lower a weighted sum of output entropies? · [Channel preprint](https://tavisrudd.github.io/channel-information-profiles/main.pdf) · [Browse the plates](guides/information-at-the-cut/)
 - [One arithmetic, many languages?](https://tavisrudd.github.io/math-papers-summary/guides/one-arithmetic-many-languages/guide.pdf) · A response to Steven Strogatz on primes, geometry and zeros · [Browse the plates](guides/one-arithmetic-many-languages/)
