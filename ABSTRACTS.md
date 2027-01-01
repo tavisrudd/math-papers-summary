@@ -213,6 +213,16 @@ Doubling a point modulo nine distinguishes two lifts of the same ordinary curve.
 
 ---
 
+### The 3-Primary Bloch–Kato Group of the Ninth Symmetric Power of 35a3
+
+[PDF](https://tavisrudd.github.io/sym9-35a3-sha/sym9_35a3_sha.pdf) · [Repository](https://github.com/tavisrudd/sym9-35a3-sha) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25881124-blue.svg)](https://doi.org/10.5281/zenodo.25881124) · First public deposit 2027-01-01 ([10.5281/zenodo.25881125](https://doi.org/10.5281/zenodo.25881125))
+
+The local condition at seven fixes a correction term in the calculation at three. The norm 15 then detects an obstruction to lifting a class of order three.
+
+> **Abstract.** We prove that the 3-primary Bloch–Kato group of the centrally twisted ninth symmetric power of the elliptic curve 35a3 is (ℤ/3ℤ)² for the symmetric quotient lattice. A descent over a pure cubic field gives two independent classes. A norm calculation obstructs lifting one of them modulo nine. An alternating pairing then obstructs every nonzero class, even though the integral symmetric-power pairing is imperfect at three. The rational Selmer space vanishes. The proof uses no special value of an L-function.
+
+---
+
 ### Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve
 
 [PDF](https://tavisrudd.github.io/sym5-fano-selmer/sym5_fano_selmer.pdf) · [Repository](https://github.com/tavisrudd/sym5-fano-selmer) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24802771-blue.svg)](https://doi.org/10.5281/zenodo.24802771) · First public deposit 2026-12-04 ([10.5281/zenodo.24802772](https://doi.org/10.5281/zenodo.24802772))

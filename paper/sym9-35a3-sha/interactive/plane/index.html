@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The nine residual classes</title>
+
+<link rel="stylesheet" href="../../../../assets/fonts.css"><link rel="stylesheet" href="../atlas.css"></head>
+<body><main><h1>The nine residual classes</h1>
+<p>Choose the coefficients of a class to see its local coordinates at three and its obstruction to lifting modulo nine.</p>
+<label>r = <output id="rValue">0</output><br><input id="r" type="range" min="-1" max="1" value="0" step="1"></label>
+<label>n = <output id="nValue">1</output><br><input id="n" type="range" min="-1" max="1" value="1" step="1"></label>
+<table><thead><tr><th>Basis vector</th><th>Local coordinate</th><th>Pairing against vector</th></tr></thead>
+<tbody><tr><th>(1, 0)</th><td id="nine"></td><td id="first"></td></tr>
+<tr><th>(0, 1)</th><td id="seven"></td><td id="second"></td></tr></tbody></table>
+<p><output id="result" aria-live="polite"></output></p>
+<p>We scale the alternating form so that the pairing of (1, 0) with (0, 1) is 1. Pairing (r, n) with the two basis vectors gives −n and r.</p></main>
+<script src="../flow.js"></script></body></html>

@@ -68,14 +68,15 @@ const atlas = {
     "split_witness_traces",
     "sunset_rational",
     "adjacent_odd_descent",
-    "ordinary_tamagawa"
+    "ordinary_tamagawa",
+    "sym9_35a3_sha"
    ],
    "window": [
     558,
     14,
     460
    ],
-   "range": "12–23, 52–54, 69–71, 83, 86, 110, 113–114"
+   "range": "12–23, 52–54, 69–71, 83, 86, 110, 113–115"
   },
   "FI": {
    "label": "Feynman integrals",
@@ -1137,6 +1138,13 @@ const atlas = {
    "area": "AR",
    "n": "114",
    "headline": "Two curves with the same reduction at three have fifth-power Tamagawa factors 9 and 1. Doubling a point modulo nine distinguishes them."
+  },
+  "sym9_35a3_sha": {
+   "title": "The 3-Primary Bloch–Kato Group of the Ninth Symmetric Power of 35a3",
+   "url": "../paper/sym9-35a3-sha/",
+   "area": "AR",
+   "n": "115",
+   "headline": "We prove that the 3-primary Bloch–Kato group for the symmetric quotient lattice with twist −4 is (ℤ/3ℤ)². A single failed lift and an alternating pairing exclude elements of order nine."
   },
   "ERG": {
    "title": "Ergodis",
@@ -3077,6 +3085,13 @@ const atlas = {
     30
    ],
    [
+    "sym9_35a3_sha",
+    892,
+    71,
+    49,
+    30
+   ],
+   [
     "ERG",
     135,
     696,
@@ -3532,6 +3547,13 @@ const atlas = {
     "ordinary_tamagawa",
     648,
     60,
+    49,
+    30
+   ],
+   [
+    "sym9_35a3_sha",
+    892,
+    71,
     49,
     30
    ]
