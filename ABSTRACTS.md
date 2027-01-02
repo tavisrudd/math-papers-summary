@@ -215,7 +215,7 @@ Doubling a point modulo nine distinguishes two lifts of the same ordinary curve.
 
 ### Symmetric-Fifth Cycles beyond Solvable Extensions
 
-[PDF](https://tavisrudd.github.io/sym5-artin-cycles/sym5_artin_cycles.pdf) · [Repository](https://github.com/tavisrudd/sym5-artin-cycles)
+[PDF](https://tavisrudd.github.io/sym5-artin-cycles/sym5_artin_cycles.pdf) · [Repository](https://github.com/tavisrudd/sym5-artin-cycles) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25890289-blue.svg)](https://doi.org/10.5281/zenodo.25890289) · First public deposit 2027-01-02 ([10.5281/zenodo.25890290](https://doi.org/10.5281/zenodo.25890290))
 
 Squared Frobenius fixes every index but reverses the signs of some cycles. The signs separate the coordinates of an entire orbit.
 

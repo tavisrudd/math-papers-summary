@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many places can detect the lattice?</title>
+
+<link rel="stylesheet" href="../../../../assets/fonts.css"><link rel="stylesheet" href="../atlas.css"></head>
+<body><main>
+<h1>How many places can detect the lattice?</h1>
+<p>Increase the number of places above 29. Watch how many independent directions must remain invisible. The ranks illustrate the dimension count. They need not all occur.</p>
+<label for="rank">Illustrative rank d = <output id="d" for="rank">72</output></label>
+<input id="rank" type="range" min="1" max="240" value="72">
+<label for="places">Places s = <output id="s" for="places">3</output></label>
+<input id="places" type="range" min="0" max="72" value="3">
+<p>Lower bounds on the kernel dimension</p>
+<div class="row"><span>Full vectors · max(0, d − 24s)</span><output id="full"></output></div>
+<div class="track"><div id="vectors"></div></div>
+<div class="row"><span>One scalar · d − s</span><output id="one"></output></div>
+<div class="track"><div id="scalars"></div></div>
+<p>Each bar shows the guaranteed invisible fraction of the rank. A zero bound alone leaves detection undecided.</p>
+<p><output id="result" aria-live="polite"></output></p>
+<p>At d suitably chosen places the same scalar recovers the lattice at every precision. This choice also works with full vectors.</p>
+</main>
+<script src="../flow.js"></script></body></html>
