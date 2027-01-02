@@ -213,6 +213,16 @@ Doubling a point modulo nine distinguishes two lifts of the same ordinary curve.
 
 ---
 
+### Bounded Exponent and Unbounded Stabilization in Ordinary Symmetric Powers
+
+[PDF](https://tavisrudd.github.io/ordinary-symmetric-stabilization/ordinary_symmetric_stabilization.pdf) · [Repository](https://github.com/tavisrudd/ordinary-symmetric-stabilization)
+
+The last étale quotient can make a Kummer class disappear long after the map on coefficients has stabilized. The canonical lift admits another quotient at every depth.
+
+> **Abstract.** Two lifts of the same ordinary elliptic curve over 𝔽₃ can have Tate modules congruent to arbitrarily high precision and still give groups of different orders, 3⁸ and 3⁹, both killed by nine. The group consists of local Bloch–Kato classes in the centrally twisted thirteenth symmetric power killed by the primitive polarization and by some isogeny with étale kernel of 3-power order. We prove discontinuity of its order at the canonical lift. For every odd prime and odd symmetric degree we determine the elementary divisors at nonanomalous ordinary reduction. At arbitrary good ordinary reduction, on classes killed by pᵃ, only one further factor of order p can appear after a successive étale steps. We determine exactly when it appears.
+
+---
+
 ### The 3-Primary Bloch–Kato Group of the Ninth Symmetric Power of 35a3
 
 [PDF](https://tavisrudd.github.io/sym9-35a3-sha/sym9_35a3_sha.pdf) · [Repository](https://github.com/tavisrudd/sym9-35a3-sha) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25881124-blue.svg)](https://doi.org/10.5281/zenodo.25881124) · First public deposit 2027-01-01 ([10.5281/zenodo.25881125](https://doi.org/10.5281/zenodo.25881125))

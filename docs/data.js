@@ -69,14 +69,15 @@ const atlas = {
     "sunset_rational",
     "adjacent_odd_descent",
     "ordinary_tamagawa",
-    "sym9_35a3_sha"
+    "sym9_35a3_sha",
+    "ordinary_symmetric_stabilization"
    ],
    "window": [
     558,
     14,
     460
    ],
-   "range": "12–23, 52–54, 69–71, 83, 86, 110, 113–115"
+   "range": "12–23, 52–54, 69–71, 83, 86, 110, 113–116"
   },
   "FI": {
    "label": "Feynman integrals",
@@ -1145,6 +1146,13 @@ const atlas = {
    "area": "AR",
    "n": "115",
    "headline": "We prove that the 3-primary Bloch–Kato group for the symmetric quotient lattice with twist −4 is (ℤ/3ℤ)². A single failed lift and an alternating pairing exclude elements of order nine."
+  },
+  "ordinary_symmetric_stabilization": {
+   "title": "Bounded Exponent and Unbounded Stabilization in Ordinary Symmetric Powers",
+   "url": "../paper/ordinary-symmetric-stabilization/",
+   "area": "AR",
+   "n": "116",
+   "headline": "At three, arbitrarily congruent Tate modules give local kernels of orders 3⁸ and 3⁹ in the thirteenth symmetric power. Both kernels are killed by nine."
   },
   "ERG": {
    "title": "Ergodis",
@@ -3086,8 +3094,15 @@ const atlas = {
    ],
    [
     "sym9_35a3_sha",
-    892,
+    873,
     71,
+    49,
+    30
+   ],
+   [
+    "ordinary_symmetric_stabilization",
+    923,
+    104,
     49,
     30
    ],
@@ -3150,7 +3165,7 @@ const atlas = {
    [
     "clebsch_passages",
     984,
-    98,
+    95,
     32,
     20
    ],
@@ -3552,8 +3567,15 @@ const atlas = {
    ],
    [
     "sym9_35a3_sha",
-    892,
+    873,
     71,
+    49,
+    30
+   ],
+   [
+    "ordinary_symmetric_stabilization",
+    923,
+    104,
     49,
     30
    ]
@@ -3729,7 +3751,7 @@ const atlas = {
    [
     "clebsch_passages",
     984,
-    98,
+    95,
     32,
     20
    ],
