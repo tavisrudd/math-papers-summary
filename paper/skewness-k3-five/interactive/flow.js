@@ -18,6 +18,34 @@ const figureType=(()=>{
     find();new MutationObserver(find).observe(root,{childList:true,subtree:true});
   };
 })();
+// The Reader owns the palette of same-origin embedded figures. Keep files
+// opened directly or embedded on another origin under their own control.
+(() => {
+  if (window === parent || !new URLSearchParams(location.search).has('embed')) return;
+  let host;
+  try {
+    host = parent.document.documentElement;
+  } catch {
+    return;
+  }
+  const root = document.documentElement;
+  function followTheme() {
+    const theme = host.dataset.theme === 'carbon' ? 'carbon' : 'atlas';
+    root.dataset.theme = theme;
+    // Chromium can paint its own canvas despite a transparent body when
+    // the frame follows the OS scheme instead of the selected Reader theme.
+    root.style.colorScheme = theme === 'carbon' ? 'dark' : 'light';
+  }
+  root.style.background = document.body.style.background = 'transparent';
+  const observer = new MutationObserver(followTheme);
+  function connect() {
+    followTheme();
+    observer.observe(host, {attributeFilter: ['data-theme']});
+  }
+  connect();
+  addEventListener('pagehide', () => observer.disconnect());
+  addEventListener('pageshow', event => { if (event.persisted) connect(); });
+})();
 'use strict';
 const PUBLIC=true;
 const bounds = [[8 * 290 ** 2, 300 ** 2], [8 * 314 ** 2, 299 ** 2]];
