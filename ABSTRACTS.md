@@ -215,7 +215,7 @@ Doubling a point modulo nine distinguishes two lifts of the same ordinary curve.
 
 ### Bounded Exponent and Unbounded Stabilization in Ordinary Symmetric Powers
 
-[PDF](https://tavisrudd.github.io/ordinary-symmetric-stabilization/ordinary_symmetric_stabilization.pdf) · [Repository](https://github.com/tavisrudd/ordinary-symmetric-stabilization)
+[PDF](https://tavisrudd.github.io/ordinary-symmetric-stabilization/ordinary_symmetric_stabilization.pdf) · [Repository](https://github.com/tavisrudd/ordinary-symmetric-stabilization) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25887071-blue.svg)](https://doi.org/10.5281/zenodo.25887071) · First public deposit 2027-01-02 ([10.5281/zenodo.25887072](https://doi.org/10.5281/zenodo.25887072))
 
 The last étale quotient can make a Kummer class disappear long after the map on coefficients has stabilized. The canonical lift admits another quotient at every depth.
 
@@ -223,13 +223,13 @@ The last étale quotient can make a Kummer class disappear long after the map on
 
 ---
 
-### The 3-Primary Bloch–Kato Group of the Ninth Symmetric Power of 35a3
+### Ninth Symmetric Powers in the Conductor 35 Isogeny Class
 
 [PDF](https://tavisrudd.github.io/sym9-35a3-sha/sym9_35a3_sha.pdf) · [Repository](https://github.com/tavisrudd/sym9-35a3-sha) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25881124-blue.svg)](https://doi.org/10.5281/zenodo.25881124) · First public deposit 2027-01-01 ([10.5281/zenodo.25881125](https://doi.org/10.5281/zenodo.25881125))
 
-The local condition at seven fixes a correction term in the calculation at three. The norm 15 then detects an obstruction to lifting a class of order three.
+Along the two degree-three isogenies the groups have orders 3², 3¹⁴ and 3²⁹. At the last curve a new summand of order three lies outside the forward image and dies under the reverse isogeny.
 
-> **Abstract.** We prove that the 3-primary Bloch–Kato group of the centrally twisted ninth symmetric power of the elliptic curve 35a3 is (ℤ/3ℤ)² for the symmetric quotient lattice. A descent over a pure cubic field gives two independent classes. A norm calculation obstructs lifting one of them modulo nine. An alternating pairing then obstructs every nonzero class, even though the integral symmetric-power pairing is imperfect at three. The rational Selmer space vanishes. The proof uses no special value of an L-function.
+> **Abstract.** We determine the 3-primary Bloch–Kato groups for the ninth symmetric powers of the three elliptic curves in the conductor 35 isogeny class. For the symmetric quotient lattices with twist −4 their orders are 3², 3¹⁴ and 3²⁹. We give the cyclic summands and both maps across each isogeny in simultaneous bases. A pure cubic descent and a failed lift modulo nine give the first group. Two changes of lattice determine the other orders. The defect of the integral alternating form bounds the difference between the two largest cyclic lengths and allows the nonsquare order. All three rational Selmer spaces vanish. No special value of an L-function is assumed.
 
 ---
 

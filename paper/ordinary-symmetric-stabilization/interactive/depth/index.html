@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The last quotient</title>
+
+<link rel="stylesheet" href="../../../../assets/fonts.css"><link rel="stylesheet" href="../atlas.css"></head>
+<body><main><h1>The last quotient</h1>
+<p>Compare the thirteenth symmetric powers at three. Choose a splitting depth, then follow the two chains from step two to the last quotient of the finite chain.</p>
+<label>Splitting depth s = <output id="depthValue">5</output><br><input id="depth" type="range" min="3" max="24" value="5" step="1"></label>
+<label>Step d = <output id="stepValue">4</output><br><input id="step" type="range" min="2" max="5" value="4" step="1"></label>
+<table><thead><tr><th>Source</th><th>Cyclic orders</th><th>Kernel order</th></tr></thead>
+<tbody><tr><th>Canonical lift</th><td>9, 9, 9, 3, 3</td><td>6,561</td></tr>
+<tr><th>Lift of depth s</th><td id="factors"></td><td id="order"></td></tr></tbody></table>
+<p><output id="result" aria-live="polite"></output></p>
+<p>These orders are exact. Every finite chain displayed here ends, while the canonical chain continues.</p>
+</main>
+<script src="../flow.js"></script></body></html>

@@ -1141,11 +1141,11 @@ const atlas = {
    "headline": "Two curves with the same reduction at three have fifth-power Tamagawa factors 9 and 1. Doubling a point modulo nine distinguishes them."
   },
   "sym9_35a3_sha": {
-   "title": "The 3-Primary Bloch–Kato Group of the Ninth Symmetric Power of 35a3",
+   "title": "Ninth Symmetric Powers in the Conductor 35 Isogeny Class",
    "url": "../paper/sym9-35a3-sha/",
    "area": "AR",
    "n": "115",
-   "headline": "We prove that the 3-primary Bloch–Kato group for the symmetric quotient lattice with twist −4 is (ℤ/3ℤ)². A single failed lift and an alternating pairing exclude elements of order nine."
+   "headline": "Along the two degree-three isogenies the groups have orders 3², 3¹⁴ and 3²⁹. At the last curve a new summand of order three lies outside the forward image and dies under the reverse isogeny."
   },
   "ordinary_symmetric_stabilization": {
    "title": "Bounded Exponent and Unbounded Stabilization in Ordinary Symmetric Powers",
