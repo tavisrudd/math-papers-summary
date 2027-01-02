@@ -213,6 +213,14 @@ Doubling a point modulo nine distinguishes two lifts of the same ordinary curve.
 
 ---
 
+### Symmetric-Fifth Cycles beyond Solvable Extensions
+
+[PDF](https://tavisrudd.github.io/sym5-artin-cycles/sym5_artin_cycles.pdf) · [Repository](https://github.com/tavisrudd/sym5-artin-cycles)
+
+Squared Frobenius fixes every index but reverses the signs of some cycles. The signs separate the coordinates of an entire orbit.
+
+> **Abstract.** Let E/ℚ be a non-CM elliptic curve with good supersingular reduction at 29. In the symmetric fifth of E, the rational Griffiths group still has infinite rank after quotienting by all classes defined over solvable extensions. We construct projected Fano cycles whose Abel–Jacobi images realize absolutely irreducible signed permutation representations of unbounded dimension, even modulo 29. Each dual Artin twist has a Bloch–Kato class primitive at 29. All the signed splitting fields have the same completion there, the unramified quartic extension of ℚ₂₉ with √29 adjoined. On a constructed lattice of rank d, one fixed divided period evaluated at d places recovers every coefficient integrally. At a single place the full local finite condition has dimension only 24.
+
 ### Bounded Exponent and Unbounded Stabilization in Ordinary Symmetric Powers
 
 [PDF](https://tavisrudd.github.io/ordinary-symmetric-stabilization/ordinary_symmetric_stabilization.pdf) · [Repository](https://github.com/tavisrudd/ordinary-symmetric-stabilization) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25887071-blue.svg)](https://doi.org/10.5281/zenodo.25887071) · First public deposit 2027-01-02 ([10.5281/zenodo.25887072](https://doi.org/10.5281/zenodo.25887072))

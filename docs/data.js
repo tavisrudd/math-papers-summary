@@ -70,14 +70,15 @@ const atlas = {
     "adjacent_odd_descent",
     "ordinary_tamagawa",
     "sym9_35a3_sha",
-    "ordinary_symmetric_stabilization"
+    "ordinary_symmetric_stabilization",
+    "sym5_artin_cycles"
    ],
    "window": [
     558,
     14,
     460
    ],
-   "range": "12–23, 52–54, 69–71, 83, 86, 110, 113–116"
+   "range": "12–23, 52–54, 69–71, 83, 86, 110, 113–117"
   },
   "FI": {
    "label": "Feynman integrals",
@@ -1153,6 +1154,13 @@ const atlas = {
    "area": "AR",
    "n": "116",
    "headline": "At three, arbitrarily congruent Tate modules give local kernels of orders 3⁸ and 3⁹ in the thirteenth symmetric power. Both kernels are killed by nine."
+  },
+  "sym5_artin_cycles": {
+   "title": "Symmetric-Fifth Cycles beyond Solvable Extensions",
+   "url": "../paper/sym5-artin-cycles/",
+   "area": "AR",
+   "n": "117",
+   "headline": "For non-CM curves supersingular at 29, infinitely many symmetric-fifth directions survive modulo solvably defined classes. A fixed period across places recovers their integral coefficients."
   },
   "ERG": {
    "title": "Ergodis",
@@ -3107,6 +3115,13 @@ const atlas = {
     30
    ],
    [
+    "sym5_artin_cycles",
+    647,
+    193,
+    49,
+    30
+   ],
+   [
     "ERG",
     135,
     696,
@@ -3576,6 +3591,13 @@ const atlas = {
     "ordinary_symmetric_stabilization",
     923,
     104,
+    49,
+    30
+   ],
+   [
+    "sym5_artin_cycles",
+    647,
+    193,
     49,
     30
    ]
